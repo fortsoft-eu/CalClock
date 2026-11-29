@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.4.1
+ * Last modified for version 1.7.4.2
  */
 
 #define NOMINMAX
@@ -845,6 +845,8 @@ static std::wstring GetSystemMessageFontFace();
 
 /// Creates a caller-owned GDI font using the widget's point size, style, face, and antialiasing settings.
 static HFONT CreateWidgetDrawingFont(const WidgetConfig& config, UINT dpi = 0);
+
+static bool MeasureDigitalDirectText(const WidgetConfig& config, UINT dpi, SIZE* extent);
 
 /// Adjusts native centered clock text for the current font and its visible glyph bounds.
 static LONG GetClockTextOffset(HDC dc, const std::wstring& text);
@@ -3360,6 +3362,7 @@ static void GetWidgetDimensions(const WidgetConfig& config, int* width, int* hei
         if (screen != nullptr) {
             ReleaseDC(nullptr, screen);
         }
+        MeasureDigitalDirectText(config, dpi, &extent);
         int borderInset = config.transparentBackground ? GetBorderStyleInset(config.borderStyle) : 0;
         int inset = config.padding + borderInset + config.borderWidth;
         *width = std::max(1, static_cast<int>(extent.cx) + inset * 2 + 4);
@@ -5481,9 +5484,8 @@ static SIZE MeasureFixedClockText(HDC dc, const std::wstring& text) {
     return measured;
 }
 
-/// Builds sample clock text with uniform digits and any fullscreen AM/PM or UTC footer for stable
-/// measurement.
-static std::wstring FullscreenClockMeasurementText(const WidgetConfig& config, wchar_t digit, int hour) {
+/// Builds sample clock text with uniform digits and inline labels or a fullscreen footer for measurement.
+static std::wstring ClockMeasurementText(const WidgetConfig& config, wchar_t digit, int hour) {
     SYSTEMTIME time = {};
     time.wHour = static_cast<WORD>(hour);
     time.wMinute = 58;
@@ -5495,7 +5497,7 @@ static std::wstring FullscreenClockMeasurementText(const WidgetConfig& config, w
         }
     }
     if (config.showUtc && config.showUtcText) {
-        text += L"\r\nUTC";
+        text += config.type == WIDGET_FULLSCREEN ? L"\r\nUTC" : L" UTC";
     }
     return text;
 }
@@ -5515,7 +5517,7 @@ static SIZE MeasureFullscreenClockText(HDC dc, const WidgetConfig& config, SIZE*
     SIZE maximum = {};
     *clockSize = {};
     for (int hour = 11; hour <= 23; hour += 12) {
-        std::wstring text = FullscreenClockMeasurementText(config, widestDigit, hour);
+        std::wstring text = ClockMeasurementText(config, widestDigit, hour);
         size_t lineEnd = text.find(L"\r\n");
         std::wstring clockText = text.substr(0, lineEnd);
         SIZE extent = {};
@@ -6000,7 +6002,7 @@ static HRESULT MeasureFixedDirectClockText(IDWriteTextFormat* format, const std:
 }
 
 /// Reserves the widest digit cell and stable bounds for both day periods without using the current time.
-static HRESULT MeasureFullscreenDirectText(IDWriteTextFormat* format, const WidgetConfig& config, float width,
+static HRESULT MeasureDirectClockText(IDWriteTextFormat* format, const WidgetConfig& config, float width,
         float height, DWRITE_TEXT_METRICS* maximum, DWRITE_TEXT_METRICS* clockMetrics, float* digitWidth) {
     *digitWidth = 0.0f;
     for (wchar_t digit = L'0'; digit <= L'9'; digit++) {
@@ -6018,7 +6020,7 @@ static HRESULT MeasureFullscreenDirectText(IDWriteTextFormat* format, const Widg
     *maximum = {};
     *clockMetrics = {};
     for (int hour = 11; hour <= 23; hour += 12) {
-        std::wstring text = FullscreenClockMeasurementText(config, L'0', hour);
+        std::wstring text = ClockMeasurementText(config, L'0', hour);
         DWRITE_TEXT_METRICS metrics = {};
         HRESULT result = MeasureDirectText(format, text, width, height, &metrics);
         if (FAILED(result)) {
@@ -6051,6 +6053,7 @@ static HRESULT MeasureFullscreenDirectText(IDWriteTextFormat* format, const Widg
 static HRESULT DrawFixedDirectClockText(ID2D1DCRenderTarget* target, ID2D1SolidColorBrush* brush,
         IDWriteTextFormat* format, const std::wstring& text, float width, float height,
         const WidgetConfig& config, float digitWidth, float left, float top) {
+    size_t firstDigit = text.find_first_of(L"0123456789");
     for (size_t index = 0; index < text.size(); index++) {
         wchar_t character = text[index];
         IDWriteTextLayout* layout = nullptr;
@@ -6067,7 +6070,9 @@ static HRESULT DrawFixedDirectClockText(ID2D1DCRenderTarget* target, ID2D1SolidC
         } else {
             cellWidth = std::max(advance, bounds.right - bounds.left);
         }
-        bool hidden = index == 0 && config.leadingZeroMode == LEADING_ZERO_RESERVED && character == L'0';
+        bool hidden = index == firstDigit
+            && config.leadingZeroMode == LEADING_ZERO_RESERVED
+            && character == L'0';
         if (!hidden) {
             float origin = left + (cellWidth - bounds.left - bounds.right) / 2.0f;
             target->DrawTextLayout(D2D1::Point2F(origin, top), layout, brush);
@@ -6079,24 +6084,66 @@ static HRESULT DrawFixedDirectClockText(ID2D1DCRenderTarget* target, ID2D1SolidC
 }
 
 /// Gets native underline or strikethrough geometry from an otherwise blank glyph layout.
-static HRESULT MeasureClockDecoration(IDWriteTextFormat* format, float width, float height,
-        const WidgetConfig& config, bool underline, D2D1_RECT_F* bounds) {
-    WidgetConfig decoration = config;
-    decoration.fontUnderline = underline;
-    decoration.fontStrikeOut = !underline;
+static HRESULT MeasureClockDecoration(IDWriteTextFormat* format, float width, float height, bool underline,
+        D2D1_RECT_F* bounds) {
     IDWriteTextLayout* layout = nullptr;
-    float advance = 0.0f;
-    HRESULT result = CreateClockGlyphLayout(format, L' ', width, height, decoration, &layout, bounds,
-        &advance);
-    if (layout != nullptr) {
+    HRESULT result = dwriteFactory->CreateTextLayout(L" \u200B", 2, format, width, height, &layout);
+    if (SUCCEEDED(result)) {
+        DWRITE_TEXT_RANGE range = { 0, 1 };
+        layout->SetUnderline(underline, range);
+        layout->SetStrikethrough(!underline, range);
+        result = TextBounds::Measure(d2dFactory, layout, bounds);
         layout->Release();
     }
     return result;
 }
 
+static HRESULT CreateDirectClockFormat(const WidgetConfig& config, float fontSize,
+        IDWriteTextFormat** format) {
+    DWRITE_FONT_WEIGHT weight = static_cast<DWRITE_FONT_WEIGHT>(std::clamp(config.fontWeight, 1, 999));
+    DWRITE_FONT_STYLE style = config.fontItalic ? DWRITE_FONT_STYLE_ITALIC : DWRITE_FONT_STYLE_NORMAL;
+    const wchar_t* fontFace = config.fontFace.empty() ? L"Arial" : config.fontFace.c_str();
+    HRESULT result = dwriteFactory->CreateTextFormat(fontFace, nullptr, weight, style,
+        DWRITE_FONT_STRETCH_NORMAL, fontSize, GetLanguageLocale(config.language), format);
+    if (SUCCEEDED(result)) {
+        (*format)->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+        (*format)->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+        (*format)->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
+    }
+    return result;
+}
+
+static bool MeasureDigitalDirectText(const WidgetConfig& config, UINT dpi, SIZE* extent) {
+    if (d2dFactory == nullptr || dwriteFactory == nullptr) {
+        return false;
+    }
+    IDWriteTextFormat* format = nullptr;
+    float fontSize = std::max(1.0f, static_cast<float>(config.fontSize) * dpi / 72.0f);
+    HRESULT result = CreateDirectClockFormat(config, fontSize, &format);
+    if (FAILED(result)) {
+        return false;
+    }
+    WidgetConfig glyphConfig = config;
+    glyphConfig.fontUnderline = false;
+    glyphConfig.fontStrikeOut = false;
+    DWRITE_TEXT_METRICS metrics = {};
+    DWRITE_TEXT_METRICS clockMetrics = {};
+    float digitWidth = 0.0f;
+    float maximumExtent = static_cast<float>(INT_MAX);
+    result = MeasureDirectClockText(format, glyphConfig, maximumExtent, maximumExtent, &metrics,
+        &clockMetrics, &digitWidth);
+    format->Release();
+    if (FAILED(result)) {
+        return false;
+    }
+    extent->cx = static_cast<LONG>(std::ceil(metrics.widthIncludingTrailingWhitespace));
+    extent->cy = static_cast<LONG>(std::ceil(metrics.height));
+    return true;
+}
+
 /// Renders a centered fixed clock grid through DirectWrite and Direct2D with the selected antialiasing.
-static bool DrawFullscreenText(HDC dc, const wchar_t* text, const RECT& rect, const WidgetConfig& config,
-        COLORREF color, COLORREF backgroundColor) {
+static bool DrawDirectClockText(HDC dc, const wchar_t* text, const RECT& rect, const WidgetConfig& config,
+        COLORREF color, COLORREF backgroundColor, UINT dpi) {
     if (d2dFactory == nullptr
             || dwriteFactory == nullptr
             || dc == nullptr
@@ -6119,30 +6166,30 @@ static bool DrawFullscreenText(HDC dc, const wchar_t* text, const RECT& rect, co
         target->Release();
         return false;
     }
-    float fontSize = std::max(1.0f, static_cast<float>(height) * static_cast<float>(
-        std::clamp(config.fontSize, FULLSCREEN_FONT_SIZE_MIN, FULLSCREEN_FONT_SIZE_MAX)) / 100.0f);
-    DWRITE_FONT_WEIGHT weight = static_cast<DWRITE_FONT_WEIGHT>(std::clamp(config.fontWeight, 1, 999));
-    DWRITE_FONT_STYLE style = config.fontItalic ? DWRITE_FONT_STYLE_ITALIC : DWRITE_FONT_STYLE_NORMAL;
+    float fontSize;
+    if (config.type == WIDGET_FULLSCREEN) {
+        fontSize = std::max(1.0f, static_cast<float>(height) * static_cast<float>(
+            std::clamp(config.fontSize, FULLSCREEN_FONT_SIZE_MIN, FULLSCREEN_FONT_SIZE_MAX)) / 100.0f);
+    } else {
+        fontSize = std::max(1.0f, static_cast<float>(config.fontSize) * dpi / 72.0f);
+    }
     IDWriteTextFormat* format = nullptr;
-    const wchar_t* fontFace = config.fontFace.empty() ? L"Arial" : config.fontFace.c_str();
-    result = dwriteFactory->CreateTextFormat(fontFace, nullptr, weight, style, DWRITE_FONT_STRETCH_NORMAL,
-        fontSize, GetLanguageLocale(config.language), &format);
+    result = CreateDirectClockFormat(config, fontSize, &format);
     if (FAILED(result) || format == nullptr) {
         target->Release();
         return false;
     }
-    format->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
-    format->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
-    format->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
     WidgetConfig glyphConfig = config;
     glyphConfig.fontUnderline = false;
     glyphConfig.fontStrikeOut = false;
     DWRITE_TEXT_METRICS metrics = {};
     DWRITE_TEXT_METRICS clockMetrics = {};
     float digitWidth = 0.0f;
-    result = MeasureFullscreenDirectText(format, glyphConfig, static_cast<float>(width),
+    result = MeasureDirectClockText(format, glyphConfig, static_cast<float>(width),
         static_cast<float>(height), &metrics, &clockMetrics, &digitWidth);
-    if (SUCCEEDED(result) && (metrics.widthIncludingTrailingWhitespace > static_cast<float>(width)
+    if (config.type == WIDGET_FULLSCREEN
+        && SUCCEEDED(result)
+        && (metrics.widthIncludingTrailingWhitespace > static_cast<float>(width)
             || metrics.height > static_cast<float>(height))) {
         float widthScale;
         if (metrics.widthIncludingTrailingWhitespace > 0.0f) {
@@ -6154,13 +6201,9 @@ static bool DrawFullscreenText(HDC dc, const wchar_t* text, const RECT& rect, co
         fontSize = std::max(1.0f, fontSize * std::min(widthScale, heightScale));
         format->Release();
         format = nullptr;
-        result = dwriteFactory->CreateTextFormat(fontFace, nullptr, weight, style,
-            DWRITE_FONT_STRETCH_NORMAL, fontSize, GetLanguageLocale(config.language), &format);
+        result = CreateDirectClockFormat(config, fontSize, &format);
         if (SUCCEEDED(result) && format != nullptr) {
-            format->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
-            format->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
-            format->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
-            result = MeasureFullscreenDirectText(format, glyphConfig, static_cast<float>(width),
+            result = MeasureDirectClockText(format, glyphConfig, static_cast<float>(width),
                 static_cast<float>(height), &metrics, &clockMetrics, &digitWidth);
         }
     }
@@ -6194,11 +6237,11 @@ static bool DrawFullscreenText(HDC dc, const wchar_t* text, const RECT& rect, co
         result = TextBounds::Measure(d2dFactory, footerLayout, &footerBounds);
     }
     if (SUCCEEDED(result) && config.fontUnderline) {
-        result = MeasureClockDecoration(format, static_cast<float>(width), clockMetrics.height, config,
+        result = MeasureClockDecoration(format, static_cast<float>(width), clockMetrics.height,
             true, &underline);
     }
     if (SUCCEEDED(result) && config.fontStrikeOut) {
-        result = MeasureClockDecoration(format, static_cast<float>(width), clockMetrics.height, config,
+        result = MeasureClockDecoration(format, static_cast<float>(width), clockMetrics.height,
             false, &strike);
     }
     if (FAILED(result) || format == nullptr) {
@@ -6395,9 +6438,9 @@ static void PaintOpaqueDigitalWidget(Widget* widget, HWND window, HDC dc) {
     RECT textRect = client;
     int textInset = GetDigitalTextInset(widget, client);
     InflateRect(&textRect, -textInset, -textInset);
-    bool fullscreenDrawn = widget->config.type == WIDGET_FULLSCREEN
-        && DrawFullscreenText(dc, text, textRect, widget->config, textColor, backgroundColor);
-    if (!fullscreenDrawn) {
+    bool directDrawn = DrawDirectClockText(dc, text, textRect, widget->config, textColor, backgroundColor,
+        widget->dpi);
+    if (!directDrawn) {
         if (widget->config.type == WIDGET_FULLSCREEN) {
             DrawFullscreenClockText(dc, text, textRect, widget->config, textColor, backgroundColor);
         } else {
@@ -6465,10 +6508,16 @@ static void RenderCustomWidget(Widget* widget) {
     int borderStyleInset = GetBorderStyleInset(widget->config.borderStyle);
     int inset = widget->config.padding + borderStyleInset + widget->config.borderWidth;
     RECT textRect = { inset, inset, width - inset, height - inset };
-    HFONT font = CreateWidgetDrawingFont(widget->config, widget->dpi);
-    DrawWidgetTimeText(dc, text, textRect, font, transparentDigital ? RGB(0, 0, 0) : textColor,
-        widget->config, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
-    DeleteObject(font);
+    COLORREF drawingColor = transparentDigital ? RGB(0, 0, 0) : textColor;
+    COLORREF drawingBackground = transparentDigital ? RGB(255, 255, 255) : backgroundColor;
+    bool directDrawn = DrawDirectClockText(dc, text, textRect, widget->config, drawingColor,
+        drawingBackground, widget->dpi);
+    if (!directDrawn) {
+        HFONT font = CreateWidgetDrawingFont(widget->config, widget->dpi);
+        DrawWidgetTimeText(dc, text, textRect, font, drawingColor, widget->config,
+            DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+        DeleteObject(font);
+    }
     if (transparentDigital && widget->config.borderStyle == DIGITAL_BORDER_SINGLE) {
         DrawBorderStyle(dc, width, height, DIGITAL_BORDER_TOOL_WINDOW, RGB(0, 0, 0));
     } else if (!transparentDigital) {
@@ -18940,7 +18989,7 @@ static void PrintReport(HWND owner, HWND edit) {
     wchar_t title[256] = {};
     GetWindowTextW(owner, title, ARRAYSIZE(title));
     printOwner = owner;
-    if (UseModernPrintDialog()) {
+    if (UseModernPrintDialog() && !IsUserAnAdmin()) {
         PrintJob* job = CapturePrintJob(hController, edit, title, printSettings.GetMargins());
         if (job == nullptr) {
             ReportPrintFailure(owner);
@@ -18952,14 +19001,17 @@ static void PrintReport(HWND owner, HWND edit) {
             return;
         }
         HRESULT result = ShowModernPrint(modernPrint, owner);
-        if (FAILED(result) && modernPrint != nullptr) {
+        if (SUCCEEDED(result)) {
+            return;
+        }
+        if (modernPrint != nullptr) {
             CloseModernPrint(modernPrint);
             modernPrint = nullptr;
-            if (result != HRESULT_FROM_WIN32(ERROR_CANCELLED)) {
-                ReportPrintFailure(owner);
-            }
         }
-        return;
+        if (result == HRESULT_FROM_WIN32(ERROR_CANCELLED) || closing || !IsWindow(owner)) {
+            printOwner = nullptr;
+            return;
+        }
     }
     wchar_t error[256] = {};
     printDialogOpen = true;
