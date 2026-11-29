@@ -8258,6 +8258,10 @@ static void DestroyWidgetWindows() {
 
 /// Paints a fullscreen blackout window and participates in shared pointer-idle handling.
 static LRESULT CALLBACK BlackoutWindowProc(HWND window, UINT msg, WPARAM wParam, LPARAM lParam) {
+    if (msg == WM_HELP) {
+        ShowInformationHelp();
+        return TRUE;
+    }
     if (HandleFullscreenCursorMessage(window, msg, wParam, lParam)) {
         return TRUE;
     }
@@ -11006,7 +11010,8 @@ static INT_PTR CALLBACK SettingsDialogProc(HWND window, UINT message, WPARAM wPa
     if (message == WM_SIZE && wParam == SIZE_RESTORED && hTabs != nullptr) {
         PostMessageW(window, WM_UPDATE_SETTINGS_CONTROL_METRICS, 0, 0);
     }
-    if (message == WM_COMMAND
+    if (message == WM_HELP
+            || message == WM_COMMAND
             || message == WM_CLOSE
             || message == WM_HSCROLL
             || message == WM_VSCROLL
@@ -17860,6 +17865,9 @@ static LRESULT CALLBACK WindowProc(HWND window, UINT msg, WPARAM wParam, LPARAM 
         return 0;
     }
     switch (msg) {
+        case WM_HELP:
+            ShowInformationHelp();
+            return TRUE;
         case WM_NCPAINT:
             if (widget != nullptr && UsesConfigurableNativeFrame(widget)) {
                 LRESULT result = DefWindowProcW(window, msg, wParam, lParam);
@@ -18577,7 +18585,7 @@ static bool ReadCommandLineOptions(const wchar_t* commandLine) {
     return true;
 }
 
-/// Opens the existing modeless Help form from the search form.
+/// Opens or activates the application Help form from any widget or form.
 void ShowInformationHelp() {
     helpForm.Show(hInstance, helpWindowState);
 }
@@ -18859,8 +18867,12 @@ static void UpdateFindTarget() {
     find.SetTarget(target);
 }
 
-/// Routes the modeless Find form and information-window keyboard commands.
+/// Routes application Help, the modeless Find form and information-window keyboard commands.
 static bool TranslateInformationMessage(MSG* message) {
+    if (message->message == WM_KEYDOWN && message->wParam == VK_F1) {
+        ShowInformationHelp();
+        return true;
+    }
     UpdateFindTarget();
     HWND help = helpForm.GetWindow();
     HWND about = aboutForm.GetWindow();
@@ -18893,9 +18905,9 @@ static bool TranslateInformationMessage(MSG* message) {
     return false;
 }
 
-/// Queues the Close button's color correction on deactivation, handles search notifications and releases
-/// references to destroyed information windows.
-bool HandleInformationMessage(HWND window, UINT message, WPARAM wParam, LPARAM) {
+/// Handles Help, search, Close-button recoloring and destroyed information windows.
+bool HandleInformationMessage(HWND window, UINT message, WPARAM wParam, LPARAM lParam) {
+    UNREFERENCED_PARAMETER(lParam);
     if (message == WM_ACTIVATE && LOWORD(wParam) == WA_INACTIVE) {
         PostMessageW(GetDlgItem(window, ID_INFO_CLOSE), WM_RECOLOR_BUTTON, 0, 0);
     }
@@ -18906,7 +18918,7 @@ bool HandleInformationMessage(HWND window, UINT message, WPARAM wParam, LPARAM) 
         SetWindowLongPtrW(window, DWLP_MSGRESULT, TRUE);
         return true;
     }
-    if (message == WM_COMMAND && LOWORD(wParam) == ID_HELP_CONTENTS) {
+    if (message == WM_HELP || message == WM_COMMAND && LOWORD(wParam) == ID_HELP_CONTENTS) {
         ShowInformationHelp();
         return true;
     }

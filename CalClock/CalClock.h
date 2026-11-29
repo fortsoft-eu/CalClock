@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.3.2
+ * Last modified for version 1.7.4.0
  */
 
 #pragma once
@@ -855,7 +855,7 @@ LRESULT CALLBACK InformationTextSubclassProc(HWND window, UINT msg, WPARAM wPara
 std::vector<std::wstring> BuildSettingsTimeZoneLabels(const std::vector<DYNAMIC_TIME_ZONE_INFORMATION>& zones,
     const SYSTEMTIME& utc, const std::wstring& systemLabel);
 
-/// Routes search notifications and information-window destruction to the application controller.
+/// Handles Help, search, Close-button recoloring and destroyed information windows.
 bool HandleInformationMessage(HWND window, UINT message, WPARAM wParam, LPARAM lParam);
 
 /// Allocates a process-heap copy of the current native control text.

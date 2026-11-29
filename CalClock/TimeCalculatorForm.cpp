@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.3.0
+ * Last modified for version 1.7.4.0
  */
 
 #define NOMINMAX
@@ -2356,8 +2356,12 @@ bool TimeCalculatorForm::ProcessMessage(MSG* message) {
     return IsDialogMessageW(window, message) != FALSE;
 }
 
-/// Handles calculator lifetime, data notifications, live Now values and application appearance changes.
+/// Handles calculator Help, lifetime, data notifications, live Now and appearance changes.
 INT_PTR TimeCalculatorForm::HandleMessage(HWND dialog, UINT message, WPARAM wParam, LPARAM lParam) {
+    if (message == WM_HELP) {
+        ShowInformationHelp();
+        return TRUE;
+    }
     if (message == WM_GETFONT && uiFont != nullptr) {
         SetWindowLongPtrW(dialog, DWLP_MSGRESULT, reinterpret_cast<LONG_PTR>(uiFont));
         return TRUE;
