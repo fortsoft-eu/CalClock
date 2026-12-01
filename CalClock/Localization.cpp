@@ -21,11 +21,64 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.3.1
+ * Last modified for version 1.7.4.3
  */
 
 #include "Localization.h"
+#include <array>
 #include <cwchar>
+#include <initializer_list>
+
+/// Builds one language at compile time and rejects missing, duplicate, empty, or invalid text entries.
+static consteval LocalizedLanguage DefineLanguage(AppLanguage language,
+        std::initializer_list<LocalizedText> entries) {
+    if (entries.size() != TXT_COUNT) {
+        throw "Every language must define every TextId exactly once.";
+    }
+    LocalizedLanguage result = { language, {} };
+    for (const LocalizedText& entry : entries) {
+        int id = static_cast<int>(entry.id);
+        if (id < 0 || id >= TXT_COUNT) {
+            throw "Invalid translation TextId.";
+        }
+        if (entry.text == nullptr || entry.text[0] == L'\0') {
+            throw "A translation cannot be null or empty.";
+        }
+        if (result.texts[id] != nullptr) {
+            throw "Duplicate translation TextId.";
+        }
+        result.texts[id] = entry.text;
+    }
+    return result;
+}
+
+/// Indexes complete languages by AppLanguage at compile time, independently of their source order.
+/// Rejects missing, duplicate, or invalid language identifiers before any executable can be produced.
+static consteval std::array<LocalizedLanguage, LANG_COUNT> DefineLocalization(
+        std::initializer_list<LocalizedLanguage> languages) {
+    if (languages.size() != LANG_COUNT) {
+        throw "Every AppLanguage must have a complete translation table.";
+    }
+    std::array<LocalizedLanguage, LANG_COUNT> result = {};
+    std::array<bool, LANG_COUNT> included = {};
+    for (const LocalizedLanguage& language : languages) {
+        int id = static_cast<int>(language.id);
+        if (id < 0 || id >= LANG_COUNT) {
+            throw "Invalid localization AppLanguage.";
+        }
+        if (included[id]) {
+            throw "Duplicate localization AppLanguage.";
+        }
+        for (const wchar_t* text : language.texts) {
+            if (text == nullptr || text[0] == L'\0') {
+                throw "Every language must contain a nonempty translation for every TextId.";
+            }
+        }
+        result[id] = language;
+        included[id] = true;
+    }
+    return result;
+}
 
 /// Stores language definitions as static compile-time data for the checked catalog.
 constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
