@@ -62,6 +62,8 @@ cu un sufix al numelui în limba aplicației. Sunt permise până la 32 de widge
 până la limită; pentru restul apare o notificare. Alt+0, Alt+1, Alt+2 și Alt+3 pe un ceas analogic sau
 calendar cu ceas aleg dimensiunea cadranului principal de la cea mai mică la cea mai mare.
 
+În Setări și Calculator de timp, Ctrl+Tab trece la fila următoare, iar Ctrl+Shift+Tab la cea anterioară.
+
 La deschiderea setărilor din pictograma din zona de notificare, este selectat din nou ultimul widget ales.
 
 ## Aranjarea widgeturilor
@@ -190,6 +192,10 @@ Oră alege ora sistemului Windows sau servere NTP pentru întreaga aplicație. N
 
 După sincronizare, ceasul CalClock funcționează independent de modificările ulterioare ale orei sistemului Windows. La pierderea conexiunii sau schimbarea serverelor continuă de la ultima sincronizare validă până la un nou răspuns; starea se păstrează până la închiderea aplicației.
 
+După o sincronizare NTP reușită, verificările automate au loc în fiecare oră la HH:00:10. Încercările eșuate
+se repetă după 1 minut până la prima reușită din sesiunea curentă și apoi după 10 minute. Sincronizarea
+manuală începe imediat.
+
 Oră înregistrează cererile NTP de la pornire. Intrarea conține data, ora locală a calculatorului, serverul și starea. OK indică un răspuns valid; θ abaterea față de ora Windows. ERR oferă cauza și eventualul cod de eroare. Ultima intrare a grupului arată și abaterea combinată Θ dacă există măsurători utilizabile. Abaterile sunt în milisecunde cu patru zecimale: pozitiv înseamnă că serverul este înainte, negativ că rămâne în urmă. Θ se bazează pe măsurătorile acceptate și apare în starea sincronizării. Salvare jurnal exportă CSV cu abateri și detalii de eroare. Înregistrările nu rămân între sesiuni; salvați înainte de ieșire dacă sunt necesare.
 
 ## Ceas pe ecran
@@ -206,6 +212,9 @@ La compilare, pictograma aplicației și biblioteca împachetată sunt generate 
 `CalClock/Resources/Resources.dll` în directorul intermediar. Ambele resurse sunt incluse la compilare prin
 secțiunea `TEXTINCLUDE 3` din `CalClock.rc`, astfel încât editorul de resurse Visual Studio poate deschide
 dialogurile fără fișierele generate, inclusiv după curățarea compilării.
+
+Compilarea extrage și cele șase sunete de sonerie din `CalClock/Resources/Bell.zip` și le încorporează în
+executabil.
 
 La pornire, biblioteca încorporată este extrasă direct în `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`.
 Dacă există deja o bibliotecă identică, aceasta este reutilizată.

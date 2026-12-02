@@ -62,6 +62,9 @@ Al primo avvio, CalClock sceglie la lingua dell’interfaccia Windows e usa l’
   ammessi fino a 32 widget. Se non c’è spazio per tutte le copie, vengono aggiunte quelle che rientrano nel
   limite, in ordine, e un messaggio segnala le rimanenti.
 
+Nelle impostazioni e nel calcolatore di tempi, Ctrl+Tab passa alla scheda successiva e Ctrl+Shift+Tab a quella
+precedente.
+
 Aprendo le impostazioni dall’icona nell’area di notifica, viene selezionato l’ultimo widget scelto.
 
 Impostazioni ricorda l’ultima scheda aperta e l’ultimo tipo aggiunto.
@@ -162,6 +165,10 @@ La scheda Ora seleziona l’ora di sistema Windows o i server NTP configurati pe
 
 Dopo la sincronizzazione, l’orologio di CalClock continua a funzionare indipendentemente dalle successive modifiche all’ora di sistema Windows. Se la connessione si interrompe o si cambiano i server, continua dall’ultima sincronizzazione valida fino a una nuova risposta; questo stato viene mantenuto fino alla chiusura dell’applicazione.
 
+Dopo una sincronizzazione NTP riuscita, i controlli automatici vengono eseguiti ogni ora a HH:00:10. I
+tentativi non riusciti vengono ripetuti dopo 1 minuto fino alla prima sincronizzazione riuscita della sessione
+e dopo 10 minuti in seguito. La sincronizzazione manuale inizia subito.
+
 La scheda Ora registra le richieste ai server NTP dall’avvio dell’applicazione. Ogni voce contiene data e ora locale del computer, server e stato. OK indica una risposta valida e θ il suo scostamento dall’ora di sistema Windows. ERR indica il motivo dell’errore e l’eventuale codice. L’ultima voce di un gruppo di richieste mostra anche lo scostamento calcolato Θ quando sono disponibili misurazioni utilizzabili.
 
 Gli scostamenti sono espressi in millisecondi con quattro cifre decimali. Un valore positivo indica che l’orologio del server è avanti rispetto a Windows; un valore negativo indica che è indietro. Θ tiene conto delle misurazioni accettate ed è mostrato anche nello stato di sincronizzazione.
@@ -257,6 +264,8 @@ Durante la compilazione, l’icona dell’applicazione e la libreria compressa v
 `CalClock/Resources/Resources.dll` nella directory intermedia. Entrambe le risorse vengono incluse in fase di
 compilazione tramite la sezione `TEXTINCLUDE 3` di `CalClock.rc`, quindi l’editor delle risorse di Visual
 Studio può aprire le finestre di dialogo senza i file generati, anche dopo la pulizia della compilazione.
+
+La compilazione estrae anche le sei suonerie da `CalClock/Resources/Bell.zip` e le incorpora nell’eseguibile.
 
 All’avvio, la libreria incorporata viene estratta direttamente in
 `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Se esiste già una libreria identica, viene riutilizzata.

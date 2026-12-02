@@ -61,6 +61,8 @@ keeles. Lubatud on kuni 32 vidinat. Koopiad lisatakse järjekorras piirini ja ü
 Alt+0, Alt+1, Alt+2 ja Alt+3 valivad analoogkella või kalendri ja kella paneeli peamise sihverplaadi suuruse
 väikseimast suurimani.
 
+Seadetes ja ajakalkulaatoris viib Ctrl+Tab järgmisele vahekaardile ja Ctrl+Shift+Tab eelmisele.
+
 Olekuala ikoonilt seadete avamisel taastatakse viimati valitud vidin.
 
 ## Vidinate paigutus
@@ -187,6 +189,10 @@ Vahekaart Aeg valib Windowsi süsteemiaja või NTP-serverid kogu rakendusele. NT
 
 Pärast sünkroonimist käib CalClocki kell sõltumata Windowsi süsteemiaja hilisematest muutustest. Ühenduse kadumisel või serverite vahetamisel jätkab kell viimasest sobivast sünkroonimisest uue vastuseni; olek säilib rakenduse sulgemiseni.
 
+Pärast edukat NTP-sünkroonimist toimuvad automaatsed kontrollid iga tunni ajal HH:00:10. Ebaõnnestunud katseid
+korratakse 1 minuti järel kuni jooksva seansi esimese õnnestumiseni ja seejärel 10 minuti järel. Käsitsi
+sünkroonimine algab kohe.
+
 Vahekaart Aeg logib NTP-päringud käivitamisest alates. Kirje sisaldab kuupäeva, arvuti kohalikku aega, serverit ja olekut. OK näitab sobivat vastust ja θ selle nihet Windowsi süsteemiajast. ERR annab põhjuse ja võimaliku veakoodi. Päringurühma viimane kirje näitab ka ühendatud nihet Θ, kui on kasutatavaid mõõtmisi. Nihked on millisekundites nelja kümnendkohaga: positiivse väärtuse korral on serveri kell Windowsi omast ees, negatiivse korral taga. Θ põhineb vastu võetud mõõtmistel ja ilmub ka sünkroonimisolekus. Salvesta logi ekspordib CSV koos nihete ja veateabega. Logi ei säili käivituste vahel; vajaduse korral salvestage see enne väljumist.
 
 ## Ekraanikell
@@ -203,6 +209,9 @@ Koostamisel luuakse rakenduse ikoon ja pakitud teek failist `CalClock/Resources/
 kausta. Mõlemad ressursid kaasatakse kompileerimisel faili `CalClock.rc` jaotise `TEXTINCLUDE 3` kaudu, nii et
 Visual Studio ressursiredaktor saab dialooge avada ilma loodud failideta, ka pärast koostamisfailide
 puhastamist.
+
+Koostamisel pakitakse failist `CalClock/Resources/Bell.zip` lahti ka kuus kellaheli ja lisatakse need
+käivitatavasse faili.
 
 Käivitamisel pakitakse manustatud teek lahti otse faili `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`.
 Olemasolevat identset teeki kasutatakse uuesti.

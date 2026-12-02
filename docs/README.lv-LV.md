@@ -60,6 +60,8 @@ sufiksu programmas valodā. Atļauti līdz 32 logrīkiem. Kopijas pievieno secī
 parāda paziņojumu. Alt+0, Alt+1, Alt+2 un Alt+3 analogajā pulkstenī vai kalendārā ar pulksteni izvēlas
 galvenās ciparnīcas lielumu no mazākā līdz lielākajam.
 
+Iestatījumos un laika kalkulatorā Ctrl+Tab pārslēdz uz nākamo cilni, bet Ctrl+Shift+Tab — uz iepriekšējo.
+
 Atverot iestatījumus no paziņojumu apgabala ikonas, tiek atlasīts pēdējais izvēlētais logrīks.
 
 ## Logrīku izkārtojums
@@ -186,6 +188,10 @@ Cilne Laiks izvēlas Windows sistēmas laiku vai NTP serverus visai programmai. 
 
 Pēc sinhronizācijas CalClock pulkstenis darbojas neatkarīgi no turpmākām Windows sistēmas laika izmaiņām. Zūdot savienojumam vai mainot serverus, tas turpina no pēdējās derīgās sinhronizācijas līdz jaunai atbildei; stāvoklis paliek līdz programmas aizvēršanai.
 
+Pēc veiksmīgas NTP sinhronizācijas automātiskās pārbaudes notiek katru stundu plkst. HH:00:10. Neveiksmīgi
+mēģinājumi tiek atkārtoti pēc 1 minūtes līdz pirmajai veiksmīgajai sinhronizācijai pašreizējā sesijā un pēc
+tam pēc 10 minūtēm. Manuālā sinhronizācija sākas uzreiz.
+
 Laiks reģistrē NTP vaicājumus kopš palaišanas. Ierakstā ir datums, datora vietējais laiks, serveris un statuss. OK nozīmē derīgu atbildi, θ – tās nobīdi no Windows laika. ERR sniedz iemeslu un iespējamo kļūdas kodu. Grupas pēdējais ieraksts rāda arī apvienoto nobīdi Θ, ja ir derīgi mērījumi. Nobīdes ir milisekundēs ar četrām zīmēm aiz komata: pozitīva vērtība nozīmē, ka serveris ir priekšā, negatīva – atpaliek. Θ balstās uz pieņemtajiem mērījumiem un redzama arī sinhronizācijas statusā. Saglabāt žurnālu eksportē CSV ar nobīdēm un kļūdu informāciju. Ieraksti starp palaišanām nepaliek; saglabājiet pirms iziešanas, ja vajadzīgs.
 
 ## Ekrāna pulkstenis
@@ -202,6 +208,9 @@ Būvēšanas laikā lietotnes ikona un pakotā bibliotēka tiek ģenerētas no `
 starpfailu direktorijā. Abi resursi tiek iekļauti kompilēšanas laikā, izmantojot `CalClock.rc` sadaļu
 `TEXTINCLUDE 3`, tāpēc Visual Studio resursu redaktors var atvērt dialogus bez ģenerētajiem failiem arī pēc
 būvēšanas rezultātu tīrīšanas.
+
+Būvēšanas laikā no `CalClock/Resources/Bell.zip` tiek izpakotas arī sešas zvana skaņas un iekļautas
+izpildāmajā failā.
 
 Palaižot iegultā bibliotēka tiek izpakota tieši failā `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Ja
 identiska bibliotēka jau pastāv, tā tiek izmantota atkārtoti.

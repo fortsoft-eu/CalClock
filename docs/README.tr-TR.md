@@ -60,6 +60,8 @@ CalClock ilk başlatmada Windows arayüz dilini seçer; dil desteklenmiyorsa ABD
   aynı işlemi doğrudan yapar. En fazla 32 araç kullanılabilir. Tüm kopyalar sığmazsa sığanlar sırayla eklenir
   ve kalanlar için bildirim gösterilir.
 
+Ayarlar ve zaman hesaplayıcı pencerelerinde Ctrl+Tab sonraki, Ctrl+Shift+Tab önceki sekmeye geçer.
+
 Ayarlar bildirim alanındaki simgeden açıldığında en son seçilen araç yeniden seçilir.
 
 Ayarlar son açık sekmeyi ve son eklenen araç türünü hatırlar. Küçük çalışma alanlarında pencere gerektiğinde yatay veya dikey kaydırma sağlar.
@@ -160,6 +162,10 @@ Zaman sekmesi tüm uygulama için Windows zamanını veya NTP sunucularını se�
 
 Eşitlemeden sonra CalClock saati, Windows sistem saatinde daha sonra yapılan değişikliklerden bağımsız olarak ilerler. Bağlantı kesilirse veya sunucular değiştirilirse yeni bir yanıt alınana kadar son geçerli eşitlemeden itibaren ilerlemeye devam eder; bu durum uygulama kapatılana kadar korunur.
 
+Başarılı bir NTP eşitlemesinden sonra otomatik denetimler her saat HH:00:10 anında yapılır. Başarısız
+denemeler, geçerli oturumdaki ilk başarılı eşitlemeye kadar 1 dakika, sonrasında 10 dakika sonra yinelenir.
+Elle eşitleme hemen başlar.
+
 Zaman sekmesi, uygulama başlatıldığından beri NTP sunucu sorgularını kaydeder. Her kayıt tarih ve bilgisayarın yerel saatini, sunucuyu ve durumu içerir. OK geçerli bir yanıtı, θ ise bu yanıtın Windows sistem saatinden farkını gösterir. ERR başarısızlığın nedenini ve varsa hata kodunu belirtir. Kullanılabilir ölçümler varsa sorgu grubunun son kaydı hesaplanan zaman farkını Θ olarak da gösterir.
 
 Zaman farkları milisaniye cinsinden dört ondalık basamakla gösterilir. Pozitif değer sunucu saatinin Windows’tan ileride, negatif değer geride olduğunu belirtir. Θ kabul edilen ölçümleri yansıtır ve eşitleme durumunda da gösterilir.
@@ -239,6 +245,9 @@ Derleme sırasında uygulama simgesi ve paketlenmiş kitaplık, `CalClock/Resour
 dizinde oluşturulur. Her iki kaynak da `CalClock.rc` dosyasının `TEXTINCLUDE 3` bölümü aracılığıyla derleme
 sırasında eklenir. Böylece Visual Studio kaynak düzenleyicisi, derleme çıktıları temizlendikten sonra bile
 oluşturulan dosyalar olmadan iletişim kutularını açabilir.
+
+Derleme sırasında `CalClock/Resources/Bell.zip` arşivindeki altı zil sesi de çıkarılır ve çalıştırılabilir
+dosyaya gömülür.
 
 Başlangıçta gömülü kitaplık doğrudan `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll` dosyasına çıkarılır.
 Aynı içeriğe sahip bir kitaplık zaten varsa yeniden kullanılır.

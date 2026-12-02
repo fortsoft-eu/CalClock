@@ -62,6 +62,8 @@ On first launch, CalClock selects the application language from the Windows user
   there is not enough room for all copies, those that fit are added in list order and a notification appears
   for the remaining copies.
 
+In Settings and Time Calculator, Ctrl+Tab switches to the next tab and Ctrl+Shift+Tab to the previous tab.
+
 Opening Settings from the notification-area icon returns to the last selected widget.
 
 Settings remembers the last open tab and the last widget type added.
@@ -160,6 +162,10 @@ The widget offset is applied to UTC before conversion to its time zone, so it al
 The Time tab selects Windows system time or the configured NTP servers for the whole application and therefore for all widgets. NTP corrects only the time displayed by CalClock; the Windows clock is never changed. System time is used until the first valid reply. NTP is the default. The automatic set chooses Czech and Slovak servers, PTB for Europe, or the global pool according to the system region. Multiple measurements are filtered by network delay and outlying replies. Synchronize now starts a fresh measurement immediately.
 
 After synchronization, CalClock keeps time independently of later changes to Windows system time. If the connection fails or servers change, it continues from the last valid synchronization until a new reply arrives; this state is retained until the application closes.
+
+After a successful NTP synchronization, automatic checks run hourly at HH:00:10. Failed attempts retry after 1
+minute until the first successful synchronization in the current session, and after 10 minutes thereafter.
+Manual synchronization starts immediately.
 
 The Time tab records NTP server queries since the application started. Each entry contains the date and local computer time, server, and status. OK identifies a valid reply, with θ showing its offset from Windows system time. ERR gives the failure reason and any error code. The final entry in a query group also shows the combined offset Θ when usable measurements are available.
 

@@ -69,6 +69,9 @@ toe met een naamachtervoegsel in de toepassingstaal. Er zijn maximaal 32 widgets
 volgorde toegevoegd tot de limiet; voor de rest verschijnt een melding. Alt+0, Alt+1, Alt+2 en Alt+3 kiezen op
 een analoge klok of kalender met klok de grootte van de hoofdwijzerplaat, van klein naar groot.
 
+In Instellingen en de Tijdcalculator gaat Ctrl+Tab naar het volgende tabblad en Ctrl+Shift+Tab naar het
+vorige.
+
 Wanneer u de instellingen opent via het systeemvakpictogram, wordt de laatst geselecteerde widget opnieuw geselecteerd.
 
 ## Widgets schikken
@@ -206,6 +209,10 @@ Tijd kiest Windows-systeemtijd of NTP-servers voor de hele toepassing. NTP veran
 
 Na synchronisatie loopt de CalClock-klok door, onafhankelijk van latere wijzigingen van de Windows-systeemtijd. Bij verbindingsverlies of andere servers loopt deze door vanaf de laatste geldige synchronisatie tot een nieuw antwoord; de toestand blijft behouden tot de toepassing sluit.
 
+Na een geslaagde NTP-synchronisatie vinden automatische controles elk uur om HH:00:10 plaats. Mislukte
+pogingen worden na 1 minuut herhaald tot de eerste geslaagde synchronisatie in de huidige sessie, en daarna na
+10 minuten. Handmatige synchronisatie begint direct.
+
 Tijd registreert NTP-aanvragen sinds de start. Een record bevat de datum, lokale computertijd, server en status. OK is een geldig antwoord, θ de afwijking van Windows-systeemtijd. ERR geeft de oorzaak en eventuele foutcode. Het laatste record van een groep toont de gecombineerde afwijking Θ als bruikbare metingen bestaan. Afwijkingen zijn in milliseconden met vier decimalen: positief betekent dat de server voorloopt, negatief dat deze achterloopt. Θ is gebaseerd op geaccepteerde metingen en staat ook in de synchronisatiestatus. Logboek opslaan exporteert CSV met afwijkingen en foutdetails. Records worden niet tussen sessies bewaard; sla ze zo nodig vóór afsluiten op.
 
 ## Schermklok
@@ -222,6 +229,9 @@ Tijdens het bouwen worden het toepassingspictogram en de verpakte bibliotheek ui
 `CalClock/Resources/Resources.dll` gegenereerd in de map voor tussenbestanden. Beide bronnen worden tijdens
 het compileren opgenomen via de sectie `TEXTINCLUDE 3` in `CalClock.rc`, zodat de resource-editor van Visual
 Studio de dialoogvensters zonder gegenereerde bestanden kan openen, ook na het opschonen van de bouwbestanden.
+
+Tijdens het bouwen worden ook de zes belgeluiden uit `CalClock/Resources/Bell.zip` uitgepakt en in het
+uitvoerbare bestand opgenomen.
 
 Bij het starten wordt de ingesloten bibliotheek rechtstreeks uitgepakt naar
 `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Een identieke bestaande bibliotheek wordt hergebruikt.

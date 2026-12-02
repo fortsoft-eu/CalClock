@@ -64,6 +64,9 @@ cóipeanna leis in ord go dtí an teorainn agus taispeántar fógra maidir leis 
 Alt+1, Alt+2 agus Alt+3 méid phríomhaghaidh an chloig analógaigh nó an phainéil ón gceann is lú go dtí an
 ceann is mó.
 
+Sna socruithe agus san áireamhán ama, aistríonn Ctrl+Tab go dtí an chéad chluaisín eile agus Ctrl+Shift+Tab go
+dtí an ceann roimhe.
+
 Nuair a osclaítear na socruithe ó dheilbhín an limistéir fógraí, roghnaítear an ghiuirléid dheireanach a roghnaíodh.
 
 ## Leagan amach
@@ -195,6 +198,10 @@ Ar an gcluaisín Am, roghnaítear am córais Windows nó freastalaithe NTP don f
 
 Tar éis sioncronaithe, coinníonn CalClock an t-am go neamhspleách ar athruithe níos déanaí ar am córais Windows. Má chailltear an nasc nó má athraítear freastalaithe, leanann sé ón sioncronú bailí deireanach go dtí freagra nua; coinnítear an staid go dtí go ndúntar an feidhmchlár.
 
+Tar éis sioncronú NTP rathúil, déantar seiceálacha uathoibríocha gach uair ag HH:00:10. Déantar iarrachtaí
+teipthe arís tar éis 1 nóiméad go dtí an chéad rath sa seisiún reatha, agus tar éis 10 nóiméad ina dhiaidh
+sin. Tosaíonn sioncronú de láimh láithreach.
+
 Logálann Am iarratais NTP ó thús an fheidhmchláir. Tá dáta, am áitiúil an ríomhaire, freastalaí agus stádas sa taifead. Ciallaíonn OK freagra bailí agus θ a fhritháireamh ó am Windows; tugann ERR an chúis agus aon chód earráide. Taispeánann taifead deiridh grúpa an fritháireamh comhcheangailte Θ nuair atá tomhais inúsáidte ann. Tá na fritháirimh i milleasoicindí le ceithre ionad dheachúlacha: dearfach má tá an freastalaí chun tosaigh, diúltach má tá sé ar gcúl. Bunaítear Θ ar na tomhais ghlactha agus taispeántar sa stádas sioncronaithe é. Easpórtálann Sábháil an logchomhad CSV le fritháirimh agus sonraí earráide. Ní choinnítear taifid idir seisiúin; sábháil roimh imeacht más gá.
 
 ## Clog scáileáin
@@ -211,6 +218,9 @@ Le linn an tiomsaithe, gintear deilbhín an fheidhmchláir agus an leabharlann p
 `CalClock/Resources/Resources.dll` san eolaire idirmheánach. Cuirtear an dá acmhainn san áireamh ag am
 tiomsaithe trí rannán `TEXTINCLUDE 3` de `CalClock.rc`, ionas gur féidir le heagarthóir acmhainní Visual
 Studio na dialóga a oscailt gan na comhaid ghinte, fiú tar éis an tiomsú a ghlanadh.
+
+Baintear na sé fhuaim chloig as `CalClock/Resources/Bell.zip` le linn na tógála freisin agus leabaítear sa
+chomhad inrite iad.
 
 Ag am tosaithe, díphacáiltear an leabharlann leabaithe go díreach chuig
 `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Athúsáidtear leabharlann chomhionann atá ann cheana.

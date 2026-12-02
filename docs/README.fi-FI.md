@@ -62,6 +62,8 @@ Ensimmäisellä käynnistyskerralla CalClock valitsee kielen Windowsin käyttöl
   pienoisohjelmaa. Jos kaikki kopiot eivät mahdu, mahtuvat kopiot lisätään järjestyksessä ja lopuista
   näytetään ilmoitus.
 
+Asetuksissa ja aikalaskimessa Ctrl+Tab siirtyy seuraavaan välilehteen ja Ctrl+Shift+Tab edelliseen.
+
 Kun asetukset avataan ilmoitusalueen kuvakkeesta, viimeksi valittu pienoisohjelma valitaan uudelleen.
 
 Asetukset muistaa viimeksi avatun välilehden ja viimeksi lisätyn pienoisohjelmatyypin. Pienellä työalueella ikkuna tarjoaa tarpeen mukaan vaaka- tai pystysuuntaisen vierityksen.
@@ -162,6 +164,10 @@ Aika-välilehdellä valitaan koko sovellukselle Windowsin aika tai NTP-palvelime
 
 Synkronoinnin jälkeen CalClockin kello käy riippumatta myöhemmistä Windowsin järjestelmäajan muutoksista. Jos yhteys katkeaa tai palvelimia vaihdetaan, kello jatkaa viimeisestä kelvollisesta synkronoinnista uuteen vastaukseen asti; tämä tila säilyy sovelluksen sulkemiseen saakka.
 
+Onnistuneen NTP-synkronoinnin jälkeen automaattiset tarkistukset tehdään tunneittain kello HH:00:10.
+Epäonnistuneita yrityksiä toistetaan 1 minuutin välein istunnon ensimmäiseen onnistumiseen asti ja sen jälkeen
+10 minuutin välein. Manuaalinen synkronointi alkaa heti.
+
 Aika-välilehti tallentaa NTP-palvelinkyselyt sovelluksen käynnistämisestä alkaen. Jokainen merkintä sisältää päivämäärän ja tietokoneen paikallisen ajan, palvelimen sekä tilan. OK tarkoittaa kelvollista vastausta, ja θ ilmaisee sen aikaeron Windowsin järjestelmäaikaan. ERR kertoo epäonnistumisen syyn ja mahdollisen virhekoodin. Kyselyryhmän viimeinen merkintä näyttää myös lasketun aikaeron Θ, jos käytettävissä on käyttökelpoisia mittauksia.
 
 Aikaerot näytetään millisekunteina neljällä desimaalilla. Positiivinen arvo tarkoittaa, että palvelimen kello on Windowsia edellä; negatiivinen arvo tarkoittaa, että se on jäljessä. Θ perustuu hyväksyttyihin mittauksiin ja näkyy myös synkronoinnin tilassa.
@@ -244,6 +250,9 @@ Käännöksen aikana sovelluksen kuvake ja pakattu kirjasto luodaan tiedostosta
 sisällytetään käännösvaiheessa `CalClock.rc`-tiedoston `TEXTINCLUDE 3` -osion kautta, joten Visual Studion
 resurssieditori voi avata valintaikkunat ilman luotuja tiedostoja myös käännöstiedostojen puhdistamisen
 jälkeen.
+
+Koonti purkaa myös kuusi soittoääntä tiedostosta `CalClock/Resources/Bell.zip` ja sisällyttää ne
+suoritettavaan tiedostoon.
 
 Käynnistyksen yhteydessä upotettu kirjasto puretaan suoraan tiedostoon
 `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Olemassa olevaa identtistä kirjastoa käytetään uudelleen.

@@ -60,6 +60,8 @@ Pri prvom spustení CalClock vyberie jazyk podľa používateľského rozhrania 
   aplikácie. Duplikovať vykoná rovnakú operáciu priamo. Povolených je najviac 32 widgetov. Ak sa nezmestia
   všetky kópie, pridajú sa v poradí len tie, ktoré sa zmestia, a správa upozorní na ostatné.
 
+V nastaveniach a časovom kalkulátore prepne Ctrl+Tab na ďalšiu kartu a Ctrl+Shift+Tab na predchádzajúcu.
+
 Nastavenia otvorené z ikony v oblasti oznámení obnovia naposledy vybraný widget.
 
 Nastavenia si pamätajú poslednú otvorenú kartu a naposledy pridaný typ widgetu.
@@ -157,6 +159,10 @@ Na karte Čas možno pre celú aplikáciu, teda spoločne pre všetky widgety, v
 
 Po synchronizácii hodiny CalClock pokračujú nezávisle od neskorších zmien systémového času Windows. Pri výpadku spojenia alebo zmene serverov pokračujú od poslednej platnej synchronizácie až do získania novej odpovede; stav sa uchováva do ukončenia aplikácie.
 
+Po úspešnej synchronizácii NTP sa automatické kontroly vykonávajú každú hodinu o HH:00:10. Neúspešné pokusy sa
+opakujú po 1 minúte do prvej úspešnej synchronizácie v aktuálnom spustení aplikácie a potom po 10 minútach.
+Ručná synchronizácia sa spustí ihneď.
+
 Na karte Čas je záznam dotazov na servery NTP od spustenia aplikácie. Každý záznam obsahuje dátum a miestny čas počítača, server a stav. OK označuje platnú odpoveď a θ jej odchýlku voči systémovému času Windows. ERR uvádza dôvod neúspechu a prípadný chybový kód. Posledný záznam skupiny obsahuje aj výslednú odchýlku Θ, ak sa podarilo získať použiteľné merania.
 
 Odchýlky sa zobrazujú v milisekundách so štyrmi desatinnými miestami. Kladná hodnota znamená, že čas servera je voči Windows vpred; záporná, že zaostáva. Výsledná odchýlka Θ zohľadňuje prijaté merania a je uvedená aj v stave synchronizácie.
@@ -233,6 +239,9 @@ Pri zostavení sa z `CalClock/Resources/Resources.dll` generuje ikona aplikácie
 medzivýsledkov. Oba prostriedky sa zahŕňajú pri kompilácii prostredníctvom sekcie `TEXTINCLUDE 3` súboru
 `CalClock.rc`, takže editor prostriedkov Visual Studia môže otvoriť dialógy bez vygenerovaných súborov, a to
 aj po vyčistení zostavenia.
+
+Kompilácia tiež rozbalí šesť zvukov zvončeka z `CalClock/Resources/Bell.zip` a vloží ich do spustiteľného
+súboru.
 
 Pri spustení sa vložená knižnica rozbalí priamo do `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Ak už
 existuje zhodná knižnica, použije sa znova.

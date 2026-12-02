@@ -62,6 +62,8 @@ b’suffiss tal-isem fil-lingwa tal-programm. Il-limitu huwa 32 widget. Il-kopji
 tintwera notifika għall-bqija. Alt+0, Alt+1, Alt+2 u Alt+3 fuq arloġġ analogu jew kalendarju bl-arloġġ jagħżlu
 d-daqs tal-wiċċ prinċipali mill-iżgħar sal-akbar.
 
+Fis-settings u fil-kalkulatur tal-ħin, Ctrl+Tab jaqleb għat-tab li jmiss u Ctrl+Shift+Tab għat-tab ta’ qabel.
+
 Meta tiftaħ is-settings mill-ikona taż-żona tan-notifiki, jerġa’ jintgħażel l-aħħar widget magħżul.
 
 ## Tqassim tal-widgets
@@ -190,6 +192,10 @@ It-tab Ħin jagħżel il-ħin tas-sistema Windows jew servers NTP għall-program
 
 Wara s-sinkronizzazzjoni, l-arloġġ ta’ CalClock ikompli jaħdem indipendentement minn bidliet sussegwenti fil-ħin tas-sistema Windows. Jekk tintilef il-konnessjoni jew jinbidlu s-servers, ikompli mill-aħħar sinkronizzazzjoni valida sa tweġiba ġdida; l-istat jibqa’ sal-għeluq tal-programm.
 
+Wara sinkronizzazzjoni NTP b’suċċess, il-kontrolli awtomatiċi jsiru kull siegħa f’HH:00:10. Tentattivi li
+jfallu jerġgħu jsiru wara 1 minuta sal-ewwel suċċess fis-sessjoni attwali, u wara 10 minuti minn hemm ’il
+quddiem. Is-sinkronizzazzjoni manwali tibda minnufih.
+
 Ħin jirreġistra mistoqsijiet NTP mit-tnedija. Ir-rekord fih id-data, il-ħin lokali tal-kompjuter, is-server u l-istatus. OK ifisser tweġiba valida; θ il-kumpens tagħha mill-ħin tal-Windows. ERR jagħti r-raġuni u kwalunkwe kodiċi tal-iżball. L-aħħar rekord ta’ grupp juri wkoll il-kumpens magħqud Θ jekk ikun hemm kejl li jista’ jintuża. Il-kumpensi huma f’millisekondi b’erba’ postijiet deċimali: pożittiv ifisser li s-server huwa ’l quddiem, negattiv li qiegħed lura. Θ huwa bbażat fuq il-kejl aċċettat u jidher ukoll fl-istatus tas-sinkronizzazzjoni. Issejvja r-reġistru jesporta CSV bil-kumpensi u d-dettalji tal-iżbalji. Ir-rekords ma jinżammux bejn tnedijiet; issejvjahom qabel toħroġ jekk meħtieġ.
 
 ## Arloġġ tal-iskrin
@@ -206,6 +212,9 @@ Matul il-bini, l-ikona tal-applikazzjoni u l-librerija ppakkjata jiġu ġġenera
 `CalClock/Resources/Resources.dll` fid-direttorju intermedju. Iż-żewġ riżorsi jiġu inklużi waqt
 il-kompilazzjoni permezz tat-taqsima `TEXTINCLUDE 3` ta’ `CalClock.rc`, sabiex l-editur tar-riżorsi ta’ Visual
 Studio jkun jista’ jiftaħ id-djalogi mingħajr il-fajls iġġenerati, anki wara t-tindif tal-fajls tal-bini.
+
+Il-bini wkoll joħroġ is-sitt ħsejjes tal-qanpiena minn `CalClock/Resources/Bell.zip` u jinkorporahom fil-fajl
+eżegwibbli.
 
 Meta jibda l-programm, il-librerija inkorporata tiġi estratta direttament lejn
 `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Jekk diġà teżisti librerija identika, terġa’ tintuża.

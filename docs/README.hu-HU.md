@@ -63,6 +63,8 @@ illeszti hozzá a másolatokat a program nyelvén adott névutótaggal. Legfelje
 másolatok sorrendben kerülnek be a határig, a többiről értesítés jelenik meg. Az Alt+0, Alt+1, Alt+2 és Alt+3
 analóg órán vagy naptár órával típuson a fő számlap méretét választja ki a legkisebbtől a legnagyobbig.
 
+A beállításokban és az időkalkulátorban a Ctrl+Tab a következő, a Ctrl+Shift+Tab az előző lapra vált.
+
 Az értesítési terület ikonjáról megnyitott beállításokban a legutóbb kiválasztott minialkalmazás beállításai jelennek meg.
 
 ## Elrendezés
@@ -192,6 +194,10 @@ Az Idő fül a Windows rendszeridejét vagy NTP-kiszolgálókat választ az egé
 
 Szinkronizálás után a CalClock órája a Windows rendszeridejének későbbi változásaitól függetlenül jár. Kapcsolatvesztés vagy kiszolgálóváltás esetén az utolsó érvényes szinkronizálástól folytatja az új válaszig; az állapot a program bezárásáig marad meg.
 
+Sikeres NTP-szinkronizálás után az automatikus ellenőrzés óránként HH:00:10-kor történik. A sikertelen
+próbálkozások az aktuális futás első sikeres szinkronizálásáig 1 perc, utána 10 perc múlva ismétlődnek. A kézi
+szinkronizálás azonnal elindul.
+
 Az Idő fül indítás óta naplózza az NTP-lekérdezéseket. A bejegyzés dátumot, helyi gépidőt, kiszolgálót és állapotot tartalmaz. Az OK érvényes válasz, θ az eltérés a Windows idejétől. Az ERR az okot és az esetleges hibakódot adja. A csoport utolsó bejegyzése az összevont Θ eltolást is mutatja, ha vannak használható mérések. Az eltolás milliszekundumban, négy tizedesjeggyel jelenik meg: pozitívnál a kiszolgáló előrébb jár, negatívnál késik. A Θ az elfogadott mérésekre épül, és a szinkronizálási állapotban is látható. A Napló mentése CSV-be exportálja a bejegyzéseket eltolásokkal és hibarészletekkel. A napló nem marad meg két indítás között; kilépés előtt mentse, ha szükséges.
 
 ## Képernyőóra
@@ -208,6 +214,9 @@ A fordítás során az alkalmazás ikonja és a csomagolt könyvtár a `CalClock
 létre a köztes könyvtárban. Mindkét erőforrás fordításkor kerül be a `CalClock.rc` fájl `TEXTINCLUDE 3`
 szakaszán keresztül, így a Visual Studio erőforrás-szerkesztője a létrehozott fájlok nélkül is meg tudja
 nyitni a párbeszédablakokat, a fordítási kimenet törlése után is.
+
+A fordítás a `CalClock/Resources/Bell.zip` fájlból a hat csengőhangot is kibontja, és beágyazza a futtatható
+fájlba.
 
 Induláskor a beágyazott könyvtár közvetlenül a `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll` fájlba kerül
 kicsomagolásra. Ha már létezik azonos könyvtár, a program azt használja újra.

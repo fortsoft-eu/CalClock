@@ -62,6 +62,9 @@ Beim ersten Start wählt CalClock die Anwendungssprache anhand der Windows-Anzei
   sind möglich. Reicht der Platz nicht für alle Kopien, werden die passenden in Listenreihenfolge hinzugefügt;
   auf die übrigen weist eine Meldung hin.
 
+In den Einstellungen und im Zeitrechner wechselt Strg+Tab zur nächsten und Strg+Shift+Tab zur vorherigen
+Registerkarte.
+
 Beim Öffnen der Einstellungen über das Infobereichsymbol werden die Einstellungen des zuletzt ausgewählten Widgets angezeigt.
 
 Die Einstellungen merken sich die zuletzt geöffnete Registerkarte und den zuletzt hinzugefügten Widget-Typ. Auf einem kleinen Arbeitsbereich bietet das Einstellungsfenster bei Bedarf horizontales oder vertikales Scrollen.
@@ -165,6 +168,10 @@ Auf der Registerkarte Zeit wird für die gesamte Anwendung und damit für alle W
 
 Nach der Synchronisierung läuft die CalClock-Uhr unabhängig von späteren Änderungen der Windows-Systemzeit weiter. Bei einem Verbindungsausfall oder Serverwechsel läuft sie ab der letzten gültigen Synchronisierung weiter, bis eine neue Antwort vorliegt; dieser Zustand bleibt bis zum Beenden der Anwendung erhalten.
 
+Nach einer erfolgreichen NTP-Synchronisierung erfolgen automatische Abfragen stündlich um HH:00:10.
+Fehlgeschlagene Versuche werden bis zur ersten erfolgreichen Synchronisierung im aktuellen Programmlauf nach 1
+Minute, danach nach 10 Minuten wiederholt. Die manuelle Synchronisierung startet sofort.
+
 Die Registerkarte Zeit protokolliert NTP-Serverabfragen seit dem Programmstart. Jeder Eintrag enthält Datum und lokale Computerzeit, Server und Status. OK bezeichnet eine gültige Antwort; θ zeigt deren Abweichung von der Windows-Systemzeit. ERR nennt den Fehlergrund und gegebenenfalls einen Fehlercode. Der letzte Eintrag einer Abfragegruppe enthält auch die berechnete Abweichung Θ, sofern verwertbare Messungen vorliegen.
 
 Abweichungen werden in Millisekunden mit vier Nachkommastellen angezeigt. Ein positiver Wert bedeutet, dass die Serveruhr Windows voraus ist; ein negativer Wert bedeutet, dass sie nachgeht. Θ berücksichtigt die angenommenen Messungen und wird auch im Synchronisierungsstatus angezeigt.
@@ -259,6 +266,9 @@ Beim Erstellen werden das Anwendungssymbol und die gepackte Bibliothek aus `CalC
 im Zwischenverzeichnis erzeugt. Beide Ressourcen werden beim Kompilieren über den Abschnitt `TEXTINCLUDE 3` in
 `CalClock.rc` eingebunden. Dadurch kann der Ressourcen-Editor von Visual Studio die Dialoge ohne die erzeugten
 Dateien öffnen, auch nach dem Bereinigen der Projektmappe.
+
+Beim Erstellen werden außerdem die sechs Klingeltöne aus `CalClock/Resources/Bell.zip` entpackt und in die
+ausführbare Datei eingebettet.
 
 Beim Start wird die eingebettete Bibliothek direkt nach `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`
 entpackt. Eine bereits vorhandene identische Bibliothek wird wiederverwendet.

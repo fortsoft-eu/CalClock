@@ -65,6 +65,8 @@ lijepljenju kopije se dodaju redom do dosezanja ograničenja, a za preostale se 
 Alt+1, Alt+2 ili Alt+3 na analognom satu ili kalendaru sa satom odabire veličinu glavnog brojčanika od
 najmanje do najveće.
 
+U Postavkama i Kalkulatoru vremena Ctrl+Tab prelazi na sljedeću karticu, a Ctrl+Shift+Tab na prethodnu.
+
 Otvaranje postavki preko ikone u području obavijesti ponovno odabire posljednji odabrani widget.
 
 ## Raspored widgeta
@@ -191,6 +193,10 @@ Kartica Vrijeme bira sustavsko vrijeme Windowsa ili zadane NTP poslužitelje za 
 
 Nakon sinkronizacije sat CalClocka nastavlja raditi neovisno o naknadnim promjenama sustavskog vremena Windowsa. Pri prekidu veze ili promjeni poslužitelja nastavlja od posljednje valjane sinkronizacije do novog odgovora; stanje se čuva do zatvaranja programa.
 
+Nakon uspješne NTP sinkronizacije automatske se provjere obavljaju svakog sata u HH:00:10. Neuspjeli se
+pokušaji ponavljaju nakon 1 minute do prve uspješne sinkronizacije u trenutačnoj sesiji, a zatim nakon 10
+minuta. Ručna sinkronizacija započinje odmah.
+
 ## Zapisnik NTP sinkronizacije
 
 Kartica Vrijeme bilježi upite NTP poslužiteljima od pokretanja programa. Svaki zapis sadrži datum i lokalno vrijeme računala, poslužitelj i stanje. OK označava valjan odgovor; θ prikazuje odstupanje od sustavskog vremena Windowsa. ERR navodi uzrok i eventualnu šifru pogreške. Posljednji zapis skupine upita prikazuje i objedinjeno odstupanje Θ ako postoje upotrebljiva mjerenja.
@@ -213,6 +219,9 @@ Tijekom izgradnje ikona aplikacije i zapakirana biblioteka generiraju se iz `Cal
 u međudirektoriju. Oba resursa uključuju se pri kompilaciji kroz odjeljak `TEXTINCLUDE 3` datoteke
 `CalClock.rc`, pa uređivač resursa Visual Studija može otvoriti dijaloge bez generiranih datoteka, čak i nakon
 čišćenja izgradnje.
+
+Pri izgradnji se također raspakira šest zvukova zvona iz `CalClock/Resources/Bell.zip` i ugradi u izvršnu
+datoteku.
 
 Pri pokretanju ugrađena biblioteka raspakira se izravno u `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`.
 Ako već postoji identična biblioteka, ponovno se koristi.

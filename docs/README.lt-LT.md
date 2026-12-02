@@ -61,6 +61,8 @@ priesaga programos kalba. Leidžiama iki 32 valdiklių. Kopijos įtraukiamos iš
 parodomas pranešimas. Alt+0, Alt+1, Alt+2 ir Alt+3 pasirenka analoginio laikrodžio arba kalendoriaus su
 laikrodžiu pagrindinio ciferblato dydį nuo mažiausio iki didžiausio.
 
+Nuostatose ir laiko skaičiuotuve Ctrl+Tab perjungia į kitą kortelę, o Ctrl+Shift+Tab – į ankstesnę.
+
 Atidarius nuostatas iš pranešimų srities piktogramos, vėl atveriamos paskutinio pasirinkto valdiklio nuostatos.
 
 ## Valdiklių išdėstymas
@@ -188,6 +190,10 @@ Skirtukas Laikas parenka „Windows“ sistemos laiką arba NTP serverius visai 
 
 Po sinchronizavimo „CalClock“ laikrodis veikia nepriklausomai nuo vėlesnių „Windows“ sistemos laiko pakeitimų. Praradus ryšį ar pakeitus serverius tęsiama nuo paskutinio tinkamo sinchronizavimo iki naujo atsakymo; būsena išlaikoma iki programos uždarymo.
 
+Po sėkmingo NTP sinchronizavimo automatinės patikros vyksta kas valandą HH:00:10. Nepavykę bandymai kartojami
+po 1 minutės iki pirmo sėkmingo sinchronizavimo dabartiniame seanse, o vėliau po 10 minučių. Rankinis
+sinchronizavimas pradedamas iš karto.
+
 Laikas registruoja NTP užklausas nuo programos paleidimo. Įraše yra data, kompiuterio vietinis laikas, serveris ir būsena. OK žymi tinkamą atsakymą, θ – jo poslinkį nuo „Windows“ sistemos laiko. ERR pateikia priežastį ir galimą klaidos kodą. Paskutinis užklausų grupės įrašas rodo bendrą poslinkį Θ, jei yra tinkamų matavimų. Poslinkiai pateikiami milisekundėmis su keturiais skaitmenimis po kablelio: teigiamas reiškia, kad serveris skuba, neigiamas – atsilieka. Θ pagrįstas priimtais matavimais ir rodomas sinchronizavimo būsenoje. Įrašyti žurnalą eksportuoja CSV su poslinkiais ir klaidų informacija. Įrašai tarp paleidimų neišlieka; prireikus įrašykite prieš išeidami.
 
 ## Ekrano laikrodis
@@ -204,6 +210,9 @@ Kompiliuojant programos piktograma ir supakuota biblioteka sukuriamos iš `CalCl
 tarpiniame kataloge. Abu ištekliai įtraukiami kompiliavimo metu per `CalClock.rc` failo skyrių
 `TEXTINCLUDE 3`, todėl „Visual Studio“ išteklių rengyklė gali atidaryti dialogo langus be sugeneruotų failų,
 net ir išvalius kompiliavimo rezultatus.
+
+Kuriant programą taip pat išpakuojami šeši skambučio garsai iš `CalClock/Resources/Bell.zip` ir įterpiami į
+vykdomąjį failą.
 
 Paleidžiant įterptoji biblioteka išpakuojama tiesiai į `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Jei
 identiška biblioteka jau yra, ji naudojama pakartotinai.

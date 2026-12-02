@@ -61,6 +61,8 @@ Při prvním spuštění CalClock vybere jazyk aplikace podle jazyka uživatelsk
   Pokud se všechny kopie nevejdou, přidají se v pořadí seznamu jen ty, které se vejdou, a na zbývající
   upozorní zpráva.
 
+V Nastavení a Časovém kalkulátoru přepne Ctrl+Tab na další kartu a Ctrl+Shift+Tab na předchozí kartu.
+
 Při otevření Nastavení z ikony v oznamovací oblasti se vybere naposledy zvolený widget.
 
 Nastavení si pamatuje naposledy otevřenou kartu i typ naposledy přidaného widgetu.
@@ -159,6 +161,10 @@ Offset widgetu se přičítá k UTC před převodem do časového pásma, takže
 Na kartě Čas lze pro celou aplikaci, tedy společně pro všechny widgety, vybrat systémový čas Windows nebo čas ze zadaných serverů NTP. NTP koriguje pouze čas zobrazovaný v CalClock; systémové hodiny Windows se nikdy nemění. Dokud nebyl získán platný údaj, používá se systémový čas. NTP je výchozí. Automatická sada volí podle systémové oblasti české a slovenské servery, PTB pro Evropu nebo celosvětovou skupinu serverů. Více měření se filtruje podle síťového zpoždění a odlehlých odpovědí. Synchronizovat nyní spustí nové měření okamžitě.
 
 Po synchronizaci hodiny CalClock pokračují nezávisle na pozdějších změnách systémového času Windows. Při výpadku spojení nebo změně serverů pokračují od poslední platné synchronizace až do získání nové odpovědi; stav se uchovává do ukončení aplikace.
+
+Po úspěšné synchronizaci NTP probíhají automatické kontroly každou hodinu v HH:00:10. Neúspěšné pokusy se
+opakují po 1 minutě do první úspěšné synchronizace v daném spuštění aplikace a poté po 10 minutách. Ruční
+synchronizace se spustí ihned.
 
 Na kartě Čas je záznam dotazů na servery NTP od spuštění aplikace. Každý záznam obsahuje datum a místní čas počítače, server a stav. OK označuje platnou odpověď a θ její odchylku vůči systémovému času Windows. ERR uvádí důvod neúspěchu a případný chybový kód. Poslední záznam skupiny obsahuje také výslednou odchylku Θ, pokud se podařilo získat použitelná měření.
 

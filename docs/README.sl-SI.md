@@ -68,6 +68,9 @@ jeziku programa. Dovoljenih je do 32 gradnikov. Kopije se dodajajo po vrsti do o
 prikaže obvestilo. Alt+0, Alt+1, Alt+2 in Alt+3 na analogni uri ali koledarju z uro izberejo velikost glavne
 številčnice od najmanjše do največje.
 
+V nastavitvah in časovnem kalkulatorju Ctrl+Tab preklopi na naslednji zavihek, Ctrl+Shift+Tab pa na
+prejšnjega.
+
 Ob odpiranju nastavitev prek ikone v območju za obvestila je znova izbran nazadnje izbrani gradnik.
 
 ## Razporeditev gradnikov
@@ -188,6 +191,10 @@ Zavihek Čas izbere sistemski čas Windows ali strežnike NTP za celoten program
 
 Po sinhronizaciji ura CalClock teče neodvisno od poznejših sprememb sistemske ure Windows. Ob izgubi povezave ali menjavi strežnikov teče od zadnje veljavne sinhronizacije do novega odgovora; stanje se ohrani do zaprtja programa.
 
+Po uspešni sinhronizaciji NTP se samodejna preverjanja izvajajo vsako uro ob HH:00:10. Neuspešni poskusi se
+ponovijo po 1 minuti do prve uspešne sinhronizacije v trenutni seji, nato pa po 10 minutah. Ročna
+sinhronizacija se začne takoj.
+
 ## Dnevnik sinhronizacije NTP
 
 Zavihek Čas beleži poizvedbe strežnikom NTP od zagona programa. Zapis vsebuje datum in krajevni čas računalnika, strežnik in stanje. OK označuje veljaven odgovor s θ kot odmikom od ure Windows. ERR navede razlog in morebitno kodo napake. Zadnji zapis skupine poizvedb vsebuje tudi skupni odmik Θ, če so na voljo uporabne meritve.
@@ -208,6 +215,9 @@ Med gradnjo se ikona aplikacije in zapakirana knjižnica ustvarita iz `CalClock/
 vmesnem imeniku. Oba vira se vključita pri prevajanju prek razdelka `TEXTINCLUDE 3` datoteke `CalClock.rc`,
 zato lahko urejevalnik virov v Visual Studiu odpre pogovorna okna brez ustvarjenih datotek, tudi po čiščenju
 rezultatov gradnje.
+
+Pri gradnji se iz `CalClock/Resources/Bell.zip` razširi tudi šest zvokov zvonca in vključi v izvršljivo
+datoteko.
 
 Ob zagonu se vdelana knjižnica razpakira neposredno v `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Če
 enaka knjižnica že obstaja, se uporabi znova.

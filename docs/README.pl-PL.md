@@ -61,6 +61,8 @@ Przy pierwszym uruchomieniu CalClock wybiera język interfejsu Windows, a jeśli
   zmieszczą się wszystkie kopie, dodawane są kolejno te, które się mieszczą, a o pozostałych informuje
   komunikat.
 
+W ustawieniach i kalkulatorze czasu Ctrl+Tab przełącza na następną kartę, a Ctrl+Shift+Tab na poprzednią.
+
 Otwarcie ustawień z ikony w obszarze powiadomień przywraca ostatnio wybrany widżet.
 
 Ustawienia pamiętają ostatnio otwartą kartę i ostatnio dodany typ widżetu.
@@ -160,6 +162,10 @@ Karta Czas wybiera dla całej aplikacji, a więc dla wszystkich widżetów, czas
 
 Po synchronizacji zegar CalClock odmierza czas niezależnie od późniejszych zmian czasu systemowego Windows. Po utracie połączenia lub zmianie serwerów kontynuuje odmierzanie od ostatniej prawidłowej synchronizacji do uzyskania nowej odpowiedzi; stan ten jest zachowywany do zamknięcia aplikacji.
 
+Po udanej synchronizacji NTP automatyczne sprawdzanie odbywa się co godzinę o HH:00:10. Nieudane próby są
+ponawiane po 1 minucie do pierwszej udanej synchronizacji w bieżącym uruchomieniu programu, a następnie po 10
+minutach. Ręczna synchronizacja rozpoczyna się natychmiast.
+
 Karta Czas rejestruje zapytania do serwerów NTP od uruchomienia aplikacji. Każdy wpis zawiera datę i lokalny czas komputera, serwer oraz stan. OK oznacza prawidłową odpowiedź, a θ jej odchylenie od czasu systemowego Windows. ERR podaje przyczynę niepowodzenia i ewentualny kod błędu. Ostatni wpis grupy zapytań zawiera również obliczone odchylenie Θ, jeśli dostępne są użyteczne pomiary.
 
 Odchylenia są wyświetlane w milisekundach z czterema miejscami po przecinku. Wartość dodatnia oznacza, że zegar serwera wyprzedza Windows; ujemna oznacza, że jest opóźniony. Θ uwzględnia zaakceptowane pomiary i jest również widoczne w stanie synchronizacji.
@@ -236,6 +242,9 @@ Podczas kompilacji ikona aplikacji i spakowana biblioteka są generowane z `CalC
 katalogu pośrednim. Oba zasoby są dołączane podczas kompilacji przez sekcję `TEXTINCLUDE 3` pliku
 `CalClock.rc`, dzięki czemu edytor zasobów Visual Studio może otwierać okna dialogowe bez wygenerowanych
 plików, również po oczyszczeniu wyników kompilacji.
+
+Kompilacja wyodrębnia również sześć dźwięków dzwonka z `CalClock/Resources/Bell.zip` i osadza je w pliku
+wykonywalnym.
 
 Przy uruchomieniu osadzona biblioteka jest rozpakowywana bezpośrednio do
 `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Jeśli identyczna biblioteka już istnieje, jest używana

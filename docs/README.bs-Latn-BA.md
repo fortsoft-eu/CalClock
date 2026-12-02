@@ -65,6 +65,8 @@ lijepljenju kopije se dodaju redom do dosezanja ograničenja, a za preostale se 
 Alt+1, Alt+2 ili Alt+3 na analognom satu ili kalendaru sa satom odabire veličinu glavnog brojčanika od
 najmanje do najveće.
 
+U Postavkama i Kalkulatoru vremena Ctrl+Tab prelazi na sljedeću karticu, a Ctrl+Shift+Tab na prethodnu.
+
 Otvaranje postavki preko ikone u području obavijesti ponovo bira posljednji odabrani vidžet.
 
 ## Raspored vidžeta
@@ -190,6 +192,10 @@ Kartica Vrijeme bira sistemsko vrijeme Windowsa ili podešene NTP servere za cij
 
 Nakon sinhronizacije sat CalClocka nastavlja raditi nezavisno od naknadnih promjena sistemskog vremena Windowsa. Pri prekidu veze ili promjeni servera nastavlja od posljednje valjane sinhronizacije do novog odgovora; stanje se čuva do zatvaranja programa.
 
+Nakon uspješne NTP sinhronizacije automatske provjere se obavljaju svakog sata u HH:00:10. Neuspjeli pokušaji
+se ponavljaju nakon 1 minute do prve uspješne sinhronizacije u trenutnoj sesiji, a zatim nakon 10 minuta.
+Ručna sinhronizacija počinje odmah.
+
 ## Zapisnik NTP sinhronizacije
 
 Kartica Vrijeme bilježi upite NTP serverima od pokretanja programa. Svaki zapis sadrži datum i lokalno vrijeme računara, server i stanje. OK označava valjan odgovor; θ prikazuje odstupanje od sistemskog vremena Windowsa. ERR navodi uzrok i eventualnu šifru greške. Posljednji zapis skupine upita prikazuje i objedinjeno odstupanje Θ ako postoje upotrebljiva mjerenja.
@@ -212,6 +218,9 @@ Tokom izgradnje ikona aplikacije i zapakovana biblioteka generišu se iz `CalClo
 međudirektoriju. Oba resursa uključuju se pri kompilaciji kroz odjeljak `TEXTINCLUDE 3` datoteke
 `CalClock.rc`, pa uređivač resursa Visual Studija može otvoriti dijaloge bez generisanih datoteka, čak i nakon
 čišćenja izgradnje.
+
+Izgradnja također raspakuje šest zvukova zvona iz `CalClock/Resources/Bell.zip` i ugrađuje ih u izvršnu
+datoteku.
 
 Pri pokretanju ugrađena biblioteka raspakuje se direktno u `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`.
 Ako već postoji identična biblioteka, ponovo se koristi.

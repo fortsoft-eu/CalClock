@@ -60,6 +60,8 @@ Vid första starten väljer CalClock språk efter Windows visningsspråk och anv
   programspråket. Duplicera utför samma åtgärd direkt. Högst 32 widgetar tillåts. Om alla kopior inte får
   plats läggs de som ryms till i ordning och ett meddelande visas för resten.
 
+I inställningarna och tidskalkylatorn växlar Ctrl+Tab till nästa flik och Ctrl+Shift+Tab till föregående flik.
+
 När inställningarna öppnas från ikonen i meddelandefältet visas inställningarna för den senast valda widgeten.
 
 Inställningar kommer ihåg senast öppna flik och senast tillagda widgettyp.
@@ -159,6 +161,10 @@ Fliken Tid väljer Windows-tid eller NTP-servrar för hela programmet. NTP korri
 
 Efter synkronisering går CalClock-klockan vidare oberoende av senare ändringar av systemtiden i Windows. Om anslutningen bryts eller servrarna ändras fortsätter klockan från den senaste giltiga synkroniseringen tills ett nytt svar kommer; detta tillstånd behålls tills programmet stängs.
 
+Efter en lyckad NTP-synkronisering görs automatiska kontroller varje timme klockan HH:00:10. Misslyckade
+försök upprepas efter 1 minut fram till den första lyckade synkroniseringen i den aktuella sessionen och
+därefter efter 10 minuter. Manuell synkronisering startar direkt.
+
 Fliken Tid registrerar NTP-serverförfrågningar sedan programmet startades. Varje post innehåller datum och datorns lokala tid, server och status. OK anger ett giltigt svar och θ dess tidsavvikelse från Windows-systemtiden. ERR anger felorsaken och en eventuell felkod. Den sista posten i en grupp förfrågningar visar även den beräknade tidsavvikelsen Θ när användbara mätningar finns.
 
 Tidsavvikelser visas i millisekunder med fyra decimaler. Ett positivt värde betyder att serverklockan går före Windows; ett negativt värde betyder att den går efter. Θ tar hänsyn till de godkända mätningarna och visas även i synkroniseringsstatusen.
@@ -248,6 +254,9 @@ Vid kompileringen genereras programikonen och det packade biblioteket från `Cal
 i mappen för mellanfiler. Båda resurserna inkluderas vid kompilering via avsnittet `TEXTINCLUDE 3` i
 `CalClock.rc`, så att Visual Studios resursredigerare kan öppna dialogrutorna utan de genererade filerna, även
 efter rensning av byggfilerna.
+
+Vid kompileringen packas även de sex ringsignalerna upp från `CalClock/Resources/Bell.zip` och bäddas in i
+programfilen.
 
 Vid start packas det inbäddade biblioteket upp direkt till `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`.
 Ett identiskt befintligt bibliotek återanvänds.

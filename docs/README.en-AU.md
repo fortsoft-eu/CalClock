@@ -62,6 +62,8 @@ On first launch, CalClock selects the application language from the Windows user
   there is not enough room for all copies, those that fit are added in list order and a notification appears
   for the remaining copies.
 
+In Settings and Time Calculator, Ctrl+Tab switches to the next tab and Ctrl+Shift+Tab to the previous tab.
+
 Opening Settings from the notification-area icon returns to the last selected widget.
 
 Settings remembers the last open tab and the last widget type added.
@@ -161,6 +163,10 @@ The Time tab selects Windows system time or the configured NTP servers for the w
 
 After synchronisation, CalClock keeps time independently of later changes to Windows system time. If the connection fails or servers change, it continues from the last valid synchronisation until a new reply arrives; this state is retained until the application closes.
 
+After a successful NTP synchronisation, automatic checks run hourly at HH:00:10. Failed attempts retry after 1
+minute until the first successful synchronisation in the current session, and after 10 minutes thereafter.
+Manual synchronisation starts immediately.
+
 The Time tab records NTP server queries since the application started. Each entry contains the date and local computer time, server, and status. OK identifies a valid reply, with θ showing its offset from Windows system time. ERR gives the failure reason and any error code. The final entry in a query group also shows the combined offset Θ when usable measurements are available.
 
 Offsets are displayed in milliseconds with four decimal places. A positive value means the server clock is ahead of Windows; a negative value means it is behind. The combined offset Θ reflects the accepted measurements and is also shown in the synchronisation status.
@@ -250,6 +256,9 @@ Requirements:
 The build generates the application icon and packed library from `CalClock/Resources/Resources.dll` into the
 intermediate directory. Both are compile-time resources in `CalClock.rc`'s `TEXTINCLUDE 3` section, so the
 Visual Studio resource editor can open the dialogs without generated files, including after a clean.
+
+The build also extracts the six bell sounds from `CalClock/Resources/Bell.zip` and embeds them in the
+executable.
 
 At startup, the embedded library is extracted directly to `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. An
 identical existing library is reused.

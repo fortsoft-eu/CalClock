@@ -60,6 +60,8 @@ Við fyrstu ræsingu velur CalClock tungumál eftir viðmótstungumáli Windows 
   Afrita framkvæmir sömu aðgerð beint. Hámarkið er 32 græjur. Ef ekki rúmast öll afrit bætast þau sem rúmast
   við í röð og skilaboð birtast um hin.
 
+Í stillingum og tímareiknivél skiptir Ctrl+Tab yfir á næsta flipa og Ctrl+Shift+Tab á fyrri flipa.
+
 Þegar stillingar eru opnaðar frá tákninu á tilkynningasvæðinu er síðast valda græjan valin aftur.
 
 Stillingar muna síðasta opna flipa og síðustu tegund græju sem var bætt við.
@@ -160,6 +162,10 @@ Tímaflipinn velur Windows-tíma eða NTP-þjóna fyrir allt forritið. NTP lei�
 
 Eftir samstillingu gengur klukka CalClock áfram óháð síðari breytingum á kerfistíma Windows. Ef samband rofnar eða skipt er um þjóna heldur klukkan áfram frá síðustu gildu samstillingu þar til nýtt svar berst; þetta ástand helst þar til forritinu er lokað.
 
+Eftir vel heppnaða NTP-samstillingu fara sjálfvirkar athuganir fram á klukkutíma fresti kl. HH:00:10.
+Misheppnaðar tilraunir eru endurteknar eftir 1 mínútu þar til fyrsta samstilling tekst í núverandi keyrslu og
+eftir 10 mínútur eftir það. Handvirk samstilling hefst strax.
+
 Tímaflipinn skráir fyrirspurnir til NTP-þjóna frá ræsingu forritsins. Hver færsla inniheldur dagsetningu og staðartíma tölvunnar, þjón og stöðu. OK merkir gilt svar og θ tímamun þess frá kerfistíma Windows. ERR sýnir ástæðu bilunar og villukóða ef við á. Síðasta færsla í hópi fyrirspurna sýnir einnig reiknaðan tímamun Θ þegar nothæfar mælingar liggja fyrir.
 
 Tímamunur er sýndur í millisekúndum með fjórum aukastöfum. Jákvætt gildi merkir að klukka þjónsins er á undan Windows; neikvætt gildi merkir að hún er á eftir. Θ tekur mið af samþykktum mælingum og birtist einnig í samstillingarstöðu.
@@ -237,6 +243,9 @@ Kröfur:
 Við smíði eru forritstáknið og pakkaða safnið búin til úr `CalClock/Resources/Resources.dll` í möppunni fyrir
 milliskrár. Bæði tilföngin eru felld inn við þýðingu í gegnum hlutann `TEXTINCLUDE 3` í `CalClock.rc`, svo
 tilfangaritill Visual Studio getur opnað svargluggana án mynduðu skránna, jafnvel eftir hreinsun smíðaskráa.
+
+Við smíðina eru bjölluhljóðin sex einnig afþjöppuð úr `CalClock/Resources/Bell.zip` og felld inn í
+keyrsluskrána.
 
 Við ræsingu er innbyggða safnið afpakkað beint í `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Safn með
 sama innihaldi er notað aftur ef það er þegar til.
