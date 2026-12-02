@@ -8,6 +8,11 @@ Analoogkellad kasutavad Windowsi süsteemset juhtelementi `ClockWndMain`, tuvast
 suurused ja sekundiosuti toe. Kui valitud suurus ei toeta sekundiosutit, on käsk Sekundid keelatud, kuid
 salvestatud valik säilib mõne teise toetatud suuruse jaoks.
 
+## Alustamine
+
+Pakkige `CalClock.exe` ja `license.txt` ZIP-paketist kausta lahti ning käivitage `CalClock.exe`. Paigaldamist
+ega administraatoriõigusi pole vaja. Väljumiseks valige olekuala ikooni menüüst Välju.
+
 ## Juhtimine
 
 Lohistage kella või paneeli hiire vasaku nupuga. Eraldi kalendrit saab lohistada vabast alast. Paremklõps vidinal või olekuala ikoonil avab menüü. Vasakklõps ikoonil peidab nähtavad vidinad; kui kõik on peidetud, taastab see ainult viimati peidetud vidinad.
@@ -22,7 +27,13 @@ Kelladel ja paneelidel võib olla äratus. Rakendus esitab helifaili ise ühe ko
 
 ## Aja sisestamine ja äratuse toimingud
 
-Äratuse aeg lubab vormingut HH:mm kooloni, punkti, tühiku või muu eraldajaga või eraldajata. Üks või kaks numbrit tähendavad tunde, kolm või neli tunde ja minuteid: 7, 12, 730, 0730 või 7:30. Väljalt lahkumisel teisendatakse väärtus vormingusse HH:mm. Nihet loetakse paremalt alates sekunditest: 2 tähendab 00:00:02.00, 230 ja 0230 tähendavad 00:02:30.00 ning 12345 tähendab 01:23:45.00. Eraldajatega tähendavad kaks rühma minuteid ja sekundeid, kolm tunde, minuteid ja sekundeid ning neljas sajandiksekundeid; märk on lubatud. Kui kuupäev vidina aja järgi muutub, liigub valik, mis vastab kuupäevale Täna, uuele päevale. Muud valitud kuupäevad jäävad samaks; need hakkavad tänast päeva järgima ainult siis, kui langevad avatud kalendris kokku tänase kuupäevaga. Kalendrivaade säilib ning tähist ja rida Täna värskendatakse alati.
+Äratuse aeg lubab vormingut HH:mm kooloni, punkti, tühiku või muu eraldajaga või eraldajata. Üks või kaks
+numbrit tähendavad tunde, kolm või neli tunde ja minuteid: 7, 12, 730, 0730 või 7:30. Väljalt lahkumisel
+teisendatakse väärtus vormingusse HH:mm. Nihet loetakse paremalt alates sekunditest: 2 tähendab 00:00:02.00,
+230 ja 0230 tähendavad 00:02:30.00 ning 12345 tähendab 01:23:45.00. Eraldajatega tähendavad kaks rühma
+minuteid ja sekundeid, kolm tunde, minuteid ja sekundeid ning neljas sajandiksekundeid; märk on lubatud.
+Päevad suvandi Äratus lubatud all määravad äratuspäevad; vaikimisi on valitud kõik. Järjestus järgib rakenduse
+keelt, kuid keele muutmine ei muuda salvestatud päevi.
 
 Äratus kuvab peidetud vidina ja toob selle ette, muutmata püsivalt suvandit Alati pealmine. Esita ajasignaal alustab esimest lühikest tooni viis sekundit enne äratust. See on vahekaardist Signaal sõltumatu; samaaegsed jadad ühendatakse. Testi paneb sihverplaadi või raami vilkuma ja kontrollib faili, käsku, heli ja kaugskripti HTTP/HTTPS-aadressi. Testi on saadaval, kui Äratus lubatud ja Käivita fail või käsk on valitud ning faili või käsu väli ei ole tühi. Test ei esita äratuse ajasignaali. Peata test lõpetab sisemise heli ja visuaalse eelvaate. Äratuse peatamine lõpetab selle sisemise heli. Vaigistamisel esitus jätkub hääletult ja muutub vaigistuse eemaldamisel taas kuuldavaks. Käske ja kaugskripte see ei peata.
 
@@ -34,11 +45,21 @@ Kui Äratus lubatud pole märgitud, on vahekaardi Äratus muud juhtelemendid hal
 
 Vahekaardi Äratus liugur Helitugevus määrab selle vidina sisemise heliesituse tugevuse. Vaikimisi −18 dB säilitab faili algtaseme (100%). Paremale liikumine võimendab heli; maksimaalne 0 dB vastab ligikaudu 794%-le. −∞ dB tähendab vaikust. Muutus kostab ka testi ajal. MIDI ja failid, mida ei saa dekodeerida ning esitatakse varumängijaga, on piiratud 100%-ga.
 
+**Esita sisseehitatud kellahelin**: Vahekaardil Äratus lubab see valik kuus sisseehitatud kellahelinat.
+Vaikimisi on Elektrooniline kell 1 (Bell3.mp3). Helin algab kohe ja kordub iga viie sekundi järel kuni äratuse
+peatamiseni. Testi esitab ühe helina. Loendi all olev eraldi helitugevuse liugur kasutab sama dB-skaalat nagu
+failiesitus ja toimib testi ajal. Lubamine, valik ja helitugevus salvestatakse iga vidina jaoks. Vaigistamine
+vaigistab ka helina.
+
 ## Valimine, klahvid ja kuupäeva kopeerimine
 
 Sätted jätavad meelde viimase vahekaardi ja Lisa viimati lisatud tüübi. Eemalda või Del eemaldab kõik valitud üksused muudatuste rakendamisel. Topeltklõps üksusel kuvab peidetud vidina, märgib Nähtav ja tõstab vidina korraks esile. Vidina menüü Sätted valib loendis selle vidina. Kalendripäeval klõpsamine valib kuupäeva ja kopeerib selle lõikelauale. Igal kalendril on oma kopeerimisvorming sätetes ja menüüs. Kõik 33 vormingut on saadaval igas keeles; tekstilised nimetused ja vaikevalik Lühike kuupäev järgivad vidina keelt.
 
-Insert muudab praeguse üksuse valikut ja viib loendikursori ühe rea alla. Ctrl+C kopeerib valitud vidinad, Ctrl+V lisab koopiad loendi järjekorras ning nimelaiendi rakenduse keeles. Lubatud on kuni 32 vidinat. Koopiad lisatakse järjekorras piirini ja ülejäänute kohta kuvatakse teade. Alt+0, Alt+1, Alt+2 ja Alt+3 valivad analoogkella või kalendri ja kella paneeli peamise sihverplaadi suuruse väikseimast suurimani.
+`Ctrl+A` valib kõik vidinad sätete loendis. Insert muudab praeguse üksuse valikut ja viib loendikursori ühe
+rea alla. Ctrl+C kopeerib valitud vidinad, Ctrl+V lisab koopiad loendi järjekorras ning nimelaiendi rakenduse
+keeles. Lubatud on kuni 32 vidinat. Koopiad lisatakse järjekorras piirini ja ülejäänute kohta kuvatakse teade.
+Alt+0, Alt+1, Alt+2 ja Alt+3 valivad analoogkella või kalendri ja kella paneeli peamise sihverplaadi suuruse
+väikseimast suurimani.
 
 Olekuala ikoonilt seadete avamisel taastatakse viimati valitud vidin.
 
@@ -48,7 +69,11 @@ Paiguta ruudustikku säilitab ligikaudse käsitsi paigutuse, tõmbab keskpunktid
 
 Kalendri ja kellaga paneelid võivad alumise lingi kohal näidata Windowsi kuupäeva- ja kellaajateateid. Vahekaardi **Üldine** valik **Kuupäeva ja kellaaja teated** on vaikimisi sisse lülitatud ja salvestatakse iga paneeli jaoks eraldi. Kui kehtib mitu teadet, kuvatakse need nagu Windowsis üksteise all. Kui valik on välja lülitatud või asjakohast teadet pole, säilivad paneeli algne suurus ja paigutus ning tühja ruumi ei reserveerita.
 
-Eraldi kalendris kuvab või peidab Tänase kuupäeva rida vahekaardil Ilme või menüüs alumise rea. Mine tänasele kuupäevale valib tänase päeva ja taastab kuuvaate. Kui kuupäev muutub vidina aja järgi, liigub kalender uuele päevale ainult siis, kui tänane kuupäev on kuuvaates valitud ja nähtav. Käsitsi valitud kuupäev või muu vaade säilib; tänase kuupäeva tähis ja rida uuenevad alati.
+Eraldi kalendris kuvab või peidab Tänase kuupäeva rida vahekaardil Ilme või menüüs alumise rea. Mine tänasele
+kuupäevale valib tänase päeva ja taastab kuuvaate. Kui kuupäev vidina aja järgi muutub, liigub valik, mis
+vastab kuupäevale Täna, uuele päevale. Muud valitud kuupäevad jäävad samaks; need hakkavad tänast päeva
+järgima ainult siis, kui langevad avatud kalendris kokku tänase kuupäevaga. Kalendrivaade säilib ning tähist
+ja rida Täna värskendatakse alati.
 
 ## Ilme ja salvestamine
 
@@ -193,6 +218,14 @@ Allkirjastamisparameetrite vaikeväärtused loetakse ka Windowsi kasutaja keskko
 Spikris ja Teave-akna litsentsis avab Ctrl+F otsingu. F3 leiab järgmise vaste ning Shift+F3 eelmise. Otsing
 toetab tõstutundlikkust, terveid sõnu, rea algusi ja lõppe, tagurpidi otsingut ning regulaaravaldisi. Ajalugu
 säilitab käesoleva seansi viimased 30 otsingut.
+
+## Spikri ja litsentsi printimine
+
+Spikris või akna Teave litsentsitekstis prindib Ctrl+P kogu teksti. Windows 11 kasutab moodsat
+printimisdialoogi; vanemad Windowsi versioonid, administraatorina käivitamine või moodsa dialoogi avamise
+tõrge kasutavad klassikalist printimisdialoogi.
+
+## Rakenduse ilme
 
 Rakenduse vahekaardil lubab Alternatiivne teavitusikoon valiku Teavitusala retroikoon. Mõlemad muudavad ainult
 teavitusikooni pärast Rakenda või Salvesta vajutamist.

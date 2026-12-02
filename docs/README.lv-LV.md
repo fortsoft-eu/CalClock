@@ -8,6 +8,11 @@ Analogie pulksteņi izmanto Windows sistēmas vadīklu `ClockWndMain`, automāti
 sekunžu rādītāja atbalstu. Ja izvēlētais izmērs neatbalsta sekunžu rādītāju, komanda Sekundes ir atspējota,
 taču saglabātā izvēle paliek spēkā citam atbalstītam izmēram.
 
+## Darba sākšana
+
+Izvelciet `CalClock.exe` un `license.txt` no ZIP pakotnes mapē un palaidiet `CalClock.exe`. Instalēšana un
+administratora tiesības nav vajadzīgas. Lai izietu, paziņojumu apgabala ikonas izvēlnē atlasiet Iziet.
+
 ## Vadība
 
 Velciet pulksteni vai paneli ar peles kreiso pogu. Atsevišķu kalendāru velciet aiz brīvās zonas. Labais klikšķis uz logrīka vai paziņojumu apgabala ikonas atver izvēlni. Kreisais klikšķis uz ikonas paslēpj redzamos logrīkus; ja visi ir paslēpti, atjauno tikai pēdējos paslēptos.
@@ -22,7 +27,12 @@ Pulksteņi un paneļi atbalsta modinātāju. Programma pati atskaņo skaņas fai
 
 ## Laika ievade un modinātāja darbības
 
-Modinātāja laiks pieņem HH:mm ar kolu, punktu, atstarpi, citu atdalītāju vai bez tā. Viens vai divi cipari ir stundas, trīs vai četri – stundas un minūtes: 7, 12, 730, 0730 vai 7:30. Atstājot lauku, vērtība kļūst par HH:mm. Nobīdi lasa no labās puses, sākot ar sekundēm: 2 ir 00:00:02.00, 230 un 0230 ir 00:02:30.00, 12345 ir 01:23:45.00. Ar atdalītājiem divas grupas nozīmē minūtes un sekundes, trīs – stundas, minūtes un sekundes, ceturtā – sekundes simtdaļas; atļauta zīme. Kad datums mainās atbilstoši logrīka laikam, izvēle, kas sakrīt ar Šodien, pāriet uz jauno dienu. Citi izvēlētie datumi paliek nemainīgi; tie sāk sekot šodienai tikai tad, ja atvērtā kalendārā sakrīt ar šodienas datumu. Kalendāra skats tiek saglabāts, un Šodien atzīme un rinda vienmēr tiek atjauninātas.
+Modinātāja laiks pieņem HH:mm ar kolu, punktu, atstarpi, citu atdalītāju vai bez tā. Viens vai divi cipari ir
+stundas, trīs vai četri – stundas un minūtes: 7, 12, 730, 0730 vai 7:30. Atstājot lauku, vērtība kļūst par
+HH:mm. Nobīdi lasa no labās puses, sākot ar sekundēm: 2 ir 00:00:02.00, 230 un 0230 ir 00:02:30.00, 12345 ir
+01:23:45.00. Ar atdalītājiem divas grupas nozīmē minūtes un sekundes, trīs – stundas, minūtes un sekundes,
+ceturtā – sekundes simtdaļas; atļauta zīme. Dienas zem Modinātājs ieslēgts nosaka darbības dienas; sākumā
+atlasītas visas. Secība atbilst programmas valodai, bet valodas maiņa nemaina saglabātās dienas.
 
 Modinātājs parāda paslēpto logrīku un izvirza to priekšplānā bez pastāvīgas Vienmēr virspusē maiņas. Atskaņot laika signālu sāk pirmo īso toni piecas sekundes pirms modinātāja. Šī izvēle ir neatkarīga no cilnes Signāls; vienlaicīgās virknes tiek apvienotas. Pārbaudīt ieslēdz ciparnīcas vai rāmja mirgošanu un pārbauda failu, komandu, skaņu un attālā skripta HTTP/HTTPS adresi. Pārbaudīt ir pieejams, ja ir atzīmēts Modinātājs ieslēgts un Palaist failu vai komandu un faila vai komandas lauks nav tukšs. Pārbaude neatskaņo modinātāja laika signālu. Apturēt pārbaudi aptur iekšējo skaņu un vizuālo priekšskatījumu. Modinātāja apturēšana pārtrauc tā iekšējo skaņu. Izslēdzot skaņu, atskaņošana turpinās nedzirdami un kļūst dzirdama pēc ieslēgšanas. Komandas un attālie skripti netiek apturēti.
 
@@ -34,11 +44,21 @@ Ja Modinātājs ieslēgts nav atzīmēts, pārējie cilnes Modinātājs vadības
 
 Slīdnis Skaļums cilnē Modinātājs regulē šī logrīka iekšējo atskaņošanu. Noklusējuma −18 dB saglabā faila sākotnējo līmeni (100%). Pa labi skaņa tiek pastiprināta; lielākie 0 dB atbilst apmēram 794%. −∞ dB ir klusums. Izmaiņas dzirdamas arī pārbaudē. MIDI un faili, kurus nevar dekodēt un atskaņo rezerves atskaņotājs, ir ierobežoti līdz 100%.
 
+**Atskaņot iebūvēto zvanu**: Cilnē Modinātājs šī izvēle ieslēdz sešus iebūvētus zvanus. Noklusējums ir
+Elektronisks zvans 1 (Bell3.mp3). Zvanīšana sākas uzreiz un atkārtojas ik pēc piecām sekundēm, līdz modinātāju
+aptur. Pārbaudīt atskaņo vienu zvanu. Atsevišķais skaļuma slīdnis zem saraksta izmanto to pašu dB skalu kā
+failu atskaņošana un darbojas pārbaudes laikā. Ieslēgšana, izvēle un skaļums tiek saglabāti katram logrīkam.
+Skaņas izslēgšana apklusina arī zvanu.
+
 ## Atlase, taustiņi un datuma kopēšana
 
 Iestatījumi atceras pēdējo cilni, Pievienot – pēdējo pievienoto tipu. Noņemt vai Del noņem visas atlasītās vienības pēc izmaiņu lietošanas. Dubultklikšķis uz vienības parāda paslēptu logrīku, atlasa Redzams un īslaicīgi izceļ logrīku. Iestatījumi logrīka izvēlnē atlasa to sarakstā. Klikšķis uz kalendāra dienas atlasa datumu un kopē to starpliktuvē. Katram kalendāram ir savs formāts iestatījumos un izvēlnē. Visi 33 formāti ir pieejami jebkurā valodā; teksta nosaukumi un noklusējuma Īsais datums atbilst logrīka valodai.
 
-Insert pārslēdz pašreizējās vienības atlasi un pārvieto saraksta kursoru rindu uz leju. Ctrl+C kopē logrīkus, Ctrl+V pievieno kopijas saraksta secībā ar nosaukuma sufiksu programmas valodā. Atļauti līdz 32 logrīkiem. Kopijas pievieno secīgi līdz robežai; par atlikušajām parāda paziņojumu. Alt+0, Alt+1, Alt+2 un Alt+3 analogajā pulkstenī vai kalendārā ar pulksteni izvēlas galvenās ciparnīcas lielumu no mazākā līdz lielākajam.
+`Ctrl+A` atlasa visus logrīkus iestatījumu sarakstā. Insert pārslēdz pašreizējās vienības atlasi un pārvieto
+saraksta kursoru rindu uz leju. Ctrl+C kopē logrīkus, Ctrl+V pievieno kopijas saraksta secībā ar nosaukuma
+sufiksu programmas valodā. Atļauti līdz 32 logrīkiem. Kopijas pievieno secīgi līdz robežai; par atlikušajām
+parāda paziņojumu. Alt+0, Alt+1, Alt+2 un Alt+3 analogajā pulkstenī vai kalendārā ar pulksteni izvēlas
+galvenās ciparnīcas lielumu no mazākā līdz lielākajam.
 
 Atverot iestatījumus no paziņojumu apgabala ikonas, tiek atlasīts pēdējais izvēlētais logrīks.
 
@@ -48,7 +68,11 @@ Sakārtot režģī saglabā aptuveno manuālo izkārtojumu, pievelk centrus tuv�
 
 Kalendāra un pulksteņa paneļos virs apakšējās saites var rādīt Windows datuma un laika paziņojumus. Cilnes **Vispārīgi** opcija **Datuma un laika paziņojumi** pēc noklusējuma ir ieslēgta un tiek saglabāta katram panelim atsevišķi. Ja vienlaikus ir vairāki attiecināmi paziņojumi, tie tiek rādīti cits zem cita tāpat kā Windows. Ja opcija ir izslēgta vai nav neviena attiecināma paziņojuma, panelis saglabā sākotnējo izmēru un izkārtojumu, nerezervējot tukšu vietu.
 
-Atsevišķā kalendārā Šodienas rinda cilnē Izskats vai izvēlnē rāda vai slēpj apakšējo rindu. Pāriet uz šodienu atlasa šodienas datumu un atjauno mēneša skatu. Mainoties datumam pēc logrīka laika, kalendārs pāriet uz jauno dienu tikai tad, ja šodiena ir atlasīta un redzama mēneša skatā. Manuāli atlasītais datums un citi skati tiek saglabāti; šodienas atzīme un rinda vienmēr tiek atjauninātas.
+Atsevišķā kalendārā Šodienas rinda cilnē Izskats vai izvēlnē rāda vai slēpj apakšējo rindu. Pāriet uz šodienu
+atlasa šodienas datumu un atjauno mēneša skatu. Kad datums mainās atbilstoši logrīka laikam, izvēle, kas
+sakrīt ar Šodien, pāriet uz jauno dienu. Citi izvēlētie datumi paliek nemainīgi; tie sāk sekot šodienai tikai
+tad, ja atvērtā kalendārā sakrīt ar šodienas datumu. Kalendāra skats tiek saglabāts, un Šodien atzīme un rinda
+vienmēr tiek atjauninātas.
 
 ## Izskats un glabāšana
 
@@ -193,6 +217,14 @@ norādītiem komandrindas argumentiem ir priekšroka.
 Palīdzībā un loga Par licences tekstā Ctrl+F atver meklēšanu. F3 atrod nākamo atbilstību, Shift+F3 –
 iepriekšējo. Var ņemt vērā reģistru, meklēt veselus vārdus, rindu sākumus un beigas, meklēt atpakaļ un lietot
 regulārās izteiksmes. Vēsturē saglabājas sesijas pēdējie 30 meklējumi.
+
+## Palīdzības un licences drukāšana
+
+Palīdzībā vai loga Par licences tekstā Ctrl+P drukā visu tekstu. Windows 11 izmanto moderno drukas dialogu;
+vecākas Windows versijas, palaišana ar administratora tiesībām vai kļūme, atverot moderno dialogu, izmanto
+klasisko dialogu.
+
+## Lietotnes izskats
 
 Cilnē Programma opcija Alternatīva paziņojumu ikona iespējo Retro paziņojumu apgabala ikona. Abas opcijas maina tikai paziņojumu ikonu pēc Lietot vai Saglabāt nospiešanas.
 

@@ -4,6 +4,12 @@
 
 CalClock is a native Win32/x86 application for Windows Vista and later that displays independently configured floating clocks and calendars on the Windows desktop. It runs in the notification area and does not require a permanent control window.
 
+## Getting started
+
+Extract `CalClock.exe` and `license.txt` from the ZIP package into a folder, then run `CalClock.exe`.
+Installation and administrator rights are not required. To quit, choose Exit from the notification-area icon
+menu.
+
 ## Features
 
 - Up to 32 independently configured widgets
@@ -50,7 +56,11 @@ On first launch, CalClock selects the application language from the Windows user
 - Double-click a widget in Settings to make it visible if necessary, select `Visible`, and identify it briefly on the desktop.
 - Open Settings from a widget's context menu to select that widget immediately.
 - Remove or Del removes all selected items when the changes are applied. `Insert` toggles the current item and moves the list cursor down one row.
-- Use `Ctrl+C` to copy selected widgets and `Ctrl+V` to append copies in list order. Copies include all widget settings and receive a name suffix in the application language. The Duplicate button performs the same duplication directly. Up to 32 widgets are allowed. If there is not enough room for all copies, those that fit are added in list order and a notification appears for the remaining copies.
+- `Ctrl+A` selects all widgets in the Settings list. Use `Ctrl+C` to copy selected widgets and `Ctrl+V` to
+  append copies in list order. Copies include all widget settings and receive a name suffix in the application
+  language. The Duplicate button performs the same duplication directly. Up to 32 widgets are allowed. If
+  there is not enough room for all copies, those that fit are added in list order and a notification appears
+  for the remaining copies.
 
 Opening Settings from the notification-area icon returns to the last selected widget.
 
@@ -85,6 +95,12 @@ the mode is turned off. If Windows itself has visual styles turned off, all appe
 unchecked and disabled without changing the saved choices.
 
 The **Audio volume** slider on the Alarm tab controls internally played audio files separately for each widget and shows the level in dB. The default is **−18 dB**, which preserves the file’s original level (**100%**). Moving the slider to the right amplifies the audio; the **0 dB** maximum is approximately **794%** of the original amplitude. The leftmost position is **−∞ dB** (silence). Changes take effect during the audio test. Amplification applies to decoded audio, including WAV, MP3, WMA, AAC, M4A, and FLAC when supported by Windows. Legacy playback for files that cannot be decoded, such as MIDI, is limited to 100%.
+
+**Play built-in bell**: On the Alarm tab, this option enables six built-in bells. Electronic bell 1
+(Bell3.mp3) is the default. Ringing starts immediately and repeats every five seconds until the alarm is
+stopped. Test plays one chime. The separate volume slider below the selector uses the same dB scale as file
+playback and changes the volume during the test. Enablement, the selected bell and its volume are saved per
+widget. Muting also silences the bell.
 
 The alarm weekday controls follow the first day of the week used by the selected application culture. Stored alarm days retain their meaning when the application language changes. Enabling an alarm from a widget menu when no weekday is selected opens that widget's Alarm tab instead of enabling an alarm that cannot run.
 
@@ -258,6 +274,13 @@ precedence.
 In Help and the license in About, Ctrl+F opens Find. F3 finds the next match; Shift+F3 finds the previous
 match. Search supports case sensitivity, whole words, line starts and ends, backward searching, and regular
 expressions. The history retains the last 30 searches for the current application session.
+
+## Printing Help and the license
+
+In Help or the license text in About, Ctrl+P prints the full text. Windows 11 uses the modern print dialog;
+older Windows versions, elevated runs, or failure to open the modern dialog use the classic print dialog.
+
+## Application appearance
 
 On the Application tab, Alternative notification icon enables Old school icon. Both options affect only the
 notification icon and take effect after Apply or Save.

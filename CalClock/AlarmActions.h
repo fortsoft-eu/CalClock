@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.5.1.0
+ * Last modified for version 1.8.0.0
  */
 
 #pragma once
@@ -39,9 +39,10 @@ bool IsRemoteScriptUrlValid(const std::wstring& url);
 
 /// Starts an audio worker with independent stop and mute handles and a shared live volume value.
 /// On success, transfers the returned event handles to the caller; the worker owns duplicate handles.
+/// A nonzero repeat interval schedules single plays at that many milliseconds instead of file looping.
 bool StartAudioPlaybackAsync(const std::wstring& path, bool loop, bool muted,
     const std::shared_ptr<std::atomic<int>>& volume, HWND notifyWindow, UINT notifyMessage,
-    int widgetId, ULONG generation, HANDLE* stopEvent, HANDLE* muteEvent);
+    int widgetId, ULONG generation, HANDLE* stopEvent, HANDLE* muteEvent, DWORD repeatInterval = 0);
 
 /// Signals or resets an existing mute event without stopping playback; ignores a null handle.
 void SetAudioPlaybackMuted(HANDLE muteEvent, bool muted);

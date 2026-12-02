@@ -4,6 +4,12 @@
 
 CalClock est une application native Win32/x86 pour Windows Vista et versions ultérieures qui affiche sur le bureau Windows des horloges et calendriers flottants configurables indépendamment. Elle fonctionne dans la zone de notification et ne nécessite pas de fenêtre de commande permanente.
 
+## Premiers pas
+
+Extrayez `CalClock.exe` et `license.txt` du paquet ZIP dans un dossier, puis lancez `CalClock.exe`. Aucune
+installation ni aucun droit d’administrateur ne sont nécessaires. Pour quitter, choisissez Quitter dans le
+menu de l’icône de notification.
+
 ## Fonctionnalités
 
 - Jusqu’à 32 widgets configurables indépendamment
@@ -50,7 +56,11 @@ Au premier démarrage, CalClock choisit la langue selon celle de l’interface W
 - Un double-clic sur un widget dans les Paramètres le rend visible si nécessaire, coche `Visible` et le repère brièvement sur le bureau.
 - Ouvrir les Paramètres depuis le menu contextuel d’un widget sélectionne immédiatement celui-ci.
 - Supprimer ou Suppr retire toute la sélection lors de l’application. `Inser` bascule la sélection de l’élément courant et descend le curseur de liste d’une ligne.
-- `Ctrl+C` copie les widgets sélectionnés ; `Ctrl+V` ajoute leurs copies à la fin dans l’ordre de la liste. Les copies reprennent tous les paramètres et reçoivent un suffixe de nom dans la langue de l’application. Dupliquer effectue directement la même opération. La limite est de 32 widgets. Si toutes les copies ne tiennent pas, celles qui tiennent sont ajoutées dans l’ordre et un message signale les autres.
+- `Ctrl+A` sélectionne tous les widgets dans la liste des paramètres. `Ctrl+C` copie les widgets sélectionnés
+  ; `Ctrl+V` ajoute leurs copies à la fin dans l’ordre de la liste. Les copies reprennent tous les paramètres
+  et reçoivent un suffixe de nom dans la langue de l’application. Dupliquer effectue directement la même
+  opération. La limite est de 32 widgets. Si toutes les copies ne tiennent pas, celles qui tiennent sont
+  ajoutées dans l’ordre et un message signale les autres.
 
 L’ouverture des paramètres depuis l’icône de notification affiche les paramètres du dernier widget sélectionné.
 
@@ -86,6 +96,12 @@ désactivés dans Windows, les options d’apparence apparaissent décochées et
 enregistrés.
 
 Le curseur **Volume audio** de l’onglet Alarme règle les fichiers lus en interne séparément pour chaque widget et indique le niveau en dB. La valeur par défaut **−18 dB** conserve le niveau d’origine du fichier (**100%**). Vers la droite, le son est amplifié ; le maximum **0 dB** correspond à environ **794%** de l’amplitude initiale. Tout à gauche, **−∞ dB** signifie silence. Les modifications s’appliquent pendant le test audio. L’amplification concerne l’audio décodé, dont WAV, MP3, WMA, AAC, M4A et FLAC si Windows les prend en charge. L’ancienne lecture de fichiers non décodables, comme MIDI, est limitée à 100%.
+
+**Jouer une sonnerie intégrée**: Dans l’onglet Alarme, cette option active six sonneries intégrées. Sonnerie
+électronique 1 (Bell3.mp3) est la valeur par défaut. La sonnerie commence immédiatement et se répète toutes
+les cinq secondes jusqu’à l’arrêt de l’alarme. Tester joue une seule sonnerie. Le curseur de volume séparé
+sous la liste utilise la même échelle en dB que la lecture de fichiers et agit pendant le test. L’activation,
+le choix et le volume sont enregistrés par widget. La coupure du son s’applique aussi à la sonnerie.
 
 Les jours d’alarme suivent le premier jour de semaine de la culture sélectionnée pour l’application. Les jours enregistrés gardent leur signification après un changement de langue. Activer une alarme par le menu sans aucun jour sélectionné ouvre l’onglet Alarme correspondant au lieu d’activer une alarme incapable de se déclencher.
 
@@ -268,6 +284,14 @@ Dans l’aide et la licence de la fenêtre À propos, Ctrl+F ouvre la recherche.
 et Shift+F3 la précédente. La recherche prend en charge la casse, les mots entiers, les débuts et fins de
 ligne, le sens inverse et les expressions régulières. L’historique conserve les 30 dernières recherches de la
 session.
+
+## Impression de l’aide et de la licence
+
+Dans l’aide ou le texte de la licence de la fenêtre À propos, Ctrl+P imprime tout le texte. Windows 11 utilise
+la boîte de dialogue d’impression moderne ; les anciennes versions de Windows, l’exécution avec des droits
+d’administrateur ou l’échec de son ouverture utilisent la boîte de dialogue classique.
+
+## Apparence de l’application
 
 Dans l’onglet Application, Autre icône de notification active Icône de notification rétro. Ces options
 modifient uniquement l’icône de notification après Appliquer ou Enregistrer.

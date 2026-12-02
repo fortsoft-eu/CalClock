@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.4.2
+ * Last modified for version 1.8.0.0
  */
 
 #define NOMINMAX
@@ -280,6 +280,7 @@ const UINT WM_TIME_SIGNAL_FINISHED = WM_APP + 8;
 const UINT WM_UPDATE_SETTINGS_CONTROL_METRICS = WM_APP + 9;
 const UINT WM_ALIGN_SETTINGS_ACTION_BUTTONS = WM_APP + 10;
 const UINT WM_SETTINGS_DATA_READY = WM_APP + 11;
+const UINT WM_BELL_FINISHED = WM_APP + 12;
 const UINT WM_RECOLOR_BUTTON = RegisterWindowMessageW(L"CalClock.ControlColors.RecolorButton");
 const UINT_PTR TIMER_REFRESH = 1;
 const UINT_PTR TIMER_SETTINGS_OPEN = 2;
@@ -308,6 +309,7 @@ const int APPLICATION_STYLE_IDS[] = {
     ID_STYLE_CLASSIC_HEADER,
     ID_STYLE_CLASSIC_FORMS
 };
+
 const TextId APPLICATION_STYLE_TEXTS[] = {
     TXT_STYLE_SYSTEM,
     TXT_STYLE_BASIC_HEADER,
@@ -316,6 +318,7 @@ const TextId APPLICATION_STYLE_TEXTS[] = {
     TXT_STYLE_2000_HEADER,
     TXT_WINDOWS_2000_STYLE
 };
+
 const int SETTINGS_COMBO_VISIBLE_ITEMS = 13;
 const int TIME_SIGNAL_VOLUME_SLIDER_MIN = 0;
 const double TIME_SIGNAL_VOLUME_SLIDER_MIN_DB = -60.0;
@@ -476,6 +479,12 @@ HWND hAlarmVolumeValue = nullptr;
 HWND hRemoteScriptEdit = nullptr;
 HWND hRemoteScriptCheck = nullptr;
 HWND hRemoteScriptLabel = nullptr;
+HWND hInternalBellCheck = nullptr;
+HWND hBellSoundCombo = nullptr;
+HWND hTestBellButton = nullptr;
+HWND hBellVolumeLabel = nullptr;
+HWND hBellVolumeTrackBar = nullptr;
+HWND hBellVolumeValue = nullptr;
 HWND hRunCommandCheck = nullptr;
 HWND hTestCommandButton = nullptr;
 HWND hAudioOutputLabel = nullptr;
@@ -599,6 +608,7 @@ bool settingsAppearancePreviewActive = false;
 bool settingsAppFontItalic = false;
 bool settingsApplicationFontPreviewActive = false;
 bool settingsCommandTestActive = false;
+bool settingsBellTestActive = false;
 bool settingsVisualPreviewActive = false;
 bool snapWidgetsToWorkArea = true;
 bool generatedTimeSignal = true;
@@ -846,6 +856,8 @@ static std::wstring GetSystemMessageFontFace();
 /// Creates a caller-owned GDI font using the widget's point size, style, face, and antialiasing settings.
 static HFONT CreateWidgetDrawingFont(const WidgetConfig& config, UINT dpi = 0);
 
+/// Measures undecorated digital clock text in DPI-scaled pixels using the configured font and equal-width
+/// digits.
 static bool MeasureDigitalDirectText(const WidgetConfig& config, UINT dpi, SIZE* extent);
 
 /// Adjusts native centered clock text for the current font and its visible glyph bounds.
@@ -4901,6 +4913,8 @@ static void LayoutSettingsControlGrids() {
         hAlarmEnabledCheck,
         hAlarmDayChecks[0],
         GetDlgItem(hAlarmPage, IDC_ALARM_TIME_FIELD_LABEL),
+        hInternalBellCheck,
+        hBellVolumeLabel,
         hRunCommandCheck,
         hCommandEdit,
         hTestCommandButton,
@@ -5086,6 +5100,9 @@ static void AlignSettingsControls() {
         AlignSettingsControl(combo, hSizeLabel);
     }
     AlignSettingsControl(GetDlgItem(hSettings, ID_ADD), hAddType);
+    AlignSettingsControl(hBellSoundCombo, hInternalBellCheck);
+    AlignSettingsControl(hTestBellButton, hInternalBellCheck);
+    AlignSettingsVolumeControls(hBellVolumeLabel, hBellVolumeValue, hBellVolumeTrackBar);
     AlignSettingsControl(hBrowseButton, hCommandEdit);
     AlignSettingsControl(hLoopAudioCheck, hTestCommandButton);
     AlignSettingsControl(hFontButton, hFontLabel);
@@ -6098,6 +6115,7 @@ static HRESULT MeasureClockDecoration(IDWriteTextFormat* format, float width, fl
     return result;
 }
 
+/// Creates a nonwrapping DirectWrite format from the widget's font and language at the requested size.
 static HRESULT CreateDirectClockFormat(const WidgetConfig& config, float fontSize,
         IDWriteTextFormat** format) {
     DWRITE_FONT_WEIGHT weight = static_cast<DWRITE_FONT_WEIGHT>(std::clamp(config.fontWeight, 1, 999));
@@ -6113,6 +6131,8 @@ static HRESULT CreateDirectClockFormat(const WidgetConfig& config, float fontSiz
     return result;
 }
 
+/// Measures undecorated digital clock text in DPI-scaled pixels using the configured font and equal-width
+/// digits.
 static bool MeasureDigitalDirectText(const WidgetConfig& config, UINT dpi, SIZE* extent) {
     if (d2dFactory == nullptr || dwriteFactory == nullptr) {
         return false;
@@ -7232,9 +7252,12 @@ static void BringWidgetForward(Widget* widget) {
     if (widget == nullptr || widget->window == nullptr) {
         return;
     }
-    HWND insertAfter = widget->config.topMost || widget->config.type == WIDGET_FULLSCREEN
-        ? HWND_TOPMOST
-        : HWND_TOP;
+    HWND insertAfter;
+    if (widget->config.topMost || widget->config.type == WIDGET_FULLSCREEN) {
+        insertAfter = HWND_TOPMOST;
+    } else {
+        insertAfter = HWND_TOP;
+    }
     SetWindowPos(widget->window, insertAfter, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
     for (size_t index = 0; index < widget->fullscreenWindows.size(); index++) {
         SetWindowPos(widget->fullscreenWindows[index], insertAfter, 0, 0, 0, 0,
@@ -7319,6 +7342,16 @@ static void CloseWidgetAudio(Widget* widget) {
     if (widget == nullptr) {
         return;
     }
+    widget->bellGeneration++;
+    if (widget->bellStopEvent != nullptr) {
+        SetEvent(widget->bellStopEvent);
+        CloseHandle(widget->bellStopEvent);
+        widget->bellStopEvent = nullptr;
+    }
+    if (widget->bellMuteEvent != nullptr) {
+        CloseHandle(widget->bellMuteEvent);
+        widget->bellMuteEvent = nullptr;
+    }
     widget->audioGeneration++;
     if (widget->audioStopEvent != nullptr) {
         SetEvent(widget->audioStopEvent);
@@ -7367,6 +7400,7 @@ static void ApplyWidgetSoundsMuted(Widget* widget, bool muted) {
     }
     widget->config.soundsMuted = muted;
     SetAudioPlaybackMuted(widget->audioMuteEvent, muted);
+    SetAudioPlaybackMuted(widget->bellMuteEvent, muted);
     UpdateCurrentTimeSignalMute();
     if (selectedDraftIndex >= 0
             && selectedDraftIndex < static_cast<int>(settingsDraft.size())
@@ -7605,6 +7639,16 @@ static void StartWidgetAlarm(Widget* widget) {
         SetWidgetVisible(widget, true);
     }
     RaiseWidgetForAlarm(widget);
+    if (widget->config.internalBell) {
+        std::wstring path = BellAudioPath(widget->config.bellIndex);
+        std::shared_ptr<std::atomic<int>> volume =
+            std::make_shared<std::atomic<int>>(widget->config.bellVolume);
+        if (!StartAudioPlaybackAsync(path, false, widget->config.soundsMuted, volume,
+                hController, WM_BELL_FINISHED, widget->config.id, widget->bellGeneration,
+                &widget->bellStopEvent, &widget->bellMuteEvent, BELL_RING_PERIOD)) {
+            OutputDebugStringW(L"CalClock: starting the built-in alarm bell failed.\n");
+        }
+    }
     if (widget->config.runCommand && !widget->config.command.empty()) {
         if (LooksLikeAudio(widget->config.command)) {
             StartAudioPlaybackAsync(widget->config.command, widget->config.loopAudio,
@@ -11328,7 +11372,56 @@ static void UpdateAlarmVolumeControls() {
         swprintf_s(label, L"%.2f dB", volume / 100.0);
     }
     SetControlText(hAlarmVolumeValue, label);
-    if (settingsPreviewVolume != nullptr) {
+    if (!settingsBellTestActive && settingsPreviewVolume != nullptr) {
+        settingsPreviewVolume->store(volume);
+    }
+}
+
+/// Converts the bell slider position to hundredths of a decibel, reserving the left endpoint for silence.
+static int BellVolumeFromSliderPosition(int position) {
+    if (position == 0) {
+        return ALARM_VOLUME_MIN;
+    }
+    return static_cast<int>(std::lround(100.0
+        * TimeSignalVolumeDecibels(TimeSignalVolumeFromSliderPosition(position, hBellVolumeTrackBar))));
+}
+
+/// Maps bell hundredths of a decibel to its volume slider, placing silence at the left endpoint.
+static int BellVolumeSliderPosition(int volume) {
+    if (volume == ALARM_VOLUME_MIN) {
+        return 0;
+    }
+    return TimeSignalVolumeSliderPosition(TimeSignalVolumeFromDecibels(volume / 100.0),
+        hBellVolumeTrackBar);
+}
+
+/// Preserves the draft bell volume while its slider is unchanged; a move to the midpoint selects -18 dB.
+static int SelectedBellVolume() {
+    int position = static_cast<int>(SendMessageW(hBellVolumeTrackBar, TBM_GETPOS, 0, 0));
+    int maximum = static_cast<int>(SendMessageW(hBellVolumeTrackBar, TBM_GETRANGEMAX, 0, 0));
+    if (selectedDraftIndex >= 0 && selectedDraftIndex < static_cast<int>(settingsDraft.size())) {
+        int volume = settingsDraft[selectedDraftIndex].bellVolume;
+        if (position == BellVolumeSliderPosition(volume)) {
+            return volume;
+        }
+    }
+    if (position == maximum / 2) {
+        return ALARM_VOLUME_UNITY;
+    }
+    return BellVolumeFromSliderPosition(position);
+}
+
+/// Refreshes the bell's decibel label and atomically updates its active audio preview volume.
+static void UpdateBellVolumeControls() {
+    int volume = SelectedBellVolume();
+    wchar_t label[32] = {};
+    if (volume == ALARM_VOLUME_MIN) {
+        wcscpy_s(label, L"−∞ dB");
+    } else {
+        swprintf_s(label, L"%.2f dB", volume / 100.0);
+    }
+    SetControlText(hBellVolumeValue, label);
+    if (settingsBellTestActive && settingsPreviewVolume != nullptr) {
         settingsPreviewVolume->store(volume);
     }
 }
@@ -11340,9 +11433,10 @@ static double SelectedTimeSignalVolume() {
     if (position == TimeSignalVolumeSliderPosition(settingsTimeSignalVolume)) {
         return settingsTimeSignalVolume;
     }
-    return position == maximum / 2
-        ? TIME_SIGNAL_VOLUME_DEFAULT
-        : TimeSignalVolumeFromSliderPosition(position);
+    if (position == maximum / 2) {
+        return TIME_SIGNAL_VOLUME_DEFAULT;
+    }
+    return TimeSignalVolumeFromSliderPosition(position);
 }
 
 /// Uses one native thumb-travel pixel per position, with no snapping or ignored mouse positions.
@@ -11357,11 +11451,17 @@ static void UpdateSettingsVolumeSliderRange(HWND trackBar) {
         return;
     }
     bool alarm = trackBar == hAlarmVolumeTrackBar;
+    bool bell = trackBar == hBellVolumeTrackBar;
     int alarmVolume = ALARM_VOLUME_MIN;
     if (alarm) {
         alarmVolume = SelectedAlarmVolume();
         if (selectedDraftIndex >= 0 && selectedDraftIndex < static_cast<int>(settingsDraft.size())) {
             settingsDraft[selectedDraftIndex].alarmVolume = alarmVolume;
+        }
+    } else if (bell) {
+        alarmVolume = SelectedBellVolume();
+        if (selectedDraftIndex >= 0 && selectedDraftIndex < static_cast<int>(settingsDraft.size())) {
+            settingsDraft[selectedDraftIndex].bellVolume = alarmVolume;
         }
     } else {
         settingsTimeSignalVolume = SelectedTimeSignalVolume();
@@ -11376,6 +11476,8 @@ static void UpdateSettingsVolumeSliderRange(HWND trackBar) {
     int position;
     if (alarm) {
         position = AlarmVolumeSliderPosition(alarmVolume);
+    } else if (bell) {
+        position = BellVolumeSliderPosition(alarmVolume);
     } else {
         position = TimeSignalVolumeSliderPosition(settingsTimeSignalVolume);
     }
@@ -11385,7 +11487,10 @@ static void UpdateSettingsVolumeSliderRange(HWND trackBar) {
 /// Reads the selected persistent endpoint ID; the first combo item always means the Windows default output.
 static std::wstring SelectedAudioOutputDevice(HWND combo, const std::vector<AudioOutputDevice>& devices) {
     int selection = GetSettingsComboSelection(combo);
-    return selection > 0 && selection <= static_cast<int>(devices.size()) ? devices[selection - 1].id : L"";
+    if (selection > 0 && selection <= static_cast<int>(devices.size())) {
+        return devices[selection - 1].id;
+    }
+    return L"";
 }
 
 /// Refreshes available output names while preserving a saved endpoint that is temporarily disconnected.
@@ -11538,9 +11643,12 @@ static std::wstring FormatNtpLogTime(ULONGLONG timestamp) {
 /// Formats an NTP offset in milliseconds without losing its 100-nanosecond resolution.
 static std::wstring FormatNtpLogOffset(LONGLONG offset100Nanoseconds) {
     bool negative = offset100Nanoseconds < 0;
-    ULONGLONG magnitude = negative
-        ? 0ULL - static_cast<ULONGLONG>(offset100Nanoseconds)
-        : static_cast<ULONGLONG>(offset100Nanoseconds);
+    ULONGLONG magnitude;
+    if (negative) {
+        magnitude = 0ULL - static_cast<ULONGLONG>(offset100Nanoseconds);
+    } else {
+        magnitude = static_cast<ULONGLONG>(offset100Nanoseconds);
+    }
     wchar_t separator[8] = L".";
     int separatorLength = GetLocaleInfoEx(GetLanguageLocale(appLanguage), LOCALE_SDECIMAL, separator,
         ARRAYSIZE(separator));
@@ -11832,7 +11940,10 @@ static int CALLBACK CompareNtpLogEntries(LPARAM left, LPARAM right, LPARAM sortD
     if (leftIndex < rightIndex) {
         return -1;
     }
-    return leftIndex > rightIndex ? 1 : 0;
+    if (leftIndex > rightIndex) {
+        return 1;
+    }
+    return 0;
 }
 
 /// Applies the chosen NTP log order and marks its heading without changing the chronological source
@@ -12888,12 +12999,14 @@ static void ReadAppearanceControls(WidgetConfig& config) {
     }
     config.opacity = std::clamp(static_cast<int>(SendMessageW(hOpacityTrackBar, TBM_GETPOS, 0, 0)),
         WIDGET_OPACITY_MIN, WIDGET_OPACITY_MAX);
-    int minimumFontSize = config.type == WIDGET_FULLSCREEN
-        ? FULLSCREEN_FONT_SIZE_MIN
-        : DIGITAL_FONT_SIZE_MIN;
-    int maximumFontSize = config.type == WIDGET_FULLSCREEN
-        ? FULLSCREEN_FONT_SIZE_MAX
-        : DIGITAL_FONT_SIZE_MAX;
+    int minimumFontSize, maximumFontSize;
+    if (config.type == WIDGET_FULLSCREEN) {
+        minimumFontSize = FULLSCREEN_FONT_SIZE_MIN;
+        maximumFontSize = FULLSCREEN_FONT_SIZE_MAX;
+    } else {
+        minimumFontSize = DIGITAL_FONT_SIZE_MIN;
+        maximumFontSize = DIGITAL_FONT_SIZE_MAX;
+    }
     config.fontSize = std::clamp(static_cast<int>(SendMessageW(hFontSizeTrackBar, TBM_GETPOS, 0, 0)),
         minimumFontSize, maximumFontSize);
     if (config.type == WIDGET_DIGITAL) {
@@ -13074,7 +13187,9 @@ static void UpdateSettingControlAvailability(bool updateLayout) {
     }
     bool supportsAlarm = WidgetSupportsSound(type);
     bool alarmEnabled = supportsAlarm && GetCheck(hAlarmEnabledCheck);
-    if (!alarmEnabled && settingsCommandTestActive) {
+    bool internalBell = supportsAlarm && GetCheck(hInternalBellCheck);
+    if (!alarmEnabled && (settingsCommandTestActive || settingsBellTestActive)
+            || !internalBell && settingsBellTestActive) {
         StopSettingsPreview();
     }
     bool timeSignalEnabled = supportsAlarm && GetCheck(hTimeSignalEnabledCheck);
@@ -13142,6 +13257,12 @@ static void UpdateSettingControlAvailability(bool updateLayout) {
         { hAudioOutputLabel, timeSignalEnabled },
         { hAudioOutputCombo, timeSignalEnabled && generatedTone },
         { hAlarmTimeEdit, supportsAlarm },
+        { hInternalBellCheck, supportsAlarm },
+        { hBellSoundCombo, internalBell },
+        { hTestBellButton, internalBell },
+        { hBellVolumeLabel, internalBell },
+        { hBellVolumeTrackBar, internalBell },
+        { hBellVolumeValue, internalBell },
         { hRunCommandCheck, supportsAlarm },
         { hCommandEdit, runCommand },
         { hBrowseButton, runCommand },
@@ -13240,9 +13361,12 @@ static LRESULT CALLBACK ComboBoxDropDownSubclassProc(HWND window, UINT msg, WPAR
                 && GetWindowRect(combo, &comboRect)) {
             LONG workWidth = information.rcWork.right - information.rcWork.left;
             if (workWidth > 0) {
-                LONG currentWidth = position->flags & SWP_NOSIZE
-                    ? current.right - current.left
-                    : position->cx;
+                LONG currentWidth;
+                if (position->flags & SWP_NOSIZE) {
+                    currentWidth = current.right - current.left;
+                } else {
+                    currentWidth = position->cx;
+                }
                 LONG minimumWidth = std::max(1L, comboRect.right - comboRect.left);
                 LONG width = std::max(minimumWidth, std::min(currentWidth, workWidth));
                 LONG left = position->flags & SWP_NOMOVE ? current.left : position->x;
@@ -13282,9 +13406,12 @@ static LRESULT CALLBACK ComboBoxDropDownSubclassProc(HWND window, UINT msg, WPAR
                         LONG top = height <= below ? comboRect.bottom : comboRect.top - height;
                         top = std::clamp(top, information.rcWork.top,
                             std::max(information.rcWork.top, information.rcWork.bottom - height));
-                        LONG pendingHeight = position->flags & SWP_NOSIZE
-                            ? current.bottom - current.top
-                            : position->cy;
+                        LONG pendingHeight;
+                        if (position->flags & SWP_NOSIZE) {
+                            pendingHeight = current.bottom - current.top;
+                        } else {
+                            pendingHeight = position->cy;
+                        }
                         if (height != pendingHeight) {
                             if (position->flags & SWP_NOSIZE) {
                                 position->cx = width;
@@ -13450,7 +13577,7 @@ void UpdateComboBoxDropDownMetrics(HWND combo) {
     if (GetWindowRect(combo, &rect)) {
         width = std::max(width, rect.right - rect.left);
     }
-    SendMessageW(combo, CB_SETDROPPEDWIDTH, width, 0);
+    SendMessageW(GetSettingsComboBox(combo), CB_SETDROPPEDWIDTH, width, 0);
 }
 
 /// Refreshes date-format captions and examples for the widget language and displayed date while retaining
@@ -13576,11 +13703,15 @@ static void LoadDraftIntoControls(bool updateLayout = true) {
     wchar_t alarm[16] = {};
     swprintf_s(alarm, L"%02d:%02d", config.alarmHour, config.alarmMinute);
     SetControlText(hAlarmTimeEdit, alarm);
+    SetCheck(hInternalBellCheck, config.internalBell);
+    SetComboSelection(hBellSoundCombo, config.bellIndex);
+    SetTrackBarPosition(hBellVolumeTrackBar, BellVolumeSliderPosition(config.bellVolume));
     SetCheck(hRunCommandCheck, config.runCommand);
     SetControlText(hCommandEdit, config.command.c_str());
     SetCheck(hLoopAudioCheck, config.loopAudio);
     SetTrackBarPosition(hAlarmVolumeTrackBar, AlarmVolumeSliderPosition(config.alarmVolume));
     UpdateAlarmVolumeControls();
+    UpdateBellVolumeControls();
     SetCheck(hRemoteScriptCheck, config.callRemoteScript);
     SetControlText(hRemoteScriptEdit, config.remoteScriptUrl.c_str());
     SetCheck(hAlarmTimeSignalCheck, config.alarmTimeSignal);
@@ -13700,6 +13831,9 @@ static bool ReadWidgetControls(WidgetConfig& config, bool showErrors) {
     config.alarmWakeComputer = supportsSound && GetCheck(hAlarmWakeCheck);
     config.alarmHour = hour;
     config.alarmMinute = minute;
+    config.internalBell = supportsSound && GetCheck(hInternalBellCheck);
+    config.bellIndex = std::clamp(GetSettingsComboSelection(hBellSoundCombo), 0, BELL_COUNT - 1);
+    config.bellVolume = SelectedBellVolume();
     config.runCommand = GetCheck(hRunCommandCheck);
     config.command = GetControlText(hCommandEdit);
     config.loopAudio = GetCheck(hLoopAudioCheck);
@@ -13986,6 +14120,9 @@ static bool WidgetConfigurationsEqual(const WidgetConfig& left, const WidgetConf
         && left.alarmWakeComputer == right.alarmWakeComputer
         && left.alarmHour == right.alarmHour
         && left.alarmMinute == right.alarmMinute
+        && left.internalBell == right.internalBell
+        && left.bellIndex == right.bellIndex
+        && left.bellVolume == right.bellVolume
         && left.runCommand == right.runCommand
         && left.loopAudio == right.loopAudio
         && left.alarmVolume == right.alarmVolume
@@ -14079,6 +14216,9 @@ static bool WidgetConfigurationsDifferOnlyInRuntimeSettings(const WidgetConfig& 
     normalized.alarmDays = right.alarmDays;
     normalized.alarmHour = right.alarmHour;
     normalized.alarmMinute = right.alarmMinute;
+    normalized.internalBell = right.internalBell;
+    normalized.bellIndex = right.bellIndex;
+    normalized.bellVolume = right.bellVolume;
     normalized.runCommand = right.runCommand;
     normalized.loopAudio = right.loopAudio;
     normalized.alarmVolume = right.alarmVolume;
@@ -14199,9 +14339,12 @@ static void RecreateWidgetForConfiguration(Widget* widget, const WidgetConfig& c
     if (widget == nullptr || widget->window == nullptr) {
         return;
     }
-    ULONGLONG noticeUtc = configuration.type == WIDGET_PANEL && configuration.panelTimeNotices
-        ? GetApplicationFileTimeValue()
-        : 0;
+    ULONGLONG noticeUtc;
+    if (configuration.type == WIDGET_PANEL && configuration.panelTimeNotices) {
+        noticeUtc = GetApplicationFileTimeValue();
+    } else {
+        noticeUtc = 0;
+    }
     std::vector<TimeDateNotice> notices = GetPanelTimeNotices(configuration,
         widget->panelCalendarDateSupported, noticeUtc);
     RECT rect = {};
@@ -14566,6 +14709,9 @@ static void ApplyWidgetConfiguration(Widget* widget, const WidgetConfig& configu
         || previous.alarmDays != configuration.alarmDays
         || previous.alarmHour != configuration.alarmHour
         || previous.alarmMinute != configuration.alarmMinute
+        || previous.internalBell != configuration.internalBell
+        || previous.bellIndex != configuration.bellIndex
+        || previous.bellVolume != configuration.bellVolume
         || previous.runCommand != configuration.runCommand
         || previous.loopAudio != configuration.loopAudio
         || previous.alarmVolume != configuration.alarmVolume
@@ -14696,9 +14842,12 @@ static bool ApplySettingsDraft() {
                     settingsDraft[draftIndex].previewY = position.y;
                 } else {
                     const WidgetConfig& draft = settingsDraft[draftIndex];
-                    ULONGLONG noticeUtc = draft.type == WIDGET_PANEL && draft.panelTimeNotices
-                        ? GetApplicationFileTimeValue()
-                        : 0;
+                    ULONGLONG noticeUtc;
+                    if (draft.type == WIDGET_PANEL && draft.panelTimeNotices) {
+                        noticeUtc = GetApplicationFileTimeValue();
+                    } else {
+                        noticeUtc = 0;
+                    }
                     std::vector<TimeDateNotice> notices =
                         GetPanelTimeNotices(draft, current->panelCalendarDateSupported, noticeUtc);
                     int newWidth = 0;
@@ -15016,8 +15165,8 @@ static void UpdateFontDescription(const WidgetConfig& config) {
         : T(TXT_FONT_LABEL));
     if (hFontButton != nullptr) {
         std::wstring caption = config.fontFace;
-        if ((config.type == WIDGET_CALENDAR
-                || config.type == WIDGET_PANEL) && !IsWindowEnabled(hFontButton)) {
+        if ((config.type == WIDGET_CALENDAR || config.type == WIDGET_PANEL)
+                && !IsWindowEnabled(hFontButton)) {
             caption = T(TXT_SYSTEM_DEFAULT_FONT_LABEL);
         }
         caption += L"…";
@@ -15067,9 +15216,12 @@ static UINT_PTR CALLBACK FontDialogHook(HWND dialog, UINT msg, WPARAM wParam, LP
     }
     LimitDialogVerticalUnits(dialog);
     const CHOOSEFONTW* choice = reinterpret_cast<const CHOOSEFONTW*>(parameter);
-    FontDialogMode mode = choice == nullptr
-        ? FONT_DIALOG_FACE_AND_STYLE
-        : static_cast<FontDialogMode>(choice->lCustData);
+    FontDialogMode mode;
+    if (choice == nullptr) {
+        mode = FONT_DIALOG_FACE_AND_STYLE;
+    } else {
+        mode = static_cast<FontDialogMode>(choice->lCustData);
+    }
     SetFontDialogControlVisibility(dialog, mode);
     RECT faceRect = {};
     RECT styleRect = {};
@@ -15197,16 +15349,19 @@ static void ChooseWidgetFont() {
         return;
     }
     WidgetConfig& config = settingsDraft[selectedDraftIndex];
-    FontDialogMode mode = config.type == WIDGET_DIGITAL
-        ? FONT_DIALOG_WITH_SIZE
-        : FONT_DIALOG_FACE_AND_STYLE;
+    FontDialogMode mode;
+    if (config.type == WIDGET_DIGITAL) {
+        mode = FONT_DIALOG_WITH_SIZE;
+    } else {
+        mode = FONT_DIALOG_FACE_AND_STYLE;
+    }
     if (!ChooseFontAttributes(hSettings, &config.fontFace, &config.fontDialogSize, &config.fontWeight,
             &config.fontItalic, &config.fontCharSet, mode, &config.fontUnderline, &config.fontStrikeOut)) {
         return;
     }
     if (config.type == WIDGET_DIGITAL) {
-        config.fontSize =
-            std::clamp((config.fontDialogSize + 5) / 10, DIGITAL_FONT_SIZE_MIN, DIGITAL_FONT_SIZE_MAX);
+        config.fontSize = std::clamp((config.fontDialogSize + 5) / 10, DIGITAL_FONT_SIZE_MIN,
+            DIGITAL_FONT_SIZE_MAX);
         config.fontDialogSize = config.fontSize * 10;
         SendMessageW(hFontSizeTrackBar, TBM_SETPOS, TRUE, config.fontSize);
         UpdateAppearanceSliderLabels();
@@ -15270,6 +15425,7 @@ static void ResetWidgetAppearance() {
 static void StopSettingsPreview() {
     settingsPreviewGeneration++;
     settingsCommandTestActive = false;
+    settingsBellTestActive = false;
     if (settingsPreviewStopEvent != nullptr) {
         SetEvent(settingsPreviewStopEvent);
         CloseHandle(settingsPreviewStopEvent);
@@ -15292,8 +15448,35 @@ static void StopSettingsPreview() {
     }
     settingsVisualPreviewWidgetId = -1;
     settingsVisualPreviewActive = false;
+    if (hTestBellButton != nullptr) {
+        SetControlText(hTestBellButton, T(TXT_TEST_COMMAND_LABEL));
+    }
     if (hTestCommandButton != nullptr && GetControlText(hTestCommandButton) != T(TXT_TEST_COMMAND_LABEL)) {
         SetWindowTextW(hTestCommandButton, T(TXT_TEST_COMMAND_LABEL));
+    }
+}
+
+/// Toggles a single-chime preview of the selected bell using its current volume and the widget's mute state.
+static void TestSettingsBell() {
+    if (settingsBellTestActive) {
+        StopSettingsPreview();
+        UpdateSettingControlAvailability();
+        return;
+    }
+    StopSettingsPreview();
+    int index = GetSettingsComboSelection(hBellSoundCombo);
+    std::wstring path = BellAudioPath(index);
+    bool muted = selectedDraftIndex >= 0
+        && selectedDraftIndex < static_cast<int>(settingsDraft.size())
+        && settingsDraft[selectedDraftIndex].soundsMuted;
+    settingsPreviewVolume = std::make_shared<std::atomic<int>>(SelectedBellVolume());
+    if (StartAudioPlaybackAsync(path, false, muted, settingsPreviewVolume, hController,
+            WM_SETTINGS_AUDIO_FINISHED, -1, settingsPreviewGeneration, &settingsPreviewStopEvent,
+            &settingsPreviewMuteEvent)) {
+        settingsBellTestActive = true;
+        SetControlText(hTestBellButton, T(TXT_STOP_TEST_LABEL));
+    } else {
+        OutputDebugStringW(L"CalClock: starting the built-in bell preview failed.\n");
     }
 }
 
@@ -15670,6 +15853,29 @@ static bool CreateSettingsAlarmControls() {
         alarmTimeLabel.c_str(), &alarmControls);
     hAlarmTimeEdit = BindSettingsControl(hAlarmPage, ID_ALARM_TIME, L"",
         &alarmControls, alarmTimeFieldLabel);
+    hInternalBellCheck = BindSettingsControl(hAlarmPage, ID_INTERNAL_BELL,
+        Mnemonic(TXT_INTERNAL_BELL).c_str(), &alarmControls);
+    hBellSoundCombo = BindSettingsControl(hAlarmPage, ID_BELL_SOUND, L"", &alarmControls);
+    for (int index = 0; index < BELL_COUNT; index++) {
+        TextId title = index < 2 ? TXT_BELL_MECHANICAL : TXT_BELL_ELECTRONIC;
+        int number = index < 2 ? index + 1 : index - 1;
+        wchar_t caption[128] = {};
+        swprintf_s(caption, T(title), static_cast<unsigned int>(number));
+        SendMessageW(hBellSoundCombo, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(caption));
+    }
+    hTestBellButton = BindSettingsControl(hAlarmPage, ID_TEST_BELL, T(TXT_TEST_COMMAND_LABEL),
+        &alarmControls);
+    hBellVolumeLabel = BindSettingsLabel(hAlarmPage, IDC_BELL_VOLUME_LABEL, T(TXT_ALARM_VOLUME_LABEL),
+        &alarmControls);
+    hBellVolumeTrackBar = BindSettingsControl(hAlarmPage, ID_BELL_VOLUME, L"", &alarmControls);
+    hBellVolumeValue = BindSettingsControl(hAlarmPage, IDC_BELL_VOLUME_VALUE, L"", &alarmControls);
+    SendMessageW(hBellVolumeTrackBar, TBM_SETRANGE, TRUE, MAKELPARAM(0, 100));
+    SendMessageW(hBellVolumeTrackBar, TBM_SETLINESIZE, 0, 1);
+    SendMessageW(hBellVolumeTrackBar, TBM_SETPAGESIZE, 0, 5);
+    if (selectedDraftIndex >= 0 && selectedDraftIndex < static_cast<int>(settingsDraft.size())) {
+        SetTrackBarPosition(hBellVolumeTrackBar,
+            BellVolumeSliderPosition(settingsDraft[selectedDraftIndex].bellVolume));
+    }
     hRunCommandCheck = BindSettingsControl(hAlarmPage, ID_RUN_COMMAND, Mnemonic(TXT_RUN_FILE).c_str(),
         &alarmControls);
     hCommandEdit = BindSettingsControl(hAlarmPage, ID_COMMAND, L"", &alarmControls);
@@ -15998,6 +16204,7 @@ static void CaptureSettingsControlValue(HWND control, int page,
         }
     } else if (_wcsicmp(className, TRACKBAR_CLASSW) == 0
             && control != hAlarmVolumeTrackBar
+            && control != hBellVolumeTrackBar
             && control != hTimeSignalVolumeTrackBar) {
         LPARAM position = SendMessageW(control, TBM_GETPOS, 0, 0);
         SettingsControlValue sliderState{ page, id, TBM_SETPOS, TRUE, position, {} };
@@ -16094,6 +16301,12 @@ static void DestroySettingsChildControls() {
     hAlarmTimeSignalCheck = nullptr;
     hAlarmWakeCheck = nullptr;
     hAlarmVolumeLabel = nullptr;
+    hInternalBellCheck = nullptr;
+    hBellSoundCombo = nullptr;
+    hTestBellButton = nullptr;
+    hBellVolumeLabel = nullptr;
+    hBellVolumeTrackBar = nullptr;
+    hBellVolumeValue = nullptr;
     hAlarmVolumeTrackBar = nullptr;
     hAlarmVolumeValue = nullptr;
     hTimeSignalEnabledCheck = nullptr;
@@ -16143,6 +16356,7 @@ static void RestoreSettingsControlValues(const std::vector<SettingsControlValue>
     UpdateSettingControlAvailability();
     UpdateNtpSettingsControls();
     UpdateAlarmVolumeControls();
+    UpdateBellVolumeControls();
     UpdateAppearanceSliderLabels();
     UpdateTimeSignalVolumeControls();
     UpdateSettingsApplyButton();
@@ -16280,6 +16494,12 @@ static void CloseSettingsWindow() {
     hAlarmTimeSignalCheck = nullptr;
     hAlarmWakeCheck = nullptr;
     hAlarmVolumeLabel = nullptr;
+    hInternalBellCheck = nullptr;
+    hBellSoundCombo = nullptr;
+    hTestBellButton = nullptr;
+    hBellVolumeLabel = nullptr;
+    hBellVolumeTrackBar = nullptr;
+    hBellVolumeValue = nullptr;
     hAlarmVolumeTrackBar = nullptr;
     hAlarmVolumeValue = nullptr;
     hTimeSignalEnabledCheck = nullptr;
@@ -16585,8 +16805,8 @@ static void ShowSettingsWindow(int widgetId) {
     settingsOpenData->systemTimeZoneLabel = T(TXT_SYSTEM_TIME_ZONE_LABEL);
     settingsOpenData->monitors = displayMonitors;
     settingsOpenData->zones = timeZones;
-    hSettingsOpenThread =
-        CreateThread(nullptr, 0, PrepareSettingsOpenData, settingsOpenData.get(), 0, nullptr);
+    hSettingsOpenThread = CreateThread(nullptr, 0, PrepareSettingsOpenData, settingsOpenData.get(),
+        0, nullptr);
     if (hSettingsOpenThread == nullptr) {
         settingsOpenData.reset();
     }
@@ -16888,9 +17108,12 @@ static void HandleSettingsCommand(int id, int notification) {
             StopSettingsPreview();
         }
         std::vector<int> selected = GetSelectedWidgetIndices();
-        int selectionIndex = selected.size() == 1
-            ? selected.front()
-            : static_cast<int>(SendMessageW(hWidgetList, LB_GETCARETINDEX, 0, 0));
+        int selectionIndex;
+        if (selected.size() == 1) {
+            selectionIndex = selected.front();
+        } else {
+            selectionIndex = static_cast<int>(SendMessageW(hWidgetList, LB_GETCARETINDEX, 0, 0));
+        }
         if (selectionIndex >= 0 && selectionIndex < static_cast<int>(settingsDraft.size())) {
             selectedDraftIndex = selectionIndex;
         }
@@ -16962,7 +17185,11 @@ static void HandleSettingsCommand(int id, int notification) {
         UpdateSettingControlAvailability();
     } else if ((id == ID_ALARM_ENABLED || id == ID_TIME_SIGNAL_ENABLED) && notification == BN_CLICKED) {
         UpdateSettingControlAvailability();
-    } else if (id == ID_RUN_COMMAND && notification == BN_CLICKED) {
+    } else if (id == ID_BELL_SOUND && notification == CBN_SELCHANGE) {
+        if (settingsBellTestActive) {
+            StopSettingsPreview();
+        }
+    } else if ((id == ID_RUN_COMMAND || id == ID_INTERNAL_BELL) && notification == BN_CLICKED) {
         UpdateSettingControlAvailability();
     } else if (id == ID_SOUNDS_ENABLED && notification == BN_CLICKED) {
         if (selectedDraftIndex >= 0 && selectedDraftIndex < static_cast<int>(settingsDraft.size())) {
@@ -17101,9 +17328,12 @@ static void HandleSettingsCommand(int id, int notification) {
         lastAddedWidgetType = static_cast<WidgetType>(type);
         WidgetConfig config = DefaultConfig(static_cast<WidgetType>(type),
             static_cast<int>(settingsDraft.size()));
-        int selectedAppFontAntialiasing = hAppAntialiasCombo == nullptr
-            ? appFontAntialiasing
-            : settingsAppFontAntialiasing;
+        int selectedAppFontAntialiasing;
+        if (hAppAntialiasCombo == nullptr) {
+            selectedAppFontAntialiasing = appFontAntialiasing;
+        } else {
+            selectedAppFontAntialiasing = settingsAppFontAntialiasing;
+        }
         config.fontAntialiasing = std::clamp(selectedAppFontAntialiasing, 0, FONT_ANTIALIAS_COUNT - 1);
         settingsDraft.push_back(config);
         selectedDraftIndex = static_cast<int>(settingsDraft.size()) - 1;
@@ -17229,6 +17459,8 @@ static void HandleSettingsCommand(int id, int notification) {
         PreviewSelectedWidgetAppearance(true);
     } else if (id == ID_BROWSE) {
         BrowseForCommand();
+    } else if (id == ID_TEST_BELL) {
+        TestSettingsBell();
     } else if (id == ID_TEST_COMMAND) {
         TestSettingsCommand();
     } else if (id == ID_IMPORT_SETTINGS) {
@@ -18057,10 +18289,31 @@ static LRESULT CALLBACK WindowProc(HWND window, UINT msg, WPARAM wParam, LPARAM 
                 return 0;
             }
             break;
+        case WM_BELL_FINISHED:
+            if (window == hController) {
+                Widget* finishedWidget = FindWidgetById(static_cast<int>(wParam));
+                ULONG generation = static_cast<ULONG>(lParam);
+                if (finishedWidget != nullptr && finishedWidget->bellGeneration == generation) {
+                    if (finishedWidget->bellStopEvent != nullptr) {
+                        CloseHandle(finishedWidget->bellStopEvent);
+                        finishedWidget->bellStopEvent = nullptr;
+                    }
+                    if (finishedWidget->bellMuteEvent != nullptr) {
+                        CloseHandle(finishedWidget->bellMuteEvent);
+                        finishedWidget->bellMuteEvent = nullptr;
+                    }
+                }
+                return 0;
+            }
+            break;
         case WM_SETTINGS_AUDIO_FINISHED:
             if (window == hController) {
                 ULONG generation = static_cast<ULONG>(lParam);
                 if (settingsPreviewGeneration == generation) {
+                    if (settingsBellTestActive) {
+                        settingsBellTestActive = false;
+                        SetControlText(hTestBellButton, T(TXT_TEST_COMMAND_LABEL));
+                    }
                     if (settingsPreviewStopEvent != nullptr) {
                         CloseHandle(settingsPreviewStopEvent);
                         settingsPreviewStopEvent = nullptr;
@@ -18222,6 +18475,16 @@ static LRESULT CALLBACK WindowProc(HWND window, UINT msg, WPARAM wParam, LPARAM 
                 HWND trackBar = reinterpret_cast<HWND>(lParam);
                 if (trackBar == nullptr) {
                     break;
+                }
+                if (trackBar == hBellVolumeTrackBar) {
+                    if (!updatingSettingsControls
+                            && selectedDraftIndex >= 0
+                            && selectedDraftIndex < static_cast<int>(settingsDraft.size())) {
+                        settingsDraft[selectedDraftIndex].bellVolume = SelectedBellVolume();
+                    }
+                    UpdateBellVolumeControls();
+                    UpdateSettingsApplyButton();
+                    return 0;
                 }
                 if (trackBar == hAlarmVolumeTrackBar) {
                     if (!updatingSettingsControls
@@ -18433,9 +18696,12 @@ static LRESULT CALLBACK WindowProc(HWND window, UINT msg, WPARAM wParam, LPARAM 
                             && !AnalogClockSupportsSeconds(current->config.size)) {
                         renderSeconds = false;
                     }
-                    int renderKey = renderSeconds
-                        ? displayed.wHour * 3600 + displayed.wMinute * 60 + displayed.wSecond
-                        : displayed.wHour * 60 + displayed.wMinute;
+                    int renderKey;
+                    if (renderSeconds) {
+                        renderKey = displayed.wHour * 3600 + displayed.wMinute * 60 + displayed.wSecond;
+                    } else {
+                        renderKey = displayed.wHour * 60 + displayed.wMinute;
+                    }
                     bool alarmFrameChanged = current->alarmActive && flashChanged;
                     if (current->lastRenderKey != renderKey || alarmFrameChanged || !current->rendered) {
                         current->lastRenderKey = renderKey;
@@ -19156,11 +19422,19 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE previousInstan
     InstallCalendarLocaleHook();
     LoadAllSettings();
     wchar_t local[MAX_PATH] = {};
-    HRESULT libraryResult =
-        SHGetFolderPathW(nullptr, CSIDL_LOCAL_APPDATA, nullptr, SHGFP_TYPE_CURRENT, local);
+    HRESULT libraryResult = SHGetFolderPathW(nullptr, CSIDL_LOCAL_APPDATA, nullptr,
+        SHGFP_TYPE_CURRENT, local);
     if (SUCCEEDED(libraryResult)) {
         std::wstring cacheRoot = std::wstring(local) + L"\\FortSoft\\CalClock";
         libraryResult = programIcons.Initialize(instance, cacheRoot);
+        if (SUCCEEDED(libraryResult)) {
+            HRESULT bellResult = PrepareBellResources(instance, cacheRoot);
+            if (FAILED(bellResult)) {
+                wchar_t error[512] = {};
+                swprintf_s(error, T(TXT_BELL_RESOURCES_FAILED), static_cast<unsigned long>(bellResult));
+                MessageBoxW(nullptr, error, T(TXT_APP), MB_OK | MB_ICONERROR);
+            }
+        }
     }
     if (FAILED(libraryResult)) {
         wchar_t error[512] = {};

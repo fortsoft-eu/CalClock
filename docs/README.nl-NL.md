@@ -9,6 +9,12 @@ de beschikbare afmetingen en ondersteuning voor de secondewijzer. Als de gekozen
 ondersteunt, is de opdracht Seconden uitgeschakeld, maar blijft de opgeslagen keuze behouden voor een andere
 ondersteunde afmeting.
 
+## Aan de slag
+
+Pak `CalClock.exe` en `license.txt` uit het ZIP-pakket uit naar een map en start `CalClock.exe`. Installatie
+en beheerdersrechten zijn niet nodig. Kies Afsluiten in het menu van het meldingspictogram om het programma te
+sluiten.
+
 ## Bediening
 
 Sleep een klok of paneel met de linkermuisknop. Sleep een losse kalender via de vrije ruimte. Klik met rechts op een widget of het pictogram in het systeemvak voor het menu. Klik met links op het pictogram om zichtbare widgets te verbergen; als alles verborgen is, worden alleen de laatst verborgen widgets hersteld.
@@ -23,7 +29,13 @@ Klokken en panelen kunnen een alarm hebben. De toepassing speelt een geluidsbest
 
 ## Tijd invoeren en alarmacties
 
-De alarmtijd accepteert HH:mm met een dubbele punt, punt, spatie of ander scheidingsteken, of zonder scheidingsteken. Een of twee cijfers zijn uren, drie of vier uren en minuten: 7, 12, 730, 0730 of 7:30. Na het verlaten van het veld wordt de waarde HH:mm. Verschuivingen worden vanaf rechts als seconden gelezen: 2 is 00:00:02.00, 230 en 0230 zijn 00:02:30.00, 12345 is 01:23:45.00. Met scheidingstekens zijn twee groepen minuten en seconden, drie uren, minuten en seconden en een vierde honderdsten; een teken is toegestaan. Wanneer de datum volgens de tijd van de widget verandert, gaat een selectie die overeenkomt met Vandaag naar de nieuwe dag. Andere geselecteerde datums blijven vast; ze gaan Vandaag pas volgen als ze overeenkomen met de datum van vandaag terwijl de kalender open is. De kalenderweergave blijft behouden en de markering en rij Vandaag worden altijd bijgewerkt.
+De alarmtijd accepteert HH:mm met een dubbele punt, punt, spatie of ander scheidingsteken, of zonder
+scheidingsteken. Een of twee cijfers zijn uren, drie of vier uren en minuten: 7, 12, 730, 0730 of 7:30. Na het
+verlaten van het veld wordt de waarde HH:mm. Verschuivingen worden vanaf rechts als seconden gelezen: 2 is
+00:00:02.00, 230 en 0230 zijn 00:02:30.00, 12345 is 01:23:45.00. Met scheidingstekens zijn twee groepen
+minuten en seconden, drie uren, minuten en seconden en een vierde honderdsten; een teken is toegestaan. De
+dagen onder Alarm ingeschakeld bepalen de actieve weekdagen; standaard zijn alle dagen gekozen. Hun volgorde
+volgt de toepassingstaal; taalwijziging verandert de opgeslagen dagen niet.
 
 Een alarm toont een verborgen widget en brengt deze naar voren zonder Altijd op voorgrond blijvend te
 wijzigen. Tijdsignaal afspelen begint de eerste korte toon vijf seconden vóór het alarm. Dit staat los van het
@@ -41,11 +53,21 @@ Als CalClock blijft draaien, activeert elke widget na slaapstand, sluimerstand o
 
 Geluidsvolume op het tabblad Alarm regelt de interne weergave voor die widget. De standaard −18 dB behoudt het oorspronkelijke bestandsniveau (100%). Naar rechts versterkt het geluid; het maximum van 0 dB is ongeveer 794%. −∞ dB betekent stilte. Wijzigingen zijn ook tijdens een test hoorbaar. MIDI en bestanden die niet gedecodeerd kunnen worden en via een alternatieve speler worden afgespeeld, zijn beperkt tot 100%.
 
+**Ingebouwde bel afspelen**: Op het tabblad Alarm schakelt deze optie zes ingebouwde bellen in. Elektronische
+bel 1 (Bell3.mp3) is standaard. Het bellen begint direct en herhaalt zich elke vijf seconden totdat het alarm
+wordt gestopt. Testen speelt één belsignaal. De aparte volumeschuifregelaar onder de lijst gebruikt dezelfde
+dB-schaal als bestandsweergave en werkt tijdens de test. Inschakeling, keuze en volume worden per widget
+opgeslagen. Dempen geldt ook voor de bel.
+
 ## Selecteren, toetsen en datums kopiëren
 
 Instellingen onthoudt het laatste tabblad en Toevoegen het laatst toegevoegde type. Verwijderen of Del verwijdert alle geselecteerde items zodra wijzigingen worden toegepast. Dubbelklikken op een item toont een verborgen widget, selecteert Zichtbaar en markeert deze kort. Instellingen in het menu van een widget selecteert die widget in de lijst. Klikken op een kalenderdag kiest de datum en kopieert deze naar het klembord. Elke kalender heeft een eigen indeling in Instellingen en zijn menu. Alle 33 indelingen zijn in elke taal beschikbaar; tekstnamen en de standaard Korte datum volgen de widgettaal.
 
-Insert schakelt de selectie van het huidige item om en verplaatst de lijstcursor één rij omlaag. Ctrl+C kopieert widgets, Ctrl+V voegt kopieën in lijstvolgorde toe met een naamachtervoegsel in de toepassingstaal. Er zijn maximaal 32 widgets toegestaan. Kopieën worden op volgorde toegevoegd tot de limiet; voor de rest verschijnt een melding. Alt+0, Alt+1, Alt+2 en Alt+3 kiezen op een analoge klok of kalender met klok de grootte van de hoofdwijzerplaat, van klein naar groot.
+`Ctrl+A` selecteert alle widgets in de lijst in Instellingen. Insert schakelt de selectie van het huidige item
+om en verplaatst de lijstcursor één rij omlaag. Ctrl+C kopieert widgets, Ctrl+V voegt kopieën in lijstvolgorde
+toe met een naamachtervoegsel in de toepassingstaal. Er zijn maximaal 32 widgets toegestaan. Kopieën worden op
+volgorde toegevoegd tot de limiet; voor de rest verschijnt een melding. Alt+0, Alt+1, Alt+2 en Alt+3 kiezen op
+een analoge klok of kalender met klok de grootte van de hoofdwijzerplaat, van klein naar groot.
 
 Wanneer u de instellingen opent via het systeemvakpictogram, wordt de laatst geselecteerde widget opnieuw geselecteerd.
 
@@ -55,7 +77,11 @@ Schikken in raster behoudt de globale handmatige indeling, lijnt middelpunten ui
 
 Panelen met een kalender en klok kunnen boven de onderste koppeling Windows-meldingen over datum en tijd tonen. **Meldingen over datum en tijd** op het tabblad **Algemeen** is standaard ingeschakeld en wordt voor elk paneel afzonderlijk opgeslagen. Als meerdere meldingen van toepassing zijn, staan ze net als in Windows onder elkaar. Wanneer de optie is uitgeschakeld of er geen toepasselijke melding is, blijven de oorspronkelijke afmetingen en indeling van het paneel behouden zonder lege ruimte te reserveren.
 
-Bij een losse kalender toont of verbergt Rij Vandaag op Vormgeving of in het menu de onderste rij. Naar vandaag kiest vandaag en herstelt de maandweergave. Wanneer de datum volgens de widgettijd verandert, gaat de kalender alleen naar de nieuwe dag als vandaag is geselecteerd en zichtbaar is in de maandweergave. Een handmatig gekozen datum of een andere weergave blijft behouden; de markering en de rij Vandaag worden altijd bijgewerkt.
+Bij een losse kalender toont of verbergt Rij Vandaag op Vormgeving of in het menu de onderste rij. Naar
+vandaag kiest vandaag en herstelt de maandweergave. Wanneer de datum volgens de tijd van de widget verandert,
+gaat een selectie die overeenkomt met Vandaag naar de nieuwe dag. Andere geselecteerde datums blijven vast; ze
+gaan Vandaag pas volgen als ze overeenkomen met de datum van vandaag terwijl de kalender open is. De
+kalenderweergave blijft behouden en de markering en rij Vandaag worden altijd bijgewerkt.
 
 ## Vormgeving en opslag
 
@@ -211,6 +237,14 @@ opdrachtregelargumenten hebben voorrang.
 In Help en de licentietekst in Info opent Ctrl+F het zoekvenster. F3 zoekt de volgende overeenkomst en
 Shift+F3 de vorige. Zoeken ondersteunt hoofdlettergevoeligheid, hele woorden, regelbegin en -einde, achteruit
 zoeken en reguliere expressies. De geschiedenis bewaart de laatste 30 zoekopdrachten van de huidige sessie.
+
+## Help en de licentie afdrukken
+
+In Help of de licentietekst in Info drukt Ctrl+P de volledige tekst af. Windows 11 gebruikt het moderne
+afdrukvenster; oudere Windows-versies, uitvoering met beheerdersrechten of een fout bij het openen van het
+moderne venster gebruiken het klassieke afdrukvenster.
+
+## Vormgeving van de toepassing
 
 Op het tabblad Toepassing schakelt Alternatief meldingspictogram de optie Retro-pictogram in het systeemvak
 in. Beide wijzigen alleen het meldingspictogram na Toepassen of Opslaan.

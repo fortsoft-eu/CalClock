@@ -4,6 +4,11 @@
 
 CalClock er Win32/x86-forrit fyrir Windows Vista og nýrri útgáfur sem sýnir færanlegar klukkur og dagatöl með sjálfstæðum stillingum á Windows-skjáborðinu. Það keyrir á tilkynningasvæðinu og þarf ekki stjórnglugga sem er alltaf opinn.
 
+## Fyrstu skref
+
+Afþjappaðu `CalClock.exe` og `license.txt` úr ZIP-pakkanum í möppu og keyrðu `CalClock.exe`. Hvorki uppsetning
+né stjórnandaréttindi eru nauðsynleg. Veldu Loka í valmynd tilkynningatáknsins til að loka forritinu.
+
 ## Eiginleikar
 
 - Allt að 32 græjur með sjálfstæðum stillingum
@@ -50,7 +55,10 @@ Við fyrstu ræsingu velur CalClock tungumál eftir viðmótstungumáli Windows 
 - Tvísmellur á græju í Stillingum birtir hana ef þarf, velur `Sýnilegt` og auðkennir hana stuttlega á skjáborðinu.
 - Að opna Stillingar úr valmynd græju velur þá græju strax.
 - Delete fjarlægir valdar græjur. `Insert` víxlar vali núverandi færslu og færir listabendilinn eina línu niður.
-- `Ctrl+C` afritar valdar græjur og `Ctrl+V` bætir afritunum aftast í sömu röð. Afritin innihalda allar stillingar og fá viðskeyti við nafnið á tungumáli forritsins. Afrita framkvæmir sömu aðgerð beint. Hámarkið er 32 græjur. Ef ekki rúmast öll afrit bætast þau sem rúmast við í röð og skilaboð birtast um hin.
+- `Ctrl+A` velur allar græjur í stillingalistanum. `Ctrl+C` afritar valdar græjur og `Ctrl+V` bætir afritunum
+  aftast í sömu röð. Afritin innihalda allar stillingar og fá viðskeyti við nafnið á tungumáli forritsins.
+  Afrita framkvæmir sömu aðgerð beint. Hámarkið er 32 græjur. Ef ekki rúmast öll afrit bætast þau sem rúmast
+  við í röð og skilaboð birtast um hin.
 
 Þegar stillingar eru opnaðar frá tákninu á tilkynningasvæðinu er síðast valda græjan valin aftur.
 
@@ -85,6 +93,12 @@ Windows-útliti birtast allir útlitsvalkostir ómerktir og gráir og eru ekki n
 haldast óbreyttar.
 
 Sleðinn **Hljóðstyrkur** á Vekjari stjórnar innri spilun hljóðskráa fyrir hverja græju og sýnir styrk í dB. Sjálfgefið **−18 dB** varðveitir upprunalegan styrk skrárinnar (**100%**). Til hægri magnast hljóðið; hámarkið **0 dB** er um **794%** af upprunalegri sveifluvídd. Lengst til vinstri er **−∞ dB** (þögn). Breytingar virka meðan á prófun stendur. Mögnun gildir um afkóðað hljóð, þar á meðal WAV, MP3, WMA, AAC, M4A og FLAC þegar Windows styður það. Eldri spilun skráa sem ekki er hægt að afkóða, svo sem MIDI, er takmörkuð við 100%.
+
+**Spila innbyggða bjöllu**: Á Vekjari-flipanum virkjar þessi valkostur sex innbyggðar bjöllur. Sjálfgefið er
+Rafræn bjalla 1 (Bell3.mp3). Hringingin byrjar strax og endurtekur sig á fimm sekúndna fresti þar til
+vekjarinn er stöðvaður. Prófa spilar eina hringingu. Sérstakur hljóðstyrkssleði undir listanum notar sama
+dB-kvarða og skráaspilun og virkar meðan á prófun stendur. Virkjun, val og hljóðstyrkur eru vistuð fyrir
+hverja græju. Þöggun gildir einnig fyrir bjölluna.
 
 Vikudagar vekjarans fylgja fyrsta vikudegi valinnar menningarstillingar forritsins. Vistaðir dagar halda merkingu sinni þegar tungumál breytist. Ef vekjari er virkjaður úr valmynd án valinna vikudaga opnast Vekjari-flipinn í stað þess að virkja vekjara sem getur ekki hringt.
 
@@ -247,6 +261,14 @@ forgang.
 Í hjálpinni og leyfinu í Um opnar Ctrl+F leit. F3 finnur næstu samsvörun og Shift+F3 þá fyrri. Leitin styður
 há- og lágstafi, heil orð, línubyrjanir og línulok, leit afturábak og reglulegar segðir. Ferillinn geymir
 síðustu 30 leitir í núverandi keyrslu.
+
+## Prentun hjálpar og leyfis
+
+Í hjálpinni eða leyfistextanum í Um prentar Ctrl+P allan textann. Windows 11 notar nútímalega prentgluggann;
+eldri Windows-útgáfur, keyrsla með stjórnandaréttindum eða villa við að opna nútímalega gluggann nota
+hefðbundna prentgluggann.
+
+## Útlit forritsins
 
 Á flipanum Forrit virkjar Annað tilkynningatákn valkostinn Retrótákn á tilkynningasvæði. Báðir valkostir
 breyta aðeins tilkynningatákninu eftir Nota eða Vista.

@@ -8,6 +8,11 @@ Analogne ure uporabljajo sistemski kontrolnik Windows `ClockWndMain`, s samodejn
 velikosti in podpore za sekundni kazalec. Če izbrana velikost ne podpira sekundnega kazalca, je ukaz Sekunde
 onemogočen, shranjena izbira pa se ohrani za drugo podprto velikost.
 
+## Prvi koraki
+
+Razširite `CalClock.exe` in `license.txt` iz paketa ZIP v mapo in zaženite `CalClock.exe`. Namestitev in
+skrbniške pravice niso potrebne. Za izhod izberite Izhod v meniju ikone v območju za obvestila.
+
 ## Upravljanje
 
 Uro ali ploščo povlecite z levim miškinim gumbom. Samostojni koledar premikate za prosti del. Desni klik na gradnik ali ikono v območju za obvestila odpre meni. Levi klik na ikono skrije vidne gradnike; če so vsi skriti, obnovi samo nazadnje skrite.
@@ -22,7 +27,19 @@ Ure in plošče podpirajo budilko. Program sam predvaja zvočno datoteko enkrat 
 
 ## Vnos časa in dejanja budilke
 
-Čas budilke sprejema HH:mm z dvopičjem, piko, presledkom ali drugim ločilom, lahko tudi brez ločila. Ena ali dve števki pomenita ure, tri ali štiri pa ure in minute: 7, 12, 730, 0730 ali 7:30. Po odhodu iz polja se vrednost poenoti v HH:mm. Odmik se bere z desne, od sekund: 2 pomeni 00:00:02.00, 230 in 0230 pomenita 00:02:30.00, 12345 pa 01:23:45.00. Z ločili dve skupini pomenita minute in sekunde, tri ure, minute in sekunde, četrta pa stotinke; dovoljen je predznak. Dnevi pod Budilka vključena določajo dneve sprožitve; privzeto so izbrani vsi. Vrstni red sledi jeziku programa, sprememba jezika pa ne spremeni shranjenih dni. Budilka pokaže skriti gradnik in ga postavi v ospredje brez trajne spremembe Vedno na vrhu. Predvajaj časovni signal začne prvi kratek pisk pet sekund pred budilko. Nastavitev je neodvisna od zavihka Signal; sočasna zaporedja se združijo. Preizkusi sproži utripanje številčnice ali okvira ter preveri datoteko, ukaz, zvok, naslov HTTP/HTTPS oddaljenega skripta. Preizkus ne predvaja piskov pred budilko. Ustavitev preizkusa ustavi njegov notranji zvok in vizualno opozarjanje; ustavitev budilke ustavi njen notranji zvok. Ko se datum spremeni glede na čas gradnika, se izbira, ki ustreza datumu Danes, premakne na novi dan. Drugi izbrani datumi ostanejo nespremenjeni; datumu Danes začnejo slediti le, če se ujemajo z današnjim datumom, ko je koledar odprt. Pogled koledarja se ohrani, oznaka in vrstica Danes pa se vedno posodobita.
+Čas budilke sprejema HH:mm z dvopičjem, piko, presledkom ali drugim ločilom, lahko tudi brez ločila. Ena ali
+dve števki pomenita ure, tri ali štiri pa ure in minute: 7, 12, 730, 0730 ali 7:30. Po odhodu iz polja se
+vrednost poenoti v HH:mm. Odmik se bere z desne, od sekund: 2 pomeni 00:00:02.00, 230 in 0230 pomenita
+00:02:30.00, 12345 pa 01:23:45.00. Z ločili dve skupini pomenita minute in sekunde, tri ure, minute in
+sekunde, četrta pa stotinke; dovoljen je predznak. Dnevi pod Budilka vključena določajo dneve sprožitve;
+privzeto so izbrani vsi. Vrstni red sledi jeziku programa, sprememba jezika pa ne spremeni shranjenih dni.
+Budilka pokaže skriti gradnik in ga postavi v ospredje brez trajne spremembe Vedno na vrhu. Predvajaj časovni
+signal začne prvi kratek pisk pet sekund pred budilko. Nastavitev je neodvisna od zavihka Signal; sočasna
+zaporedja se združijo. Preizkusi sproži utripanje številčnice ali okvira ter preveri datoteko, ukaz, zvok,
+naslov HTTP/HTTPS oddaljenega skripta. Preizkus ne predvaja piskov pred budilko. Ustavitev preizkusa ustavi
+njegov notranji zvok in vizualno opozarjanje; ustavitev budilke ustavi njen notranji zvok. Izklop zvoka ne
+ustavi predvajanja: nadaljuje se neslišno in po vklopu spet postane slišno. Ukazi in oddaljeni skripti niso
+prizadeti.
 
 Zvočni signali budilke se načrtujejo glede na dejanski trenutek naslednje budilke po pretvorbi časovnega pasu in upoštevanju odmika gradnika. Začnejo se pet dejanskih sekund prej, tudi če prikazana ura preskoči neposredno na čas budilke. Spomladi preskočeni čas budilke ne sproži ne budilke ne njenih signalov. V jeseni ponovljeni uri se budilka in njeni signali sprožijo samo enkrat za isti datum in nastavljeni čas.
 
@@ -32,9 +49,24 @@ Ko je budilka izklopljena, so druge kontrole na zavihku Budilka onemogočene, na
 
 Drsnik Glasnost zvoka na zavihku Budilka uravnava notranje predvajanje za posamezni gradnik. Privzetih −18 dB ohrani izvirno raven datoteke (100%). Pomik v desno ojača zvok; največjih 0 dB pomeni približno 794%. −∞ dB pomeni tišino. Spremembe se slišijo tudi med preizkusom. MIDI in datoteke, ki jih ni mogoče dekodirati in se predvajajo z nadomestnim načinom, so omejene na 100%.
 
+**Predvajaj vgrajeni zvonec**: Na zavihku Budilka ta možnost omogoči šest vgrajenih zvoncev. Privzet je
+Elektronski zvonec 1 (Bell3.mp3). Zvonjenje se začne takoj in ponavlja vsakih pet sekund do ustavitve budilke.
+Preizkus predvaja en zvonec. Ločen drsnik glasnosti pod seznamom uporablja isto lestvico dB kot predvajanje
+datotek in deluje med preizkusom. Vklop, izbira in glasnost se shranijo za vsak gradnik. Izklop zvoka velja
+tudi za zvonec.
+
 ## Izbiranje, tipke in kopiranje datuma
 
-Nastavitve pomnijo zadnji odprti zavihek, Dodaj pa zadnjo dodano vrsto. Odstrani ali Del odstrani vse izbrane elemente ob uporabi sprememb. Dvoklik elementa pokaže skriti gradnik, označi Vidno in ga na kratko osvetli. Nastavitve v meniju gradnika izberejo ta gradnik na seznamu. Klik dneva v koledarju izbere datum in ga kopira v odložišče. Vsak koledar ima lastno obliko v Nastavitvah in meniju. Vseh 33 oblik je na voljo v vseh jezikih; besedilna imena in privzeti Kratki datum sledijo jeziku gradnika. Insert preklopi izbor trenutnega elementa in premakne kazalec seznama vrstico navzdol. Ctrl+C kopira izbrane gradnike, Ctrl+V pa doda kopije po vrstnem redu seznama s pripono imena v jeziku programa. Dovoljenih je do 32 gradnikov. Kopije se dodajajo po vrsti do omejitve; za preostale se prikaže obvestilo. Alt+0, Alt+1, Alt+2 in Alt+3 na analogni uri ali koledarju z uro izberejo velikost glavne številčnice od najmanjše do največje.
+`Ctrl+A` izbere vse gradnike na seznamu nastavitev. Nastavitve pomnijo zadnji odprti zavihek, Dodaj pa zadnjo
+dodano vrsto. Odstrani ali Del odstrani vse izbrane elemente ob uporabi sprememb. Dvoklik elementa pokaže
+skriti gradnik, označi Vidno in ga na kratko osvetli. Nastavitve v meniju gradnika izberejo ta gradnik na
+seznamu. Klik dneva v koledarju izbere datum in ga kopira v odložišče. Vsak koledar ima lastno obliko v
+Nastavitvah in meniju. Vseh 33 oblik je na voljo v vseh jezikih; besedilna imena in privzeti Kratki datum
+sledijo jeziku gradnika. Insert preklopi izbor trenutnega elementa in premakne kazalec seznama vrstico
+navzdol. Ctrl+C kopira izbrane gradnike, Ctrl+V pa doda kopije po vrstnem redu seznama s pripono imena v
+jeziku programa. Dovoljenih je do 32 gradnikov. Kopije se dodajajo po vrsti do omejitve; za preostale se
+prikaže obvestilo. Alt+0, Alt+1, Alt+2 in Alt+3 na analogni uri ali koledarju z uro izberejo velikost glavne
+številčnice od najmanjše do največje.
 
 Ob odpiranju nastavitev prek ikone v območju za obvestila je znova izbran nazadnje izbrani gradnik.
 
@@ -44,7 +76,11 @@ Razporedi v mrežo ohrani približno ročno razporeditev, pripne središča na n
 
 Plošče koledarja z uro lahko nad spodnjo povezavo prikazujejo obvestila sistema Windows o datumu in času. Možnost **Obvestila o datumu in času** na zavihku **Splošno** je privzeto vklopljena in se shrani za vsako ploščo posebej. Če je ustreznih obvestil več, so prikazana drugo pod drugim kot v sistemu Windows. Če je možnost izklopljena ali ni ustreznih obvestil, plošča ohrani prvotno velikost in razporeditev, brez rezerviranega praznega prostora.
 
-V samostojnem koledarju možnost Vrstica Danes na zavihku Videz ali v meniju pokaže ali skrije spodnjo vrstico. Pojdi na današnji datum izbere danes in vrne mesečni pogled. Ko se datum spremeni po času gradnika, koledar preide na nov dan samo, če je današnji datum izbran in viden v mesečnem pogledu. Ročno izbrani datum in drugi pogledi se ohranijo; oznaka in vrstica Danes se vedno posodobita.
+V samostojnem koledarju možnost Vrstica Danes na zavihku Videz ali v meniju pokaže ali skrije spodnjo vrstico.
+Pojdi na današnji datum izbere danes in vrne mesečni pogled. Ko se datum spremeni glede na čas gradnika, se
+izbira, ki ustreza datumu Danes, premakne na novi dan. Drugi izbrani datumi ostanejo nespremenjeni; datumu
+Danes začnejo slediti le, če se ujemajo z današnjim datumom, ko je koledar odprt. Pogled koledarja se ohrani,
+oznaka in vrstica Danes pa se vedno posodobita.
 
 ## Videz in shranjevanje
 
@@ -187,6 +223,14 @@ argumenti ukazne vrstice imajo prednost.
 V pomoči in licenci v oknu O programu Ctrl+F odpre iskanje. F3 najde naslednji zadetek, Shift+F3 pa
 prejšnjega. Podprti so razlikovanje velikih in malih črk, cele besede, začetki in konci vrstic, iskanje nazaj
 ter regularni izrazi. Zgodovina ohrani zadnjih 30 iskanj trenutne seje.
+
+## Tiskanje pomoči in licence
+
+V pomoči ali besedilu licence v oknu O programu Ctrl+P natisne celotno besedilo. Windows 11 uporablja sodobno
+pogovorno okno za tiskanje; starejše različice Windows, zagon s skrbniškimi pravicami ali neuspešno odpiranje
+sodobnega okna uporabljajo klasično okno.
+
+## Videz aplikacije
 
 Na zavihku Program možnost Druga ikona za obvestila omogoči Retro ikona v območju za obvestila. Obe možnosti
 spremenita samo ikono za obvestila po Uporabi ali Shrani.

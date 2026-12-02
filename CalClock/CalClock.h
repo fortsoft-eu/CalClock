@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.4.1
+ * Last modified for version 1.8.0.0
  */
 
 #pragma once
@@ -31,6 +31,7 @@
 #include "AlarmSchedule.h"
 #include "PersistWindowState.h"
 #include "PrintSettings.h"
+#include "BellResources.h"
 #include "TimeDateNotices.h"
 #include "TimeCalculator.h"
 #include <string>
@@ -502,6 +503,10 @@ enum TextId {
     TXT_REGEX_COMPLEXITY,
     TXT_STYLE_STANDARD_HEADER,
     TXT_WINDOWS_STANDARD_STYLE,
+    TXT_INTERNAL_BELL,
+    TXT_BELL_MECHANICAL,
+    TXT_BELL_ELECTRONIC,
+    TXT_BELL_RESOURCES_FAILED,
     TXT_COUNT
 };
 
@@ -590,6 +595,9 @@ struct WidgetConfig {
     bool alarmWakeComputer = false;
     int alarmHour = 0;
     int alarmMinute = 0;
+    bool internalBell = false;
+    int bellIndex = DEFAULT_BELL_INDEX;
+    int bellVolume = ALARM_VOLUME_DEFAULT;
     bool runCommand = false;
     bool loopAudio = false;
     int alarmVolume = ALARM_VOLUME_DEFAULT;
@@ -679,6 +687,9 @@ struct Widget {
     HANDLE audioStopEvent = nullptr;
     HANDLE audioMuteEvent = nullptr;
     ULONG audioGeneration = 0;
+    HANDLE bellStopEvent = nullptr;
+    HANDLE bellMuteEvent = nullptr;
+    ULONG bellGeneration = 0;
     ULONGLONG alarmStoppedTick = 0;
     bool identifyActive = false;
     bool identifyPhase = false;

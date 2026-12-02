@@ -4,6 +4,11 @@
 
 CalClock, Windows Vista ve sonraki sürümler için geliştirilmiş yerel bir Win32/x86 uygulamasıdır. Windows masaüstünde birbirinden bağımsız ayarlanabilen, serbestçe taşınabilen saatler ve takvimler gösterir. Bildirim alanında çalışır ve sürekli açık bir denetim penceresi gerektirmez.
 
+## Başlangıç
+
+`CalClock.exe` ve `license.txt` dosyalarını ZIP paketinden bir klasöre çıkarıp `CalClock.exe` dosyasını
+çalıştırın. Kurulum veya yönetici hakları gerekmez. Çıkmak için bildirim simgesinin menüsünden Çıkış’ı seçin.
+
 ## Özellikler
 
 - Bağımsız ayarlanabilen en fazla 32 araç
@@ -50,7 +55,10 @@ CalClock ilk başlatmada Windows arayüz dilini seçer; dil desteklenmiyorsa ABD
 - Ayarlar listesindeki araca çift tıklamak gerekirse onu görünür yapar, `Görünür` seçeneğini işaretler ve masaüstünde kısa süre tanımlar.
 - Ayarlar’ı aracın bağlam menüsünden açmak o aracı hemen seçer.
 - Delete seçili araçları kaldırır. `Insert` geçerli öğenin seçimini değiştirir ve liste imlecini bir satır aşağı taşır.
-- `Ctrl+C` seçilen araçları kopyalar; `Ctrl+V` kopyaları liste sırasıyla sona ekler. Kopyalar bütün ayarları içerir ve adlarına uygulama dilinde bir ek alır. Çoğalt aynı işlemi doğrudan yapar. En fazla 32 araç kullanılabilir. Tüm kopyalar sığmazsa sığanlar sırayla eklenir ve kalanlar için bildirim gösterilir.
+- `Ctrl+A`, Ayarlar listesindeki tüm araçları seçer. `Ctrl+C` seçilen araçları kopyalar; `Ctrl+V` kopyaları
+  liste sırasıyla sona ekler. Kopyalar bütün ayarları içerir ve adlarına uygulama dilinde bir ek alır. Çoğalt
+  aynı işlemi doğrudan yapar. En fazla 32 araç kullanılabilir. Tüm kopyalar sığmazsa sığanlar sırayla eklenir
+  ve kalanlar için bildirim gösterilir.
 
 Ayarlar bildirim alanındaki simgeden açıldığında en son seçilen araç yeniden seçilir.
 
@@ -85,6 +93,12 @@ Windows klasik görünümünde tüm görünüm seçenekleri işaretsiz ve gri g�
 korunur.
 
 Alarm’daki **Ses düzeyi** kaydırıcısı dahili çalınan dosyaları her araç için ayrı ayarlar ve düzeyi dB cinsinden gösterir. Varsayılan **−18 dB**, dosyanın özgün düzeyini (**100%**) korur. Sağa taşımak sesi yükseltir; en yüksek **0 dB**, özgün genliğin yaklaşık **794%** değeridir. En sol **−∞ dB** (sessizlik) konumudur. Değişiklikler ses testi sırasında etkilidir. Yükseltme, Windows desteklediğinde WAV, MP3, WMA, AAC, M4A ve FLAC dahil çözülmüş sese uygulanır. MIDI gibi çözülemeyen dosyaların eski çalma yöntemi 100% ile sınırlıdır.
+
+**Dahili zil sesini çal**: Alarm sekmesindeki bu seçenek altı dahili zil sesini etkinleştirir. Varsayılan
+Elektronik zil 1’dir (Bell3.mp3). Zil hemen başlar ve alarm durdurulana kadar beş saniyede bir tekrarlanır.
+Test tek bir zil çalar. Listenin altındaki ayrı ses kaydırıcısı dosya oynatmayla aynı dB ölçeğini kullanır ve
+test sırasında da etkilidir. Etkinlik, seçim ve ses düzeyi her araç için saklanır. Sessize alma zili de
+susturur.
 
 Alarmın gün denetimleri seçilen uygulama kültürünün ilk hafta gününü izler. Kaydedilmiş günler dil değişince anlamlarını korur. Hiç gün seçilmeden menüden alarm açmak, çalamayacak bir alarmı etkinleştirmek yerine aracın Alarm sekmesini açar.
 
@@ -249,6 +263,14 @@ belirtilen komut satırı bağımsız değişkenleri önceliklidir.
 Yardımda ve Hakkında penceresindeki lisansta Ctrl+F aramayı açar. F3 sonraki, Shift+F3 önceki eşleşmeyi bulur.
 Büyük/küçük harf duyarlılığı, tam sözcükler, satır başı ve sonu, geriye arama ve düzenli ifadeler desteklenir.
 Geçmiş, geçerli oturumdaki son 30 aramayı tutar.
+
+## Yardımı ve lisansı yazdırma
+
+Yardımda veya Hakkında penceresindeki lisans metninde Ctrl+P tüm metni yazdırır. Windows 11 modern yazdırma
+iletişim kutusunu kullanır; eski Windows sürümleri, yönetici olarak çalıştırma veya modern kutunun açılamaması
+durumunda klasik yazdırma iletişim kutusu kullanılır.
+
+## Uygulama görünümü
 
 Uygulama sekmesinde Alternatif bildirim simgesi, Retro bildirim simgesi seçeneğini etkinleştirir. Her iki
 seçenek de yalnızca bildirim simgesini Uygula veya Kaydet sonrasında değiştirir.

@@ -9,6 +9,12 @@ másodpercmutató támogatásának automatikus felismerésével. Ha a kiválaszt
 másodpercmutatót, a Másodpercek parancs letiltódik, de a mentett beállítás megmarad egy másik támogatott
 mérethez.
 
+## Első lépések
+
+Csomagolja ki a `CalClock.exe` és `license.txt` fájlt a ZIP-csomagból egy mappába, majd indítsa el a
+`CalClock.exe` fájlt. Telepítésre és rendszergazdai jogosultságra nincs szükség. A kilépéshez válassza az
+értesítési ikon menüjében a Kilépés parancsot.
+
 ## Kezelés
 
 Az órát vagy panelt a bal egérgombbal húzhatja. Az önálló naptárt a szabad területénél fogva mozgathatja. A minialkalmazásra vagy az értesítési terület ikonjára kattintva a jobb gombbal menüt nyithat. Az ikonra kattintva a bal gombbal elrejtheti a látható minialkalmazásokat; ha mind rejtett, csak a legutóbb elrejtettek térnek vissza.
@@ -23,7 +29,13 @@ Az órákhoz és panelekhez ébresztés állítható be. A program a hangfájlt 
 
 ## Időbevitel és ébresztési műveletek
 
-Az ébresztési idő HH:mm formátumú lehet kettősponttal, ponttal, szóközzel, más elválasztóval vagy anélkül. Egy vagy két számjegy órát, három vagy négy órát és percet jelent: 7, 12, 730, 0730 vagy 7:30. A mező elhagyásakor HH:mm alakra vált. Az eltolást jobbról, a másodpercektől olvassa: 2 jelentése 00:00:02.00, 230 és 0230 jelentése 00:02:30.00, 12345 jelentése 01:23:45.00. Elválasztóval két csoport percet és másodpercet, három órát, percet és másodpercet, a negyedik századmásodpercet jelent; előjel megadható. Amikor a dátum a widget ideje szerint változik, a Mai nappal egyező kijelölés az új napra lép. A többi kijelölt dátum rögzített marad; csak akkor kezdik követni a mai napot, ha nyitott naptár mellett megegyeznek az aznapi dátummal. A naptárnézet megmarad, a Mai nap jelölése és sora pedig mindig frissül.
+Az ébresztési idő HH:mm formátumú lehet kettősponttal, ponttal, szóközzel, más elválasztóval vagy anélkül. Egy
+vagy két számjegy órát, három vagy négy órát és percet jelent: 7, 12, 730, 0730 vagy 7:30. A mező elhagyásakor
+HH:mm alakra vált. Az eltolást jobbról, a másodpercektől olvassa: 2 jelentése 00:00:02.00, 230 és 0230
+jelentése 00:02:30.00, 12345 jelentése 01:23:45.00. Elválasztóval két csoport percet és másodpercet, három
+órát, percet és másodpercet, a negyedik századmásodpercet jelent; előjel megadható. Az Ébresztés engedélyezve
+alatti napok adják a működés napjait; alapból mind kijelölt. Sorrendjük a program nyelvét követi, de a
+nyelvváltás nem módosítja a mentett napokat.
 
 Az ébresztés megjeleníti a rejtett minialkalmazást, és előtérbe hozza a Mindig felül tartós módosítása nélkül. Az Időjelzés lejátszása az első rövid hangot öt másodperccel az ébresztés előtt indítja. Ez független az Időjelzés fültől; az egyidejű sorozatok egyesülnek. A Tesztelés villogtatja a számlapot vagy keretet, és ellenőrzi a fájlt, parancsot, hangot és a távoli parancsfájl HTTP/HTTPS-címét. A Tesztelés akkor érhető el, ha az Ébresztés engedélyezve és a Fájl vagy parancs futtatása be van jelölve, és a fájl vagy parancs mező nem üres. A teszt nem játssza le az ébresztés időjelzését. A Teszt leállítása a belső hangot és a vizuális előnézetet állítja le. Az ébresztés leállítása annak belső hangját állítja le. Némításkor a lejátszás hangtalanul folytatódik, feloldáskor ismét hallható. A parancsok és távoli parancsfájlok nem állnak le.
 
@@ -35,11 +47,21 @@ Ha az Ébresztés engedélyezve nincs bejelölve, az Ébresztés fül többi vez
 
 Az Ébresztés fül Hangerő csúszkája az adott minialkalmazás belső lejátszását szabályozza. Az alapértelmezett −18 dB megőrzi a fájl eredeti szintjét (100%). Jobbra erősíti a hangot; a legnagyobb 0 dB körülbelül 794%. A −∞ dB csendet jelent. A változtatás teszt közben is hallható. A MIDI és a nem dekódolható, tartalék lejátszóval kezelt fájlok legfeljebb 100%-osak.
 
+**Beépített csengő lejátszása**: Az Ébresztés lapon ez a beállítás hat beépített csengőt engedélyez. Az
+alapértelmezett az Elektronikus csengő 1 (Bell3.mp3). A csengés azonnal elindul, és öt másodpercenként
+ismétlődik az ébresztés leállításáig. A Tesztelés egyetlen csengetést játszik le. A lista alatti külön
+hangerőcsúszka a fájllejátszással azonos dB-skálát használ, és tesztelés közben is működik. Az engedélyezés, a
+választás és a hangerő minialkalmazásonként mentődik. A némítás a csengőre is érvényes.
+
 ## Kijelölés, billentyűk és dátummásolás
 
 A Beállítások az utolsó fület, a Hozzáadás az utoljára hozzáadott típust jegyzi meg. Az Eltávolítás vagy Del a módosítások alkalmazásakor minden kijelölt elemet eltávolít. Dupla kattintás megjeleníti a rejtett minialkalmazást, bejelöli a Látható értéket, és röviden kiemeli azt. A minialkalmazás menüjének Beállítások parancsa kiválasztja azt a listában. A naptár napjára kattintva a dátum kijelölődik és a vágólapra másolódik. Minden naptárnak külön formátuma van a beállításokban és menüjében. Mind a 33 formátum minden nyelven elérhető; a szöveges nevek és az alapértelmezett Rövid dátum a minialkalmazás nyelvét követik.
 
-Az Insert átváltja az aktuális elem kijelölését, és egy sorral lejjebb lépteti a listakurzort. A Ctrl+C másol, a Ctrl+V a lista sorrendjében illeszti hozzá a másolatokat a program nyelvén adott névutótaggal. Legfeljebb 32 minialkalmazás lehet. A másolatok sorrendben kerülnek be a határig, a többiről értesítés jelenik meg. Az Alt+0, Alt+1, Alt+2 és Alt+3 analóg órán vagy naptár órával típuson a fő számlap méretét választja ki a legkisebbtől a legnagyobbig.
+A `Ctrl+A` a Beállítások listájának összes minialkalmazását kijelöli. Az Insert átváltja az aktuális elem
+kijelölését, és egy sorral lejjebb lépteti a listakurzort. A Ctrl+C másol, a Ctrl+V a lista sorrendjében
+illeszti hozzá a másolatokat a program nyelvén adott névutótaggal. Legfeljebb 32 minialkalmazás lehet. A
+másolatok sorrendben kerülnek be a határig, a többiről értesítés jelenik meg. Az Alt+0, Alt+1, Alt+2 és Alt+3
+analóg órán vagy naptár órával típuson a fő számlap méretét választja ki a legkisebbtől a legnagyobbig.
 
 Az értesítési terület ikonjáról megnyitott beállításokban a legutóbb kiválasztott minialkalmazás beállításai jelennek meg.
 
@@ -49,7 +71,11 @@ A Rácsba rendezés megőrzi a hozzávetőleges kézi elrendezést, a középpon
 
 A naptárt és órát tartalmazó panelek az alsó hivatkozás fölött jeleníthetik meg a Windows dátum- és időértesítéseit. Az **Általános** lap **Dátum- és időértesítések** beállítása alapértelmezés szerint be van kapcsolva, és panelenként külön mentődik. Ha több értesítés is aktuális, azok a Windowshoz hasonlóan egymás alatt jelennek meg. Kikapcsolt beállítás esetén, illetve ha nincs aktuális értesítés, a panel eredeti mérete és elrendezése változatlan marad, üres hely lefoglalása nélkül.
 
-Önálló naptárban a Mai dátum sora a Megjelenés fülön vagy menüben az alsó sort kapcsolja. Az Ugrás a mai napra kiválasztja a mai dátumot és visszaállítja a havi nézetet. Amikor a minialkalmazás ideje szerint dátumváltás történik, a naptár csak akkor lép az új napra, ha a mai nap ki van jelölve és látható a havi nézetben. A kézzel kiválasztott dátum és a többi nézet megmarad; a mai nap jelölése és sora mindig frissül.
+Önálló naptárban a Mai dátum sora a Megjelenés fülön vagy menüben az alsó sort kapcsolja. Az Ugrás a mai napra
+kiválasztja a mai dátumot és visszaállítja a havi nézetet. Amikor a dátum a widget ideje szerint változik, a
+Mai nappal egyező kijelölés az új napra lép. A többi kijelölt dátum rögzített marad; csak akkor kezdik követni
+a mai napot, ha nyitott naptár mellett megegyeznek az aznapi dátummal. A naptárnézet megmarad, a Mai nap
+jelölése és sora pedig mindig frissül.
 
 ## Megjelenés és tárolás
 
@@ -198,6 +224,14 @@ A súgóban és a Névjegy licencszövegében a Ctrl+F megnyitja a keresést. Az
 találatra lép. A keresés támogatja a kis- és nagybetűk megkülönböztetését, a teljes szavakat, a sor elejét és
 végét, a visszafelé keresést és a reguláris kifejezéseket. Az előzmények a munkamenet utolsó 30 keresését
 őrzik.
+
+## A súgó és a licenc nyomtatása
+
+A súgóban vagy a Névjegy licencszövegében a Ctrl+P a teljes szöveget nyomtatja. A Windows 11 a modern
+nyomtatási párbeszédablakot használja; a régebbi Windows-verziók, a rendszergazdai futtatás vagy a modern
+ablak megnyitási hibája a klasszikus ablakot használják.
+
+## Az alkalmazás megjelenése
 
 Az Alkalmazás lapon a Másik értesítési ikon engedélyezi a Retró értesítési ikon lehetőséget. Mindkettő csak az
 értesítési ikont módosítja az Alkalmaz vagy Mentés megnyomása után.

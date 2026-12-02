@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.3.1
+ * Last modified for version 1.8.0.0
  */
 
 #define NOMINMAX
@@ -982,6 +982,15 @@ static bool WriteSettingsXmlStream(IStream* stream, const SettingsSnapshot& snap
             result = WriteXmlNumberAttribute(writer, L"alarmMinute", config.alarmMinute);
         }
         if (SUCCEEDED(result)) {
+            result = WriteXmlNumberAttribute(writer, L"internalBell", config.internalBell);
+        }
+        if (SUCCEEDED(result)) {
+            result = WriteXmlNumberAttribute(writer, L"bellIndex", config.bellIndex);
+        }
+        if (SUCCEEDED(result)) {
+            result = WriteXmlNumberAttribute(writer, L"bellVolume", config.bellVolume);
+        }
+        if (SUCCEEDED(result)) {
             result = WriteXmlNumberAttribute(writer, L"runCommand", config.runCommand);
         }
         if (SUCCEEDED(result)) {
@@ -1704,6 +1713,15 @@ static void ReadWidgetXml(IXmlReader* reader, int index, AppLanguage defaultLang
     if (ReadXmlNumberAttribute(reader, L"alarmMinute", &number)) {
         config->alarmMinute = static_cast<int>(std::clamp<LONGLONG>(number, 0, 59));
     }
+    if (ReadXmlNumberAttribute(reader, L"internalBell", &number)) {
+        config->internalBell = number != 0;
+    }
+    if (ReadXmlNumberAttribute(reader, L"bellIndex", &number)) {
+        config->bellIndex = std::clamp(static_cast<int>(number), 0, BELL_COUNT - 1);
+    }
+    if (ReadXmlNumberAttribute(reader, L"bellVolume", &number)) {
+        config->bellVolume = std::clamp(static_cast<int>(number), ALARM_VOLUME_MIN, ALARM_VOLUME_MAX);
+    }
     if (ReadXmlNumberAttribute(reader, L"runCommand", &number)) {
         config->runCommand = number != 0;
     }
@@ -2252,6 +2270,15 @@ static void ReadWidgetConfig(HKEY key, WidgetConfig* config) {
     if (ReadDword(key, L"AlarmMinute", &value) && value < 60) {
         config->alarmMinute = static_cast<int>(value);
     }
+    if (ReadDword(key, L"InternalBell", &value)) {
+        config->internalBell = value != 0;
+    }
+    if (ReadDword(key, L"BellIndex", &value)) {
+        config->bellIndex = std::clamp(static_cast<int>(value), 0, BELL_COUNT - 1);
+    }
+    if (ReadDword(key, L"BellVolume", &value)) {
+        config->bellVolume = std::clamp(static_cast<int>(value), ALARM_VOLUME_MIN, ALARM_VOLUME_MAX);
+    }
     if (ReadDword(key, L"RunCommand", &value)) {
         config->runCommand = value != 0;
     }
@@ -2361,6 +2388,9 @@ static void WriteWidgetConfig(HKEY key, const WidgetConfig& config) {
     WriteDword(key, L"AlarmTimeSignal", config.alarmTimeSignal);
     WriteDword(key, L"AlarmHour", config.alarmHour);
     WriteDword(key, L"AlarmMinute", config.alarmMinute);
+    WriteDword(key, L"InternalBell", config.internalBell);
+    WriteDword(key, L"BellIndex", config.bellIndex);
+    WriteDword(key, L"BellVolume", static_cast<DWORD>(config.bellVolume));
     WriteDword(key, L"RunCommand", config.runCommand);
     WriteDword(key, L"LoopAudio", config.loopAudio);
     WriteDword(key, L"AlarmVolume", static_cast<DWORD>(config.alarmVolume));

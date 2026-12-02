@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.3.0
+ * Last modified for version 1.8.0.0
  */
 
 #define NOMINMAX
@@ -225,7 +225,7 @@ static void TestStartRemoteScriptAsync(const std::wstring& url) {
 /// Supplies inert event handles so production preview lifetime code runs without opening audio devices.
 static bool TestStartAudioPlaybackAsync(const std::wstring& path, bool loop, bool muted,
         const std::shared_ptr<std::atomic<int>>& volume, HWND window, UINT message, int id, ULONG generation,
-        HANDLE* stop, HANDLE* mute) {
+        HANDLE* stop, HANDLE* mute, DWORD repeatInterval = 0) {
     ++testAudioCalls;
     if (testAudioFails) {
         return false;

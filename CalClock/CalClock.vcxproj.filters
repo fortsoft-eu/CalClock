@@ -27,6 +27,9 @@
     <ClCompile Include="AboutForm.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="BellResources.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="AlarmActions.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -135,6 +138,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="AboutForm.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="BellResources.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="AlarmActions.h">
@@ -249,6 +255,9 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
+    <None Include="Resources\Bell.zip">
+      <Filter>Resource Files</Filter>
+    </None>
     <None Include="Resources\Resources.dll">
       <Filter>Resource Files</Filter>
     </None>

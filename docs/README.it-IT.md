@@ -4,6 +4,12 @@
 
 CalClock è un’applicazione nativa Win32/x86 per Windows Vista e versioni successive che visualizza sul desktop orologi e calendari mobili configurabili indipendentemente. Funziona nell’area di notifica e non richiede una finestra di controllo permanente.
 
+## Primi passi
+
+Estrarre `CalClock.exe` e `license.txt` dal pacchetto ZIP in una cartella, quindi eseguire `CalClock.exe`. Non
+sono necessari installazione o privilegi di amministratore. Per uscire, scegliere Esci dal menu dell’icona
+nell’area di notifica.
+
 ## Funzionalità
 
 - Fino a 32 widget configurabili indipendentemente
@@ -50,7 +56,11 @@ Al primo avvio, CalClock sceglie la lingua dell’interfaccia Windows e usa l’
 - Fare doppio clic su un widget nelle Impostazioni lo rende visibile se necessario, seleziona `Visibile` e lo identifica brevemente sul desktop.
 - Aprire Impostazioni dal menu di un widget lo seleziona immediatamente.
 - Rimuovi o Canc elimina tutti gli elementi selezionati quando si applicano le modifiche. `Ins` commuta la selezione dell’elemento corrente e sposta il cursore dell’elenco una riga in basso.
-- `Ctrl+C` copia i widget selezionati; `Ctrl+V` aggiunge le copie in fondo nell’ordine dell’elenco. Le copie comprendono tutte le impostazioni e ricevono un suffisso nella lingua dell’applicazione. Duplica esegue direttamente la stessa operazione. Sono ammessi fino a 32 widget. Se non c’è spazio per tutte le copie, vengono aggiunte quelle che rientrano nel limite, in ordine, e un messaggio segnala le rimanenti.
+- `Ctrl+A` seleziona tutti i widget nell’elenco delle impostazioni. `Ctrl+C` copia i widget selezionati;
+  `Ctrl+V` aggiunge le copie in fondo nell’ordine dell’elenco. Le copie comprendono tutte le impostazioni e
+  ricevono un suffisso nella lingua dell’applicazione. Duplica esegue direttamente la stessa operazione. Sono
+  ammessi fino a 32 widget. Se non c’è spazio per tutte le copie, vengono aggiunte quelle che rientrano nel
+  limite, in ordine, e un messaggio segnala le rimanenti.
 
 Aprendo le impostazioni dall’icona nell’area di notifica, viene selezionato l’ultimo widget scelto.
 
@@ -85,6 +95,12 @@ usa temporaneamente GDI e viene ripristinata disattivando la modalità. Se gli s
 Windows, tutte le opzioni di aspetto appaiono deselezionate e disabilitate senza modificare le scelte salvate.
 
 Il cursore **Volume audio** in Sveglia controlla i file riprodotti internamente per ciascun widget e mostra il livello in dB. Il valore predefinito **−18 dB** preserva il livello originale del file (**100%**). Verso destra amplifica il suono; il massimo **0 dB** equivale a circa **794%** dell’ampiezza originale. L’estremo sinistro è **−∞ dB** (silenzio). Le modifiche hanno effetto durante la prova. L’amplificazione riguarda l’audio decodificato, inclusi WAV, MP3, WMA, AAC, M4A e FLAC quando supportati da Windows. La riproduzione precedente per file non decodificabili, come MIDI, è limitata al 100%.
+
+**Riproduci suoneria integrata**: Nella scheda Sveglia, questa opzione attiva sei suonerie integrate. La
+predefinita è Suoneria elettronica 1 (Bell3.mp3). La suoneria inizia subito e si ripete ogni cinque secondi
+fino all’arresto della sveglia. Prova riproduce un solo squillo. Il cursore del volume separato sotto l’elenco
+usa la stessa scala in dB della riproduzione dei file e agisce durante la prova. Attivazione, scelta e volume
+sono salvati per ogni widget. La disattivazione dell’audio silenzia anche la suoneria.
 
 I giorni della sveglia seguono il primo giorno della settimana della cultura selezionata per l’applicazione. I giorni salvati mantengono il significato dopo un cambio di lingua. Attivare dal menu una sveglia senza giorni selezionati apre la relativa scheda Sveglia invece di abilitare una sveglia che non può suonare.
 
@@ -266,6 +282,14 @@ Nella guida e nella licenza della finestra Informazioni, Ctrl+F apre Trova. F3 t
 successiva e Shift+F3 quella precedente. Sono supportate maiuscole e minuscole, parole intere, inizio e fine
 riga, ricerca all’indietro ed espressioni regolari. La cronologia conserva le ultime 30 ricerche della
 sessione.
+
+## Stampare la guida e la licenza
+
+Nella guida o nel testo della licenza in Informazioni, Ctrl+P stampa tutto il testo. Windows 11 utilizza la
+finestra di stampa moderna; le versioni precedenti di Windows, l’esecuzione con privilegi di amministratore o
+un errore nell’apertura della finestra moderna utilizzano la finestra classica.
+
+## Aspetto dell’applicazione
 
 Nella scheda Applicazione, Icona di notifica alternativa abilita Icona di notifica retrò. Le due opzioni
 modificano solo l’icona di notifica dopo Applica o Salva.

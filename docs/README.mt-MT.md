@@ -8,6 +8,12 @@ L-arloġġi analogi jużaw il-kontroll tas-sistema Windows `ClockWndMain`, b’d
 disponibbli u tal-appoġġ għall-id tas-sekondi. Jekk id-daqs magħżul ma jappoġġjax l-id tas-sekondi, il-kmand
 Sekondi jkun diżattivat, iżda l-għażla ssejvjata tinżamm għal daqs ieħor appoġġjat.
 
+## L-ewwel passi
+
+Oħroġ `CalClock.exe` u `license.txt` mill-pakkett ZIP f’folder, imbagħad ħaddem `CalClock.exe`. M’hemmx bżonn
+installazzjoni jew drittijiet ta’ amministratur. Biex toħroġ, agħżel Oħroġ mill-menu tal-ikona taż-żona
+tan-notifika.
+
 ## Kontrolli
 
 Mexxi arloġġ jew panew billi tkaxkru bil-buttuna tax-xellug tal-maws. Kalendarju separat jitmexxa miż-żona vojta tiegħu. Klikk bil-lemin fuq widget jew l-ikona taż-żona tan-notifiki jiftaħ il-menu. Klikk bix-xellug fuq l-ikona jaħbi l-widgets viżibbli; jekk kollha moħbija, jirrestawra biss dawk li nħbew l-aħħar.
@@ -22,7 +28,13 @@ L-arloġġi u l-panewijiet jistgħu jkollhom allarm. Il-programm idoqq fajl tal-
 
 ## Dħul tal-ħin u azzjonijiet tal-allarm
 
-Il-ħin tal-allarm jaċċetta HH:mm b’żewġ punti, punt, spazju jew separatur ieħor, jew mingħajr separatur. Ċifra waħda jew tnejn ifissru sigħat; tlieta jew erbgħa sigħat u minuti: 7, 12, 730, 0730 jew 7:30. Meta titlaq mill-qasam, il-valur isir HH:mm. Il-kumpens jinqara mil-lemin mis-sekondi: 2 ifisser 00:00:02.00, 230 u 0230 ifissru 00:02:30.00, u 12345 ifisser 01:23:45.00. B’separaturi, żewġ gruppi jfissru minuti u sekondi, tlieta sigħat, minuti u sekondi, u r-raba’ ċentesimi ta’ sekonda; sinjal huwa permess. Meta d-data tinbidel skont il-ħin tal-widget, għażla li taqbel ma’ Illum timxi għall-jum il-ġdid. Dati oħra magħżula jibqgħu fissi; jibdew isegwu Illum biss jekk jaqblu mad-data tal-lum waqt li l-kalendarju jkun miftuħ. Il-veduta tal-kalendarju tinżamm, u l-marka u r-ringiela Illum dejjem jiġu aġġornati.
+Il-ħin tal-allarm jaċċetta HH:mm b’żewġ punti, punt, spazju jew separatur ieħor, jew mingħajr separatur. Ċifra
+waħda jew tnejn ifissru sigħat; tlieta jew erbgħa sigħat u minuti: 7, 12, 730, 0730 jew 7:30. Meta titlaq
+mill-qasam, il-valur isir HH:mm. Il-kumpens jinqara mil-lemin mis-sekondi: 2 ifisser 00:00:02.00, 230 u 0230
+ifissru 00:02:30.00, u 12345 ifisser 01:23:45.00. B’separaturi, żewġ gruppi jfissru minuti u sekondi, tlieta
+sigħat, minuti u sekondi, u r-raba’ ċentesimi ta’ sekonda; sinjal huwa permess. Il-jiem taħt Allarm attivat
+jagħżlu l-jiem tal-allarm; kollha magħżula inizjalment. L-ordni jsegwi l-lingwa tal-programm, iżda bidla
+fil-lingwa ma tbiddilx il-jiem issejvjati.
 
 L-allarm juri widget moħbi u jġibu fuq quddiem mingħajr ma jibdel Dejjem fuq nett permanentement. Daqq is-sinjal tal-ħin jibda l-ewwel ton qasir ħames sekondi qabel l-allarm. Dan huwa indipendenti mit-tab Sinjal; sekwenzi simultanji jingħaqdu. Ittestja jteptep il-wiċċ jew il-qafas u jittestja l-fajl, il-kmand, l-awdjo u l-indirizz HTTP/HTTPS tal-iskript remot. Ittestja jkun disponibbli meta jintgħażlu Allarm attivat u Ħaddem fajl jew kmand u l-qasam tal-fajl jew tal-kmand ma jkunx vojt. It-test ma jdoqqx is-sinjal tal-ħin tal-allarm. Waqqaf it-test iwaqqaf l-awdjo intern u l-previżjoni viżiva. Il-waqfien tal-allarm iwaqqaf l-awdjo intern tiegħu. Meta ssikket, id-daqq ikompli fis-skiet u jerġa’ jinstema’ meta tneħħi s-sikket. Il-kmandi u l-iskripts remoti jibqgħu attivi.
 
@@ -34,11 +46,21 @@ Meta Allarm attivat ma jkunx magħżul, il-kontrolli l-oħra fit-tab Allarm ikun
 
 Is-slajder Volum tal-awdjo fit-tab Allarm jikkontrolla d-daqq intern ta’ dak il-widget. Id-default −18 dB iżomm il-livell oriġinali tal-fajl (100%). Lejn il-lemin il-ħoss jiġi amplifikat; il-massimu 0 dB huwa madwar 794%. −∞ dB huwa skiet. Il-bidliet jinstemgħu waqt it-test ukoll. MIDI u fajls li ma jistgħux jiġu dekodifikati u jindaqqu b’metodu ta’ riżerva huma limitati għal 100%.
 
+**Daqq qanpiena integrata**: Fit-tab Allarm, din l-għażla tattiva sitt qniepen integrati. Il-default huwa
+Qanpiena elettronika 1 (Bell3.mp3). Id-daqq jibda minnufih u jirrepeti kull ħames sekondi sakemm jitwaqqaf
+l-allarm. Ittestja jdoqq qanpiena darba. Is-slajder separat tal-volum taħt il-lista juża l-istess skala dB
+bħad-daqq tal-fajls u jaħdem waqt it-test. L-attivazzjoni, l-għażla u l-volum jinħażnu għal kull widget.
+Is-sikket japplika wkoll għall-qanpiena.
+
 ## Għażla, tastiera u kkupjar tad-data
 
 Is-Settings jiftakru l-aħħar tab miftuħ, Żid l-aħħar tip miżjud. Neħħi jew Del ineħħi l-oġġetti magħżula meta jiġu applikati l-bidliet. Klikk doppju fuq oġġett juri widget moħbi, jagħżel Viżibbli u jenfasizzah għal ftit. Settings fil-menu ta’ widget jagħżel dak il-widget fil-lista. Klikk fuq jum jagħżel id-data u jikkopjaha fil-klibbord. Kull kalendarju għandu l-format tiegħu fis-settings u fil-menu. It-33 format kollha huma disponibbli f’kull lingwa; ismijiet testwali u Data qasira default isegwu l-lingwa tal-widget.
 
-Insert jaqleb l-għażla tal-oġġett kurrenti u jmexxi l-kursur tal-lista ringiela ’l isfel. Ctrl+C jikkopja l-widgets magħżula, Ctrl+V iżid kopji fl-ordni tal-lista b’suffiss tal-isem fil-lingwa tal-programm. Il-limitu huwa 32 widget. Il-kopji jiżdiedu fl-ordni sal-limitu u tintwera notifika għall-bqija. Alt+0, Alt+1, Alt+2 u Alt+3 fuq arloġġ analogu jew kalendarju bl-arloġġ jagħżlu d-daqs tal-wiċċ prinċipali mill-iżgħar sal-akbar.
+`Ctrl+A` jagħżel il-widgets kollha fil-lista tas-settings. Insert jaqleb l-għażla tal-oġġett kurrenti u jmexxi
+l-kursur tal-lista ringiela ’l isfel. Ctrl+C jikkopja l-widgets magħżula, Ctrl+V iżid kopji fl-ordni tal-lista
+b’suffiss tal-isem fil-lingwa tal-programm. Il-limitu huwa 32 widget. Il-kopji jiżdiedu fl-ordni sal-limitu u
+tintwera notifika għall-bqija. Alt+0, Alt+1, Alt+2 u Alt+3 fuq arloġġ analogu jew kalendarju bl-arloġġ jagħżlu
+d-daqs tal-wiċċ prinċipali mill-iżgħar sal-akbar.
 
 Meta tiftaħ is-settings mill-ikona taż-żona tan-notifiki, jerġa’ jintgħażel l-aħħar widget magħżul.
 
@@ -48,7 +70,11 @@ Irranġa fi gradilja iżomm bejn wieħed u ieħor it-tqassim manwali, iwaħħal 
 
 Il-pannelli tal-kalendarju bl-arloġġ jistgħu juru l-avviżi tad-data u l-ħin ta’ Windows fuq il-link t’isfel. L-għażla **Avviżi dwar id-data u l-ħin** fit-tab **Ġenerali** tkun attivata b’mod awtomatiku u tinħażen separatament għal kull pannell. Meta japplikaw diversi avviżi, jidhru wieħed taħt l-ieħor bħal fil-Windows. Jekk l-għażla tkun mitfija jew ma jkun hemm ebda avviż applikabbli, id-daqs u t-tqassim oriġinali tal-pannell jibqgħu l-istess, mingħajr spazju vojt riżervat.
 
-F’kalendarju separat, Ringiela tal-lum fit-tab Dehra jew fil-menu turi jew taħbi r-ringiela t’isfel. Mur għad-data tal-lum jagħżel illum u jirritorna għall-vista tax-xahar. Meta d-data tinbidel skont il-ħin tal-widget, il-kalendarju jgħaddi għall-jum il-ġdid biss jekk illum ikun magħżul u jidher fil-vista tax-xahar. Data magħżula manwalment jew vista oħra tinżamm; il-marka u r-ringiela Illum dejjem jiġu aġġornati.
+F’kalendarju separat, Ringiela tal-lum fit-tab Dehra jew fil-menu turi jew taħbi r-ringiela t’isfel. Mur
+għad-data tal-lum jagħżel illum u jirritorna għall-vista tax-xahar. Meta d-data tinbidel skont il-ħin
+tal-widget, għażla li taqbel ma’ Illum timxi għall-jum il-ġdid. Dati oħra magħżula jibqgħu fissi; jibdew
+isegwu Illum biss jekk jaqblu mad-data tal-lum waqt li l-kalendarju jkun miftuħ. Il-veduta tal-kalendarju
+tinżamm, u l-marka u r-ringiela Illum dejjem jiġu aġġornati.
 
 ## Dehra u ħażna
 
@@ -195,6 +221,14 @@ espliċiti tal-linja tal-kmand jieħdu preċedenza.
 Fl-għajnuna u fil-liċenzja fit-tieqa Dwar, Ctrl+F jiftaħ it-tfittxija. F3 isib il-qbil li jmiss u Shift+F3 dak
 ta’ qabel. It-tfittxija tappoġġja l-ittri kbar u żgħar, kliem sħiħ, bidu u tmiem il-linji, tfittxija lura u
 espressjonijiet regolari. L-istorja żżomm l-aħħar 30 tfittxija tas-sessjoni.
+
+## Stampar tal-għajnuna u tal-liċenzja
+
+Fl-għajnuna jew fit-test tal-liċenzja f’Dwar, Ctrl+P jistampa t-test kollu. Windows 11 juża d-djalogu modern
+tal-istampar; verżjonijiet eqdem ta’ Windows, tħaddim bi drittijiet ta’ amministratur jew nuqqas li jinfetaħ
+id-djalogu modern jużaw id-djalogu klassiku.
+
+## Dehra tal-applikazzjoni
 
 Fit-tab Applikazzjoni, Ikona alternattiva tan-notifika tippermetti Ikona ta' notifika retro. Iż-żewġ għażliet
 jibdlu biss l-ikona tan-notifika wara Applika jew Issejvja.

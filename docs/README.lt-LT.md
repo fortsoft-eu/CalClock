@@ -8,6 +8,11 @@ Analoginiai laikrodžiai naudoja sistemos „Windows“ valdiklį `ClockWndMain`
 dydžius ir sekundinės rodyklės palaikymą. Jei pasirinktas dydis nepalaiko sekundinės rodyklės, komanda
 „Sekundės“ išjungiama, tačiau išsaugota parinktis lieka kitam palaikomam dydžiui.
 
+## Darbo pradžia
+
+Išskleiskite `CalClock.exe` ir `license.txt` iš ZIP paketo į aplanką ir paleiskite `CalClock.exe`. Diegimo ar
+administratoriaus teisių nereikia. Norėdami baigti, pranešimų srities piktogramos meniu pasirinkite Išeiti.
+
 ## Valdymas
 
 Vilkite laikrodį arba skydelį kairiuoju pelės mygtuku. Atskiras kalendorius velkamas už laisvos srities. Dešiniuoju mygtuku spustelėjus valdiklį arba pranešimų srities piktogramą atidaromas meniu. Kairysis piktogramos spustelėjimas paslepia matomus valdiklius; jei visi paslėpti, atkuriami tik paskutinį kartą paslėpti valdikliai.
@@ -22,7 +27,13 @@ Laikrodžiai ir skydeliai palaiko žadintuvą. Programa pati leidžia garso fail
 
 ## Laiko įvedimas ir žadintuvo veiksmai
 
-Žadintuvo laikas priima HH:mm su dvitaškiu, tašku, tarpu ar kitu skirtuku arba be skirtuko. Vienas ar du skaitmenys reiškia valandas, trys ar keturi – valandas ir minutes: 7, 12, 730, 0730 arba 7:30. Išėjus iš lauko nustatomas HH:mm formatas. Poslinkis skaitomas iš dešinės nuo sekundžių: 2 reiškia 00:00:02.00, 230 ir 0230 – 00:02:30.00, 12345 – 01:23:45.00. Su skirtukais dvi grupės reiškia minutes ir sekundes, trys – valandas, minutes ir sekundes, ketvirta – šimtąsias sekundės dalis; leidžiamas ženklas. Kai data pasikeičia pagal valdiklio laiką, pasirinkimas, sutampantis su Šiandien, perkeliamas į naują dieną. Kitos pasirinktos datos lieka fiksuotos; jos pradeda sekti šiandieną tik tada, kai atidarytame kalendoriuje sutampa su šiandienos data. Kalendoriaus rodinys išsaugomas, o Šiandien žymeklis ir eilutė visada atnaujinami.
+Žadintuvo laikas priima HH:mm su dvitaškiu, tašku, tarpu ar kitu skirtuku arba be skirtuko. Vienas ar du
+skaitmenys reiškia valandas, trys ar keturi – valandas ir minutes: 7, 12, 730, 0730 arba 7:30. Išėjus iš lauko
+nustatomas HH:mm formatas. Poslinkis skaitomas iš dešinės nuo sekundžių: 2 reiškia 00:00:02.00, 230 ir 0230 –
+00:02:30.00, 12345 – 01:23:45.00. Su skirtukais dvi grupės reiškia minutes ir sekundes, trys – valandas,
+minutes ir sekundes, ketvirta – šimtąsias sekundės dalis; leidžiamas ženklas. Dienos po Žadintuvas įjungtas
+nustato suveikimo dienas; iš pradžių pasirinktos visos. Jų tvarka priklauso nuo programos kalbos, tačiau
+pakeitus kalbą įrašytos dienos nesikeičia.
 
 Žadintuvas parodo paslėptą valdiklį ir iškelia jį į priekį nekeisdamas Visada viršuje visam laikui. Leisti laiko signalą pradeda pirmą trumpą toną likus penkioms sekundėms iki žadintuvo. Ši nuostata nepriklauso nuo skirtuko Signalas; vienalaikės sekos sujungiamos. Tikrinti įjungia ciferblato arba rėmelio mirksėjimą ir tikrina failą, komandą, garsą ir nuotolinio scenarijaus HTTP/HTTPS adresą. Tikrinti galima, kai pasirinkta Žadintuvas įjungtas ir Vykdyti failą arba komandą, o failo arba komandos laukas nėra tuščias. Tikrinimas neatkuria žadintuvo laiko signalo. Stabdyti tikrinimą sustabdo vidinį garsą ir vaizdinę peržiūrą. Sustabdžius žadintuvą sustabdomas jo vidinis garsas. Nutildžius atkūrimas tęsiasi tyliai ir vėl girdimas įjungus garsą. Komandos ir nuotoliniai scenarijai nestabdomi.
 
@@ -34,11 +45,21 @@ Kai Žadintuvas įjungtas nepažymėta, kiti skirtuko Žadintuvas valdikliai pap
 
 Slankiklis Garsumas skirtuke Žadintuvas valdo šio valdiklio vidinį atkūrimą. Numatytieji −18 dB išlaiko pradinį failo lygį (100%). Slenkant dešinėn garsas stiprinamas; didžiausi 0 dB atitinka maždaug 794%. −∞ dB reiškia tylą. Pakeitimai girdimi ir tikrinant. MIDI ir failams, kurių negalima dekoduoti ir kurie atkuriami atsarginiu būdu, taikoma 100% riba.
 
+**Leisti įtaisytą skambutį**: Skirtuke Žadintuvas ši parinktis įjungia šešis įtaisytus skambučius. Numatytasis
+yra Elektroninis skambutis 1 (Bell3.mp3). Skambėjimas prasideda iškart ir kartojamas kas penkias sekundes, kol
+žadintuvas sustabdomas. Tikrinti paleidžia vieną skambutį. Atskiras garsumo slankiklis po sąrašu naudoja tą
+pačią dB skalę kaip failų atkūrimas ir veikia tikrinant. Įjungimas, pasirinkimas ir garsumas išsaugomi
+kiekvienam valdikliui. Nutildymas nutildo ir skambutį.
+
 ## Pasirinkimas, klavišai ir datos kopijavimas
 
 Parametrai įsimena paskutinį skirtuką, Įtraukti – paskutinį įtrauktą tipą. Pašalinti arba Del pašalina visus pasirinktus elementus pritaikius pakeitimus. Dukart spustelėjus elementą parodomas paslėptas valdiklis, pažymimas Matomas ir valdiklis trumpai paryškinamas. Valdiklio meniu Parametrai pasirenka jį sąraše. Spustelėjus kalendoriaus dieną pasirenkama data ir nukopijuojama į mainų sritį. Kiekvienas kalendorius turi atskirą formatą parametruose ir meniu. Visi 33 formatai prieinami visomis kalbomis; tekstiniai pavadinimai ir numatytoji Trumpoji data priklauso nuo valdiklio kalbos.
 
-Insert perjungia dabartinio elemento pasirinkimą ir perkelia sąrašo žymeklį eilute žemyn. Ctrl+C kopijuoja valdiklius, Ctrl+V įtraukia kopijas sąrašo tvarka su pavadinimo priesaga programos kalba. Leidžiama iki 32 valdiklių. Kopijos įtraukiamos iš eilės iki ribos; dėl likusių parodomas pranešimas. Alt+0, Alt+1, Alt+2 ir Alt+3 pasirenka analoginio laikrodžio arba kalendoriaus su laikrodžiu pagrindinio ciferblato dydį nuo mažiausio iki didžiausio.
+`Ctrl+A` pažymi visus valdiklius nuostatų sąraše. Insert perjungia dabartinio elemento pasirinkimą ir perkelia
+sąrašo žymeklį eilute žemyn. Ctrl+C kopijuoja valdiklius, Ctrl+V įtraukia kopijas sąrašo tvarka su pavadinimo
+priesaga programos kalba. Leidžiama iki 32 valdiklių. Kopijos įtraukiamos iš eilės iki ribos; dėl likusių
+parodomas pranešimas. Alt+0, Alt+1, Alt+2 ir Alt+3 pasirenka analoginio laikrodžio arba kalendoriaus su
+laikrodžiu pagrindinio ciferblato dydį nuo mažiausio iki didžiausio.
 
 Atidarius nuostatas iš pranešimų srities piktogramos, vėl atveriamos paskutinio pasirinkto valdiklio nuostatos.
 
@@ -48,7 +69,11 @@ Išdėstyti tinkleliu išlaiko apytikslį rankinį išdėstymą, prikabina centr
 
 Kalendoriaus ir laikrodžio skydeliai virš apatinės nuorodos gali rodyti „Windows“ datos ir laiko pranešimus. Skirtuko **Bendra** parinktis **Datos ir laiko pranešimai** įjungta pagal numatytąsias nuostatas ir išsaugoma atskirai kiekvienam skydeliui. Kai aktualūs keli pranešimai, jie rodomi vienas po kito vertikaliai, kaip „Windows“. Jei parinktis išjungta arba aktualių pranešimų nėra, išlaikomas pradinis skydelio dydis ir išdėstymas, nepaliekant rezervuotos tuščios vietos.
 
-Atskiro kalendoriaus Šiandienos eilutė skirtuke Išvaizda arba meniu rodo ar slepia apatinę eilutę. Pereiti į šiandieną pasirenka šiandienos datą ir atkuria mėnesio rodinį. Pasikeitus datai pagal valdiklio laiką, kalendorius pereina į naują dieną tik tada, kai šiandiena pasirinkta ir matoma mėnesio rodinyje. Rankiniu būdu pasirinkta data ir kiti rodiniai išsaugomi; šiandienos žyma ir eilutė visada atnaujinamos.
+Atskiro kalendoriaus Šiandienos eilutė skirtuke Išvaizda arba meniu rodo ar slepia apatinę eilutę. Pereiti į
+šiandieną pasirenka šiandienos datą ir atkuria mėnesio rodinį. Kai data pasikeičia pagal valdiklio laiką,
+pasirinkimas, sutampantis su Šiandien, perkeliamas į naują dieną. Kitos pasirinktos datos lieka fiksuotos; jos
+pradeda sekti šiandieną tik tada, kai atidarytame kalendoriuje sutampa su šiandienos data. Kalendoriaus
+rodinys išsaugomas, o Šiandien žymeklis ir eilutė visada atnaujinami.
 
 ## Išvaizda ir saugojimas
 
@@ -194,6 +219,14 @@ komandinės eilutės argumentai turi pirmenybę.
 Žinyne ir lango Apie licencijoje Ctrl+F atveria paiešką. F3 randa kitą atitikmenį, Shift+F3 – ankstesnį.
 Palaikomas raidžių dydžio skyrimas, ištisi žodžiai, eilučių pradžios ir pabaigos, paieška atgal bei reguliarūs
 reiškiniai. Istorijoje išsaugoma 30 paskutinių dabartinio seanso paieškų.
+
+## Žinyno ir licencijos spausdinimas
+
+Žinyne arba lango Apie licencijos tekste Ctrl+P spausdina visą tekstą. Windows 11 naudoja modernų spausdinimo
+dialogą; senesnės Windows versijos, paleidimas administratoriaus teisėmis arba nepavykęs modernaus dialogo
+atidarymas naudoja klasikinį dialogą.
+
+## Programos išvaizda
 
 Kortelėje Programa pasirinkus Alternatyvi pranešimų piktograma įjungiama Retro pranešimų srities piktograma.
 Abi parinktys keičia tik pranešimų piktogramą paspaudus Taikyti arba Įrašyti.

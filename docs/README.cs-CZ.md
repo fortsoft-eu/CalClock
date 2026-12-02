@@ -4,6 +4,11 @@
 
 CalClock je nativní aplikace Win32/x86 pro Windows Vista a novější, která na ploše Windows zobrazuje samostatně nastavitelné plovoucí hodiny a kalendáře. Běží v oznamovací oblasti a nepotřebuje trvale otevřené ovládací okno.
 
+## První spuštění
+
+Rozbalte soubory `CalClock.exe` a `license.txt` z balíčku ZIP do složky a spusťte `CalClock.exe`. Instalace
+ani oprávnění správce nejsou potřeba. Program ukončíte příkazem Konec v nabídce ikony v oznamovací oblasti.
+
 ## Funkce
 
 - Až 32 samostatně nastavitelných widgetů
@@ -50,7 +55,11 @@ Při prvním spuštění CalClock vybere jazyk aplikace podle jazyka uživatelsk
 - Dvojklikem na widget v seznamu Nastavení jej podle potřeby zobrazíte, zaškrtnete `Zobrazeno` a krátce jej označíte na ploše.
 - Otevřením Nastavení z kontextové nabídky widgetu tento widget ihned vyberete.
 - Odebrat nebo Del odstraní všechny označené položky až po použití změn. `Insert` přepne označení aktuální položky a posune kurzor seznamu o řádek dolů.
-- Pomocí `Ctrl+C` zkopírujete vybrané widgety a `Ctrl+V` připojí jejich kopie na konec v pořadí seznamu. Kopie obsahují všechna nastavení widgetů a dostanou příponu názvu v jazyce aplikace. Tlačítko Duplikovat provede stejnou duplikaci přímo. Lze mít nejvýše 32 widgetů. Pokud se všechny kopie nevejdou, přidají se v pořadí seznamu jen ty, které se vejdou, a na zbývající upozorní zpráva.
+- `Ctrl+A` označí všechny widgety v seznamu Nastavení. Pomocí `Ctrl+C` zkopírujete vybrané widgety a `Ctrl+V`
+  připojí jejich kopie na konec v pořadí seznamu. Kopie obsahují všechna nastavení widgetů a dostanou příponu
+  názvu v jazyce aplikace. Tlačítko Duplikovat provede stejnou duplikaci přímo. Lze mít nejvýše 32 widgetů.
+  Pokud se všechny kopie nevejdou, přidají se v pořadí seznamu jen ty, které se vejdou, a na zbývající
+  upozorní zpráva.
 
 Při otevření Nastavení z ikony v oznamovací oblasti se vybere naposledy zvolený widget.
 
@@ -85,6 +94,12 @@ styly vypnuté přímo ve Windows, všechny volby vzhledu se zobrazí nezaškrtn
 uložené nastavení.
 
 Jezdec **Hlasitost zvuku** na kartě Budík ovládá interně přehrávané zvukové soubory samostatně pro každý widget a zobrazuje úroveň v dB. Výchozí hodnota **−18 dB** zachovává původní úroveň souboru (**100 %**). Posun doprava zvuk zesiluje; maximum **0 dB** odpovídá přibližně **794 %** původní amplitudy. Levá krajní poloha je **−∞ dB** (ticho). Změny se projevují i během testu zvuku. Zesílení se vztahuje na dekódovaný zvuk včetně WAV, MP3, WMA, AAC, M4A a FLAC, pokud je Windows podporují. Starší způsob přehrávání souborů, které nelze dekódovat, například MIDI, je omezen na 100 %.
+
+**Přehrávat interní zvonek**: Na kartě Budík zapne tato volba šest interních zvonků. Výchozí je Elektronický
+zvonek 1 (Bell3.mp3). Zvonění začne ihned a opakuje se po pěti sekundách až do zastavení budíku. Vyzkoušet
+přehraje zvonek jednou. Samostatný jezdec pod výběrem zvonku používá stejnou stupnici v dB jako přehrávání
+souboru a mění hlasitost i během testu. Zapnutí, vybraný zvonek a jeho hlasitost se ukládají pro každý widget.
+Ztlumení se vztahuje i na zvonek.
 
 Ovládací prvky dnů budíku respektují první den týdne používaný zvolenou kulturou aplikace. Uložené dny budíku si při změně jazyka aplikace zachovávají význam. Zapnutí budíku z nabídky widgetu bez vybraného dne v týdnu otevře kartu Budík příslušného widgetu, místo aby zapnulo budík, který nemůže zaznít.
 
@@ -232,10 +247,10 @@ Požadavky:
 - Microsoft Visual Studio se sadou nástrojů MSVC v145
 - Windows SDK
 
-Při sestavení se z `CalClock/Resources/Resources.dll` generuje ikona aplikace a zabalená knihovna do adresáře
-mezivýsledků. Oba prostředky se zahrnují při kompilaci prostřednictvím sekce `TEXTINCLUDE 3` souboru
-`CalClock.rc`, takže editor prostředků Visual Studia může otevřít dialogy bez vygenerovaných souborů, a to i
-po vyčištění sestavení.
+Při sestavení se z `CalClock/Resources/Resources.dll` generuje ikona aplikace a zabalená knihovna a z
+`CalClock/Resources/Bell.zip` šest zabalených zvuků zvonků do adresáře mezivýsledků. Prostředky se zahrnují
+při kompilaci prostřednictvím sekce `TEXTINCLUDE 3` souboru `CalClock.rc`, takže editor prostředků Visual
+Studia může otevřít dialogy bez vygenerovaných souborů, a to i po vyčištění sestavení.
 
 Při spuštění se vložená knihovna rozbalí přímo do `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Pokud již
 existuje shodná knihovna, použije se znovu.
@@ -259,6 +274,14 @@ parametry příkazu mají přednost.
 V nápovědě a licenci v okně O programu otevře Ctrl+F hledání. F3 najde další shodu, Shift+F3 předchozí. Lze
 rozlišovat velikost písmen, hledat celá slova, začátky a konce řádků, změnit směr nebo použít regulární výraz.
 Historie uchovává posledních 30 hledání během běhu aplikace.
+
+## Tisk nápovědy a licence
+
+V nápovědě nebo v textu licence v okně O programu vytiskne Ctrl+P celý text. Windows 11 používá moderní
+tiskové okno; starší Windows, spuštění s oprávněními správce nebo neúspěšné otevření moderního okna používají
+klasický tiskový dialog.
+
+## Vzhled aplikace
 
 Na kartě Aplikace volba Alternativní oznamovací ikona zpřístupní volbu Retro oznamovací ikona. Obě volby mění
 pouze ikonu v oznamovací oblasti a projeví se po stisknutí Použít nebo Uložit.

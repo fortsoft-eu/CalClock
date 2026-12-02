@@ -4,6 +4,12 @@
 
 CalClock es una aplicación nativa Win32/x86 para Windows Vista y versiones posteriores que muestra relojes y calendarios flotantes configurables por separado en el escritorio de Windows. Se ejecuta en el área de notificación y no necesita una ventana de control permanente.
 
+## Primeros pasos
+
+Extraiga `CalClock.exe` y `license.txt` del paquete ZIP a una carpeta y ejecute `CalClock.exe`. No se
+requieren instalación ni permisos de administrador. Para salir, elija Salir en el menú del icono del área de
+notificación.
+
 ## Funciones
 
 - Hasta 32 widgets configurables de forma independiente
@@ -50,7 +56,11 @@ Al iniciarse por primera vez, CalClock elige el idioma de la interfaz de Windows
 - Hacer doble clic en un widget de Configuración lo hace visible si es necesario, marca `Visible` y lo identifica brevemente en el escritorio.
 - Abrir Configuración desde el menú de un widget lo selecciona inmediatamente.
 - Quitar o Supr elimina todos los seleccionados al aplicar los cambios. `Insert` alterna la selección del elemento actual y baja el cursor de la lista una fila.
-- `Ctrl+C` copia los widgets seleccionados y `Ctrl+V` añade sus copias al final en el orden de la lista. Las copias conservan todos los ajustes y reciben un sufijo en el idioma de la aplicación. Duplicar realiza directamente la misma operación. Se permiten hasta 32 widgets. Si no caben todas las copias, se añaden las que caben en orden y se muestra un aviso sobre las restantes.
+- `Ctrl+A` selecciona todos los widgets de la lista de Configuración. `Ctrl+C` copia los widgets seleccionados
+  y `Ctrl+V` añade sus copias al final en el orden de la lista. Las copias conservan todos los ajustes y
+  reciben un sufijo en el idioma de la aplicación. Duplicar realiza directamente la misma operación. Se
+  permiten hasta 32 widgets. Si no caben todas las copias, se añaden las que caben en orden y se muestra un
+  aviso sobre las restantes.
 
 Al abrir Configuración desde el icono del área de notificación, se selecciona el último widget elegido.
 
@@ -86,6 +96,12 @@ desactivados en Windows, todas las opciones de apariencia aparecen desmarcadas y
 las opciones guardadas.
 
 El control **Volumen de audio** de Alarma regula los archivos reproducidos internamente por widget y muestra el nivel en dB. El valor predeterminado **−18 dB** conserva el nivel original (**100%**). Moverlo a la derecha amplifica el audio; el máximo **0 dB** equivale aproximadamente al **794%** de la amplitud original. El extremo izquierdo es **−∞ dB** (silencio). Los cambios actúan durante la prueba de audio. La amplificación se aplica al audio decodificado, incluidos WAV, MP3, WMA, AAC, M4A y FLAC cuando Windows los admite. La reproducción heredada de archivos no decodificables, como MIDI, está limitada al 100%.
+
+**Reproducir timbre integrado**: En la pestaña Alarma, esta opción activa seis timbres integrados. Timbre
+electrónico 1 (Bell3.mp3) es el predeterminado. El timbre comienza inmediatamente y se repite cada cinco
+segundos hasta detener la alarma. Probar reproduce un solo timbre. El control de volumen independiente bajo la
+lista usa la misma escala en dB que la reproducción de archivos y actúa durante la prueba. La activación, la
+selección y el volumen se guardan por widget. Silenciar también silencia el timbre.
 
 Los controles de días de alarma respetan el primer día de semana de la cultura elegida para la aplicación. Los días guardados conservan su significado al cambiar el idioma. Activar desde el menú una alarma sin días seleccionados abre la pestaña Alarma del widget en lugar de activar una alarma que no puede sonar.
 
@@ -265,6 +281,14 @@ explícitos de la línea de comandos tienen prioridad.
 En la ayuda y la licencia de Acerca de, Ctrl+F abre Buscar. F3 busca la siguiente coincidencia y Shift+F3 la
 anterior. Se admiten mayúsculas y minúsculas, palabras completas, inicios y finales de línea, búsqueda hacia
 atrás y expresiones regulares. El historial conserva las últimas 30 búsquedas de la sesión.
+
+## Imprimir la ayuda y la licencia
+
+En la ayuda o en el texto de la licencia de Acerca de, Ctrl+P imprime todo el texto. Windows 11 utiliza el
+diálogo de impresión moderno; las versiones anteriores de Windows, la ejecución con permisos de administrador
+o un fallo al abrir el diálogo moderno utilizan el diálogo clásico.
+
+## Apariencia de la aplicación
 
 En la pestaña Aplicación, Icono de notificación alternativo habilita Icono de notificación retro. Ambas
 opciones solo cambian el icono de notificación tras Aplicar o Guardar.

@@ -21,17 +21,18 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Last modified for version 1.7.2.5
+Last modified for version 1.8.0.0
 
 .SYNOPSIS
-Prepares the application icon and compressed resource library for the native build.
+Prepares the application icon, compressed resource library and six built-in alarm bells for the native build.
 
 .DESCRIPTION
 Extracts icon group zero from Resources\Resources.dll into CalClock.ico and compresses the complete library
-into Resources.dll.bin for embedding in the executable. Creates the output directory when needed.
+into Resources.dll.bin for embedding in the executable. Extracts Bell.zip and packs each original MP3 using
+the same resource format. Creates the output directory when needed.
 
 .PARAMETER OutputDirectory
-The intermediate build directory that receives CalClock.ico and Resources.dll.bin.
+The intermediate build directory that receives the generated icon, library and packed bell sounds.
 #>
 
 param([Parameter(Mandatory = $true)][string]$OutputDirectory)
@@ -51,3 +52,31 @@ $library = Join-Path $PSScriptRoot 'Resources\Resources.dll'
 $icon = Join-Path $OutputDirectory 'CalClock.ico'
 [ResourceIcons]::Extract($library, 0, $icon)
 [ResourcePacker]::Pack($library, (Join-Path $OutputDirectory 'Resources.dll.bin'), $true)
+
+Add-Type -AssemblyName System.IO.Compression
+$bellArchive = [IO.Compression.ZipArchive]::new(
+    [IO.File]::OpenRead((Join-Path $PSScriptRoot 'Resources\Bell.zip')))
+try {
+    for ($bellIndex = 1; $bellIndex -le 6; $bellIndex++) {
+        $bellName = "Bell$bellIndex.mp3"
+        $bellEntry = $bellArchive.GetEntry($bellName)
+        if ($null -eq $bellEntry) {
+            throw "Missing bell sound in Bell.zip: $bellName"
+        }
+        $bellInput = $bellEntry.Open()
+        $bellFile = Join-Path $OutputDirectory $bellName
+        try {
+            $bellOutput = [IO.File]::Create($bellFile)
+            try {
+                $bellInput.CopyTo($bellOutput)
+            } finally {
+                $bellOutput.Dispose()
+            }
+        } finally {
+            $bellInput.Dispose()
+        }
+        [ResourcePacker]::Pack($bellFile, "$bellFile.bin", $true)
+    }
+} finally {
+    $bellArchive.Dispose()
+}

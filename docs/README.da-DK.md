@@ -4,6 +4,11 @@
 
 CalClock er et Win32/x86-program til Windows Vista og nyere, som viser frit placerbare ure og kalendere med uafhængige indstillinger på Windows-skrivebordet. Det kører i meddelelsesområdet og kræver ikke et permanent kontrolvindue.
 
+## Kom godt i gang
+
+Pak `CalClock.exe` og `license.txt` ud fra ZIP-pakken til en mappe, og kør `CalClock.exe`. Installation og
+administratorrettigheder er ikke nødvendige. Vælg Afslut i meddelelsesikonets menu for at lukke programmet.
+
 ## Funktioner
 
 - Op til 32 widgets med uafhængige indstillinger
@@ -50,7 +55,10 @@ Ved første start vælger CalClock sprog efter Windows’ visningssprog og bruge
 - Dobbeltklik på en widget i Indstillinger for om nødvendigt at vise den, markere `Synlig` og kort identificere den på skrivebordet.
 - Åbning af Indstillinger fra en widgets genvejsmenu vælger straks den pågældende widget.
 - Delete fjerner markerede widgets. `Insert` skifter markeringen af det aktuelle element og flytter listemarkøren én række ned.
-- `Ctrl+C` kopierer valgte widgets, og `Ctrl+V` føjer kopierne til sidst i listens rækkefølge. Kopierne indeholder alle indstillinger og får en navnetilføjelse på programsproget. Dupliker udfører samme handling direkte. Der tillades højst 32 widgets. Hvis alle kopier ikke kan være der, tilføjes dem, der er plads til, i rækkefølge, og der vises en besked om resten.
+- `Ctrl+A` markerer alle widgets i listen i Indstillinger. `Ctrl+C` kopierer valgte widgets, og `Ctrl+V` føjer
+  kopierne til sidst i listens rækkefølge. Kopierne indeholder alle indstillinger og får en navnetilføjelse på
+  programsproget. Dupliker udfører samme handling direkte. Der tillades højst 32 widgets. Hvis alle kopier
+  ikke kan være der, tilføjes dem, der er plads til, i rækkefølge, og der vises en besked om resten.
 
 Når indstillingerne åbnes fra ikonet i meddelelsesområdet, vælges den sidst valgte widget igen.
 
@@ -85,6 +93,12 @@ tilstanden slås fra. Hvis visuelle typografier er deaktiveret i Windows, vises 
 umarkerede og deaktiverede, uden at de gemte valg ændres.
 
 Skyderen **Lydstyrke** på Alarm styrer internt afspillede lydfiler separat for hver widget og viser niveauet i dB. Standardværdien **−18 dB** bevarer filens oprindelige niveau (**100%**). Mod højre forstærkes lyden; maksimum **0 dB** svarer til cirka **794%** af oprindelig amplitude. Yderst til venstre er **−∞ dB** (stilhed). Ændringer virker under lydtesten. Forstærkning gælder afkodet lyd, herunder WAV, MP3, WMA, AAC, M4A og FLAC, når Windows understøtter dem. Ældre afspilning af filer, der ikke kan afkodes, eksempelvis MIDI, er begrænset til 100%.
+
+**Afspil indbygget ringetone**: På fanen Alarm aktiverer denne indstilling seks indbyggede ringetoner.
+Elektronisk ringeklokke 1 (Bell3.mp3) er standard. Ringningen begynder straks og gentages hvert femte sekund,
+indtil alarmen stoppes. Test afspiller ét ring. Den separate lydstyrkeskyder under listen bruger samme
+dB-skala som filafspilning og virker under testen. Aktivering, valg og lydstyrke gemmes for hver widget.
+Dæmpning gælder også ringetonen.
 
 Alarmens ugedage følger første ugedag i den valgte programkultur. Gemte dage bevarer deres betydning ved sprogskift. Aktivering fra menuen uden valgte ugedage åbner widgetens Alarm-fane i stedet for at aktivere en alarm, der ikke kan ringe.
 
@@ -258,6 +272,14 @@ har forrang.
 I hjælpen og licensen i Om åbner Ctrl+F søgning. F3 finder næste forekomst og Shift+F3 den forrige. Søgningen
 understøtter store og små bogstaver, hele ord, linjestart og linjeslutning, baglæns søgning og regulære
 udtryk. Historikken gemmer de sidste 30 søgninger i den aktuelle session.
+
+## Udskrivning af hjælp og licens
+
+I Hjælp eller licensteksten i Om udskriver Ctrl+P hele teksten. Windows 11 bruger den moderne udskriftsdialog;
+ældre Windows-versioner, kørsel med administratorrettigheder eller fejl ved åbning af den moderne dialog
+bruger den klassiske udskriftsdialog.
+
+## Programmets udseende
 
 På fanen Program aktiverer Alternativt meddelelsesikon valget Retroikon i meddelelsesområdet. Begge
 indstillinger ændrer kun meddelelsesikonet efter Anvend eller Gem.

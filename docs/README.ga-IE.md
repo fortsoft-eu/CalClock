@@ -8,6 +8,12 @@ Is feidhmchlár dúchasach Win32/x86 é CalClock do Windows Vista agus leaganach
 tacaíocht don lámh soicindí go huathoibríoch. Mura dtacaíonn an mhéid roghnaithe leis an lámh soicindí,
 díchumasaítear an t-ordú Soicindí, ach coimeádtar an rogha shábháilte le haghaidh méid eile a thacaíonn léi.
 
+## Tús a chur leis
+
+Bain `CalClock.exe` agus `license.txt` as an bpacáiste ZIP isteach i bhfillteán, ansin rith `CalClock.exe`. Ní
+theastaíonn suiteáil ná cearta riarthóra. Chun scor, roghnaigh Scoir ó roghchlár dheilbhín an limistéir
+fógraí.
+
 ## Rialuithe
 
 Tarraing clog nó painéal leis an gcnaipe luiche ar chlé. Tarraing féilire neamhspleách ón achar saor. Osclaíonn deaschliceáil ar ghiuirléid nó ar dheilbhín an limistéir fógraí an roghchlár. Folaíonn clé-chliceáil ar an deilbhín na giuirléidí infheicthe; má tá siad uile i bhfolach, ní athchóirítear ach na cinn is déanaí a folaíodh.
@@ -22,7 +28,14 @@ Is féidir aláram a shocrú do chloig agus do phainéil. Seinneann an feidhmchl
 
 ## Am a iontráil agus gníomhartha aláraim
 
-Glacann am an aláraim le HH:mm, le hidirstad, lánstad, spás nó deighilteoir eile, nó gan deighilteoir. Ciallaíonn digit nó dhó uaireanta, agus trí nó ceithre huaireanta agus nóiméid: 7, 12, 730, 0730 nó 7:30. Déantar HH:mm den luach nuair a fhágtar an réimse. Léitear an fritháireamh ón taobh deas, ag tosú le soicindí: is ionann 2 agus 00:00:02.00, 230 agus 0230 agus 00:02:30.00, agus 12345 agus 01:23:45.00. Le deighilteoirí, ciallaíonn dhá ghrúpa nóiméid agus soicindí, trí ghrúpa uaireanta, nóiméid agus soicindí, agus ceathrú grúpa céaduithe soicind; ceadaítear comhartha. Nuair a athraíonn an dáta de réir am an ghiuirléid, bogann roghnú a mheaitseálann Inniu go dtí an lá nua. Fanann dátaí roghnaithe eile seasta; ní thosaíonn siad ag leanúint Inniu ach má mheaitseálann siad dáta an lae inniu agus an féilire ar oscailt. Coinnítear amharc an fhéilire, agus nuashonraítear an marcóir agus an ró Inniu i gcónaí.
+Glacann am an aláraim le HH:mm, le hidirstad, lánstad, spás nó deighilteoir eile, nó gan deighilteoir.
+Ciallaíonn digit nó dhó uaireanta, agus trí nó ceithre huaireanta agus nóiméid: 7, 12, 730, 0730 nó 7:30.
+Déantar HH:mm den luach nuair a fhágtar an réimse. Léitear an fritháireamh ón taobh deas, ag tosú le soicindí:
+is ionann 2 agus 00:00:02.00, 230 agus 0230 agus 00:02:30.00, agus 12345 agus 01:23:45.00. Le deighilteoirí,
+ciallaíonn dhá ghrúpa nóiméid agus soicindí, trí ghrúpa uaireanta, nóiméid agus soicindí, agus ceathrú grúpa
+céaduithe soicind; ceadaítear comhartha. Roghnaíonn na laethanta faoi Aláram cumasaithe na laethanta
+gníomhacha; tá siad uile roghnaithe ar dtús. Leanann an t-ord teanga an fheidhmchláir; ní athraíonn teanga nua
+na laethanta sábháilte.
 
 Taispeánann aláram giuirléid fholaithe agus tugann sé chun tosaigh í gan Ar barr i gcónaí a athrú go buan. Tosaíonn Seinn an comhartha ama an chéad bhíp ghearr cúig shoicind roimh an aláram. Tá sé neamhspleách ar an gcluaisín Comhartha, ach cumaisctear seichimh chomhuaineacha. Cuireann Tástáil aghaidh an chloig nó fráma an phainéil ag caochadh agus seiceálann sé an comhad, an t-ordú, an fhuaim agus URL HTTP/HTTPS an chianscript. Bíonn Tástáil ar fáil nuair atá Aláram cumasaithe agus Rith comhad nó ordú roghnaithe agus réimse an chomhaid nó an ordaithe líonta. Ní sheinneann an tástáil comhartha ama an aláraim. Stopann Stop an tástáil an fhuaim inmheánach agus an réamhamharc amhairc. Stopann Stop an t-aláram fuaim inmheánach an aláraim. Leanann athsheinm ar aghaidh go ciúin nuair a bhalbhaítear é agus éiríonn sé inchloiste arís nuair a bhaintear an balbhú. Ní stoptar orduithe ná cianscripteanna.
 
@@ -34,11 +47,22 @@ Nuair nach bhfuil Aláram cumasaithe roghnaithe, bíonn na rialtáin eile ar an 
 
 Socraíonn Airde na fuaime ar an gcluaisín Aláram leibhéal na gcomhad a sheinntear go hinmheánach don ghiuirléid sin. Coinníonn an réamhshocrú −18 dB leibhéal bunaidh an chomhaid (100%). Méadaíonn bogadh ar dheis an fhuaim; is ionann an t-uasmhéid 0 dB agus thart ar 794%. Is tost é −∞ dB. Cloistear athruithe le linn tástála freisin. Tá MIDI agus comhaid a sheinntear le seinnteoir cúltaca toisc nach féidir iad a dhíchódú teoranta do 100%.
 
+**Seinn cloigín ionsuite**: Ar an gcluaisín Aláram, cumasaíonn an rogha seo sé chloigín ionsuite. Is é Cloigín
+leictreonach 1 (Bell3.mp3) an réamhshocrú. Tosaíonn an fáinneáil láithreach agus athdhéantar í gach cúig
+shoicind go dtí go stoptar an t-aláram. Seinneann Tástáil cling amháin. Úsáideann an sleamhnán fuaime ar leith
+faoin liosta an scála dB céanna le hathsheinm comhaid agus oibríonn sé le linn na tástála. Sábháiltear cumasú,
+rogha agus airde fuaime do gach giuirléid. Balbhaíonn balbhú an cloigín freisin.
+
 ## Roghnú, eochracha agus cóipeáil dátaí
 
 Cuimhníonn Socruithe ar an gcluaisín deireanach agus Cuir leis ar an gcineál deireanach a cuireadh leis. Baineann Bain nó Del gach mír roghnaithe nuair a chuirtear na hathruithe i bhfeidhm. Taispeánann déchliceáil ar mhír giuirléid fholaithe, roghnaíonn sé Infheicthe agus aibhsíonn sé í go gairid. Roghnaíonn Socruithe i roghchlár giuirléide an ghiuirléid sin sa liosta. Roghnaíonn cliceáil ar lá dáta agus cóipeálann sé chuig an ngearrthaisce é. Tá formáid ar leith ag gach féilire sna Socruithe agus ina roghchlár. Tá gach ceann de na 33 formáid ar fáil i ngach teanga; leanann ainmneacha téacsúla agus Dáta gearr teanga na giuirléide.
 
-Athraíonn Insert roghnú na míre reatha agus bogann sé cúrsóir an liosta síos sraith amháin. Cóipeálann Ctrl+C giuirléidí roghnaithe agus cuireann Ctrl+V cóipeanna leis in ord an liosta, le hiarmhír ainm i dteanga an fheidhmchláir. Ceadaítear suas le 32 giuirléid. Cuirtear cóipeanna leis in ord go dtí an teorainn agus taispeántar fógra maidir leis an gcuid eile. Roghnaíonn Alt+0, Alt+1, Alt+2 agus Alt+3 méid phríomhaghaidh an chloig analógaigh nó an phainéil ón gceann is lú go dtí an ceann is mó.
+Roghnaíonn `Ctrl+A` gach giuirléid sa liosta Socruithe. Athraíonn Insert roghnú na míre reatha agus bogann sé
+cúrsóir an liosta síos sraith amháin. Cóipeálann Ctrl+C giuirléidí roghnaithe agus cuireann Ctrl+V cóipeanna
+leis in ord an liosta, le hiarmhír ainm i dteanga an fheidhmchláir. Ceadaítear suas le 32 giuirléid. Cuirtear
+cóipeanna leis in ord go dtí an teorainn agus taispeántar fógra maidir leis an gcuid eile. Roghnaíonn Alt+0,
+Alt+1, Alt+2 agus Alt+3 méid phríomhaghaidh an chloig analógaigh nó an phainéil ón gceann is lú go dtí an
+ceann is mó.
 
 Nuair a osclaítear na socruithe ó dheilbhín an limistéir fógraí, roghnaítear an ghiuirléid dheireanach a roghnaíodh.
 
@@ -48,7 +72,12 @@ Coinníonn Eagraigh in eangach an leagan amach láimhe gar dá bhunleagan, léim
 
 Is féidir le painéil féilire agus cloig fógraí dáta agus ama Windows a thaispeáint os cionn an naisc íochtair. Tá an rogha **Fógraí dáta agus ama** ar an gcluaisín **Ginearálta** cumasaithe de réir réamhshocraithe agus sábháiltear í ar leithligh do gach painéal. Nuair atá roinnt fógraí infheidhme, taispeántar iad ceann faoin gceann eile mar a dhéantar in Windows. Má tá an rogha múchta nó mura bhfuil aon fhógra infheidhme ann, coinníonn an painéal a mhéid agus a leagan amach bunaidh gan spás folamh a chur in áirithe.
 
-I bhféilire neamhspleách, taispeánann nó folaíonn Sraith an lae inniu ar an gcluaisín Cuma nó sa roghchlár an tsraith íochtarach. Roghnaíonn Téigh go dtí an lá inniu an dáta reatha agus filleann sé ar amharc na míosa. Nuair a athraíonn an dáta de réir am na giuirléide, ní théann an féilire ar aghaidh go dtí an lá nua ach amháin má tá an lá inniu roghnaithe agus le feiceáil san amharc míosa. Coinnítear dáta a roghnaítear de láimh nó amharc eile; nuashonraítear an marcóir agus an ró Inniu i gcónaí.
+I bhféilire neamhspleách, taispeánann nó folaíonn Sraith an lae inniu ar an gcluaisín Cuma nó sa roghchlár an
+tsraith íochtarach. Roghnaíonn Téigh go dtí an lá inniu an dáta reatha agus filleann sé ar amharc na míosa.
+Nuair a athraíonn an dáta de réir am an ghiuirléid, bogann roghnú a mheaitseálann Inniu go dtí an lá nua.
+Fanann dátaí roghnaithe eile seasta; ní thosaíonn siad ag leanúint Inniu ach má mheaitseálann siad dáta an lae
+inniu agus an féilire ar oscailt. Coinnítear amharc an fhéilire, agus nuashonraítear an marcóir agus an ró
+Inniu i gcónaí.
 
 ## Cuma agus stóras
 
@@ -197,6 +226,14 @@ d’argóintí sainráite na líne ordaithe.
 Sa chabhair agus sa cheadúnas san fhuinneog Maidir le, osclaíonn Ctrl+F cuardach. Aimsíonn F3 an chéad
 mheaitseáil eile agus Shift+F3 an ceann roimhe. Tacaítear le cásíogaireacht, focail iomlána, tús agus deireadh
 línte, cuardach siar agus sloinn rialta. Coinníonn an stair na 30 cuardach is déanaí sa seisiún reatha.
+
+## Cabhair agus ceadúnas a phriontáil
+
+I gCabhair nó i dtéacs an cheadúnais in Eolas, priontálann Ctrl+P an téacs iomlán. Úsáideann Windows 11 an
+dialóg priontála nua-aimseartha; úsáideann leaganacha níos sine de Windows, rith le cearta riarthóra nó teip
+ar oscailt na dialóige nua-aimseartha an dialóg chlasaiceach.
+
+## Cuma an fheidhmchláir
 
 Ar an gcluaisín Feidhmchlár, cumasaíonn Deilbhín fógra eile an rogha Deilbhín fógra i stíl retró. Ní athraíonn
 na roghanna ach an deilbhín fógra tar éis Cuir i bhfeidhm nó Sábháil.

@@ -4,6 +4,11 @@
 
 CalClock är ett nativt Win32/x86-program för Windows Vista och senare som visar fritt placerbara klockor och kalendrar med oberoende inställningar på Windows-skrivbordet. Det körs i meddelandefältet och kräver inget permanent kontrollfönster.
 
+## Kom igång
+
+Packa upp `CalClock.exe` och `license.txt` från ZIP-paketet till en mapp och kör `CalClock.exe`. Installation
+och administratörsrättigheter behövs inte. Välj Avsluta i meddelandeikonens meny för att stänga programmet.
+
 ## Funktioner
 
 - Upp till 32 widgetar med oberoende inställningar
@@ -50,7 +55,10 @@ Vid första starten väljer CalClock språk efter Windows visningsspråk och anv
 - Dubbelklicka en widget i Inställningar för att visa den vid behov, markera `Synlig` och kort identifiera den på skrivbordet.
 - Öppna Inställningar från en widgets snabbmeny för att välja den direkt.
 - Delete tar bort markerade widgetar. `Insert` växlar markeringen av den aktuella posten och flyttar listmarkören en rad ned.
-- `Ctrl+C` kopierar valda widgetar och `Ctrl+V` lägger kopiorna sist i listordning. Kopiorna innehåller alla inställningar och får ett namntillägg på programspråket. Duplicera utför samma åtgärd direkt. Högst 32 widgetar tillåts. Om alla kopior inte får plats läggs de som ryms till i ordning och ett meddelande visas för resten.
+- `Ctrl+A` markerar alla widgetar i listan i Inställningar. `Ctrl+C` kopierar valda widgetar och `Ctrl+V`
+  lägger kopiorna sist i listordning. Kopiorna innehåller alla inställningar och får ett namntillägg på
+  programspråket. Duplicera utför samma åtgärd direkt. Högst 32 widgetar tillåts. Om alla kopior inte får
+  plats läggs de som ryms till i ordning och ett meddelande visas för resten.
 
 När inställningarna öppnas från ikonen i meddelandefältet visas inställningarna för den senast valda widgeten.
 
@@ -85,6 +93,12 @@ GDI och Ingen tillgängliga för teckensnittsutjämning: ett sparat val av Clear
 avmarkerade och inaktiverade utan att de sparade valen ändras.
 
 Reglaget **Ljudvolym** på Alarm styr internt uppspelade ljudfiler separat per widget och visar nivån i dB. Standardvärdet **−18 dB** bevarar filens ursprungliga nivå (**100%**). Åt höger förstärks ljudet; maximum **0 dB** motsvarar cirka **794%** av ursprunglig amplitud. Längst till vänster är **−∞ dB** (tystnad). Ändringar gäller under ljudtestet. Reglaget är avstängt för filer som öppnas i externa program. Förstärkning gäller avkodat ljud, inklusive WAV, MP3, WMA, AAC, M4A och FLAC när Windows stöder dem. Äldre uppspelning av filer som inte kan avkodas, exempelvis MIDI, är begränsad till 100%.
+
+**Spela inbyggd ringsignal**: På fliken Alarm aktiverar detta alternativ sex inbyggda ringsignaler.
+Elektronisk ringklocka 1 (Bell3.mp3) är standard. Ringningen börjar genast och upprepas var femte sekund tills
+alarmet stoppas. Testa spelar en ringning. Det separata volymreglaget under listan använder samma dB-skala som
+filuppspelning och fungerar under testet. Aktivering, val och volym sparas per widget. Tystning gäller även
+ringsignalen.
 
 Alarmets veckodagar följer första veckodagen i vald programkultur. Sparade dagar behåller sin innebörd när språket ändras. Om ett alarm utan valda veckodagar aktiveras från menyn öppnas dess Alarm-flik i stället för att aktivera ett alarm som inte kan ljuda.
 
@@ -258,6 +272,14 @@ företräde.
 I hjälpen och licensen i Om öppnar Ctrl+F sökning. F3 hittar nästa träff och Shift+F3 föregående. Sökningen
 stöder skiftlägeskänslighet, hela ord, radbörjan och radslut, bakåtsökning och reguljära uttryck. Historiken
 behåller de senaste 30 sökningarna under den aktuella sessionen.
+
+## Skriva ut hjälp och licens
+
+I Hjälp eller licenstexten i Om skriver Ctrl+P ut hela texten. Windows 11 använder den moderna
+utskriftsdialogen; äldre Windows-versioner, körning med administratörsrättigheter eller fel när den moderna
+dialogen öppnas använder den klassiska utskriftsdialogen.
+
+## Programmets utseende
 
 På fliken Program aktiverar Alternativ meddelandeikon alternativet Retroikon i meddelandefältet. Båda
 alternativen ändrar endast meddelandeikonen efter Verkställ eller Spara.

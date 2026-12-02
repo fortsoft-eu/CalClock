@@ -4,6 +4,11 @@
 
 CalClock to natywna aplikacja Win32/x86 dla Windows Vista i nowszych wersji, wyświetlająca na pulpicie niezależnie konfigurowane, swobodnie rozmieszczane zegary i kalendarze. Działa w obszarze powiadomień i nie wymaga stale otwartego okna sterowania.
 
+## Pierwsze kroki
+
+Wypakuj `CalClock.exe` i `license.txt` z pakietu ZIP do folderu i uruchom `CalClock.exe`. Instalacja ani
+uprawnienia administratora nie są wymagane. Aby zakończyć, wybierz Zakończ w menu ikony obszaru powiadomień.
+
 ## Funkcje
 
 - Do 32 niezależnie konfigurowanych widżetów
@@ -50,7 +55,11 @@ Przy pierwszym uruchomieniu CalClock wybiera język interfejsu Windows, a jeśli
 - Dwuklik widżetu w Ustawieniach w razie potrzeby go pokazuje, zaznacza `Widoczny` i krótko oznacza go na pulpicie.
 - Otwarcie Ustawień z menu widżetu natychmiast go wybiera.
 - Usuń lub Del usuwa wszystkie zaznaczone pozycje po zastosowaniu zmian. `Insert` przełącza zaznaczenie bieżącej pozycji i przesuwa kursor listy o jeden wiersz w dół.
-- `Ctrl+C` kopiuje wybrane widżety, a `Ctrl+V` dołącza kopie na końcu w kolejności listy. Kopie zawierają wszystkie ustawienia i otrzymują przyrostek nazwy w języku aplikacji. Duplikuj wykonuje tę samą operację bezpośrednio. Limit wynosi 32 widżety. Jeśli nie zmieszczą się wszystkie kopie, dodawane są kolejno te, które się mieszczą, a o pozostałych informuje komunikat.
+- `Ctrl+A` zaznacza wszystkie widżety na liście ustawień. `Ctrl+C` kopiuje wybrane widżety, a `Ctrl+V` dołącza
+  kopie na końcu w kolejności listy. Kopie zawierają wszystkie ustawienia i otrzymują przyrostek nazwy w
+  języku aplikacji. Duplikuj wykonuje tę samą operację bezpośrednio. Limit wynosi 32 widżety. Jeśli nie
+  zmieszczą się wszystkie kopie, dodawane są kolejno te, które się mieszczą, a o pozostałych informuje
+  komunikat.
 
 Otwarcie ustawień z ikony w obszarze powiadomień przywraca ostatnio wybrany widżet.
 
@@ -85,6 +94,12 @@ wyłączeniu tego stylu. Gdy Windows używa wyglądu klasycznego, wszystkie opcj
 stosowane; zapisane wybory pozostają zachowane.
 
 Suwak **Głośność dźwięku** na karcie Alarm reguluje wewnętrznie odtwarzane pliki osobno dla każdego widżetu i pokazuje poziom w dB. Domyślne **−18 dB** zachowuje poziom oryginalnego pliku (**100%**). Przesunięcie w prawo wzmacnia dźwięk; maksimum **0 dB** odpowiada około **794%** pierwotnej amplitudy. Skrajnie lewa pozycja to **−∞ dB** (cisza). Zmiany działają podczas testu. Wzmocnienie dotyczy dekodowanego audio, w tym WAV, MP3, WMA, AAC, M4A i FLAC, jeśli Windows je obsługuje. Starszy sposób odtwarzania plików, których nie można dekodować, np. MIDI, jest ograniczony do 100%.
+
+**Odtwarzaj wbudowany dzwonek**: Na karcie Alarm ta opcja włącza sześć wbudowanych dzwonków. Domyślny jest
+Dzwonek elektroniczny 1 (Bell3.mp3). Dzwonienie zaczyna się natychmiast i powtarza co pięć sekund do
+zatrzymania alarmu. Test odtwarza jeden dzwonek. Osobny suwak głośności pod listą używa tej samej skali dB co
+odtwarzanie pliku i działa podczas testu. Włączenie, wybór i głośność są zapisywane dla każdego widżetu.
+Wyciszenie obejmuje także dzwonek.
 
 Dni alarmu uwzględniają pierwszy dzień tygodnia wybranej kultury aplikacji. Zapisane dni zachowują znaczenie przy zmianie języka. Włączenie alarmu z menu bez wybranych dni otwiera kartę Alarm widżetu, zamiast włączać alarm, który nie może zabrzmieć.
 
@@ -246,6 +261,14 @@ wiersza poleceń mają pierwszeństwo.
 W pomocy i tekście licencji w oknie O programie Ctrl+F otwiera wyszukiwanie. F3 znajduje następne dopasowanie,
 a Shift+F3 poprzednie. Dostępne są rozróżnianie wielkości liter, całe wyrazy, początki i końce wierszy,
 wyszukiwanie wstecz oraz wyrażenia regularne. Historia zachowuje 30 ostatnich wyszukiwań w bieżącej sesji.
+
+## Drukowanie pomocy i licencji
+
+W pomocy lub tekście licencji w oknie O programie Ctrl+P drukuje cały tekst. Windows 11 używa nowoczesnego
+okna drukowania; starsze wersje Windows, uruchomienie z uprawnieniami administratora lub nieudane otwarcie
+nowoczesnego okna używają klasycznego okna drukowania.
+
+## Wygląd aplikacji
 
 Na karcie Aplikacja opcja Alternatywna ikona powiadomień udostępnia opcję Ikona powiadomień w stylu retro.
 Obie zmieniają wyłącznie ikonę powiadomień po Zastosuj lub Zapisz.

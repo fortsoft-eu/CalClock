@@ -4,6 +4,12 @@
 
 CalClock on natiivi Win32/x86-sovellus Windows Vistalle ja uudemmille Windows-versioille. Se näyttää työpöydällä vapaasti sijoitettavia kelloja ja kalentereita, joiden asetukset ovat toisistaan riippumattomia. Sovellus toimii ilmoitusalueella eikä tarvitse jatkuvasti avointa ohjausikkunaa.
 
+## Aloittaminen
+
+Pura `CalClock.exe` ja `license.txt` ZIP-paketista kansioon ja suorita `CalClock.exe`. Asennusta tai
+järjestelmänvalvojan oikeuksia ei tarvita. Lopeta ohjelma valitsemalla ilmoitusalueen kuvakkeen valikosta
+Lopeta.
+
 ## Ominaisuudet
 
 - Enintään 32 erikseen määritettävää pienoisohjelmaa
@@ -50,7 +56,11 @@ Ensimmäisellä käynnistyskerralla CalClock valitsee kielen Windowsin käyttöl
 - Asetusten luettelossa tehty kaksoisnapsautus näyttää pienoisohjelman tarvittaessa, valitsee `Näkyvissä` ja merkitsee sen hetkeksi työpöydällä.
 - Asetusten avaaminen pienoisohjelman pikavalikosta valitsee kyseisen pienoisohjelman heti.
 - Delete poistaa valitut pienoisohjelmat. `Insert` vaihtaa nykyisen kohteen valinnan ja siirtää luettelokohdistinta yhden rivin alaspäin.
-- `Ctrl+C` kopioi valitut pienoisohjelmat, ja `Ctrl+V` lisää kopiot loppuun luettelon järjestyksessä. Kopioihin sisältyvät kaikki asetukset, ja nimeen lisätään sovelluksen kielen mukainen pääte. Monista tekee saman suoraan. Enimmäismäärä on 32 pienoisohjelmaa. Jos kaikki kopiot eivät mahdu, mahtuvat kopiot lisätään järjestyksessä ja lopuista näytetään ilmoitus.
+- `Ctrl+A` valitsee kaikki pienoisohjelmat asetusten luettelosta. `Ctrl+C` kopioi valitut pienoisohjelmat, ja
+  `Ctrl+V` lisää kopiot loppuun luettelon järjestyksessä. Kopioihin sisältyvät kaikki asetukset, ja nimeen
+  lisätään sovelluksen kielen mukainen pääte. Monista tekee saman suoraan. Enimmäismäärä on 32
+  pienoisohjelmaa. Jos kaikki kopiot eivät mahdu, mahtuvat kopiot lisätään järjestyksessä ja lopuista
+  näytetään ilmoitus.
 
 Kun asetukset avataan ilmoitusalueen kuvakkeesta, viimeksi valittu pienoisohjelma valitaan uudelleen.
 
@@ -85,6 +95,12 @@ GDI:nä ja se palautuu tyylin poistamisen jälkeen. Windowsin perinteisessä ulk
 näkyvät valitsemattomina ja harmaina eikä niitä sovelleta; tallennetut valinnat säilyvät.
 
 Herätyksen **Äänenvoimakkuus**-liukusäädin säätää sisäisesti toistettavia tiedostoja pienoisohjelmakohtaisesti ja näyttää tason dB-yksiköissä. Oletus **−18 dB** säilyttää tiedoston alkuperäisen tason (**100%**). Oikealle siirtäminen vahvistaa ääntä; enimmäistaso **0 dB** vastaa noin **794%** alkuperäisestä amplitudista. Vasemmassa ääriasennossa **−∞ dB** tarkoittaa hiljaisuutta. Muutokset vaikuttavat äänitestin aikana. Vahvistus koskee purettua ääntä, kuten WAV-, MP3-, WMA-, AAC-, M4A- ja FLAC-tiedostoja Windowsin tukemissa muodoissa. Vanhempi toistotapa tiedostoille, joita ei voida purkaa, kuten MIDI, rajoittuu 100%:iin.
+
+**Toista sisäinen soittoääni**: Herätys-välilehdellä tämä valinta ottaa käyttöön kuusi sisäistä soittoääntä.
+Oletus on Elektroninen kello 1 (Bell3.mp3). Soitto alkaa heti ja toistuu viiden sekunnin välein, kunnes
+herätys pysäytetään. Testaa toistaa yhden soiton. Erillinen äänenvoimakkuusliukusäädin luettelon alla käyttää
+samaa dB-asteikkoa kuin tiedostotoisto ja vaikuttaa testin aikana. Käyttöönotto, valinta ja voimakkuus
+tallennetaan pienoisohjelmakohtaisesti. Mykistys koskee myös soittoääntä.
 
 Herätyksen viikonpäivät seuraavat sovelluksen valitun kulttuurin ensimmäistä viikonpäivää. Tallennetut päivät säilyttävät merkityksensä kieltä vaihdettaessa. Jos herätys otetaan käyttöön valikosta ilman valittuja päiviä, avataan kyseisen pienoisohjelman Herätys-välilehti sen sijaan, että käyttöön tulisi herätys, joka ei voi soida.
 
@@ -252,6 +268,14 @@ komentoriviargumentit ovat etusijalla.
 Ohjeessa ja Tietoja-ikkunan lisenssissä Ctrl+F avaa haun. F3 etsii seuraavan osuman ja Shift+F3 edellisen.
 Haku tukee kirjainkoon huomioimista, kokonaisia sanoja, rivin alkuja ja loppuja, hakua taaksepäin ja
 säännöllisiä lausekkeita. Historia säilyttää istunnon 30 viimeisintä hakua.
+
+## Ohjeen ja lisenssin tulostaminen
+
+Ohjeessa tai Tietoja-ikkunan lisenssitekstissä Ctrl+P tulostaa koko tekstin. Windows 11 käyttää modernia
+tulostusikkunaa; vanhemmat Windows-versiot, suoritus järjestelmänvalvojana tai modernin ikkunan avaamisvirhe
+käyttävät perinteistä tulostusikkunaa.
+
+## Sovelluksen ulkoasu
 
 Sovellus-välilehdellä Vaihtoehtoinen ilmoituskuvake ottaa käyttöön Ilmoitusalueen retrokuvake -valinnan.
 Molemmat muuttavat vain ilmoituskuvaketta Käytä- tai Tallenna-painikkeen painamisen jälkeen.

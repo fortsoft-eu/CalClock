@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.1.0
+ * Last modified for version 1.8.0.0
  */
 
 #define NOMINMAX
@@ -580,38 +580,29 @@ static bool PlayWithWindowsMediaPlayer(const AudioThreadParameters& parameters) 
     return stopRequested || SUCCEEDED(result) && playbackStarted;
 }
 
-/// Owns playback parameters and tries decoded PCM, DirectShow, Windows Media Player, then MCI playback.
-/// Closes the worker's event handles and posts the widget ID and playback generation on completion.
-static DWORD WINAPI AudioThreadProc(void* parameter) {
-    std::unique_ptr<AudioThreadParameters> parameters(static_cast<AudioThreadParameters*>(parameter));
-    if (PlayDecodedAudio(*parameters)
-            || PlayWithDirectShow(*parameters)
-            || PlayWithWindowsMediaPlayer(*parameters)
-            || WaitForSingleObject(parameters->stopEvent, 0) == WAIT_OBJECT_0) {
-        CloseHandle(parameters->stopEvent);
-        CloseHandle(parameters->muteEvent);
-        PostMessageW(parameters->notifyWindow, parameters->notifyMessage,
-            static_cast<WPARAM>(parameters->widgetId), static_cast<LPARAM>(parameters->generation));
-        return 0;
-    }
+/// Plays through the MCI fallback with live volume, mute, loop and stop handling.
+/// Returns whether playback started or cancellation was requested.
+static bool PlayWithMci(const AudioThreadParameters& parameters) {
     std::wstring alias = L"calClockAudio" + std::to_wstring(GetCurrentThreadId()) + L"_"
-        + std::to_wstring(parameters->generation);
-    std::wstring command = L"open \"" + parameters->path + L"\" type mpegvideo alias " + alias;
+        + std::to_wstring(parameters.generation);
+    std::wstring command = L"open \"" + parameters.path + L"\" type mpegvideo alias " + alias;
+    bool started = false;
     bool opened = mciSendStringW(command.c_str(), nullptr, 0, nullptr) == 0;
-    if (opened && WaitForSingleObject(parameters->stopEvent, 0) != WAIT_OBJECT_0) {
-        long volume = AudioPlaybackLinearVolume(*parameters, 1000);
+    if (opened && WaitForSingleObject(parameters.stopEvent, 0) != WAIT_OBJECT_0) {
+        long volume = AudioPlaybackLinearVolume(parameters, 1000);
         command = L"setaudio " + alias + L" volume to " + std::to_wstring(volume);
         bool volumeSet = mciSendStringW(command.c_str(), nullptr, 0, nullptr) == 0;
-        command = L"play " + alias + (parameters->loop ? L" repeat" : L"");
+        command = L"play " + alias + (parameters.loop ? L" repeat" : L"");
         if (volumeSet && mciSendStringW(command.c_str(), nullptr, 0, nullptr) == 0) {
-            while (WaitForSingleObject(parameters->stopEvent, 100) == WAIT_TIMEOUT) {
-                long currentVolume = AudioPlaybackLinearVolume(*parameters, 1000);
+            started = true;
+            while (WaitForSingleObject(parameters.stopEvent, 100) == WAIT_TIMEOUT) {
+                long currentVolume = AudioPlaybackLinearVolume(parameters, 1000);
                 if (currentVolume != volume) {
                     command = L"setaudio " + alias + L" volume to " + std::to_wstring(currentVolume);
                     mciSendStringW(command.c_str(), nullptr, 0, nullptr);
                     volume = currentVolume;
                 }
-                if (!parameters->loop) {
+                if (!parameters.loop) {
                     wchar_t mode[32] = {};
                     command = L"status " + alias + L" mode";
                     if (mciSendStringW(command.c_str(), mode, ARRAYSIZE(mode), nullptr) != 0
@@ -628,6 +619,49 @@ static DWORD WINAPI AudioThreadProc(void* parameter) {
         command = L"close " + alias;
         mciSendStringW(command.c_str(), nullptr, 0, nullptr);
     }
+    return started || WaitForSingleObject(parameters.stopEvent, 0) == WAIT_OBJECT_0;
+}
+
+/// Tries decoded PCM, DirectShow, Windows Media Player, then MCI; treats cancellation as handled.
+static bool PlayAudioFile(const AudioThreadParameters& parameters) {
+    return PlayDecodedAudio(parameters)
+        || PlayWithDirectShow(parameters)
+        || PlayWithWindowsMediaPlayer(parameters)
+        || WaitForSingleObject(parameters.stopEvent, 0) == WAIT_OBJECT_0
+        || PlayWithMci(parameters);
+}
+
+/// Advances the fixed repeat schedule, skips missed periods, and waits for the next start or cancellation.
+/// Requires a nonzero repeat interval; returns false when playback is stopped.
+static bool WaitForAudioRepeat(const AudioThreadParameters& parameters, ULONGLONG* next) {
+    ULONGLONG now = GetTickCount64();
+    *next += parameters.repeatInterval;
+    if (*next < now) {
+        *next += ((now - *next) / parameters.repeatInterval + 1) * parameters.repeatInterval;
+    }
+    while (now < *next) {
+        DWORD remaining = static_cast<DWORD>(*next - now);
+        if (WaitForAudioStop(parameters.stopEvent, remaining)) {
+            return false;
+        }
+        now = GetTickCount64();
+    }
+    return WaitForSingleObject(parameters.stopEvent, 0) != WAIT_OBJECT_0;
+}
+
+/// Owns playback parameters, applies optional fixed-interval repeats, and releases worker event handles.
+/// Posts the widget ID and playback generation when the worker finishes.
+static DWORD WINAPI AudioThreadProc(void* parameter) {
+    std::unique_ptr<AudioThreadParameters> parameters(static_cast<AudioThreadParameters*>(parameter));
+    ULONGLONG next = GetTickCount64();
+    if (parameters->repeatInterval != 0) {
+        parameters->loop = false;
+    }
+    while (PlayAudioFile(*parameters)) {
+        if (parameters->repeatInterval == 0 || !WaitForAudioRepeat(*parameters, &next)) {
+            break;
+        }
+    }
     CloseHandle(parameters->stopEvent);
     CloseHandle(parameters->muteEvent);
     PostMessageW(parameters->notifyWindow, parameters->notifyMessage,
@@ -637,9 +671,10 @@ static DWORD WINAPI AudioThreadProc(void* parameter) {
 
 /// Starts an audio worker with independent stop and mute handles and a shared live volume value.
 /// On success, transfers the returned event handles to the caller; the worker owns duplicate handles.
+/// A nonzero repeat interval schedules single plays at that many milliseconds instead of file looping.
 bool StartAudioPlaybackAsync(const std::wstring& path, bool loop, bool muted,
         const std::shared_ptr<std::atomic<int>>& volume, HWND notifyWindow, UINT notifyMessage,
-        int widgetId, ULONG generation, HANDLE* stopEvent, HANDLE* muteEvent) {
+        int widgetId, ULONG generation, HANDLE* stopEvent, HANDLE* muteEvent, DWORD repeatInterval) {
     if (stopEvent == nullptr || muteEvent == nullptr) {
         return false;
     }
@@ -670,6 +705,7 @@ bool StartAudioPlaybackAsync(const std::wstring& path, bool loop, bool muted,
     std::unique_ptr<AudioThreadParameters> parameters(new AudioThreadParameters());
     parameters->path = path;
     parameters->loop = loop;
+    parameters->repeatInterval = repeatInterval;
     parameters->volume = volume;
     parameters->stopEvent = workerEvent;
     parameters->muteEvent = workerMuteEvent;

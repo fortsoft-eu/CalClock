@@ -95,6 +95,7 @@
     </ClCompile>
     <ClCompile Include="AboutForm.cpp" />
     <ClCompile Include="AlarmActions.cpp" />
+    <ClCompile Include="BellResources.cpp" />
     <ClCompile Include="AlarmSchedule.cpp" />
     <ClCompile Include="AnalogClockHost.cpp" />
     <ClCompile Include="AudioDecoder.cpp" />
@@ -133,6 +134,7 @@
     <ClInclude Include="ModernPrintDialog.h" />
     <ClInclude Include="AboutForm.h" />
     <ClInclude Include="AlarmActions.h" />
+    <ClInclude Include="BellResources.h" />
     <ClInclude Include="AlarmSchedule.h" />
     <ClInclude Include="AnalogClockHost.h" />
     <ClInclude Include="AudioDecoder.h" />
@@ -177,6 +179,7 @@
   <ItemGroup>
     <None Include="..\license.txt" />
     <None Include="Resources\Resources.dll" />
+    <None Include="Resources\Bell.zip" />
     <None Include="ResourceIcons.cs" />
     <None Include="ResourcePacker.cs" />
     <None Include="prepare.ps1" />
@@ -184,10 +187,10 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
-  <Target Name="PrepareApplicationResources" BeforeTargets="ResourceCompile" Inputs="$(ProjectDir)Resources\Resources.dll;$(ProjectDir)prepare.ps1;$(ProjectDir)ResourceIcons.cs;$(ProjectDir)ResourcePacker.cs" Outputs="$(ProjectDir)$(IntDir)CalClock.ico;$(ProjectDir)$(IntDir)Resources.dll.bin">
+  <Target Name="PrepareApplicationResources" BeforeTargets="ResourceCompile" Inputs="$(ProjectDir)Resources\Resources.dll;$(ProjectDir)prepare.ps1;$(ProjectDir)ResourceIcons.cs;$(ProjectDir)ResourcePacker.cs;$(ProjectDir)Resources\Bell.zip" Outputs="$(ProjectDir)$(IntDir)CalClock.ico;$(ProjectDir)$(IntDir)Resources.dll.bin;$(ProjectDir)$(IntDir)Bell1.mp3.bin;$(ProjectDir)$(IntDir)Bell2.mp3.bin;$(ProjectDir)$(IntDir)Bell3.mp3.bin;$(ProjectDir)$(IntDir)Bell4.mp3.bin;$(ProjectDir)$(IntDir)Bell5.mp3.bin;$(ProjectDir)$(IntDir)Bell6.mp3.bin">
     <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)prepare.ps1&quot; -OutputDirectory &quot;$(ProjectDir)$(IntDir).&quot;" />
     <ItemGroup>
-      <FileWrites Include="$(ProjectDir)$(IntDir)CalClock.ico;$(ProjectDir)$(IntDir)Resources.dll.bin" />
+      <FileWrites Include="$(ProjectDir)$(IntDir)CalClock.ico;$(ProjectDir)$(IntDir)Resources.dll.bin;$(ProjectDir)$(IntDir)Bell1.mp3.bin;$(ProjectDir)$(IntDir)Bell2.mp3.bin;$(ProjectDir)$(IntDir)Bell3.mp3.bin;$(ProjectDir)$(IntDir)Bell4.mp3.bin;$(ProjectDir)$(IntDir)Bell5.mp3.bin;$(ProjectDir)$(IntDir)Bell6.mp3.bin;$(ProjectDir)$(IntDir)Bell1.mp3;$(ProjectDir)$(IntDir)Bell2.mp3;$(ProjectDir)$(IntDir)Bell3.mp3;$(ProjectDir)$(IntDir)Bell4.mp3;$(ProjectDir)$(IntDir)Bell5.mp3;$(ProjectDir)$(IntDir)Bell6.mp3" />
     </ItemGroup>
   </Target>
 </Project>

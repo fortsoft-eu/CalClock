@@ -4,6 +4,12 @@
 
 O CalClock é uma aplicação nativa Win32/x86 para Windows Vista e versões posteriores que apresenta relógios e calendários flutuantes configuráveis individualmente no ambiente de trabalho. Funciona na área de notificação e não exige uma janela de controlo permanente.
 
+## Primeiros passos
+
+Extraia `CalClock.exe` e `license.txt` do pacote ZIP para uma pasta e execute `CalClock.exe`. Não são
+necessários instalação nem direitos de administrador. Para sair, escolha Sair no menu do ícone da área de
+notificação.
+
 ## Funcionalidades
 
 - Até 32 widgets configuráveis individualmente
@@ -50,7 +56,11 @@ No primeiro arranque, o CalClock escolhe o idioma da interface do Windows e usa 
 - Um duplo clique num widget das Definições torna-o visível se necessário, seleciona `Visível` e identifica-o brevemente no ambiente de trabalho.
 - Abrir as Definições pelo menu de um widget seleciona-o imediatamente.
 - Delete remove os widgets selecionados. `Insert` alterna a seleção do item atual e desloca o cursor da lista uma linha para baixo.
-- `Ctrl+C` copia os widgets selecionados e `Ctrl+V` acrescenta as cópias pela ordem da lista. As cópias incluem todas as definições e recebem um sufixo no idioma da aplicação. Duplicar executa diretamente a mesma operação. São permitidos até 32 widgets. Se não houver espaço para todas as cópias, são acrescentadas as que cabem, por ordem, e é apresentado um aviso sobre as restantes.
+- `Ctrl+A` seleciona todos os widgets na lista das definições. `Ctrl+C` copia os widgets selecionados e
+  `Ctrl+V` acrescenta as cópias pela ordem da lista. As cópias incluem todas as definições e recebem um sufixo
+  no idioma da aplicação. Duplicar executa diretamente a mesma operação. São permitidos até 32 widgets. Se não
+  houver espaço para todas as cópias, são acrescentadas as que cabem, por ordem, e é apresentado um aviso
+  sobre as restantes.
 
 Ao abrir as definições pelo ícone da área de notificação, é selecionado o último widget escolhido.
 
@@ -85,6 +95,12 @@ usa temporariamente GDI e é reposta ao desativar o modo. Se os estilos visuais 
 Windows, todas as opções de aspeto aparecem desmarcadas e desativadas sem alterar as escolhas guardadas.
 
 O controlo **Volume do áudio** em Alarme regula os ficheiros reproduzidos internamente por widget e apresenta o nível em dB. A predefinição **−18 dB** mantém o nível original do ficheiro (**100%**). Para a direita amplifica o áudio; o máximo **0 dB** corresponde a cerca de **794%** da amplitude original. O extremo esquerdo é **−∞ dB** (silêncio). As alterações aplicam-se durante o teste. A amplificação aplica-se a áudio descodificado, incluindo WAV, MP3, WMA, AAC, M4A e FLAC quando suportados pelo Windows. A reprodução antiga de ficheiros que não podem ser descodificados, como MIDI, está limitada a 100%.
+
+**Reproduzir campainha integrada**: No separador Alarme, esta opção ativa seis campainhas integradas. A
+predefinida é Campainha eletrónica 1 (Bell3.mp3). A campainha começa imediatamente e repete-se a cada cinco
+segundos até parar o alarme. Testar reproduz um toque. O controlo de volume separado sob a lista usa a mesma
+escala em dB da reprodução de ficheiros e atua durante o teste. A ativação, a escolha e o volume são guardados
+por widget. Silenciar também silencia a campainha.
 
 Os dias do alarme seguem o primeiro dia da semana da cultura escolhida para a aplicação. Os dias guardados conservam o significado ao mudar o idioma. Ativar pelo menu um alarme sem dias selecionados abre o respetivo separador Alarme em vez de ativar um alarme que não pode tocar.
 
@@ -262,6 +278,14 @@ explícitos da linha de comandos têm prioridade.
 Na ajuda e na licença da janela Acerca de, Ctrl+F abre Localizar. F3 procura a correspondência seguinte e
 Shift+F3 a anterior. A pesquisa permite distinguir maiúsculas, procurar palavras inteiras, inícios e fins de
 linha, pesquisar para trás e usar expressões regulares. O histórico guarda as últimas 30 pesquisas da sessão.
+
+## Imprimir a ajuda e a licença
+
+Na ajuda ou no texto da licença em Acerca de, Ctrl+P imprime todo o texto. O Windows 11 utiliza a caixa de
+diálogo de impressão moderna; versões anteriores do Windows, a execução com direitos de administrador ou uma
+falha ao abrir a caixa moderna utilizam a caixa clássica.
+
+## Aspeto da aplicação
 
 No separador Aplicação, Ícone de notificação alternativo ativa Ícone de notificação retro. Ambas as opções
 alteram apenas o ícone de notificação após Aplicar ou Guardar.

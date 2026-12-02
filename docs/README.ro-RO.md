@@ -8,6 +8,12 @@ Ceasurile analogice folosesc controlul de sistem Windows `ClockWndMain`, cu dete
 dimensiunilor disponibile și a suportului pentru secundar. Dacă dimensiunea selectată nu acceptă secundarul,
 comanda Secunde este dezactivată, dar opțiunea salvată se păstrează pentru o altă dimensiune compatibilă.
 
+## Primii pași
+
+Extrageți `CalClock.exe` și `license.txt` din pachetul ZIP într-un dosar, apoi executați `CalClock.exe`. Nu
+sunt necesare instalarea sau drepturi de administrator. Pentru a închide, alegeți Ieșire din meniul
+pictogramei din zona de notificare.
+
 ## Comenzi
 
 Glisați ceasul sau panoul cu butonul stâng al mouse-ului. Un calendar separat se glisează din zona liberă. Un clic dreapta pe widget sau pe pictograma din zona de notificare deschide meniul. Un clic stânga pe pictogramă ascunde widgeturile vizibile; dacă toate sunt ascunse, le restabilește numai pe cele ascunse ultima dată.
@@ -22,7 +28,13 @@ Ceasurile și panourile pot avea alarmă. Aplicația redă singură fișierul au
 
 ## Introducerea orei și acțiunile alarmei
 
-Ora alarmei acceptă HH:mm cu două puncte, punct, spațiu, alt separator sau fără separator. Una ori două cifre înseamnă ore, trei sau patru ore și minute: 7, 12, 730, 0730 sau 7:30. La ieșirea din câmp, valoarea devine HH:mm. Decalajul se citește de la dreapta, începând cu secundele: 2 înseamnă 00:00:02.00, 230 și 0230 înseamnă 00:02:30.00, iar 12345 înseamnă 01:23:45.00. Cu separatori, două grupuri înseamnă minute și secunde, trei ore, minute și secunde, al patrulea sutimi; se acceptă semn. Când data se schimbă conform orei widgetului, o selecție care corespunde cu Astăzi trece la noua zi. Celelalte date selectate rămân fixe; încep să urmărească Astăzi numai dacă se potrivesc cu data de astăzi în timp ce calendarul este deschis. Vizualizarea calendarului se păstrează, iar marcajul și rândul Astăzi se actualizează întotdeauna.
+Ora alarmei acceptă HH:mm cu două puncte, punct, spațiu, alt separator sau fără separator. Una ori două cifre
+înseamnă ore, trei sau patru ore și minute: 7, 12, 730, 0730 sau 7:30. La ieșirea din câmp, valoarea devine
+HH:mm. Decalajul se citește de la dreapta, începând cu secundele: 2 înseamnă 00:00:02.00, 230 și 0230 înseamnă
+00:02:30.00, iar 12345 înseamnă 01:23:45.00. Cu separatori, două grupuri înseamnă minute și secunde, trei ore,
+minute și secunde, al patrulea sutimi; se acceptă semn. Zilele de sub Alarmă activată stabilesc zilele de
+declanșare; implicit sunt selectate toate. Ordinea urmează limba aplicației, dar schimbarea limbii nu modifică
+zilele salvate.
 
 Alarma afișează widgetul ascuns și îl aduce în față fără a modifica permanent Întotdeauna deasupra. Redare semnal orar pornește primul ton scurt cu cinci secunde înaintea alarmei. Este independent de fila Semnal; secvențele simultane sunt îmbinate. Testare face să clipească cadranul sau rama și verifică fișierul, comanda, sunetul și adresa HTTP/HTTPS a scriptului la distanță. Testare este disponibil dacă sunt bifate Alarmă activată și Executare fișier sau comandă și câmpul pentru fișier sau comandă nu este gol. Testul nu redă semnalul orar al alarmei. Oprire test oprește sunetul intern și previzualizarea vizuală. Oprirea alarmei oprește sunetul ei intern. Dezactivarea sunetului nu oprește redarea: aceasta continuă în liniște și se aude din nou după reactivare. Comenzile și scripturile la distanță nu sunt oprite.
 
@@ -34,11 +46,21 @@ Când Alarmă activată nu este bifată, celelalte controale din fila Alarmă su
 
 Glisorul Volum audio din fila Alarmă controlează redarea internă a widgetului. Valoarea implicită −18 dB păstrează nivelul inițial al fișierului (100%). Spre dreapta se amplifică sunetul; maximul de 0 dB corespunde la aproximativ 794%. −∞ dB înseamnă liniște. Modificările se aud și în timpul testului. MIDI și fișierele care nu pot fi decodificate și sunt redate prin metoda de rezervă sunt limitate la 100%.
 
+**Redare sonerie integrată**: În fila Alarmă, această opțiune activează șase sonerii integrate. Implicit este
+Sonerie electronică 1 (Bell3.mp3). Soneria începe imediat și se repetă la fiecare cinci secunde până la
+oprirea alarmei. Testare redă un singur sunet. Glisorul separat de volum de sub listă folosește aceeași scară
+dB ca redarea fișierelor și funcționează în timpul testului. Activarea, alegerea și volumul se salvează pentru
+fiecare widget. Dezactivarea sunetului se aplică și soneriei.
+
 ## Selecție, taste și copierea datei
 
 Setări reține ultima filă, iar Adăugare ultimul tip adăugat. Eliminare sau Del elimină toate elementele selectate când se aplică modificările. Un dublu clic pe un element afișează widgetul ascuns, bifează Vizibil și îl evidențiază scurt. Setări din meniul unui widget îl selectează în listă. Un clic pe o zi selectează data și o copiază în clipboard. Fiecare calendar are propriul format în setări și meniu. Toate cele 33 de formate sunt disponibile în orice limbă; numele textuale și formatul implicit Dată scurtă urmează limba widgetului.
 
-Insert comută selecția elementului curent și deplasează cursorul listei un rând în jos. Ctrl+C copiază widgeturile, Ctrl+V adaugă copii în ordinea listei, cu un sufix al numelui în limba aplicației. Sunt permise până la 32 de widgeturi. Copiile se adaugă în ordine până la limită; pentru restul apare o notificare. Alt+0, Alt+1, Alt+2 și Alt+3 pe un ceas analogic sau calendar cu ceas aleg dimensiunea cadranului principal de la cea mai mică la cea mai mare.
+`Ctrl+A` selectează toate widgeturile din lista de setări. Insert comută selecția elementului curent și
+deplasează cursorul listei un rând în jos. Ctrl+C copiază widgeturile, Ctrl+V adaugă copii în ordinea listei,
+cu un sufix al numelui în limba aplicației. Sunt permise până la 32 de widgeturi. Copiile se adaugă în ordine
+până la limită; pentru restul apare o notificare. Alt+0, Alt+1, Alt+2 și Alt+3 pe un ceas analogic sau
+calendar cu ceas aleg dimensiunea cadranului principal de la cea mai mică la cea mai mare.
 
 La deschiderea setărilor din pictograma din zona de notificare, este selectat din nou ultimul widget ales.
 
@@ -48,7 +70,11 @@ Aranjare în grilă păstrează aproximativ pozițiile manuale, aliniază centre
 
 Panourile cu calendar și ceas pot afișa notificările Windows despre dată și oră deasupra legăturii de jos. Opțiunea **Notificări despre dată și oră** din fila **General** este activată implicit și se salvează separat pentru fiecare panou. Dacă sunt aplicabile mai multe notificări, acestea apar una sub alta, ca în Windows. Dacă opțiunea este dezactivată sau nu există nicio notificare aplicabilă, panoul își păstrează dimensiunea și aspectul inițial, fără a rezerva spațiu gol.
 
-Pentru un calendar separat, Rândul Azi din Aspect sau meniu afișează ori ascunde rândul inferior. Salt la ziua de azi selectează azi și restabilește vizualizarea lunară. Când data se schimbă după ora widgetului, calendarul trece la noua zi numai dacă ziua de azi este selectată și vizibilă în vizualizarea lunară. O dată selectată manual sau altă vizualizare este păstrată; marcajul și rândul Azi se actualizează întotdeauna.
+Pentru un calendar separat, Rândul Azi din Aspect sau meniu afișează ori ascunde rândul inferior. Salt la ziua
+de azi selectează azi și restabilește vizualizarea lunară. Când data se schimbă conform orei widgetului, o
+selecție care corespunde cu Astăzi trece la noua zi. Celelalte date selectate rămân fixe; încep să urmărească
+Astăzi numai dacă se potrivesc cu data de astăzi în timp ce calendarul este deschis. Vizualizarea calendarului
+se păstrează, iar marcajul și rândul Astăzi se actualizează întotdeauna.
 
 ## Aspect și stocare
 
@@ -196,6 +222,14 @@ explicite din linia de comandă au prioritate.
 Shift+F3 pe cea anterioară. Sunt acceptate diferențierea majusculelor, cuvintele întregi, începutul și
 sfârșitul liniilor, căutarea înapoi și expresiile regulate. Istoricul păstrează ultimele 30 de căutări din
 sesiunea curentă.
+
+## Tipărirea ajutorului și a licenței
+
+În ajutor sau în textul licenței din Despre, Ctrl+P tipărește întregul text. Windows 11 folosește dialogul
+modern de tipărire; versiunile Windows mai vechi, executarea cu drepturi de administrator sau eșecul
+deschiderii dialogului modern folosesc dialogul clasic.
+
+## Aspectul aplicației
 
 În fila Aplicație, Pictogramă de notificare alternativă activează Pictogramă de notificare retro. Ambele
 opțiuni schimbă doar pictograma de notificare după Aplicare sau Salvare.

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.3.0
+ * Last modified for version 1.8.0.0
  */
 
 #define NOMINMAX
@@ -42,6 +42,7 @@ struct PlaybackRequest {
 };
 
 static const UINT WM_AUDIO_FINISHED = WM_APP + 4;
+static const UINT WM_BELL_FINISHED = WM_APP + 12;
 static const UINT WM_TIME_SIGNAL_FINISHED = WM_APP + 8;
 static const ULONGLONG SECOND = 10000000;
 static HWND hController = reinterpret_cast<HWND>(1);
@@ -178,6 +179,11 @@ void AdjustTimeSignalPlaybackTime(LONGLONG adjustment) {
     }
 }
 
+/// Supplies a deterministic bell path without unpacking resources or starting audio playback.
+std::wstring BellAudioPath(int index) {
+    return L"Bell" + std::to_wstring(index + 1) + L".mp3";
+}
+
 /// Recognizes the fixture audio file without opening it.
 bool LooksLikeAudio(const std::wstring& path) {
     return path == L"fixture.wav";
@@ -186,7 +192,7 @@ bool LooksLikeAudio(const std::wstring& path) {
 /// Captures audio options and returns only private kernel events, never an audio worker.
 bool StartAudioPlaybackAsync(const std::wstring& path, bool loop, bool muted,
         const std::shared_ptr<std::atomic<int>>& volume, HWND notifyWindow, UINT message, int id,
-        ULONG generation, HANDLE* stopEvent, HANDLE* muteEvent) {
+        ULONG generation, HANDLE* stopEvent, HANDLE* muteEvent, DWORD repeatInterval) {
     audioStarts++;
     lastAudioPath = path;
     audioMuted = muted;

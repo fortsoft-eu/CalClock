@@ -4,6 +4,11 @@
 
 CalClock je natívna aplikácia Win32/x86 pre Windows Vista a novšie verzie, ktorá na pracovnej ploche Windows zobrazuje samostatne nastaviteľné plávajúce hodiny a kalendáre. Beží v oblasti oznámení a nepotrebuje trvalo otvorené ovládacie okno.
 
+## Prvé spustenie
+
+Rozbaľte súbory `CalClock.exe` a `license.txt` z balíka ZIP do priečinka a spustite `CalClock.exe`. Inštalácia
+ani oprávnenia správcu nie sú potrebné. Program ukončíte príkazom Koniec v ponuke ikony v oblasti oznámení.
+
 ## Funkcie
 
 - Až 32 samostatne nastaviteľných widgetov
@@ -50,7 +55,10 @@ Pri prvom spustení CalClock vyberie jazyk podľa používateľského rozhrania 
 - Dvojklik na widget v Nastaveniach ho podľa potreby zobrazí, zaškrtne `Zobrazené` a krátko označí na ploche.
 - Otvorenie Nastavení z ponuky widgetu tento widget okamžite vyberie.
 - Odobrať alebo Del odstráni po použití zmien všetky označené položky. `Insert` prepne označenie aktuálnej položky a posunie kurzor zoznamu o riadok nižšie.
-- `Ctrl+C` skopíruje vybrané widgety a `Ctrl+V` pripojí kópie na koniec v poradí zoznamu. Kópie obsahujú všetky nastavenia a dostanú príponu názvu v jazyku aplikácie. Duplikovať vykoná rovnakú operáciu priamo. Povolených je najviac 32 widgetov. Ak sa nezmestia všetky kópie, pridajú sa v poradí len tie, ktoré sa zmestia, a správa upozorní na ostatné.
+- `Ctrl+A` označí všetky widgety v zozname Nastavení. `Ctrl+C` skopíruje vybrané widgety a `Ctrl+V` pripojí
+  kópie na koniec v poradí zoznamu. Kópie obsahujú všetky nastavenia a dostanú príponu názvu v jazyku
+  aplikácie. Duplikovať vykoná rovnakú operáciu priamo. Povolených je najviac 32 widgetov. Ak sa nezmestia
+  všetky kópie, pridajú sa v poradí len tie, ktoré sa zmestia, a správa upozorní na ostatné.
 
 Nastavenia otvorené z ikony v oblasti oznámení obnovia naposledy vybraný widget.
 
@@ -84,6 +92,12 @@ aplikácie má prednosť. Text licencie zostáva neproporcionálnym písmom. Dos
 vzhľade Windows sú všetky voľby vzhľadu neaktívne a neuplatňujú sa; uložené voľby sa zachovajú.
 
 Jazdec **Hlasitosť zvuku** na karte Budík ovláda interne prehrávané súbory samostatne pre každý widget a zobrazuje úroveň v dB. Predvolených **−18 dB** zachováva pôvodnú úroveň súboru (**100%**). Posun doprava zosilňuje; maximum **0 dB** predstavuje približne **794%** pôvodnej amplitúdy. Ľavá krajná poloha je **−∞ dB** (ticho). Zmeny sa prejavujú aj počas testu. Zosilnenie sa týka dekódovaného zvuku vrátane WAV, MP3, WMA, AAC, M4A a FLAC, ak ich Windows podporuje. Starší spôsob prehrávania nedekódovateľných súborov, napríklad MIDI, je obmedzený na 100%.
+
+**Prehrávať interný zvonček**: Na karte Budík táto voľba zapne šesť interných zvončekov. Predvolený je
+Elektronický zvonček 1 (Bell3.mp3). Zvonenie začne ihneď a opakuje sa každých päť sekúnd až do zastavenia
+budíka. Otestovať prehrá zvonček raz. Samostatný jazdec pod výberom používa rovnakú stupnicu v dB ako
+prehrávanie súboru a mení hlasitosť aj počas testu. Zapnutie, vybraný zvonček a hlasitosť sa ukladajú pre
+každý widget. Stlmenie platí aj pre zvonček.
 
 Dni budíka rešpektujú prvý deň týždňa zvolenej kultúry aplikácie. Uložené dni si pri zmene jazyka zachovávajú význam. Zapnutie budíka z ponuky bez vybraného dňa otvorí príslušnú kartu Budík namiesto zapnutia budíka, ktorý nemôže zaznieť.
 
@@ -242,6 +256,14 @@ parametre príkazu majú prednosť.
 V pomocníkovi a licencii v okne O programe otvorí Ctrl+F hľadanie. F3 nájde ďalšiu zhodu, Shift+F3
 predchádzajúcu. Možno rozlišovať veľkosť písmen, hľadať celé slová, začiatky a konce riadkov, zmeniť smer
 alebo použiť regulárny výraz. História uchováva posledných 30 hľadaní počas behu aplikácie.
+
+## Tlač pomocníka a licencie
+
+V pomocníkovi alebo v texte licencie v okne O programe vytlačí Ctrl+P celý text. Windows 11 používa moderné
+tlačové okno; staršie Windows, spustenie s oprávneniami správcu alebo neúspešné otvorenie moderného okna
+používajú klasický tlačový dialóg.
+
+## Vzhľad aplikácie
 
 Na karte Aplikácia voľba Alternatívna ikona v oblasti oznámení sprístupní voľbu Retro ikona v oblasti
 oznámení. Obe voľby menia iba ikonu v oblasti oznámení a prejavia sa po stlačení Použiť alebo Uložiť.

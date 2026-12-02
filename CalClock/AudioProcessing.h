@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.5.1.0
+ * Last modified for version 1.8.0.0
  */
 
 #pragma once
@@ -37,6 +37,7 @@
 struct AudioThreadParameters {
     std::wstring path;
     bool loop = false;
+    DWORD repeatInterval = 0;
     std::shared_ptr<std::atomic<int>> volume;
     HANDLE stopEvent = nullptr;
     HANDLE muteEvent = nullptr;

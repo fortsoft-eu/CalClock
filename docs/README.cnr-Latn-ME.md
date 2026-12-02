@@ -8,6 +8,11 @@ Analogni satovi koriste sistemsku kontrolu Windowsa `ClockWndMain`, uz automatsk
 veličina i podrške za sekundaru. Ako izabrana veličina ne podržava sekundaru, komanda Sekunde je onemogućena,
 ali se sačuvani izbor zadržava za drugu podržanu veličinu.
 
+## Prvi koraci
+
+Raspakujte `CalClock.exe` i `license.txt` iz ZIP paketa u fasciklu i pokrenite `CalClock.exe`. Instalacija i
+administratorska prava nijesu potrebni. Za izlaz izaberite Izlaz iz menija ikone u oblasti obavještenja.
+
 ## Upravljanje
 
 Povucite sat ili panel lijevim tasterom miša. Samostalni kalendar se pomjera preko slobodne površine. Desni klik na vidžet ili ikonu u oblasti za obavještenja otvara meni. Lijevi klik na ikonu skriva vidljive vidžete; ako su svi skriveni, vraća samo posljednje skrivene.
@@ -22,7 +27,19 @@ Satovi i paneli podržavaju alarm. Program sam pušta zvučnu datoteku jednom il
 
 ## Unos vremena i radnje alarma
 
-Vrijeme alarma prihvata HH:mm sa dvotačkom, tačkom, razmakom ili drugim razdvajačem, a može i bez njega. Jedna ili dvije cifre znače sate, tri ili četiri sate i minute: 7, 12, 730, 0730 ili 7:30. Po napuštanju polja vrijednost se pretvara u HH:mm. Pomak se čita zdesna, počev od sekundi: 2 znači 00:00:02.00, 230 i 0230 znače 00:02:30.00, a 12345 znači 01:23:45.00. Sa razdvajačima dvije grupe su minuti i sekunde, tri sati, minuti i sekunde, a četvrta sadrži stotinke; dozvoljen je predznak. Dani ispod Alarm uključen određuju dane pokretanja; podrazumijevano su izabrani svi. Redoslijed prati jezik programa, a promjena jezika ne mijenja sačuvane dane. Alarm prikazuje skriveni vidžet i dovodi ga ispred drugih prozora bez trajne promjene Uvijek na vrhu. Pusti vremenski signal počinje prvi kratak ton pet sekundi prije alarma. Postavka je nezavisna od kartice Signal; istovremene sekvence se spajaju. Testiraj uključuje treperenje brojčanika ili okvira i provjerava datoteku, naredbu, zvuk, HTTP/HTTPS adresu udaljene skripte. Test ne pušta zvučne signale prije alarma. Zaustavljanje testa zaustavlja njegov unutrašnji zvuk i vizuelnu signalizaciju; zaustavljanje alarma zaustavlja njegov unutrašnji zvuk. Kada se datum promijeni prema vremenu vidžeta, izbor koji odgovara datumu Danas prelazi na novi dan. Ostali izabrani datumi ostaju nepromijenjeni; počinju pratiti Danas samo ako se poklope s današnjim datumom dok je kalendar otvoren. Prikaz kalendara se zadržava, a oznaka i red Danas uvijek se ažuriraju.
+Vrijeme alarma prihvata HH:mm sa dvotačkom, tačkom, razmakom ili drugim razdvajačem, a može i bez njega. Jedna
+ili dvije cifre znače sate, tri ili četiri sate i minute: 7, 12, 730, 0730 ili 7:30. Po napuštanju polja
+vrijednost se pretvara u HH:mm. Pomak se čita zdesna, počev od sekundi: 2 znači 00:00:02.00, 230 i 0230 znače
+00:02:30.00, a 12345 znači 01:23:45.00. Sa razdvajačima dvije grupe su minuti i sekunde, tri sati, minuti i
+sekunde, a četvrta sadrži stotinke; dozvoljen je predznak. Dani ispod Alarm uključen određuju dane pokretanja;
+podrazumijevano su izabrani svi. Redoslijed prati jezik programa, a promjena jezika ne mijenja sačuvane dane.
+Alarm prikazuje skriveni vidžet i dovodi ga ispred drugih prozora bez trajne promjene Uvijek na vrhu. Pusti
+vremenski signal počinje prvi kratak ton pet sekundi prije alarma. Postavka je nezavisna od kartice Signal;
+istovremene sekvence se spajaju. Testiraj uključuje treperenje brojčanika ili okvira i provjerava datoteku,
+naredbu, zvuk, HTTP/HTTPS adresu udaljene skripte. Test ne pušta zvučne signale prije alarma. Zaustavljanje
+testa zaustavlja njegov unutrašnji zvuk i vizuelnu signalizaciju; zaustavljanje alarma zaustavlja njegov
+unutrašnji zvuk. Isključivanje zvuka ne prekida reprodukciju: ona se nastavlja nečujno i ponovo se čuje nakon
+uključivanja. Naredbe i udaljene skripte ostaju aktivne.
 
 Zvučni signali alarma planiraju se prema stvarnom trenutku sljedećeg alarma nakon pretvaranja vremenske zone i primjene pomaka vidžeta. Počinju pet stvarnih sekundi prije tog trenutka, čak i kada prikazani sat skoči direktno na vrijeme alarma. Vrijeme alarma preskočeno u proljeće ne pokreće ni alarm ni njegove signale. Tokom sata ponovljenog u jesen alarm i njegovi signali oglašavaju se samo jednom za isti datum i podešeno vrijeme.
 
@@ -32,9 +49,24 @@ Kada je alarm isključen, ostale kontrole na kartici Alarm nijesu dostupne, ali 
 
 Klizač Jačina zvuka na kartici Alarm podešava unutrašnju reprodukciju za taj vidžet. Podrazumijevanih −18 dB čuva izvorni nivo datoteke (100%). Pomjeranje udesno pojačava zvuk; najvećih 0 dB odgovara približno 794%. −∞ dB je tišina. Promjene se čuju i tokom testa. MIDI i datoteke koje ne mogu da se dekodiraju i puštaju se rezervnim načinom ograničeni su na 100%.
 
+**Reprodukuj ugrađeno zvono**: Na kartici Alarm ova opcija uključuje šest ugrađenih zvona. Podrazumijevano je
+Elektronsko zvono 1 (Bell3.mp3). Zvonjenje počinje odmah i ponavlja se svakih pet sekundi dok se alarm ne
+zaustavi. Test pušta jedno zvono. Poseban klizač glasnoće ispod liste koristi istu dB skalu kao reprodukcija
+datoteka i djeluje tokom testa. Uključivanje, izbor i glasnoća čuvaju se za svaki vidžet. Isključivanje zvuka
+važi i za zvono.
+
 ## Izbor, tasteri i kopiranje datuma
 
-Podešavanja pamte posljednju otvorenu karticu, a Dodaj posljednju dodatu vrstu. Ukloni ili Del uklanja sve izabrane stavke po primjeni promjena. Dvoklik stavke prikazuje skriveni vidžet, označava Vidljivo i nakratko osvjetljava vidžet. Podešavanja iz menija vidžeta biraju taj vidžet u spisku. Klik na dan kalendara bira datum i kopira ga u ostavu; svaki kalendar ima sopstveni oblik u Podešavanjima i meniju. Sva 33 oblika su dostupna u svakom jeziku; tekstualni nazivi i podrazumijevani Kratak datum prate jezik vidžeta. Insert prebacuje izbor trenutne stavke i pomjera pokazivač spiska red niže. Ctrl+C kopira izabrane vidžete, Ctrl+V dodaje kopije redom spiska sa nastavkom naziva na jeziku programa. Dozvoljena su najviše 32 vidžeta. Kopije se dodaju redom do ograničenja, a za preostale se prikazuje obavještenje. Alt+0, Alt+1, Alt+2 i Alt+3 na analognom satu ili kalendaru sa satom biraju veličinu glavnog brojčanika od najmanje do najveće.
+`Ctrl+A` bira sve vidžete na listi podešavanja. Podešavanja pamte posljednju otvorenu karticu, a Dodaj
+posljednju dodatu vrstu. Ukloni ili Del uklanja sve izabrane stavke po primjeni promjena. Dvoklik stavke
+prikazuje skriveni vidžet, označava Vidljivo i nakratko osvjetljava vidžet. Podešavanja iz menija vidžeta
+biraju taj vidžet u spisku. Klik na dan kalendara bira datum i kopira ga u ostavu; svaki kalendar ima
+sopstveni oblik u Podešavanjima i meniju. Sva 33 oblika su dostupna u svakom jeziku; tekstualni nazivi i
+podrazumijevani Kratak datum prate jezik vidžeta. Insert prebacuje izbor trenutne stavke i pomjera pokazivač
+spiska red niže. Ctrl+C kopira izabrane vidžete, Ctrl+V dodaje kopije redom spiska sa nastavkom naziva na
+jeziku programa. Dozvoljena su najviše 32 vidžeta. Kopije se dodaju redom do ograničenja, a za preostale se
+prikazuje obavještenje. Alt+0, Alt+1, Alt+2 i Alt+3 na analognom satu ili kalendaru sa satom biraju veličinu
+glavnog brojčanika od najmanje do najveće.
 
 Otvaranje podešavanja preko ikone u oblasti za obavještenja ponovo bira posljednji izabrani vidžet.
 
@@ -44,7 +76,11 @@ Rasporedi u mrežu čuva približan ručni raspored, priljepljuje središta uz n
 
 Paneli kalendara sa satom mogu iznad donje veze prikazivati obavještenja Windowsa o datumu i vremenu. Opcija **Obavještenja o datumu i vremenu** na kartici **Opšte** podrazumijevano je uključena i čuva se zasebno za svaki panel. Ako je primjenjivo više obavještenja, prikazuju se jedno ispod drugog kao u Windowsu. Kada je opcija isključena ili nema primjenjivih obavještenja, panel zadržava izvornu veličinu i raspored, bez rezervisanja praznog prostora.
 
-U samostalnom kalendaru Red Danas na kartici Izgled ili u meniju prikazuje ili skriva donji red. Idi na današnji datum bira danas i vraća mjesečni prikaz. Pri promjeni datuma po vremenu vidžeta kalendar prelazi na novi dan samo ako je današnji datum izabran i vidljiv u mjesečnom prikazu. Ručno izabrani datum i drugi prikazi ostaju sačuvani; oznaka i red Danas uvijek se ažuriraju.
+U samostalnom kalendaru Red Danas na kartici Izgled ili u meniju prikazuje ili skriva donji red. Idi na
+današnji datum bira danas i vraća mjesečni prikaz. Kada se datum promijeni prema vremenu vidžeta, izbor koji
+odgovara datumu Danas prelazi na novi dan. Ostali izabrani datumi ostaju nepromijenjeni; počinju pratiti Danas
+samo ako se poklope s današnjim datumom dok je kalendar otvoren. Prikaz kalendara se zadržava, a oznaka i red
+Danas uvijek se ažuriraju.
 
 ## Izgled i čuvanje
 
@@ -189,6 +225,14 @@ navedeni argumenti komandne linije imaju prednost.
 U pomoći i licenci u prozoru O programu Ctrl+F otvara pretragu. F3 pronalazi sljedeće podudaranje, a Shift+F3
 prethodno. Podržani su razlikovanje velikih i malih slova, cijele riječi, počeci i krajevi redova, pretraga
 unazad i regularni izrazi. Istorija čuva posljednjih 30 pretraga u tekućoj sesiji.
+
+## Štampanje pomoći i licence
+
+U pomoći ili tekstu licence u prozoru O programu, Ctrl+P štampa cijeli tekst. Windows 11 koristi moderni
+dijalog za štampanje; starije verzije Windowsa, pokretanje s administratorskim pravima ili neuspjelo otvaranje
+modernog dijaloga koriste klasični dijalog.
+
+## Izgled aplikacije
 
 Na kartici Program opcija Alternativna ikona obavještenja omogućava Retro ikona u oblasti obavještenja. Obje mijenjaju samo ikonu obavještenja nakon Primijeni ili Sačuvaj.
 

@@ -4,6 +4,12 @@
 
 CalClock ist eine native Win32/x86-Anwendung für Windows Vista und neuer, die unabhängig konfigurierbare, frei platzierbare Uhren und Kalender auf dem Windows-Desktop anzeigt. Sie läuft im Infobereich und benötigt kein dauerhaft geöffnetes Steuerungsfenster.
 
+## Erste Schritte
+
+Entpacken Sie `CalClock.exe` und `license.txt` aus dem ZIP-Paket in einen Ordner und starten Sie
+`CalClock.exe`. Eine Installation oder Administratorrechte sind nicht erforderlich. Beenden Sie das Programm
+über Beenden im Menü des Infobereichsymbols.
+
 ## Funktionen
 
 - Bis zu 32 unabhängig konfigurierbare Widgets
@@ -50,7 +56,11 @@ Beim ersten Start wählt CalClock die Anwendungssprache anhand der Windows-Anzei
 - Ein Doppelklick auf ein Widget in den Einstellungen macht es bei Bedarf sichtbar, aktiviert `Sichtbar` und kennzeichnet es kurz auf dem Desktop.
 - Einstellungen aus dem Kontextmenü eines Widgets öffnen, um dieses sofort auszuwählen.
 - Entfernen oder Entf löscht beim Anwenden alle ausgewählten Einträge. `Einfg` schaltet die Markierung des aktuellen Eintrags um und bewegt den Listencursor eine Zeile nach unten.
-- `Strg+C` kopiert die ausgewählten Widgets; `Strg+V` hängt Kopien in Listenreihenfolge an. Kopien enthalten sämtliche Widget-Einstellungen und erhalten einen Namenszusatz in der Anwendungssprache. Duplizieren führt dieselbe Aktion direkt aus. Höchstens 32 Widgets sind möglich. Reicht der Platz nicht für alle Kopien, werden die passenden in Listenreihenfolge hinzugefügt; auf die übrigen weist eine Meldung hin.
+- `Strg+A` markiert alle Widgets in der Einstellungsliste. `Strg+C` kopiert die ausgewählten Widgets; `Strg+V`
+  hängt Kopien in Listenreihenfolge an. Kopien enthalten sämtliche Widget-Einstellungen und erhalten einen
+  Namenszusatz in der Anwendungssprache. Duplizieren führt dieselbe Aktion direkt aus. Höchstens 32 Widgets
+  sind möglich. Reicht der Platz nicht für alle Kopien, werden die passenden in Listenreihenfolge hinzugefügt;
+  auf die übrigen weist eine Meldung hin.
 
 Beim Öffnen der Einstellungen über das Infobereichsymbol werden die Einstellungen des zuletzt ausgewählten Widgets angezeigt.
 
@@ -86,6 +96,13 @@ selbst deaktiviert, erscheinen alle Darstellungsoptionen ausgeschaltet und nicht
 Einstellungen bleiben erhalten.
 
 Der Regler **Audiolautstärke** auf Wecker steuert intern abgespielte Audiodateien für jedes Widget getrennt und zeigt den Pegel in dB. Der Standard **−18 dB** erhält den ursprünglichen Dateipegel (**100%**). Nach rechts wird verstärkt; das Maximum **0 dB** entspricht ungefähr **794%** der ursprünglichen Amplitude. Ganz links liegt **−∞ dB** (Stille). Änderungen wirken auch während des Audiotests. Die Verstärkung gilt für dekodiertes Audio einschließlich WAV, MP3, WMA, AAC, M4A und FLAC, sofern Windows diese unterstützt. Die ältere Wiedergabe nicht dekodierbarer Dateien, etwa MIDI, ist auf 100% begrenzt.
+
+**Internen Klingelton wiedergeben**: Auf der Registerkarte Wecker aktiviert diese Option sechs interne
+Klingeltöne. Elektromechanische Klingeln stehen vor elektronischen; voreingestellt ist Elektronische Klingel 1
+(Bell3.mp3). Das Klingeln beginnt sofort und wiederholt sich alle fünf Sekunden, bis der Wecker gestoppt wird.
+Test spielt einmal. Der eigene Lautstärkeregler unter der Auswahl verwendet dieselbe dB-Skala wie die
+Dateiwiedergabe und wirkt auch während des Tests. Aktivierung, Auswahl und Lautstärke werden je Widget
+gespeichert. Stummschalten gilt auch für die Klingel.
 
 Die Wochentagsauswahl des Weckers folgt dem Wochenanfang der gewählten Anwendungskultur. Gespeicherte Weckertage behalten beim Sprachwechsel ihre Bedeutung. Wird ein Wecker ohne ausgewählte Wochentage über das Widget-Menü aktiviert, öffnet sich dessen Registerkarte Wecker, statt einen nicht ausführbaren Wecker einzuschalten.
 
@@ -266,6 +283,14 @@ Standardwerte der Signaturparameter werden auch aus den Windows-Benutzerumgebung
 In der Hilfe und im Lizenztext unter Info öffnet Ctrl+F die Suche. F3 sucht den nächsten Treffer, Shift+F3 den
 vorherigen. Unterstützt werden Groß-/Kleinschreibung, ganze Wörter, Zeilenanfang und -ende, Rückwärtssuche und
 reguläre Ausdrücke. Der Verlauf speichert die letzten 30 Suchvorgänge der laufenden Sitzung.
+
+## Hilfe und Lizenz drucken
+
+In der Hilfe oder im Lizenztext unter Info druckt Strg+P den gesamten Text. Windows 11 verwendet den modernen
+Druckdialog; ältere Windows-Versionen, der Start mit Administratorrechten oder ein Fehler beim Öffnen des
+modernen Dialogs verwenden den klassischen Druckdialog.
+
+## Anwendungsdarstellung
 
 Auf der Registerkarte Anwendung aktiviert das alternative Benachrichtigungssymbol die Option Retro-Symbol im
 Infobereich. Beide Optionen ändern nur das Benachrichtigungssymbol und werden mit Übernehmen oder Speichern

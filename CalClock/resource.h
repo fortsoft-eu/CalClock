@@ -20,6 +20,12 @@
 #define IDD_CALCULATOR_PRESETS                  116
 #define IDD_CALCULATOR_HIGHLIGHTS               117
 #define IDR_IMAGE_LIBRARY                       118
+#define IDR_BELL_1                              120
+#define IDR_BELL_2                              121
+#define IDR_BELL_3                              122
+#define IDR_BELL_4                              123
+#define IDR_BELL_5                              124
+#define IDR_BELL_6                              125
 #define IDD_FIND                                119
 #define ID_ALTERNATIVE_TRAY_ICON                5153
 #define ID_CLASSIC_TRAY_ICON                    5154
@@ -38,8 +44,8 @@
 #define ID_STYLE_BASIC_HEADER                   5211
 #define ID_STYLE_2000_HEADER                    5212
 #define ID_STYLE_2000_FORMS                     5213
-#define ID_STYLE_CLASSIC_HEADER                5215
-#define ID_STYLE_CLASSIC_FORMS                 5216
+#define ID_STYLE_CLASSIC_HEADER                 5215
+#define ID_STYLE_CLASSIC_FORMS                  5216
 #define ID_CALC_HIGHLIGHT_BASE                  3450
 
 #define ID_CALC_TABS                            3300
@@ -273,13 +279,20 @@
 #define ABOUT_LICENSE_WIDTH_96DPI               508
 #define ABOUT_LICENSE_HEIGHT_96DPI              267
 
+#define ID_INTERNAL_BELL                        3107
+#define ID_BELL_SOUND                           3108
+#define ID_TEST_BELL                            3109
+#define ID_BELL_VOLUME                          3110
+#define IDC_BELL_VOLUME_LABEL                   5217
+#define IDC_BELL_VOLUME_VALUE                   5218
+
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE                120
+#define _APS_NEXT_RESOURCE_VALUE                126
 #define _APS_NEXT_COMMAND_VALUE                 40002
-#define _APS_NEXT_CONTROL_VALUE                 5217
+#define _APS_NEXT_CONTROL_VALUE                 5219
 #define _APS_NEXT_SYMED_VALUE                   101
 #endif
 #endif

@@ -4,6 +4,11 @@
 
 CalClock er et Win32/x86-program for Windows Vista og nyere som viser flyttbare klokker og kalendere med uavhengige innstillinger på Windows-skrivebordet. Det kjører i systemstatusfeltet og trenger ikke et permanent kontrollvindu.
 
+## Kom i gang
+
+Pakk ut `CalClock.exe` og `license.txt` fra ZIP-pakken til en mappe, og kjør `CalClock.exe`. Installasjon og
+administratorrettigheter er ikke nødvendig. Velg Avslutt i menyen til varslingsikonet for å lukke programmet.
+
 ## Funksjoner
 
 - Opptil 32 uavhengig konfigurerbare widgeter
@@ -50,7 +55,10 @@ Ved første oppstart velger CalClock språk etter Windows-visningsspråket og br
 - Dobbeltklikk en widget i Innstillinger for å vise den om nødvendig, velge `Synlig` og merke den kort på skrivebordet.
 - Åpning av Innstillinger fra en widgets hurtigmeny velger denne widgeten umiddelbart.
 - Delete fjerner valgte widgeter. `Insert` veksler markeringen av gjeldende oppføring og flytter listepekeren én rad ned.
-- `Ctrl+C` kopierer valgte widgeter, og `Ctrl+V` legger kopiene sist i listerekkefølge. Kopiene får alle innstillinger og et navnetillegg på programspråket. Dupliser utfører samme handling direkte. Maksimum er 32 widgeter. Hvis ikke alle kopiene får plass, legges de som får plass til i rekkefølge, og en melding varsler om resten.
+- `Ctrl+A` velger alle widgeter i listen i Innstillinger. `Ctrl+C` kopierer valgte widgeter, og `Ctrl+V`
+  legger kopiene sist i listerekkefølge. Kopiene får alle innstillinger og et navnetillegg på programspråket.
+  Dupliser utfører samme handling direkte. Maksimum er 32 widgeter. Hvis ikke alle kopiene får plass, legges
+  de som får plass til i rekkefølge, og en melding varsler om resten.
 
 Når innstillingene åpnes fra ikonet i systemstatusfeltet, velges den sist valgte widgeten igjen.
 
@@ -84,6 +92,12 @@ lagret ClearType-valg bruker GDI midlertidig og gjenopprettes når stilen slås 
 utseende vises alle utseendevalgene uten hake og nedtonet, og brukes ikke; de lagrede valgene beholdes.
 
 **Lydvolum** på Alarm styrer internt avspilte lydfiler separat for hver widget og viser nivået i dB. Standardverdien **−18 dB** bevarer filens opprinnelige nivå (**100%**). Mot høyre forsterkes lyden; maksimum **0 dB** er omtrent **794%** av opprinnelig amplitude. Helt til venstre er **−∞ dB** (stillhet). Endringer virker under lydtesten. Forsterkning gjelder dekodet lyd, inkludert WAV, MP3, WMA, AAC, M4A og FLAC når Windows støtter dem. Eldre avspilling av filer som ikke kan dekodes, for eksempel MIDI, er begrenset til 100%.
+
+**Spill innebygd ringetone**: På fanen Alarm aktiverer dette valget seks innebygde ringetoner. Elektronisk
+ringeklokke 1 (Bell3.mp3) er standard. Ringingen begynner straks og gjentas hvert femte sekund til alarmen
+stoppes. Test spiller ett ring. Den separate volumglidebryteren under listen bruker samme dB-skala som
+filavspilling og virker under testen. Aktivering, valg og volum lagres for hver widget. Demping gjelder også
+ringetonen.
 
 Alarmens ukedager følger første ukedag i valgt programkultur. Lagrede dager beholder betydningen ved språkbytte. Aktivering fra widgetmenyen uten valgte ukedager åpner widgetens Alarm-fane i stedet for å aktivere en alarm som ikke kan ringe.
 
@@ -247,6 +261,14 @@ har forrang.
 I hjelpen og lisensen i Om åpner Ctrl+F søk. F3 finner neste treff og Shift+F3 det forrige. Søket støtter
 store og små bokstaver, hele ord, linjestart og linjeslutt, søk bakover og regulære uttrykk. Historikken
 beholder de siste 30 søkene i gjeldende økt.
+
+## Skrive ut hjelp og lisens
+
+I Hjelp eller lisensteksten i Om skriver Ctrl+P ut hele teksten. Windows 11 bruker den moderne
+utskriftsdialogen; eldre Windows-versjoner, kjøring med administratorrettigheter eller feil ved åpning av den
+moderne dialogen bruker den klassiske utskriftsdialogen.
+
+## Programmets utseende
 
 På fanen Program aktiverer Alternativt varslingsikon valget Retroikon i systemstatusfeltet. Begge valgene
 endrer bare varslingsikonet etter Bruk eller Lagre.
