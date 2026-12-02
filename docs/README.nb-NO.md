@@ -13,7 +13,7 @@ administratorrettigheter er ikke nødvendig. Velg Avslutt i menyen til varslings
 
 - Opptil 32 uavhengig konfigurerbare widgeter
 - Eget språk, tidssone, tidsforskyvning, synlighet og alltid øverst-innstilling for hver widget
-- Analoge klokker basert på Windows-kontrollen `ClockWndMain`, med automatisk gjenkjenning av tilgjengelige størrelser og støtte for sekundviser
+- Analoge klokker basert på Windows-kontrollen, med automatisk gjenkjenning av tilgjengelige størrelser og støtte for sekundviser
 - Digitale klokker med skrifter, farger, ugjennomsiktighet, innvendig avstand, rammer, valgfri innledende null og valgfri gjennomsiktig bakgrunn
 - Innebygde Windows-kalendere med datovalg, fire rammestiler, justerbar rammefarge, ukenumre, valg av første ukedag og 33 kopieringsformater
 - Kalender- og klokkepaneler med opptil to ekstra navngitte klokker i egne tidssoner, separate urskivestørrelser, fire rammestiler, justerbar farge, UTC-tekst, innledende null og egen skrift for hver tekstlinje
@@ -86,20 +86,12 @@ Digitale klokker, kalendere og kombinerte paneler deler fire rammestiler. Den en
 
 Programspråk, grensesnittskrift, skriftutjevning, lagring, Windows-oppstart og kantfesting er globale valg på Program. Deaktivering av temaer på Program gjelder Innstillinger, Hjelp, Om, Tidskalkulator og Finn. Hver widget bruker sin egen temainnstilling. Tidskilden er også global. Widgetspråk, utjevning, stiler, tidssone, forskyvning, alarm og tidssignal stilles inn uavhengig. Skriftutjevning tilbyr **ClearType**, **GDI** og **Ingen**.
 
-Stilene Windows Standard og Windows Classic krever Deaktiver temaer og gjelder bare Innstillinger, Hjelp, Om,
-Tidskalkulator og Finn. Med systemets standardskrift bruker Windows Standard en varm grå palett og Tahoma 8
-pt, mens Windows Classic bruker nøytral grå og Microsoft Sans Serif 8 pt. En egendefinert programskrift har
-forrang. Lisensen beholder skriften med fast tegnbredde. Bare GDI eller Ingen skriftutjevning kan velges. Et
-lagret ClearType-valg bruker GDI midlertidig og gjenopprettes når stilen slås av. Med klassisk Windows-
-utseende vises alle utseendevalgene uten hake og nedtonet, og brukes ikke; de lagrede valgene beholdes.
-
 **Lydvolum** på Alarm styrer internt avspilte lydfiler separat for hver widget og viser nivået i dB. Standardverdien **−18 dB** bevarer filens opprinnelige nivå (**100%**). Mot høyre forsterkes lyden; maksimum **0 dB** er omtrent **794%** av opprinnelig amplitude. Helt til venstre er **−∞ dB** (stillhet). Endringer virker under lydtesten. Forsterkning gjelder dekodet lyd, inkludert WAV, MP3, WMA, AAC, M4A og FLAC når Windows støtter dem. Eldre avspilling av filer som ikke kan dekodes, for eksempel MIDI, er begrenset til 100%.
 
 **Spill innebygd ringetone**: På fanen Alarm aktiverer dette valget seks innebygde ringetoner. Elektronisk
-ringeklokke 1 (Bell3.mp3) er standard. Ringingen begynner straks og gjentas hvert femte sekund til alarmen
-stoppes. Test spiller ett ring. Den separate volumglidebryteren under listen bruker samme dB-skala som
-filavspilling og virker under testen. Aktivering, valg og volum lagres for hver widget. Demping gjelder også
-ringetonen.
+ringeklokke 1 er standard. Ringingen begynner straks og gjentas hvert femte sekund til alarmen stoppes. Test
+spiller ett ring. Den separate volumglidebryteren under listen bruker samme dB-skala som filavspilling og
+virker under testen. Aktivering, valg og volum lagres for hver widget. Demping gjelder også ringetonen.
 
 Alarmens ukedager følger første ukedag i valgt programkultur. Lagrede dager beholder betydningen ved språkbytte. Aktivering fra widgetmenyen uten valgte ukedager åpner widgetens Alarm-fane i stedet for å aktivere en alarm som ikke kan ringe.
 
@@ -198,11 +190,10 @@ utgang velges. Enhetslisten oppdateres når den åpnes. Valget lagres separat fo
 XML-innstillingene.
 
 Signaler slås automatisk sammen for hver utgang. En bestemt enhet og Windows-standardenhet som peker på samme
-enhet, deler én utgang. Ulike enheter arbeider uavhengig; sinuskurven, sammenhengende fase og tonenes start og
-slutt ved null bevares. Lydutgang for test på fanen Program lagrer enheten for generatortester og
-forhåndslytting av volum. Systempip viser Windows-standardenhet i den nedtonede listen; den lagrede testenheten beholdes. Alarmlyden og alarmens forhåndstoner
-bruker Windows-standardutgangen. Bare forhåndstonene slås sammen med regelmessige tidssignaler på samme
-utgang; alarmens lydfiler spilles separat.
+enhet, deler én utgang. Ulike enheter arbeider uavhengig. Lydutgang for test på fanen Program lagrer enheten
+for generatortester og forhåndslytting av volum. Systempip viser Windows-standardenhet i den nedtonede listen;
+den lagrede testenheten beholdes. Alarmlyden og alarmens forhåndstoner bruker Windows-standardutgangen. Bare
+forhåndstonene slås sammen med regelmessige tidssignaler på samme utgang; alarmens lydfiler spilles separat.
 
 Alarm og tidssignal kan også slås av eller på i hurtigmenyen til widgeter med lyd. Alarmoppføringen viser tiden og aktive ukedager hvis ikke alle er valgt. Demp gjelder widgeten og gjenspeiles på Generelt. En frittstående Kalender støtter ikke alarm, tidssignal eller demping. I systemstatusfeltet heter kommandoen Demp alle. Global oppheving gjenoppretter bare widgeter dempet av forrige globale handling. Intern lyd fortsetter lydløst og blir hørbar igjen når dempingen oppheves. En pågående tone kan fullføres; senere toner hoppes over til lyden aktiveres. Andre kommandoer og eksterne skript påvirkes ikke.
 
@@ -213,7 +204,11 @@ datokopieringsformat — etterfulgt av `Ordne i et rutenett`, Tidskalkulator, In
 Avslutt. Systemstatusmenyen viser alle widgeter med nummer, deretter Vis alle, Skjul alle og Demp alle. Den
 separat grupperte `Ordne i et rutenett` følger før programkommandoene.
 
-Visning eller gjenoppretting bringer widgeter foran andre vinduer uten å endre alltid øverst. CalClock sørger for minst én synlig widget etter oppstart. En ny oppstart aktiverer eksisterende instans og gjenoppretter sist skjulte widgeter hvis ingen er synlige. Ikonet registreres automatisk på nytt når Windows Utforsker starter på nytt. Hvis `ClockWndMain` ikke støtter sekundviser i valgt størrelse, deaktiveres Sekunder, men valget beholdes for en annen støttet størrelse.
+Visning eller gjenoppretting bringer widgeter foran andre vinduer uten å endre alltid øverst. CalClock sørger
+for minst én synlig widget etter oppstart. En ny oppstart aktiverer eksisterende instans og gjenoppretter sist
+skjulte widgeter hvis ingen er synlige. Ikonet registreres automatisk på nytt når Windows Utforsker starter på
+nytt. Hvis ikke støtter sekundviser i valgt størrelse, deaktiveres Sekunder, men valget beholdes for en annen
+støttet størrelse.
 
 ## Lagring av innstillinger
 
@@ -283,11 +278,7 @@ På fanen Program aktiverer Alternativt varslingsikon valget Retroikon i systems
 endrer bare varslingsikonet etter Bruk eller Lagre.
 
 Vindusutseende: Systemstandard; Windows Basic-tittellinjer; Windows Standard-tittellinjer; Windows Classic-
-tittellinjer; Windows Standard; Windows Classic. Alle tre tittellinjevalg virker med eller uten temaer på
-kontrollene. Systemstandard bruker Deaktiver temaer for hele vinduet. Tittellinjene i Windows Standard og
-Windows Classic endrer skrift og bakgrunnens fargeovergang; tittelknapper og 3D-ramme beholder systemfargene.
-Disse titlene forblir 10 pt; standardstørrelsen 8 pt gjelder bare indre kontroller. Begge komplette
-vindusstiler krever deaktiverte temaer.
+tittellinjer; Windows Standard; Windows Classic. Begge komplette vindusstiler krever deaktiverte temaer.
 
 ## Lisens
 

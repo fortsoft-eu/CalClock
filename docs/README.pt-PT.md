@@ -14,7 +14,7 @@ notificação.
 
 - Até 32 widgets configuráveis individualmente
 - Idioma, fuso horário, desvio de hora, visibilidade e estado sempre no topo por widget
-- Relógios analógicos baseados no controlo Windows `ClockWndMain`, com deteção dos tamanhos disponíveis e suporte para o ponteiro dos segundos
+- Relógios analógicos baseados no controlo Windows, com deteção dos tamanhos disponíveis e suporte para o ponteiro dos segundos
 - Relógios digitais com tipos de letra, cores, opacidade, margens interiores, contornos, zero inicial opcional e fundo transparente opcional
 - Calendários nativos do Windows com seleção de datas, quatro estilos de contorno, cor configurável, números de semana, escolha do primeiro dia e 33 formatos de cópia
 - Painéis de calendário e relógio com até dois relógios adicionais com nome e fusos independentes, tamanhos separados de mostrador, quatro estilos de contorno, cor configurável, texto UTC, zero inicial e tipo de letra próprio para cada linha de texto
@@ -89,21 +89,13 @@ Relógios digitais, calendários e painéis partilham quatro estilos de contorno
 
 Idioma da aplicação, tipo de letra da interface, suavização, armazenamento, arranque com Windows e encaixe às margens são globais e configurados em Aplicação. Desativar os temas em Aplicação afeta Definições, Ajuda, Acerca de, Calculadora de tempo e Localizar. Cada widget utiliza a sua própria definição de temas. A origem da hora também é global. Idioma do widget, suavização, estilos, fuso, desvio, alarme e sinal horário são independentes. A suavização oferece **ClearType**, **GDI** e **Nenhuma**.
 
-Os estilos Windows Standard e Windows Classic requerem Desativar temas e aplicam-se apenas a Definições,
-Ajuda, Acerca de, Calculadora de tempo e Localizar. Com o tipo de letra predefinido do sistema, Windows
-Standard usa uma paleta cinzenta quente e Tahoma de 8 pt, enquanto Windows Classic usa cinzento neutro e
-Microsoft Sans Serif de 8 pt. Um tipo de letra personalizado da aplicação tem prioridade. A licença mantém o
-tipo de letra monoespaçado. Neste modo, a suavização só oferece GDI e Nenhuma: uma escolha ClearType guardada
-usa temporariamente GDI e é reposta ao desativar o modo. Se os estilos visuais estiverem desativados no
-Windows, todas as opções de aspeto aparecem desmarcadas e desativadas sem alterar as escolhas guardadas.
-
 O controlo **Volume do áudio** em Alarme regula os ficheiros reproduzidos internamente por widget e apresenta o nível em dB. A predefinição **−18 dB** mantém o nível original do ficheiro (**100%**). Para a direita amplifica o áudio; o máximo **0 dB** corresponde a cerca de **794%** da amplitude original. O extremo esquerdo é **−∞ dB** (silêncio). As alterações aplicam-se durante o teste. A amplificação aplica-se a áudio descodificado, incluindo WAV, MP3, WMA, AAC, M4A e FLAC quando suportados pelo Windows. A reprodução antiga de ficheiros que não podem ser descodificados, como MIDI, está limitada a 100%.
 
 **Reproduzir campainha integrada**: No separador Alarme, esta opção ativa seis campainhas integradas. A
-predefinida é Campainha eletrónica 1 (Bell3.mp3). A campainha começa imediatamente e repete-se a cada cinco
-segundos até parar o alarme. Testar reproduz um toque. O controlo de volume separado sob a lista usa a mesma
-escala em dB da reprodução de ficheiros e atua durante o teste. A ativação, a escolha e o volume são guardados
-por widget. Silenciar também silencia a campainha.
+predefinida é Campainha eletrónica 1. A campainha começa imediatamente e repete-se a cada cinco segundos até
+parar o alarme. Testar reproduz um toque. O controlo de volume separado sob a lista usa a mesma escala em dB
+da reprodução de ficheiros e atua durante o teste. A ativação, a escolha e o volume são guardados por widget.
+Silenciar também silencia a campainha.
 
 Os dias do alarme seguem o primeiro dia da semana da cultura escolhida para a aplicação. Os dias guardados conservam o significado ao mudar o idioma. Ativar pelo menu um alarme sem dias selecionados abre o respetivo separador Alarme em vez de ativar um alarme que não pode tocar.
 
@@ -216,12 +208,11 @@ seleção é guardada separadamente para cada widget no Registo ou nas definiç�
 
 Os sinais são combinados automaticamente por saída. Um dispositivo escolhido explicitamente e Dispositivo
 predefinido do Windows que indique esse mesmo dispositivo partilham uma saída. Dispositivos diferentes
-funcionam de forma independente; mantêm-se a onda sinusoidal, a continuidade de fase e o início e fim dos tons
-em zero. Saída de áudio do teste no separador Aplicação guarda o dispositivo para os testes do gerador e a
-pré-visualização do volume. Com Sinal sonoro do sistema, este seletor está desativado e mostra o dispositivo
-predefinido do Windows, conservando a escolha guardada. O áudio do alarme e os sinais sonoros que o antecedem
-usam a saída predefinida do Windows. Apenas esses sinais se combinam com os sinais horários regulares nessa
-saída.
+funcionam de forma independente. Saída de áudio do teste no separador Aplicação guarda o dispositivo para os
+testes do gerador e a pré-visualização do volume. Com Sinal sonoro do sistema, este seletor está desativado e
+mostra o dispositivo predefinido do Windows, conservando a escolha guardada. O áudio do alarme e os sinais
+sonoros que o antecedem usam a saída predefinida do Windows. Apenas esses sinais se combinam com os sinais
+horários regulares nessa saída.
 
 Alarmes e sinais também podem ser ativados no menu contextual de cada widget com som. A entrada do alarme mostra a hora e, salvo se todos estiverem selecionados, os dias ativos. Silenciar afeta o widget e corresponde à opção Silenciado em Geral. Um Calendário autónomo não suporta alarme, sinal horário nem silenciamento. Na área de notificação existe Silenciar tudo; `M` em qualquer widget executa a mesma alternância global. A reativação global restaura apenas widgets silenciados pela ação global anterior. O áudio interno continua silenciosamente e volta a ouvir-se ao reativar. Um tom já iniciado pode terminar; os seguintes são ignorados até reativar o som. Comandos não sonoros e scripts remotos não são afetados.
 
@@ -232,7 +223,11 @@ ou formato da data copiada — seguidos de `Dispor numa grelha`, Calculadora de 
 de e Sair. O menu de notificação enumera todos os widgets com o seu número e oferece Mostrar tudo, Ocultar
 tudo e Silenciar tudo. `Dispor numa grelha` surge num grupo separado antes dos comandos da aplicação.
 
-Mostrar ou restaurar widgets coloca-os à frente das outras janelas sem alterar o estado sempre no topo. O CalClock garante pelo menos um widget visível ao iniciar. Um segundo arranque ativa a instância existente e restaura os widgets ocultados mais recentemente se nenhum estiver visível. O ícone de notificação é registado novamente de forma automática após o reinício do Explorador do Windows. Se `ClockWndMain` não suportar ponteiro dos segundos no tamanho selecionado, Segundos fica desativado, mas a escolha é conservada para outro tamanho compatível.
+Mostrar ou restaurar widgets coloca-os à frente das outras janelas sem alterar o estado sempre no topo. O
+CalClock garante pelo menos um widget visível ao iniciar. Um segundo arranque ativa a instância existente e
+restaura os widgets ocultados mais recentemente se nenhum estiver visível. O ícone de notificação é registado
+novamente de forma automática após o reinício do Explorador do Windows. Se não suportar ponteiro dos segundos
+no tamanho selecionado, Segundos fica desativado, mas a escolha é conservada para outro tamanho compatível.
 
 ## Armazenamento das definições
 
@@ -301,11 +296,7 @@ No separador Aplicação, Ícone de notificação alternativo ativa Ícone de no
 alteram apenas o ícone de notificação após Aplicar ou Guardar.
 
 Aspeto das janelas: Sistema; Títulos Windows Basic; Títulos Windows Standard; Títulos Windows Classic; Windows
-Standard; Windows Classic. As três opções de título funcionam com ou sem temas nos controlos. Sistema aplica
-Desativar temas a toda a janela. Os títulos Windows Standard e Windows Classic alteram o tipo de letra e o
-gradiente do fundo; os botões do título e a moldura 3D mantêm as cores do sistema. Estes títulos permanecem em
-10 pt; o tamanho predefinido de 8 pt aplica-se apenas aos controlos interiores. Ambos os estilos completos
-exigem temas desativados.
+Standard; Windows Classic. Ambos os estilos completos exigem temas desativados.
 
 ## Licença
 

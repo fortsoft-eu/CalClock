@@ -4,9 +4,9 @@
 
 CalClock je izvorni program Win32/x86 za Windows Vista in novejše različice z neodvisno nastavljivimi plavajočimi urami in koledarji. Deluje v območju za obvestila. Podpira do 32 gradnikov in 36 jezikovnih različic; jezik programa in vsakega gradnika izberete ločeno.
 
-Analogne ure uporabljajo sistemski kontrolnik Windows `ClockWndMain`, s samodejnim zaznavanjem razpoložljivih
-velikosti in podpore za sekundni kazalec. Če izbrana velikost ne podpira sekundnega kazalca, je ukaz Sekunde
-onemogočen, shranjena izbira pa se ohrani za drugo podprto velikost.
+Analogne ure uporabljajo sistemski kontrolnik Windows, s samodejnim zaznavanjem razpoložljivih velikosti in
+podpore za sekundni kazalec. Če izbrana velikost ne podpira sekundnega kazalca, je ukaz Sekunde onemogočen,
+shranjena izbira pa se ohrani za drugo podprto velikost.
 
 ## Prvi koraki
 
@@ -50,10 +50,10 @@ Ko je budilka izklopljena, so druge kontrole na zavihku Budilka onemogočene, na
 Drsnik Glasnost zvoka na zavihku Budilka uravnava notranje predvajanje za posamezni gradnik. Privzetih −18 dB ohrani izvirno raven datoteke (100%). Pomik v desno ojača zvok; največjih 0 dB pomeni približno 794%. −∞ dB pomeni tišino. Spremembe se slišijo tudi med preizkusom. MIDI in datoteke, ki jih ni mogoče dekodirati in se predvajajo z nadomestnim načinom, so omejene na 100%.
 
 **Predvajaj vgrajeni zvonec**: Na zavihku Budilka ta možnost omogoči šest vgrajenih zvoncev. Privzet je
-Elektronski zvonec 1 (Bell3.mp3). Zvonjenje se začne takoj in ponavlja vsakih pet sekund do ustavitve budilke.
-Preizkus predvaja en zvonec. Ločen drsnik glasnosti pod seznamom uporablja isto lestvico dB kot predvajanje
-datotek in deluje med preizkusom. Vklop, izbira in glasnost se shranijo za vsak gradnik. Izklop zvoka velja
-tudi za zvonec.
+Elektronski zvonec 1. Zvonjenje se začne takoj in ponavlja vsakih pet sekund do ustavitve budilke. Preizkus
+predvaja en zvonec. Ločen drsnik glasnosti pod seznamom uporablja isto lestvico dB kot predvajanje datotek in
+deluje med preizkusom. Vklop, izbira in glasnost se shranijo za vsak gradnik. Izklop zvoka velja tudi za
+zvonec.
 
 ## Izbiranje, tipke in kopiranje datuma
 
@@ -90,13 +90,6 @@ oznaka in vrstica Danes pa se vedno posodobita.
 Spremembe videza so takoj vidne v predogledu izbranega gradnika. `Privzeti videz` obnovi privzete vrednosti te vrste gradnika. Ob zapiranju nastavitev z neuporabljenimi spremembami se prikaže vprašanje o shranjevanju. Opozorilo je privzeto vklopljeno in ga lahko izklopite na zavihku Program. Digitalne ure ponujajo pisavo, glajenje, barve, neprosojnost, notranji odmik, širino obrobe in prosojno ozadje. Digitalne ure, koledarji in plošče imajo štiri skupne sloge obrob; enojni obrobi lahko določite barvo. Plošča ima ločene pisave zgornje vrstice, časa in spodnje vrstice, vodilno ničlo in izbiro velikosti številčnic. Teme in glajenje se določijo za program in vsak gradnik. Pisavo koledarja po meri lahko uporabljate pri klasičnem videzu sistema Windows ali ko so teme izključene za gradnik. Nastavitve je mogoče izvoziti v XML. Uvoz XML takoj naloži in shrani nastavitve v izbrano shrambo, ne da bi spremenil njeno vrsto. Samodejni XML je %AppData%\FortSoft\CalClock\settings.xml. Zapis XML odstrani ključ HKCU\SOFTWARE\FortSoft\CalClock; shranjevanje v register odstrani samodejni XML.
 
 Glajenje pisave ponuja ClearType, GDI in Brez. Vodilna ničla ponuja »Da« (privzeto), »Ne, ohrani prostor« in »Ne, brez prostora«. »Ne, ohrani prostor« skrije ničlo in rezervira njeno širino v izbrani pisavi; druge števke ostanejo na mestu tudi pri proporcionalnih pisavah. Ure na zaslonu ostanejo sredinsko poravnane z upoštevanjem rezerviranega prostora. Vrstica UTC ima lastno sredinsko poravnavo.
-
-Sloga Windows Standard in Windows Classic zahtevata možnost Onemogoči teme ter veljata samo za Nastavitve,
-Pomoč, O programu, Časovni kalkulator in Najdi. Pri privzeti sistemski pisavi Windows Standard uporablja toplo
-sivo paleto in Tahoma 8 pt, Windows Classic pa nevtralno sivo paleto in Microsoft Sans Serif 8 pt. Pisava
-programa po meri ima prednost. Licenca ohrani pisavo z enako širokimi znaki. Na voljo je glajenje GDI ali
-Brez. Shranjeni ClearType začasno nadomesti GDI in se povrne ob izklopu tega sloga. Kadar Windows uporablja
-klasični videz, so vse možnosti videza onemogočene in se ne uporabljajo; shranjene izbire se ohranijo.
 
 ## Časovni kalkulator
 
@@ -166,10 +159,11 @@ voljo ali izberete drugega izhoda. Seznam naprav se osveži ob odpiranju. Izbira
 register ali nastavitve XML.
 
 Signali se samodejno združujejo za vsak izhod posebej. Izrecno izbrana naprava in možnost Privzeta naprava
-Windows, ki kaže na isto napravo, uporabljata en izhod. Različne naprave delujejo neodvisno; ohranijo se
-sinusni val, zveznost faze ter začetek in konec tonov pri ničli. Zvočni izhod preizkusa na zavihku Program
-shrani napravo za preizkuse generatorja in predposlušanje glasnosti. Pri sistemskem pisku je ta seznam onemogočen in kaže privzeto napravo Windows; shranjena izbira se ohrani.
-Zvok budilke in piski pred budilko uporabljajo privzeti izhod Windows. Z rednimi signali na istem izhodu se združijo samo piski pred budilko.
+Windows, ki kaže na isto napravo, uporabljata en izhod. Različne naprave delujejo neodvisno. Zvočni izhod
+preizkusa na zavihku Program shrani napravo za preizkuse generatorja in predposlušanje glasnosti. Pri
+sistemskem pisku je ta seznam onemogočen in kaže privzeto napravo Windows; shranjena izbira se ohrani. Zvok
+budilke in piski pred budilko uporabljajo privzeti izhod Windows. Z rednimi signali na istem izhodu se
+združijo samo piski pred budilko.
 
 ## Dodatne ure
 
@@ -246,10 +240,7 @@ Na zavihku Program možnost Druga ikona za obvestila omogoči Retro ikona v obmo
 spremenita samo ikono za obvestila po Uporabi ali Shrani.
 
 Videz oken: Sistemski; Glave Windows Basic; Glave Windows Standard; Glave Windows Classic; Windows Standard;
-Windows Classic. Vse tri možnosti naslovne vrstice delujejo s temami kontrolnikov ali brez njih. Sistemsko
-uveljavi Onemogoči teme za celotno okno. Naslovni vrstici Windows Standard in Windows Classic spremenita
-pisavo in preliv ozadja; naslovni gumbi in 3D okvir ohranijo sistemske barve. Velikost teh naslovov ostane 10
-pt; privzetih 8 pt velja samo za notranje kontrolnike. Oba celotna sloga zahtevata izključene teme.
+Windows Classic. Oba celotna sloga zahtevata izključene teme.
 
 ## Licenca
 

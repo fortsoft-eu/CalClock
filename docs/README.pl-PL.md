@@ -13,7 +13,7 @@ uprawnienia administratora nie są wymagane. Aby zakończyć, wybierz Zakończ w
 
 - Do 32 niezależnie konfigurowanych widżetów
 - Osobny język, strefa czasowa, przesunięcie czasu, widoczność i tryb zawsze na wierzchu dla każdego widżetu
-- Zegary analogowe oparte na kontrolce Windows `ClockWndMain`, z wykrywaniem dostępnych rozmiarów i obsługą wskazówki sekundowej
+- Zegary analogowe oparte na kontrolce Windows, z wykrywaniem dostępnych rozmiarów i obsługą wskazówki sekundowej
 - Zegary cyfrowe z ustawieniami czcionek, kolorów, nieprzezroczystości, odstępów wewnętrznych, ramek, opcjonalnego zera wiodącego i przezroczystego tła
 - Natywne kalendarze Windows z wyborem daty, czterema stylami ramki, konfigurowalnym kolorem ramki, numerami tygodni, pierwszym dniem tygodnia i 33 formatami kopiowania
 - Panele kalendarza z zegarem i maksymalnie dwoma dodatkowymi nazwanymi zegarami w osobnych strefach, niezależnymi rozmiarami tarcz, czterema stylami ramki, kolorem ramki, tekstem UTC, zerem wiodącym i osobną czcionką każdego wiersza tekstu
@@ -87,21 +87,13 @@ Zegary cyfrowe, kalendarze i panele mają cztery wspólne style ramki. Prosta ra
 
 Język aplikacji, czcionka interfejsu, wygładzanie, zapis, start z Windows i przyciąganie do krawędzi są globalne i konfigurowane na karcie Aplikacja. Wyłączenie motywów na karcie Aplikacja dotyczy okien Ustawienia, Pomoc, O programie, Kalkulator czasu i Znajdź. Każdy widżet korzysta z własnego ustawienia motywów. Źródło czasu także jest globalne. Język widżetu, wygładzanie, style, strefa, przesunięcie, alarm i sygnał ustawia się niezależnie. Wygładzanie oferuje **ClearType**, **GDI** i **Brak**.
 
-Style Windows Standard i Windows Classic wymagają opcji Wyłącz motywy i dotyczą tylko okien Ustawienia, Pomoc,
-O programie, Kalkulator czasu i Znajdź. Przy domyślnej czcionce systemowej Windows Standard używa ciepłej
-szarej palety i Tahoma 8 pt, a Windows Classic neutralnej szarej palety i Microsoft Sans Serif 8 pt. Własna
-czcionka aplikacji ma pierwszeństwo. Licencja zachowuje czcionkę o stałej szerokości. Dostępne jest
-wygładzanie GDI lub Brak. Zapisany wybór ClearType jest tymczasowo zastępowany przez GDI i przywracany po
-wyłączeniu tego stylu. Gdy Windows używa wyglądu klasycznego, wszystkie opcje wyglądu są nieaktywne i nie są
-stosowane; zapisane wybory pozostają zachowane.
-
 Suwak **Głośność dźwięku** na karcie Alarm reguluje wewnętrznie odtwarzane pliki osobno dla każdego widżetu i pokazuje poziom w dB. Domyślne **−18 dB** zachowuje poziom oryginalnego pliku (**100%**). Przesunięcie w prawo wzmacnia dźwięk; maksimum **0 dB** odpowiada około **794%** pierwotnej amplitudy. Skrajnie lewa pozycja to **−∞ dB** (cisza). Zmiany działają podczas testu. Wzmocnienie dotyczy dekodowanego audio, w tym WAV, MP3, WMA, AAC, M4A i FLAC, jeśli Windows je obsługuje. Starszy sposób odtwarzania plików, których nie można dekodować, np. MIDI, jest ograniczony do 100%.
 
 **Odtwarzaj wbudowany dzwonek**: Na karcie Alarm ta opcja włącza sześć wbudowanych dzwonków. Domyślny jest
-Dzwonek elektroniczny 1 (Bell3.mp3). Dzwonienie zaczyna się natychmiast i powtarza co pięć sekund do
-zatrzymania alarmu. Test odtwarza jeden dzwonek. Osobny suwak głośności pod listą używa tej samej skali dB co
-odtwarzanie pliku i działa podczas testu. Włączenie, wybór i głośność są zapisywane dla każdego widżetu.
-Wyciszenie obejmuje także dzwonek.
+Dzwonek elektroniczny 1. Dzwonienie zaczyna się natychmiast i powtarza co pięć sekund do zatrzymania alarmu.
+Test odtwarza jeden dzwonek. Osobny suwak głośności pod listą używa tej samej skali dB co odtwarzanie pliku i
+działa podczas testu. Włączenie, wybór i głośność są zapisywane dla każdego widżetu. Wyciszenie obejmuje także
+dzwonek.
 
 Dni alarmu uwzględniają pierwszy dzień tygodnia wybranej kultury aplikacji. Zapisane dni zachowują znaczenie przy zmianie języka. Włączenie alarmu z menu bez wybranych dni otwiera kartę Alarm widżetu, zamiast włączać alarm, który nie może zabrzmieć.
 
@@ -199,10 +191,11 @@ będzie dostępne lub nie zostanie wybrane inne wyjście. Lista urządzeń jest 
 zapisywany osobno dla każdego widżetu w rejestrze lub ustawieniach XML.
 
 Sygnały są automatycznie łączone na każdym wyjściu. Urządzenie wybrane bezpośrednio i wskazująca je opcja
-Domyślne urządzenie Windows współdzielą jedno wyjście. Różne urządzenia działają niezależnie; zachowane są
-sinusoida, ciągłość fazy oraz początek i koniec tonów w zerze. Wyjście dźwięku testu na karcie Aplikacja
-zapamiętuje urządzenie do testów generatora i podglądu głośności. Przy sygnale systemowym ta lista jest nieaktywna i pokazuje domyślne urządzenie Windows; zapisany wybór zostaje zachowany.
-Dźwięk alarmu i sygnały poprzedzające alarm używają domyślnego wyjścia Windows. Tylko sygnały poprzedzające alarm łączą się z regularnymi sygnałami na tym samym wyjściu.
+Domyślne urządzenie Windows współdzielą jedno wyjście. Różne urządzenia działają niezależnie. Wyjście dźwięku
+testu na karcie Aplikacja zapamiętuje urządzenie do testów generatora i podglądu głośności. Przy sygnale
+systemowym ta lista jest nieaktywna i pokazuje domyślne urządzenie Windows; zapisany wybór zostaje zachowany.
+Dźwięk alarmu i sygnały poprzedzające alarm używają domyślnego wyjścia Windows. Tylko sygnały poprzedzające
+alarm łączą się z regularnymi sygnałami na tym samym wyjściu.
 
 Alarm i sygnał można także przełączać w menu widżetu obsługującego dźwięk. Pozycja alarmu pokazuje godzinę oraz aktywne dni, jeśli nie wybrano wszystkich. Zaznaczone Wycisz dotyczy widżetu i odpowiada polu na karcie Ogólne. Samodzielny Kalendarz nie obsługuje alarmu, sygnału czasu ani wyciszenia. W obszarze powiadomień polecenie nazywa się Wycisz wszystko; `M` na dowolnym widżecie wykonuje tę samą globalną zmianę. Globalne przywrócenie dźwięku dotyczy tylko widżetów wyciszonych poprzednią akcją globalną. Wewnętrzne audio trwa bezgłośnie i staje się słyszalne po wyłączeniu wyciszenia. Rozpoczęty ton może się skończyć; następne są pomijane do włączenia dźwięku. Polecenia niedźwiękowe i zdalne skrypty pozostają bez zmian.
 
@@ -213,7 +206,11 @@ analogowy lub format kopiowanej daty — a potem `Ułóż w siatce`, Kalkulator 
 programie i Zakończ. Menu powiadomień wymienia widżety z numerami, a następnie Pokaż wszystkie, Ukryj
 wszystkie i Wycisz wszystko. Oddzielona pozycja `Ułóż w siatce` poprzedza polecenia aplikacji.
 
-Pokazanie lub przywrócenie widżetów przenosi je przed inne okna bez zmiany stanu zawsze na wierzchu. CalClock zapewnia co najmniej jeden widoczny widżet po starcie. Drugie uruchomienie aktywuje istniejącą instancję i przywraca ostatnio ukryte widżety, jeśli żaden nie jest widoczny. Po restarcie Eksploratora Windows ikona powiadomień rejestruje się automatycznie ponownie. Jeśli `ClockWndMain` nie obsługuje sekundnika w danym rozmiarze, Sekundy są nieaktywne, ale wybór pozostaje zapisany dla innego obsługiwanego rozmiaru.
+Pokazanie lub przywrócenie widżetów przenosi je przed inne okna bez zmiany stanu zawsze na wierzchu. CalClock
+zapewnia co najmniej jeden widoczny widżet po starcie. Drugie uruchomienie aktywuje istniejącą instancję i
+przywraca ostatnio ukryte widżety, jeśli żaden nie jest widoczny. Po restarcie Eksploratora Windows ikona
+powiadomień rejestruje się automatycznie ponownie. Jeśli nie obsługuje sekundnika w danym rozmiarze, Sekundy
+są nieaktywne, ale wybór pozostaje zapisany dla innego obsługiwanego rozmiaru.
 
 ## Zapis ustawień
 
@@ -283,11 +280,7 @@ Na karcie Aplikacja opcja Alternatywna ikona powiadomień udostępnia opcję Iko
 Obie zmieniają wyłącznie ikonę powiadomień po Zastosuj lub Zapisz.
 
 Wygląd okien: Systemowy; Paski tytułu Windows Basic; Paski tytułu Windows Standard; Paski tytułu Windows
-Classic; Windows Standard; Windows Classic. Wszystkie trzy opcje paska tytułu działają z motywami elementów
-sterujących lub bez nich. Systemowy stosuje Wyłącz motywy do całego okna. Paski tytułu Windows Standard i
-Windows Classic zmieniają czcionkę i gradient tła; przyciski tytułu i ramka 3D zachowują kolory systemowe. Te
-tytuły pozostają w rozmiarze 10 pt; domyślne 8 pt dotyczy tylko elementów wewnętrznych. Oba pełne style
-wymagają wyłączonych motywów.
+Classic; Windows Standard; Windows Classic. Oba pełne style wymagają wyłączonych motywów.
 
 ## Licencja
 

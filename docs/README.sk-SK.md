@@ -13,7 +13,7 @@ ani oprávnenia správcu nie sú potrebné. Program ukončíte príkazom Koniec 
 
 - Až 32 samostatne nastaviteľných widgetov
 - Vlastný jazyk, časové pásmo, časový posun, viditeľnosť a stav vždy navrchu pre každý widget
-- Ručičkové hodiny využívajúce ovládací prvok Windows `ClockWndMain`, s automaticky zistenými podporovanými veľkosťami a podporou sekundovej ručičky
+- Ručičkové hodiny využívajúce ovládací prvok Windows, s automaticky zistenými podporovanými veľkosťami a podporou sekundovej ručičky
 - Nastaviteľné digitálne hodiny s písmom, farbami, nepriehľadnosťou, vnútorným odsadením, rámčekom, voliteľnou úvodnou nulou a priehľadným pozadím
 - Natívne kalendáre Windows s výberom dátumu, štyrmi štýlmi rámčeka, nastaviteľnou farbou rámčeka, číslami týždňov, prvým dňom týždňa a 33 formátmi kopírovania
 - Kalendáre s hodinami a až dvomi ďalšími pomenovanými hodinami v samostatných pásmach, samostatnými veľkosťami ciferníkov, štyrmi štýlmi rámčeka, nastaviteľnou farbou, textom UTC, úvodnou nulou a samostatným písmom každého textového riadka
@@ -86,20 +86,13 @@ Digitálne hodiny, kalendáre a panely zdieľajú štyri štýly rámčeka. Jedn
 
 Jazyk aplikácie, písmo rozhrania, vyhladzovanie, ukladanie, spúšťanie s Windows a prichytávanie k okrajom sú globálne a nastavujú sa na karte Aplikácia. Zákaz motívov na karte Aplikácia platí pre Nastavenia, Pomoc, O programe, Časový kalkulátor a Hľadať. Každý widget používa vlastné nastavenie motívov. Globálny je aj zdroj času. Jazyk widgetu, vyhladzovanie, motívy, pásmo, posun, budík a znamenie sa nastavujú samostatne. Vyhladzovanie ponúka **ClearType**, **GDI** a **Žiadne**.
 
-Štýly Windows Standard a Windows Classic vyžadujú voľbu Zakázať motívy a platia iba pre Nastavenia, Pomoc, O
-programe, Časový kalkulátor a Hľadať. Pri predvolenom systémovom písme používa Windows Standard teplejšiu sivú
-paletu a Tahomu 8 pt, Windows Classic neutrálnu sivú paletu a Microsoft Sans Serif 8 pt. Vlastné písmo
-aplikácie má prednosť. Text licencie zostáva neproporcionálnym písmom. Dostupné je vyhladzovanie GDI alebo
-Žiadne. Uložená voľba ClearType sa dočasne nahradí GDI a po vypnutí tohto štýlu sa obnoví. Pri klasickom
-vzhľade Windows sú všetky voľby vzhľadu neaktívne a neuplatňujú sa; uložené voľby sa zachovajú.
-
 Jazdec **Hlasitosť zvuku** na karte Budík ovláda interne prehrávané súbory samostatne pre každý widget a zobrazuje úroveň v dB. Predvolených **−18 dB** zachováva pôvodnú úroveň súboru (**100%**). Posun doprava zosilňuje; maximum **0 dB** predstavuje približne **794%** pôvodnej amplitúdy. Ľavá krajná poloha je **−∞ dB** (ticho). Zmeny sa prejavujú aj počas testu. Zosilnenie sa týka dekódovaného zvuku vrátane WAV, MP3, WMA, AAC, M4A a FLAC, ak ich Windows podporuje. Starší spôsob prehrávania nedekódovateľných súborov, napríklad MIDI, je obmedzený na 100%.
 
 **Prehrávať interný zvonček**: Na karte Budík táto voľba zapne šesť interných zvončekov. Predvolený je
-Elektronický zvonček 1 (Bell3.mp3). Zvonenie začne ihneď a opakuje sa každých päť sekúnd až do zastavenia
-budíka. Otestovať prehrá zvonček raz. Samostatný jazdec pod výberom používa rovnakú stupnicu v dB ako
-prehrávanie súboru a mení hlasitosť aj počas testu. Zapnutie, vybraný zvonček a hlasitosť sa ukladajú pre
-každý widget. Stlmenie platí aj pre zvonček.
+Elektronický zvonček 1. Zvonenie začne ihneď a opakuje sa každých päť sekúnd až do zastavenia budíka.
+Otestovať prehrá zvonček raz. Samostatný jazdec pod výberom používa rovnakú stupnicu v dB ako prehrávanie
+súboru a mení hlasitosť aj počas testu. Zapnutie, vybraný zvonček a hlasitosť sa ukladajú pre každý widget.
+Stlmenie platí aj pre zvonček.
 
 Dni budíka rešpektujú prvý deň týždňa zvolenej kultúry aplikácie. Uložené dni si pri zmene jazyka zachovávajú význam. Zapnutie budíka z ponuky bez vybraného dňa otvorí príslušnú kartu Budík namiesto zapnutia budíka, ktorý nemôže zaznieť.
 
@@ -197,9 +190,10 @@ widget do registra alebo XML.
 
 Zlučovanie prebieha automaticky pre každý výstup zvlášť. Výslovne zvolené zariadenie a voľba Predvolené
 zariadenie Windows, ktorá práve odkazuje na to isté zariadenie, zdieľajú jeden výstup. Rôzne zariadenia
-pracujú nezávisle; výpočet sínusovky, nadväznosť fázy a začiatky aj konce tónov v nule zostávajú zachované.
-Zvukový výstup testu na karte Aplikácia ukladá zariadenie pre test generátora a počúvanie pri zmene
-hlasitosti. Pri systémovom pípaní je tento zoznam neaktívny a zobrazuje predvolené zariadenie Windows; uložená voľba sa zachová. Zvuk budíka aj jeho predpípanie používajú predvolený výstup Windows. S pravidelnými znameniami na rovnakom výstupe sa zlučuje iba predpípanie.
+pracujú nezávisle. Zvukový výstup testu na karte Aplikácia ukladá zariadenie pre test generátora a počúvanie
+pri zmene hlasitosti. Pri systémovom pípaní je tento zoznam neaktívny a zobrazuje predvolené zariadenie
+Windows; uložená voľba sa zachová. Zvuk budíka aj jeho predpípanie používajú predvolený výstup Windows. S
+pravidelnými znameniami na rovnakom výstupe sa zlučuje iba predpípanie.
 
 Budík a znamenie možno zapínať aj v ponuke každého widgetu so zvukom. Položka budíka zobrazuje čas a, ak nie sú zvolené všetky dni, aktívne dni. Zaškrtnutý príkaz Stlmiť ovplyvňuje widget a zodpovedá voľbe Stlmené na karte Všeobecné. Samostatný Kalendár nepodporuje budík, časové znamenie ani stlmenie. V oblasti oznámení sa príkaz nazýva Stlmiť všetko; `M` na ľubovoľnom widgete vykoná rovnaké globálne prepnutie. Globálne zrušenie stlmenia obnoví iba widgety stlmené predchádzajúcou globálnou akciou. Interný zvuk pokračuje potichu a po obnovení je znovu počuteľný. Rozbehnuté pípnutie môže doznieť; ďalšie sa vynechávajú do povolenia zvuku. Nezvukové príkazy a vzdialené skripty nie sú ovplyvnené.
 
@@ -210,7 +204,11 @@ hodín či formát kopírovania dátumu — a potom `Zarovnať do mriežky`, Ča
 programe a Koniec. Ponuka oblasti oznámení uvádza widgety s poradovými číslami, potom Zobraziť všetko, Skryť
 všetko a Stlmiť všetko. Oddelené `Zarovnať do mriežky` nasleduje pred príkazmi aplikácie.
 
-Zobrazenie alebo obnovenie widgetov ich prenesie pred ostatné okná bez zmeny stavu vždy navrchu. CalClock zabezpečuje aspoň jeden viditeľný widget po spustení. Druhé spustenie aktivuje existujúcu inštanciu a, ak nič nie je viditeľné, obnoví naposledy skryté widgety. Po reštarte Prieskumníka Windows sa ikona oznámení automaticky znovu zaregistruje. Ak `ClockWndMain` nepodporuje sekundovú ručičku pri vybranej veľkosti, Sekundy sú neaktívne, ale voľba zostáva uložená pre inú podporovanú veľkosť.
+Zobrazenie alebo obnovenie widgetov ich prenesie pred ostatné okná bez zmeny stavu vždy navrchu. CalClock
+zabezpečuje aspoň jeden viditeľný widget po spustení. Druhé spustenie aktivuje existujúcu inštanciu a, ak nič
+nie je viditeľné, obnoví naposledy skryté widgety. Po reštarte Prieskumníka Windows sa ikona oznámení
+automaticky znovu zaregistruje. Ak nepodporuje sekundovú ručičku pri vybranej veľkosti, Sekundy sú neaktívne,
+ale voľba zostáva uložená pre inú podporovanú veľkosť.
 
 ## Ukladanie nastavení
 
@@ -278,11 +276,7 @@ Na karte Aplikácia voľba Alternatívna ikona v oblasti oznámení sprístupní
 oznámení. Obe voľby menia iba ikonu v oblasti oznámení a prejavia sa po stlačení Použiť alebo Uložiť.
 
 Vzhľad okien: Systémový; Záhlavia Windows Basic; Záhlavia Windows Standard; Záhlavia Windows Classic; Windows
-Standard; Windows Classic. Všetky tri voľby záhlavia možno použiť s motívmi ovládacích prvkov aj bez nich.
-Systémový rešpektuje voľbu Zakázať motívy pre celé okno. Záhlavia Windows Standard a Windows Classic menia
-písmo a prechod pozadia; tlačidlá záhlavia a 3D rám zachovávajú systémové farby. Písmo týchto záhlaví zostáva
-veľkosti 10 pt; predvolená veľkosť 8 pt platí iba pre vnútorné prvky. Oba štýly celých okien vyžadujú vypnuté
-motívy.
+Standard; Windows Classic. Oba štýly celých okien vyžadujú vypnuté motívy.
 
 ## Licencia
 

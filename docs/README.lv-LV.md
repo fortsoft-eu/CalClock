@@ -4,9 +4,9 @@
 
 CalClock ir Win32/x86 programma Windows Vista un jaunākām versijām ar atsevišķi iestatāmiem peldošiem pulksteņiem un kalendāriem darbvirsmā. Tā darbojas paziņojumu apgabalā un atbalsta līdz 32 logrīkiem un 36 valodu izvēlēm; programmas un katra logrīka valodu izvēlas atsevišķi.
 
-Analogie pulksteņi izmanto Windows sistēmas vadīklu `ClockWndMain`, automātiski nosakot pieejamos izmērus un
-sekunžu rādītāja atbalstu. Ja izvēlētais izmērs neatbalsta sekunžu rādītāju, komanda Sekundes ir atspējota,
-taču saglabātā izvēle paliek spēkā citam atbalstītam izmēram.
+Analogie pulksteņi izmanto Windows sistēmas vadīklu, automātiski nosakot pieejamos izmērus un sekunžu rādītāja
+atbalstu. Ja izvēlētais izmērs neatbalsta sekunžu rādītāju, komanda Sekundes ir atspējota, taču saglabātā
+izvēle paliek spēkā citam atbalstītam izmēram.
 
 ## Darba sākšana
 
@@ -45,10 +45,10 @@ Ja Modinātājs ieslēgts nav atzīmēts, pārējie cilnes Modinātājs vadības
 Slīdnis Skaļums cilnē Modinātājs regulē šī logrīka iekšējo atskaņošanu. Noklusējuma −18 dB saglabā faila sākotnējo līmeni (100%). Pa labi skaņa tiek pastiprināta; lielākie 0 dB atbilst apmēram 794%. −∞ dB ir klusums. Izmaiņas dzirdamas arī pārbaudē. MIDI un faili, kurus nevar dekodēt un atskaņo rezerves atskaņotājs, ir ierobežoti līdz 100%.
 
 **Atskaņot iebūvēto zvanu**: Cilnē Modinātājs šī izvēle ieslēdz sešus iebūvētus zvanus. Noklusējums ir
-Elektronisks zvans 1 (Bell3.mp3). Zvanīšana sākas uzreiz un atkārtojas ik pēc piecām sekundēm, līdz modinātāju
-aptur. Pārbaudīt atskaņo vienu zvanu. Atsevišķais skaļuma slīdnis zem saraksta izmanto to pašu dB skalu kā
-failu atskaņošana un darbojas pārbaudes laikā. Ieslēgšana, izvēle un skaļums tiek saglabāti katram logrīkam.
-Skaņas izslēgšana apklusina arī zvanu.
+Elektronisks zvans 1. Zvanīšana sākas uzreiz un atkārtojas ik pēc piecām sekundēm, līdz modinātāju aptur.
+Pārbaudīt atskaņo vienu zvanu. Atsevišķais skaļuma slīdnis zem saraksta izmanto to pašu dB skalu kā failu
+atskaņošana un darbojas pārbaudes laikā. Ieslēgšana, izvēle un skaļums tiek saglabāti katram logrīkam. Skaņas
+izslēgšana apklusina arī zvanu.
 
 ## Atlase, taustiņi un datuma kopēšana
 
@@ -83,14 +83,6 @@ Izskata izmaiņas uzreiz redzamas izvēlētā logrīka priekšskatījumā. `Nokl
 Iestatījumus var eksportēt XML. Imports tos uzreiz ielādē un saglabā izvēlētajā krātuvē, nemainot tās tipu. Automātiskais XML ir %AppData%\FortSoft\CalClock\settings.xml. XML ierakstīšana noņem HKCU\SOFTWARE\FortSoft\CalClock atslēgu; saglabāšana reģistrā noņem automātisko XML.
 
 Fonta nogludināšana piedāvā ClearType, GDI un Nav. Sākuma nulle piedāvā “Jā” (noklusējums), “Nē, saglabāt vietu” un “Nē, bez vietas”. “Nē, saglabāt vietu” slēpj nulli, rezervējot tās platumu izvēlētajā fontā; pārējie cipari paliek vietā arī proporcionālā fontā. Ekrāna pulksteņi tiek centrēti, ieskaitot rezervēto vietu. UTC rindai ir atsevišķa centrēšana.
-
-Stiliem Windows Standard un Windows Classic ir vajadzīga opcija Atspējot dizainus; tie attiecas tikai uz
-logiem Iestatījumi, Palīdzība, Par programmu, Laika kalkulators un Atrast. Ar sistēmas noklusējuma fontu
-Windows Standard izmanto siltu pelēko paleti un Tahoma 8 pt, bet Windows Classic – neitrālu pelēko paleti un
-Microsoft Sans Serif 8 pt. Pielāgotam lietotnes fontam ir prioritāte. Licences teksts saglabā vienplatuma
-fontu. Var izvēlēties tikai GDI vai Nav. Saglabātā ClearType izvēle īslaicīgi izmanto GDI un tiek atjaunota,
-izslēdzot stilu. Windows klasiskajā izskatā visas izskata opcijas tiek rādītas neatzīmētas un pelēkas, tās
-netiek lietotas; saglabātās izvēles paliek nemainītas.
 
 ## Laika kalkulators
 
@@ -162,9 +154,9 @@ ir pieejama vai izvēlēta cita izvade. Ierīču saraksts tiek atjaunināts, to 
 saglabāta atsevišķi reģistrā vai XML iestatījumos.
 
 Signāli tiek automātiski apvienoti katrā izvadē. Atsevišķi izvēlēta ierīce un uz to pašu ierīci norādoša
-izvēle Windows noklusējuma ierīce izmanto vienu izvadi. Dažādas ierīces darbojas neatkarīgi; tiek saglabāta
-sinusoīda, fāzes nepārtrauktība un toņu sākums un beigas nullē. Testa skaņas izvade cilnē Programma saglabā
-ierīci ģeneratora testiem un skaļuma priekšskatījumam. Sistēmas pīkstiens pelēkajā sarakstā rāda Windows noklusējuma ierīce; saglabātā testa ierīces izvēle paliek nemainīga. Modinātāja
+izvēle Windows noklusējuma ierīce izmanto vienu izvadi. Dažādas ierīces darbojas neatkarīgi. Testa skaņas
+izvade cilnē Programma saglabā ierīci ģeneratora testiem un skaļuma priekšskatījumam. Sistēmas pīkstiens
+pelēkajā sarakstā rāda Windows noklusējuma ierīce; saglabātā testa ierīces izvēle paliek nemainīga. Modinātāja
 skaņa un tā iepriekšējie pīkstieni izmanto Windows noklusējuma izvadi. Ar regulārajiem laika signāliem tajā
 pašā izvadē apvieno tikai iepriekšējos pīkstienus; modinātāja skaņas faili tiek atskaņoti atsevišķi.
 
@@ -238,11 +230,7 @@ klasisko dialogu.
 Cilnē Programma opcija Alternatīva paziņojumu ikona iespējo Retro paziņojumu apgabala ikona. Abas opcijas maina tikai paziņojumu ikonu pēc Lietot vai Saglabāt nospiešanas.
 
 Logu izskats: Sistēmas; Windows Basic virsraksti; Windows Standard virsraksti; Windows Classic virsraksti;
-Windows Standard; Windows Classic. Visas trīs virsrakstjoslas opcijas darbojas ar vadīklu dizainiem vai bez
-tiem. Sistēmas noklusējums piemēro Atspējot dizainus visam logam. Windows Standard un Windows Classic
-virsrakstjoslas maina fontu un fona pāreju; virsraksta pogas un 3D apmale saglabā sistēmas krāsas. Šo
-virsrakstu izmērs paliek 10 pt; noklusējuma 8 pt attiecas tikai uz iekšējām vadīklām. Abiem pilna loga stiliem
-vajadzīgi atspējoti dizaini.
+Windows Standard; Windows Classic. Abiem pilna loga stiliem vajadzīgi atspējoti dizaini.
 
 ## Licence
 

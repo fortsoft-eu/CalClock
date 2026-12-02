@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.3.1
+ * Last modified for version 1.8.0.0
  */
 
 #pragma once
@@ -85,6 +85,7 @@ private:
     SIZE frameSize{};
     UINT dpi = 0;
     int captionWidth = 0;
+    int captionHeight = 0;
     bool disableThemes = false;
     bool windows2000Style = false;
     bool windows2000Controls = false;
@@ -124,7 +125,7 @@ private:
     /// Calculates physical-pixel bounds, retaining native invisible overhang when maximized.
     Layout GetLayout() const;
 
-    /// Reads DPI-scaled native metrics, using the configured classic caption-button width.
+    /// Reads DPI-scaled frame metrics, sharing classic caption and button sizes throughout the frame.
     int Metric(int index) const;
 
     /// Draws the classic frame with system or Windows 2000 caption styling, retaining native scrollbars

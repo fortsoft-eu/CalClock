@@ -13,7 +13,7 @@ CalClock, Windows Vista ve sonraki sürümler için geliştirilmiş yerel bir Wi
 
 - Bağımsız ayarlanabilen en fazla 32 araç
 - Her araç için ayrı dil, saat dilimi, zaman kaydırması, görünürlük ve her zaman üstte durumu
-- Windows `ClockWndMain` denetimine dayanan, kullanılabilir boyutları otomatik algılayan ve saniye ibresini destekleyen analog saatler
+- Windows denetimine dayanan, kullanılabilir boyutları otomatik algılayan ve saniye ibresini destekleyen analog saatler
 - Yazı tipi, renk, opaklık, iç boşluk, kenarlık, isteğe bağlı baştaki sıfır ve saydam arka plan ayarları bulunan dijital saatler
 - Tarih seçimi, dört kenarlık stili, ayarlanabilir kenarlık rengi, hafta numarası, ilk gün seçimi ve 33 kopyalama biçimi sunan yerel Windows takvimleri
 - Ayrı saat dilimlerinde en fazla iki ek adlandırılmış saat, bağımsız kadran boyutları, dört kenarlık stili, ayarlanabilir renk, UTC metni, baştaki sıfır ve her metin satırı için ayrı yazı tipi sunan takvim ve saat panelleri
@@ -86,21 +86,12 @@ Dijital saatler, takvimler ve birleşik paneller dört kenarlık stilini paylaş
 
 Uygulama dili, arayüz yazı tipi, yumuşatma, saklama, Windows ile başlatma ve kenara yapışma genel ayarlardır ve Uygulama’da yapılır. Uygulama sekmesinde temaları kapatmak Ayarlar, Yardım, Hakkında, Zaman hesaplayıcı ve Bul pencerelerini etkiler. Her araç kendi tema ayarını kullanır. Zaman kaynağı da geneldir. Araç dili, yumuşatma, stiller, saat dilimi, kaydırma, alarm ve zaman sinyali bağımsız ayarlanır. Yumuşatma **ClearType**, **GDI** ve **Yok** seçeneklerini sunar.
 
-Windows Standard ve Windows Classic stilleri Temaları devre dışı bırak seçeneğini gerektirir ve yalnızca
-Ayarlar, Yardım, Hakkında, Zaman hesaplayıcı ve Bul pencerelerini etkiler. Varsayılan sistem yazı tipiyle
-Windows Standard sıcak gri palet ve Tahoma 8 pt, Windows Classic nötr gri palet ve Microsoft Sans Serif 8 pt
-kullanır. Özel uygulama yazı tipi önceliklidir. Lisans metni eş aralıklı yazı tipini korur. Yalnızca GDI veya
-Yok seçilebilir. Kayıtlı ClearType tercihi geçici olarak GDI ile uygulanır; stil kapatıldığında geri gelir.
-Windows klasik görünümünde tüm görünüm seçenekleri işaretsiz ve gri görünür, uygulanmaz; kayıtlı tercihler
-korunur.
-
 Alarm’daki **Ses düzeyi** kaydırıcısı dahili çalınan dosyaları her araç için ayrı ayarlar ve düzeyi dB cinsinden gösterir. Varsayılan **−18 dB**, dosyanın özgün düzeyini (**100%**) korur. Sağa taşımak sesi yükseltir; en yüksek **0 dB**, özgün genliğin yaklaşık **794%** değeridir. En sol **−∞ dB** (sessizlik) konumudur. Değişiklikler ses testi sırasında etkilidir. Yükseltme, Windows desteklediğinde WAV, MP3, WMA, AAC, M4A ve FLAC dahil çözülmüş sese uygulanır. MIDI gibi çözülemeyen dosyaların eski çalma yöntemi 100% ile sınırlıdır.
 
 **Dahili zil sesini çal**: Alarm sekmesindeki bu seçenek altı dahili zil sesini etkinleştirir. Varsayılan
-Elektronik zil 1’dir (Bell3.mp3). Zil hemen başlar ve alarm durdurulana kadar beş saniyede bir tekrarlanır.
-Test tek bir zil çalar. Listenin altındaki ayrı ses kaydırıcısı dosya oynatmayla aynı dB ölçeğini kullanır ve
-test sırasında da etkilidir. Etkinlik, seçim ve ses düzeyi her araç için saklanır. Sessize alma zili de
-susturur.
+Elektronik zil 1’dir. Zil hemen başlar ve alarm durdurulana kadar beş saniyede bir tekrarlanır. Test tek bir
+zil çalar. Listenin altındaki ayrı ses kaydırıcısı dosya oynatmayla aynı dB ölçeğini kullanır ve test
+sırasında da etkilidir. Etkinlik, seçim ve ses düzeyi her araç için saklanır. Sessize alma zili de susturur.
 
 Alarmın gün denetimleri seçilen uygulama kültürünün ilk hafta gününü izler. Kaydedilmiş günler dil değişince anlamlarını korur. Hiç gün seçilmeden menüden alarm açmak, çalamayacak bir alarmı etkinleştirmek yerine aracın Alarm sekmesini açar.
 
@@ -201,11 +192,11 @@ seçilene kadar sinyalleri sessiz kalır. Aygıt listesi açıldığında yenile
 XML ayarlarında ayrı ayrı saklanır.
 
 Sinyaller her çıkış için otomatik birleştirilir. Açıkça seçilen aygıt ile aynı aygıta işaret eden Windows
-varsayılan aygıtı tek çıkışı paylaşır. Farklı aygıtlar bağımsız çalışır; sinüs dalgası, faz sürekliliği ve
-tonların sıfırda başlayıp bitmesi korunur. Uygulama sekmesindeki Test ses çıkışı, üreteç testleri ve ses
-düzeyi önizlemeleri için aygıtı kaydeder. Sistem bip sesi bu listede Windows varsayılan aygıtı seçeneğini gri gösterir; kayıtlı test aygıtı tercihi korunur. Alarm sesi
-ve alarm öncesi bipler Windows varsayılan çıkışını kullanır. Yalnızca alarm öncesi bipler aynı çıkıştaki
-düzenli zaman sinyalleriyle birleştirilir; alarm ses dosyaları ayrı çalınır.
+varsayılan aygıtı tek çıkışı paylaşır. Farklı aygıtlar bağımsız çalışır. Uygulama sekmesindeki Test ses
+çıkışı, üreteç testleri ve ses düzeyi önizlemeleri için aygıtı kaydeder. Sistem bip sesi bu listede Windows
+varsayılan aygıtı seçeneğini gri gösterir; kayıtlı test aygıtı tercihi korunur. Alarm sesi ve alarm öncesi
+bipler Windows varsayılan çıkışını kullanır. Yalnızca alarm öncesi bipler aynı çıkıştaki düzenli zaman
+sinyalleriyle birleştirilir; alarm ses dosyaları ayrı çalınır.
 
 Alarm ve zaman sinyali ses destekleyen araçların bağlam menüsünden de açılabilir. Alarm öğesi saatini ve tüm günler seçili değilse etkin günleri gösterir. Sessize al komutu kendi aracını etkiler ve Genel’deki seçimle eşleşir. Bağımsız Takvim alarmı, zaman sinyalini veya sessize almayı desteklemez. Bildirim alanındaki komut Tümünü sessize al’dır; herhangi bir araç üzerinde `M` aynı genel geçişi yapar. Genel sessizliği kaldırmak yalnızca önceki genel eylemin susturduğu araçları geri getirir. Dahili ses sessizce ilerler ve sessizlik kaldırılınca yeniden duyulur. Başlamış bip bitebilir; sonraki bipler ses açılana kadar atlanır. Ses dışı komutlar ve uzak betikler etkilenmez.
 
@@ -216,7 +207,11 @@ kopyalama biçimi — ve ardından `Izgarada düzenle`, Zaman hesaplayıcı, Aya
 içerir. Bildirim menüsü tüm araçları sıra numaralarıyla listeler, ardından Tümünü göster, Tümünü gizle ve
 Tümünü sessize al gelir. Ayrı gruptaki `Izgarada düzenle` uygulama komutlarından önce yer alır.
 
-Araçları göstermek veya geri getirmek her zaman üstte durumunu değiştirmeden onları diğer pencerelerin önüne taşır. CalClock başlangıçta en az bir görünür araç sağlar. İkinci çalıştırma var olan örneği etkinleştirir ve görünür araç yoksa en son gizlenenleri geri getirir. Windows Gezgini yeniden başladığında bildirim simgesi otomatik yeniden kaydedilir. `ClockWndMain` seçili boyutta saniye ibresini desteklemiyorsa Saniyeler komutu devre dışı kalır, ancak tercih başka bir desteklenen boyut için saklanır.
+Araçları göstermek veya geri getirmek her zaman üstte durumunu değiştirmeden onları diğer pencerelerin önüne
+taşır. CalClock başlangıçta en az bir görünür araç sağlar. İkinci çalıştırma var olan örneği etkinleştirir ve
+görünür araç yoksa en son gizlenenleri geri getirir. Windows Gezgini yeniden başladığında bildirim simgesi
+otomatik yeniden kaydedilir. seçili boyutta saniye ibresini desteklemiyorsa Saniyeler komutu devre dışı kalır,
+ancak tercih başka bir desteklenen boyut için saklanır.
 
 ## Ayarların saklanması
 
@@ -285,11 +280,7 @@ Uygulama sekmesinde Alternatif bildirim simgesi, Retro bildirim simgesi seçene�
 seçenek de yalnızca bildirim simgesini Uygula veya Kaydet sonrasında değiştirir.
 
 Pencere görünümü: Sistem; Windows Basic başlıkları; Windows Standard başlıkları; Windows Classic başlıkları;
-Windows Standard; Windows Classic. Üç başlık seçeneği de denetim temaları açıkken veya kapalıyken çalışır.
-Sistem, Temaları devre dışı bırak seçimini tüm pencereye uygular. Windows Standard ve Windows Classic
-başlıkları yazı tipini ve arka plan geçişini değiştirir; başlık düğmeleri ve 3D kenarlık sistem renklerini
-korur. Bu başlıklar 10 pt olarak kalır; varsayılan 8 pt yalnızca iç denetimlere uygulanır. İki tam pencere
-stili de temaların devre dışı olmasını gerektirir.
+Windows Standard; Windows Classic. İki tam pencere stili de temaların devre dışı olmasını gerektirir.
 
 ## Lisans
 

@@ -14,7 +14,7 @@ Entpacken Sie `CalClock.exe` und `license.txt` aus dem ZIP-Paket in einen Ordner
 
 - Bis zu 32 unabhängig konfigurierbare Widgets
 - Sprache, Zeitzone, Zeitversatz, Sichtbarkeit und „Immer im Vordergrund“ für jedes Widget
-- Analoguhren auf Basis des Windows-Steuerelements `ClockWndMain`, mit automatisch erkannten verfügbaren Größen und Unterstützung für den Sekundenzeiger
+- Analoguhren auf Basis des Windows-Steuerelements, mit automatisch erkannten verfügbaren Größen und Unterstützung für den Sekundenzeiger
 - Konfigurierbare Digitaluhren mit Schriftarten, Farben, Deckkraft, Innenabständen, Rahmen, optionaler führender Null und optional transparentem Hintergrund
 - Native Windows-Kalender mit Datumsauswahl, vier Rahmenstilen, einstellbarer Rahmenfarbe, Wochennummern, wählbarem Wochenanfang und 33 Kopierformaten
 - Kalender-Uhr-Panels mit bis zu zwei zusätzlichen benannten Uhren in eigenen Zeitzonen, getrennten Zifferblattgrößen, vier Rahmenstilen, einstellbarer Rahmenfarbe, UTC-Text, führender Null und einer eigenen Schriftart für jede Textzeile
@@ -89,21 +89,12 @@ Digitaluhren, Kalender und kombinierte Panels teilen vier Rahmenstile. Der einfa
 
 Anwendungssprache, Oberflächenschrift, Schriftglättung, Speicherung, Windows-Autostart und Einrasten an Arbeitsbereichsrändern sind global und werden auf Anwendung konfiguriert. Das Deaktivieren von Designs auf der Registerkarte Anwendung betrifft die Fenster Einstellungen, Hilfe, Info, Zeitrechner und Suchen. Jedes Widget verwendet seine eigene Design-Einstellung. Auch die Zeitquelle ist global. Widget-Sprache, Schriftglättung, visuelle Stile, Zeitzone, Versatz, Wecker und Zeitzeichen sind unabhängig einstellbar. Die Schriftglättung bietet **ClearType**, **GDI** und **Keine**.
 
-Die Stile Windows Standard und Windows Classic setzen Designs deaktivieren voraus und gelten nur für
-Einstellungen, Hilfe, Info, Zeitrechner und Suchen. Bei ausgewählter Systemschrift verwendet Windows Standard
-eine warme Graupalette und Tahoma 8 pt, Windows Classic eine neutrale Graupalette und Microsoft Sans Serif 8
-pt. Eine eigene Anwendungsschrift hat Vorrang. Die Lizenz behält ihre nichtproportionale Schrift. In diesem
-Modus stehen nur GDI und Keine für die Schriftglättung zur Verfügung: Eine gespeicherte ClearType-Auswahl
-verwendet vorübergehend GDI und wird beim Ausschalten wiederhergestellt. Sind die visuellen Stile in Windows
-selbst deaktiviert, erscheinen alle Darstellungsoptionen ausgeschaltet und nicht verfügbar; die gespeicherten
-Einstellungen bleiben erhalten.
-
 Der Regler **Audiolautstärke** auf Wecker steuert intern abgespielte Audiodateien für jedes Widget getrennt und zeigt den Pegel in dB. Der Standard **−18 dB** erhält den ursprünglichen Dateipegel (**100%**). Nach rechts wird verstärkt; das Maximum **0 dB** entspricht ungefähr **794%** der ursprünglichen Amplitude. Ganz links liegt **−∞ dB** (Stille). Änderungen wirken auch während des Audiotests. Die Verstärkung gilt für dekodiertes Audio einschließlich WAV, MP3, WMA, AAC, M4A und FLAC, sofern Windows diese unterstützt. Die ältere Wiedergabe nicht dekodierbarer Dateien, etwa MIDI, ist auf 100% begrenzt.
 
 **Internen Klingelton wiedergeben**: Auf der Registerkarte Wecker aktiviert diese Option sechs interne
-Klingeltöne. Elektromechanische Klingeln stehen vor elektronischen; voreingestellt ist Elektronische Klingel 1
-(Bell3.mp3). Das Klingeln beginnt sofort und wiederholt sich alle fünf Sekunden, bis der Wecker gestoppt wird.
-Test spielt einmal. Der eigene Lautstärkeregler unter der Auswahl verwendet dieselbe dB-Skala wie die
+Klingeltöne. Elektromechanische Klingeln stehen vor elektronischen; voreingestellt ist Elektronische Klingel
+1. Das Klingeln beginnt sofort und wiederholt sich alle fünf Sekunden, bis der Wecker gestoppt wird. Test
+spielt einmal. Der eigene Lautstärkeregler unter der Auswahl verwendet dieselbe dB-Skala wie die
 Dateiwiedergabe und wirkt auch während des Tests. Aktivierung, Auswahl und Lautstärke werden je Widget
 gespeichert. Stummschalten gilt auch für die Klingel.
 
@@ -221,11 +212,10 @@ wird für jedes Widget getrennt in der Registrierung oder in den XML-Einstellung
 
 Zeitzeichen werden je Ausgang automatisch zusammengeführt. Ein ausdrücklich gewähltes Gerät und
 Windows-Standardgerät, das auf dasselbe Gerät verweist, teilen einen Ausgang. Verschiedene Geräte arbeiten
-unabhängig; Sinuskurve, durchgehende Phase sowie Tonanfang und Tonende bei null bleiben erhalten. Audioausgabe
-für den Test auf der Registerkarte Anwendung speichert das Gerät für Generatortests und Lautstärkevorschauen.
-Bei Systemsignalton ist diese Auswahl deaktiviert und zeigt das Windows-Standardgerät; die gespeicherte
-Auswahl bleibt erhalten. Weckeraudio und Vorab-Pieptöne verwenden die Windows-Standardausgabe. Nur die
-Pieptöne werden dort mit den regelmäßigen Zeitzeichen zusammengeführt.
+unabhängig. Audioausgabe für den Test auf der Registerkarte Anwendung speichert das Gerät für Generatortests
+und Lautstärkevorschauen. Bei Systemsignalton ist diese Auswahl deaktiviert und zeigt das
+Windows-Standardgerät; die gespeicherte Auswahl bleibt erhalten. Weckeraudio und Vorab-Pieptöne verwenden die
+Windows-Standardausgabe. Nur die Pieptöne werden dort mit den regelmäßigen Zeitzeichen zusammengeführt.
 
 Wecker und Zeitzeichen lassen sich auch im Kontextmenü jedes klangfähigen Widgets umschalten. Der Weckereintrag zeigt die Zeit und, sofern nicht alle Tage aktiv sind, die ausgewählten Wochentage. Der markierte Befehl Stummschalten betrifft sein Widget und entspricht Stummgeschaltet auf Allgemein. Ein einzelner Kalender unterstützt weder Wecker noch Zeitzeichen oder Stummschaltung. Im Infobereich heißt der Befehl Alles stummschalten; `M` auf einem Widget führt dieselbe globale Aktion aus. Das globale Aufheben der Stummschaltung stellt nur die durch die vorherige globale Aktion stummgeschalteten Widgets wieder her. Interne Audiowiedergabe läuft lautlos weiter und wird danach wieder hörbar. Ein bereits laufender Ton darf enden; weitere Töne werden bis zur erneuten Freigabe übersprungen. Andere Befehle und entfernte Skripte bleiben unbeeinflusst.
 
@@ -237,7 +227,12 @@ Beenden. Das Infobereichsmenü führt alle Widgets mit ihrer laufenden Nummer au
 ausblenden und Alles stummschalten. Der getrennt gruppierte Befehl `Im Raster anordnen` folgt vor den
 Anwendungsbefehlen.
 
-Anzeigen oder Wiederherstellen holt Widgets vor andere Fenster, ohne ihren Vordergrundstatus zu ändern. CalClock sorgt nach dem Start für mindestens ein sichtbares Widget. Ein zweiter Start aktiviert die vorhandene Instanz und stellt die zuletzt ausgeblendeten Widgets wieder her, falls keines sichtbar ist. Nach einem Neustart des Windows-Explorers wird das Infobereichssymbol automatisch neu registriert. Unterstützt `ClockWndMain` bei der gewählten Größe keinen Sekundenzeiger, ist Sekunden deaktiviert; die gespeicherte Wahl bleibt für eine andere unterstützte Größe erhalten.
+Anzeigen oder Wiederherstellen holt Widgets vor andere Fenster, ohne ihren Vordergrundstatus zu ändern.
+CalClock sorgt nach dem Start für mindestens ein sichtbares Widget. Ein zweiter Start aktiviert die vorhandene
+Instanz und stellt die zuletzt ausgeblendeten Widgets wieder her, falls keines sichtbar ist. Nach einem
+Neustart des Windows-Explorers wird das Infobereichssymbol automatisch neu registriert. Unterstützt bei der
+gewählten Größe keinen Sekundenzeiger, ist Sekunden deaktiviert; die gespeicherte Wahl bleibt für eine andere
+unterstützte Größe erhalten.
 
 ## Speicherung der Einstellungen
 
@@ -307,11 +302,7 @@ Infobereich. Beide Optionen ändern nur das Benachrichtigungssymbol und werden m
 wirksam.
 
 Fensterdarstellung: Systemstandard; Windows-Basic-Titelleisten; Windows Standard-Titelleisten; Windows
-Classic-Titelleisten; Windows Standard; Windows Classic. Alle drei Titelleistenoptionen funktionieren mit oder
-ohne Designs für Steuerelemente. Systemstandard übernimmt Designs deaktivieren für das gesamte Fenster. Die
-Titelleisten von Windows Standard und Windows Classic ändern Titelschrift und Hintergrundverlauf;
-Titelschaltflächen und 3D-Rahmen behalten die Systemfarben. Diese Titelschriften bleiben bei 10 pt; die
-Vorgabe 8 pt gilt nur für die inneren Steuerelemente. Beide vollständigen Fensterstile setzen deaktivierte
+Classic-Titelleisten; Windows Standard; Windows Classic. Beide vollständigen Fensterstile setzen deaktivierte
 Designs voraus.
 
 ## Lizenz

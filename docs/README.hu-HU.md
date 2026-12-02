@@ -4,10 +4,9 @@
 
 A CalClock natív Win32/x86-alkalmazás Windows Vista és újabb rendszerekhez, amely egymástól függetlenül beállítható lebegő órákat és naptárakat jelenít meg az asztalon. Az értesítési területen fut, legfeljebb 32 minialkalmazást és 36 nyelvi változatot támogat; a program és minden minialkalmazás nyelve külön választható.
 
-Az analóg órák a Windows `ClockWndMain` rendszervezérlőjét használják, az elérhető méretek és a
-másodpercmutató támogatásának automatikus felismerésével. Ha a kiválasztott méret nem támogatja a
-másodpercmutatót, a Másodpercek parancs letiltódik, de a mentett beállítás megmarad egy másik támogatott
-mérethez.
+Az analóg órák a Windows rendszervezérlőjét használják, az elérhető méretek és a másodpercmutató támogatásának
+automatikus felismerésével. Ha a kiválasztott méret nem támogatja a másodpercmutatót, a Másodpercek parancs
+letiltódik, de a mentett beállítás megmarad egy másik támogatott mérethez.
 
 ## Első lépések
 
@@ -48,10 +47,10 @@ Ha az Ébresztés engedélyezve nincs bejelölve, az Ébresztés fül többi vez
 Az Ébresztés fül Hangerő csúszkája az adott minialkalmazás belső lejátszását szabályozza. Az alapértelmezett −18 dB megőrzi a fájl eredeti szintjét (100%). Jobbra erősíti a hangot; a legnagyobb 0 dB körülbelül 794%. A −∞ dB csendet jelent. A változtatás teszt közben is hallható. A MIDI és a nem dekódolható, tartalék lejátszóval kezelt fájlok legfeljebb 100%-osak.
 
 **Beépített csengő lejátszása**: Az Ébresztés lapon ez a beállítás hat beépített csengőt engedélyez. Az
-alapértelmezett az Elektronikus csengő 1 (Bell3.mp3). A csengés azonnal elindul, és öt másodpercenként
-ismétlődik az ébresztés leállításáig. A Tesztelés egyetlen csengetést játszik le. A lista alatti külön
-hangerőcsúszka a fájllejátszással azonos dB-skálát használ, és tesztelés közben is működik. Az engedélyezés, a
-választás és a hangerő minialkalmazásonként mentődik. A némítás a csengőre is érvényes.
+alapértelmezett az Elektronikus csengő 1. A csengés azonnal elindul, és öt másodpercenként ismétlődik az
+ébresztés leállításáig. A Tesztelés egyetlen csengetést játszik le. A lista alatti külön hangerőcsúszka a
+fájllejátszással azonos dB-skálát használ, és tesztelés közben is működik. Az engedélyezés, a választás és a
+hangerő minialkalmazásonként mentődik. A némítás a csengőre is érvényes.
 
 ## Kijelölés, billentyűk és dátummásolás
 
@@ -86,14 +85,6 @@ A megjelenés változásai azonnal láthatók a kiválasztott minialkalmazás el
 A beállítások XML-be exportálhatók. Az importálás azonnal betölti és a kijelölt tárolóba menti őket, a tárolótípus megváltoztatása nélkül. Az automatikus XML helye %AppData%\FortSoft\CalClock\settings.xml. Az XML írása törli a HKCU\SOFTWARE\FortSoft\CalClock kulcsot; a beállításjegyzékbe mentés törli az automatikus XML-t.
 
 A Betűtípus élsimítása lehet ClearType, GDI vagy Nincs. A Vezető nulla választásai: „Igen” (alapértelmezett), „Nem, hely megtartása” és „Nem, hely nélkül”. A „Nem, hely megtartása” elrejti a nullát, de fenntartja a szélességét; a többi számjegy arányos betűtípusnál sem mozdul el. A képernyőórák középre igazítása ezt a helyet is figyelembe veszi. Az UTC-sor külön igazodik középre.
-
-A Windows Standard és Windows Classic stílushoz be kell jelölni a Témák letiltása lehetőséget; ezek csak a
-Beállítások, Súgó, Névjegy, Időkalkulátor és Keresés ablakra érvényesek. Az alapértelmezett
-rendszerbetűtípussal a Windows Standard melegszürke palettát és Tahoma 8 pt, a Windows Classic semleges szürke
-palettát és Microsoft Sans Serif 8 pt betűtípust használ. Az egyéni alkalmazásbetűtípus elsőbbséget élvez. A
-licenc szövege rögzített szélességű marad. Csak GDI vagy Nincs választható. A mentett ClearType-beállítás
-átmenetileg GDI-t használ, és a stílus kikapcsolásakor visszaáll. Klasszikus Windows-megjelenésnél az összes
-megjelenítési beállítás jelöletlen és szürke, és nem érvényesül; a mentett választások megmaradnak.
 
 ## Időkalkulátor
 
@@ -167,12 +158,12 @@ maradnak, amíg az eszköz elérhetővé nem válik, vagy másik kimenetet nem v
 frissül. A választás minden minialkalmazáshoz külön mentődik a beállításjegyzékbe vagy az XML-beállításokba.
 
 A jelzések kimenetenként automatikusan egyesülnek. A külön kiválasztott eszköz és az ugyanarra mutató Windows
-alapértelmezett eszköze egyetlen kimenetet használ. A különböző eszközök egymástól függetlenül működnek; a
-szinuszhullám, a fázis folytonossága és a hangok nullán való kezdete és vége megmarad. Az Alkalmazás lap Teszt
-hangkimenete beállítása elmenti a generátorteszt és a hangerőpróba eszközét. A Rendszerhang a szürke listában
-a Windows alapértelmezett eszköze lehetőséget mutatja; a mentett teszteszköz megmarad. Az ébresztés hangja és
-az előzetes sípolások a Windows alapértelmezett kimenetét használják. Csak az előzetes sípolások egyesülnek az
-ugyanazon a kimeneten szóló rendszeres időjelzésekkel; az ébresztés hangfájljai külön szólnak.
+alapértelmezett eszköze egyetlen kimenetet használ. A különböző eszközök egymástól függetlenül működnek. Az
+Alkalmazás lap Teszt hangkimenete beállítása elmenti a generátorteszt és a hangerőpróba eszközét. A
+Rendszerhang a szürke listában a Windows alapértelmezett eszköze lehetőséget mutatja; a mentett teszteszköz
+megmarad. Az ébresztés hangja és az előzetes sípolások a Windows alapértelmezett kimenetét használják. Csak az
+előzetes sípolások egyesülnek az ugyanazon a kimeneten szóló rendszeres időjelzésekkel; az ébresztés
+hangfájljai külön szólnak.
 
 ## További órák
 
@@ -246,11 +237,7 @@ Az Alkalmazás lapon a Másik értesítési ikon engedélyezi a Retró értesít
 értesítési ikont módosítja az Alkalmaz vagy Mentés megnyomása után.
 
 Ablakok megjelenése: Rendszer szerinti; Windows Basic-címsorok; Windows Standard-címsorok; Windows Classic-
-címsorok; Windows Standard; Windows Classic. Mindhárom címsorbeállítás működik a vezérlők témáival és azok
-nélkül is. A rendszer alapértéke az egész ablakra alkalmazza a Témák letiltása beállítást. A Windows Standard
-és Windows Classic címsor a betűtípust és a háttér színátmenetét módosítja; a címsorgombok és a 3D keret
-megtartják a rendszer színeit. E címsorok mérete 10 pt marad; az alapértelmezett 8 pt csak a belső vezérlőkre
-vonatkozik. Mindkét teljes ablakstílushoz letiltott témák szükségesek.
+címsorok; Windows Standard; Windows Classic. Mindkét teljes ablakstílushoz letiltott témák szükségesek.
 
 ## Licenc
 

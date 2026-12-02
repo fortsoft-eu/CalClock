@@ -14,7 +14,7 @@ nell’area di notifica.
 
 - Fino a 32 widget configurabili indipendentemente
 - Lingua, fuso orario, scostamento, visibilità e stato sempre in primo piano per ciascun widget
-- Orologi analogici basati sul controllo Windows `ClockWndMain`, con rilevamento delle dimensioni disponibili e supporto della lancetta dei secondi
+- Orologi analogici basati sul controllo Windows, con rilevamento delle dimensioni disponibili e supporto della lancetta dei secondi
 - Orologi digitali con caratteri, colori, opacità, margini interni, bordi, zero iniziale facoltativo e sfondo trasparente facoltativo
 - Calendari nativi di Windows con selezione della data, quattro stili di bordo, colore del bordo configurabile, numeri delle settimane, scelta del primo giorno e 33 formati di copia
 - Pannelli calendario e orologio con fino a due orologi aggiuntivi dotati di nome e fusi indipendenti, dimensioni separate dei quadranti, quattro stili di bordo, colore configurabile, testo UTC, zero iniziale e carattere distinto per ogni riga di testo
@@ -89,21 +89,13 @@ Orologi digitali, calendari e pannelli condividono quattro stili di bordo. Il bo
 
 Lingua dell’applicazione, carattere dell’interfaccia, smussatura, archiviazione, avvio Windows e aggancio ai bordi sono globali e si configurano in Applicazione. La disattivazione dei temi in Applicazione riguarda Impostazioni, Guida, Informazioni, Calcolatore di tempi e Trova. Ogni widget usa la propria impostazione dei temi. Anche la sorgente dell’ora è globale. Lingua del widget, smussatura, stili, fuso, scostamento, sveglia e segnale orario sono indipendenti. L’antialiasing offre **ClearType**, **GDI** e **Nessuno**.
 
-Gli stili Windows Standard e Windows Classic richiedono Disattiva temi e riguardano solo Impostazioni, Guida,
-Informazioni, Calcolatore di tempi e Trova. Con il carattere di sistema predefinito, Windows Standard usa una
-tavolozza grigia calda e Tahoma 8 pt, mentre Windows Classic usa un grigio neutro e Microsoft Sans Serif 8 pt.
-Un carattere personalizzato dell’applicazione ha la precedenza. La licenza mantiene il carattere a larghezza
-fissa. In questa modalità sono disponibili solo GDI e Nessuno per l’antialiasing: una scelta ClearType salvata
-usa temporaneamente GDI e viene ripristinata disattivando la modalità. Se gli stili visivi sono disattivati in
-Windows, tutte le opzioni di aspetto appaiono deselezionate e disabilitate senza modificare le scelte salvate.
-
 Il cursore **Volume audio** in Sveglia controlla i file riprodotti internamente per ciascun widget e mostra il livello in dB. Il valore predefinito **−18 dB** preserva il livello originale del file (**100%**). Verso destra amplifica il suono; il massimo **0 dB** equivale a circa **794%** dell’ampiezza originale. L’estremo sinistro è **−∞ dB** (silenzio). Le modifiche hanno effetto durante la prova. L’amplificazione riguarda l’audio decodificato, inclusi WAV, MP3, WMA, AAC, M4A e FLAC quando supportati da Windows. La riproduzione precedente per file non decodificabili, come MIDI, è limitata al 100%.
 
 **Riproduci suoneria integrata**: Nella scheda Sveglia, questa opzione attiva sei suonerie integrate. La
-predefinita è Suoneria elettronica 1 (Bell3.mp3). La suoneria inizia subito e si ripete ogni cinque secondi
-fino all’arresto della sveglia. Prova riproduce un solo squillo. Il cursore del volume separato sotto l’elenco
-usa la stessa scala in dB della riproduzione dei file e agisce durante la prova. Attivazione, scelta e volume
-sono salvati per ogni widget. La disattivazione dell’audio silenzia anche la suoneria.
+predefinita è Suoneria elettronica 1. La suoneria inizia subito e si ripete ogni cinque secondi fino
+all’arresto della sveglia. Prova riproduce un solo squillo. Il cursore del volume separato sotto l’elenco usa
+la stessa scala in dB della riproduzione dei file e agisce durante la prova. Attivazione, scelta e volume sono
+salvati per ogni widget. La disattivazione dell’audio silenzia anche la suoneria.
 
 I giorni della sveglia seguono il primo giorno della settimana della cultura selezionata per l’applicazione. I giorni salvati mantengono il significato dopo un cambio di lingua. Attivare dal menu una sveglia senza giorni selezionati apre la relativa scheda Sveglia invece di abilitare una sveglia che non può suonare.
 
@@ -218,12 +210,11 @@ all’apertura. La selezione viene salvata separatamente per ogni widget nel Reg
 
 I segnali vengono uniti automaticamente per ogni uscita. Un dispositivo scelto esplicitamente e Dispositivo
 predefinito di Windows che indica lo stesso dispositivo condividono un’unica uscita. Dispositivi diversi
-funzionano indipendentemente; si conservano la sinusoide, la continuità di fase e l’inizio e la fine dei toni
-a zero. Uscita audio di prova nella scheda Applicazione memorizza il dispositivo per le prove del generatore e
-l’anteprima del volume. Con Segnale acustico di sistema, questo selettore è disabilitato e mostra il
-dispositivo predefinito di Windows, conservando la scelta salvata. L’audio della sveglia e i bip che la
-precedono usano l’uscita predefinita di Windows. Solo i bip vengono uniti ai segnali orari periodici su questa
-uscita.
+funzionano indipendentemente. Uscita audio di prova nella scheda Applicazione memorizza il dispositivo per le
+prove del generatore e l’anteprima del volume. Con Segnale acustico di sistema, questo selettore è
+disabilitato e mostra il dispositivo predefinito di Windows, conservando la scelta salvata. L’audio della
+sveglia e i bip che la precedono usano l’uscita predefinita di Windows. Solo i bip vengono uniti ai segnali
+orari periodici su questa uscita.
 
 Sveglia e segnale si possono attivare anche nel menu di ogni widget con supporto audio. La voce della sveglia mostra l’ora e, se non sono selezionati tutti i giorni, quelli attivi. Disattiva audio riguarda il widget e corrisponde alla casella Audio disattivato su Generali. Un Calendario autonomo non supporta sveglia, segnale orario o disattivazione audio. Nell’area di notifica il comando è Disattiva tutto l'audio; `M` su qualsiasi widget esegue la stessa commutazione globale. La riattivazione globale ripristina soltanto i widget silenziati dall’azione globale precedente. L’audio interno continua senza suono e torna udibile alla riattivazione. Un bip già iniziato può terminare; i successivi vengono saltati fino al ritorno dell’audio. Comandi non audio e script remoti non sono interessati.
 
@@ -235,7 +226,11 @@ Guida, Informazioni ed Esci. Il menu di notifica elenca i widget con il loro num
 Nascondi tutto e Disattiva tutto l'audio. `Disponi in griglia`, in un gruppo separato, precede i comandi
 dell’applicazione.
 
-Mostrare o ripristinare widget li porta davanti alle altre finestre senza cambiare il loro stato sempre in primo piano. CalClock assicura almeno un widget visibile all’avvio. Un secondo avvio attiva l’istanza esistente e ripristina i widget nascosti più di recente se nessuno è visibile. Dopo il riavvio di Esplora risorse l’icona di notifica viene registrata di nuovo automaticamente. Se `ClockWndMain` non supporta i secondi nelle dimensioni scelte, Secondi è disattivato, ma la preferenza resta salvata per un’altra dimensione compatibile.
+Mostrare o ripristinare widget li porta davanti alle altre finestre senza cambiare il loro stato sempre in
+primo piano. CalClock assicura almeno un widget visibile all’avvio. Un secondo avvio attiva l’istanza
+esistente e ripristina i widget nascosti più di recente se nessuno è visibile. Dopo il riavvio di Esplora
+risorse l’icona di notifica viene registrata di nuovo automaticamente. Se non supporta i secondi nelle
+dimensioni scelte, Secondi è disattivato, ma la preferenza resta salvata per un’altra dimensione compatibile.
 
 ## Archiviazione delle impostazioni
 
@@ -304,11 +299,7 @@ Nella scheda Applicazione, Icona di notifica alternativa abilita Icona di notifi
 modificano solo l’icona di notifica dopo Applica o Salva.
 
 Aspetto delle finestre: Sistema; Titoli Windows Basic; Titoli Windows Standard; Titoli Windows Classic;
-Windows Standard; Windows Classic. Le tre opzioni del titolo funzionano con o senza temi nei controlli.
-Sistema applica Disattiva temi all’intera finestra. I titoli Windows Standard e Windows Classic cambiano
-carattere e sfumatura dello sfondo; i pulsanti del titolo e il bordo 3D mantengono i colori di sistema. Questi
-titoli restano a 10 pt; la dimensione predefinita di 8 pt vale solo per i controlli interni. Entrambi gli
-stili completi richiedono temi disattivati.
+Windows Standard; Windows Classic. Entrambi gli stili completi richiedono temi disattivati.
 
 ## Licenza
 

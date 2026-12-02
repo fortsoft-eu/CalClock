@@ -4,9 +4,9 @@
 
 CalClock este o aplicație nativă Win32/x86 pentru Windows Vista și versiuni ulterioare, care afișează pe desktop ceasuri și calendare flotante configurabile independent. Rulează în zona de notificare și acceptă până la 32 de widgeturi și 36 de variante de limbă; limba aplicației și a fiecărui widget se aleg separat.
 
-Ceasurile analogice folosesc controlul de sistem Windows `ClockWndMain`, cu detectarea automată a
-dimensiunilor disponibile și a suportului pentru secundar. Dacă dimensiunea selectată nu acceptă secundarul,
-comanda Secunde este dezactivată, dar opțiunea salvată se păstrează pentru o altă dimensiune compatibilă.
+Ceasurile analogice folosesc controlul de sistem Windows, cu detectarea automată a dimensiunilor disponibile
+și a suportului pentru secundar. Dacă dimensiunea selectată nu acceptă secundarul, comanda Secunde este
+dezactivată, dar opțiunea salvată se păstrează pentru o altă dimensiune compatibilă.
 
 ## Primii pași
 
@@ -47,10 +47,10 @@ Când Alarmă activată nu este bifată, celelalte controale din fila Alarmă su
 Glisorul Volum audio din fila Alarmă controlează redarea internă a widgetului. Valoarea implicită −18 dB păstrează nivelul inițial al fișierului (100%). Spre dreapta se amplifică sunetul; maximul de 0 dB corespunde la aproximativ 794%. −∞ dB înseamnă liniște. Modificările se aud și în timpul testului. MIDI și fișierele care nu pot fi decodificate și sunt redate prin metoda de rezervă sunt limitate la 100%.
 
 **Redare sonerie integrată**: În fila Alarmă, această opțiune activează șase sonerii integrate. Implicit este
-Sonerie electronică 1 (Bell3.mp3). Soneria începe imediat și se repetă la fiecare cinci secunde până la
-oprirea alarmei. Testare redă un singur sunet. Glisorul separat de volum de sub listă folosește aceeași scară
-dB ca redarea fișierelor și funcționează în timpul testului. Activarea, alegerea și volumul se salvează pentru
-fiecare widget. Dezactivarea sunetului se aplică și soneriei.
+Sonerie electronică 1. Soneria începe imediat și se repetă la fiecare cinci secunde până la oprirea alarmei.
+Testare redă un singur sunet. Glisorul separat de volum de sub listă folosește aceeași scară dB ca redarea
+fișierelor și funcționează în timpul testului. Activarea, alegerea și volumul se salvează pentru fiecare
+widget. Dezactivarea sunetului se aplică și soneriei.
 
 ## Selecție, taste și copierea datei
 
@@ -85,14 +85,6 @@ Modificările de aspect sunt afișate imediat în previzualizarea widgetului sel
 Setările pot fi exportate în XML. Importul încarcă și salvează imediat setările în stocarea aleasă fără a-i schimba tipul. XML-ul automat este %AppData%\FortSoft\CalClock\settings.xml. Scrierea XML elimină cheia HKCU\SOFTWARE\FortSoft\CalClock; stocarea în registry elimină XML-ul automat.
 
 Netezire font oferă ClearType, GDI și Fără. Zero inițial oferă „Da” (implicit), „Nu, păstrează spațiul” și „Nu, fără spațiu”. „Nu, păstrează spațiul” ascunde zero, rezervând lățimea lui în fontul ales; celelalte cifre rămân pe poziție și cu fonturi proporționale. Ceasurile pe ecran rămân centrate incluzând spațiul rezervat. Rândul UTC are centrare separată.
-
-Stilurile Windows Standard și Windows Classic necesită Dezactivare teme și se aplică doar ferestrelor Setări,
-Ajutor, Despre, Calculator de timp și Caută. Cu fontul implicit al sistemului, Windows Standard folosește o
-paletă gri caldă și Tahoma 8 pt, iar Windows Classic folosește gri neutru și Microsoft Sans Serif 8 pt. Fontul
-personalizat al aplicației are prioritate. Licența păstrează fontul monospațiat. Se poate alege doar GDI sau
-Fără netezire. Opțiunea ClearType salvată folosește temporar GDI și revine după dezactivarea stilului. Cu
-aspectul clasic Windows, toate opțiunile de aspect apar debifate și dezactivate și nu se aplică; preferințele
-salvate se păstrează.
 
 ## Calculator de timp
 
@@ -166,11 +158,11 @@ pentru fiecare widget în registru sau în setările XML.
 
 Semnalele se combină automat pentru fiecare ieșire. Un dispozitiv ales explicit și Dispozitivul implicit
 Windows care indică același dispozitiv folosesc o singură ieșire. Dispozitivele diferite funcționează
-independent; se păstrează sinusoida, continuitatea fazei și începutul și sfârșitul tonurilor la zero. Ieșire
-audio pentru test din fila Aplicație salvează dispozitivul pentru testele generatorului și previzualizarea
-volumului. Bip de sistem arată Dispozitivul implicit Windows în lista dezactivată; dispozitivul de test salvat se păstrează. Sunetul alarmei și bipurile sale preliminare
-folosesc ieșirea implicită Windows. Doar bipurile preliminare se combină cu semnalele orare regulate de pe
-aceeași ieșire; fișierele audio ale alarmei sunt redate separat.
+independent. Ieșire audio pentru test din fila Aplicație salvează dispozitivul pentru testele generatorului și
+previzualizarea volumului. Bip de sistem arată Dispozitivul implicit Windows în lista dezactivată;
+dispozitivul de test salvat se păstrează. Sunetul alarmei și bipurile sale preliminare folosesc ieșirea
+implicită Windows. Doar bipurile preliminare se combină cu semnalele orare regulate de pe aceeași ieșire;
+fișierele audio ale alarmei sunt redate separat.
 
 ## Ceasuri suplimentare
 
@@ -244,11 +236,7 @@ deschiderii dialogului modern folosesc dialogul clasic.
 opțiuni schimbă doar pictograma de notificare după Aplicare sau Salvare.
 
 Aspectul ferestrelor: Sistem; Titluri Windows Basic; Titluri Windows Standard; Titluri Windows Classic;
-Windows Standard; Windows Classic. Toate cele trei opțiuni pentru bara de titlu funcționează cu sau fără teme
-pentru controale. Sistem aplică Dezactivare teme întregii ferestre. Barele de titlu Windows Standard și
-Windows Classic schimbă fontul și gradientul fundalului; butoanele titlului și chenarul 3D păstrează culorile
-sistemului. Aceste titluri rămân la 10 pt; dimensiunea implicită de 8 pt se aplică doar controalelor
-interioare. Ambele stiluri complete necesită teme dezactivate.
+Windows Standard; Windows Classic. Ambele stiluri complete necesită teme dezactivate.
 
 ## Licență
 

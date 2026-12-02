@@ -4,10 +4,10 @@
 
 CalClock is een native Win32/x86-toepassing voor Windows Vista en nieuwer met afzonderlijk instelbare zwevende klokken en kalenders op het bureaublad. Het programma werkt vanuit het systeemvak en ondersteunt maximaal 32 widgets en 36 taalkeuzes; de taal van de toepassing en elke widget is apart instelbaar.
 
-Analoge klokken gebruiken het Windows-systeembesturingselement `ClockWndMain`, met automatische detectie van
-de beschikbare afmetingen en ondersteuning voor de secondewijzer. Als de gekozen afmeting geen secondewijzer
-ondersteunt, is de opdracht Seconden uitgeschakeld, maar blijft de opgeslagen keuze behouden voor een andere
-ondersteunde afmeting.
+Analoge klokken gebruiken het Windows-systeembesturingselement, met automatische detectie van de beschikbare
+afmetingen en ondersteuning voor de secondewijzer. Als de gekozen afmeting geen secondewijzer ondersteunt, is
+de opdracht Seconden uitgeschakeld, maar blijft de opgeslagen keuze behouden voor een andere ondersteunde
+afmeting.
 
 ## Aan de slag
 
@@ -54,8 +54,8 @@ Als CalClock blijft draaien, activeert elke widget na slaapstand, sluimerstand o
 Geluidsvolume op het tabblad Alarm regelt de interne weergave voor die widget. De standaard −18 dB behoudt het oorspronkelijke bestandsniveau (100%). Naar rechts versterkt het geluid; het maximum van 0 dB is ongeveer 794%. −∞ dB betekent stilte. Wijzigingen zijn ook tijdens een test hoorbaar. MIDI en bestanden die niet gedecodeerd kunnen worden en via een alternatieve speler worden afgespeeld, zijn beperkt tot 100%.
 
 **Ingebouwde bel afspelen**: Op het tabblad Alarm schakelt deze optie zes ingebouwde bellen in. Elektronische
-bel 1 (Bell3.mp3) is standaard. Het bellen begint direct en herhaalt zich elke vijf seconden totdat het alarm
-wordt gestopt. Testen speelt één belsignaal. De aparte volumeschuifregelaar onder de lijst gebruikt dezelfde
+bel 1 is standaard. Het bellen begint direct en herhaalt zich elke vijf seconden totdat het alarm wordt
+gestopt. Testen speelt één belsignaal. De aparte volumeschuifregelaar onder de lijst gebruikt dezelfde
 dB-schaal als bestandsweergave en werkt tijdens de test. Inschakeling, keuze en volume worden per widget
 opgeslagen. Dempen geldt ook voor de bel.
 
@@ -93,15 +93,6 @@ Wijzigingen in de vormgeving verschijnen direct in het voorbeeld van de geselect
 Instellingen kunnen naar XML worden geëxporteerd. Importeren laadt en bewaart de instellingen direct in de gekozen opslag zonder het opslagtype te veranderen. Automatische XML staat in %AppData%\FortSoft\CalClock\settings.xml. Na XML-opslag wordt HKCU\SOFTWARE\FortSoft\CalClock verwijderd; opslag in het register verwijdert de automatische XML.
 
 Lettertypevereffening biedt ClearType, GDI en Geen. Voorloopnul biedt “Ja” (standaard), “Nee, ruimte behouden” en “Nee, zonder ruimte”. “Nee, ruimte behouden” verbergt de nul maar reserveert de breedte in het gekozen lettertype; andere cijfers behouden hun positie, ook bij proportionele lettertypen. Schermklokken blijven gecentreerd inclusief die ruimte. De UTC-rij heeft een eigen centrering.
-
-De stijlen Windows Standard en Windows Classic vereisen Thema’s uitschakelen en gelden alleen voor
-Instellingen, Help, Info, Tijdcalculator en Zoeken. Met het standaardlettertype van het systeem gebruikt
-Windows Standard een warmgrijs palet en Tahoma 8 pt; Windows Classic gebruikt neutraal grijs en Microsoft Sans
-Serif 8 pt. Een aangepast programmafont heeft voorrang. De licentie behoudt haar lettertype met vaste
-tekenbreedte. In deze modus zijn alleen GDI en Geen beschikbaar voor lettertypevereffening: een opgeslagen
-ClearType-keuze gebruikt tijdelijk GDI en keert terug bij het uitschakelen van de modus. Als Windows zelf geen
-visuele stijlen gebruikt, worden alle weergaveopties ongemarkeerd en uitgeschakeld weergegeven zonder de
-opgeslagen keuzes te veranderen.
 
 ## Tijdcalculator
 
@@ -182,9 +173,8 @@ per widget afzonderlijk opgeslagen in het register of de XML-instellingen.
 
 Signalen worden automatisch per uitgang samengevoegd. Een uitdrukkelijk gekozen apparaat en
 Windows-standaardapparaat dat naar hetzelfde apparaat verwijst, delen één uitgang. Verschillende apparaten
-werken onafhankelijk; de sinusgolf, doorlopende fase en het begin en einde van tonen bij nul blijven behouden.
-Audio-uitvoer voor test op het tabblad Toepassing bewaart het apparaat voor generatortests en
-volumevoorbeelden. Bij Systeempiep is deze keuzelijst uitgeschakeld en toont deze het
+werken onafhankelijk. Audio-uitvoer voor test op het tabblad Toepassing bewaart het apparaat voor
+generatortests en volumevoorbeelden. Bij Systeempiep is deze keuzelijst uitgeschakeld en toont deze het
 Windows-standaardapparaat; de opgeslagen keuze blijft behouden. Alarmaudio en de pieptonen vóór het alarm
 gebruiken de standaarduitvoer van Windows. Alleen de pieptonen worden daar met regelmatige tijdsignalen
 samengevoegd.
@@ -260,11 +250,8 @@ Op het tabblad Toepassing schakelt Alternatief meldingspictogram de optie Retro-
 in. Beide wijzigen alleen het meldingspictogram na Toepassen of Opslaan.
 
 Vensterweergave: Systeemstandaard; Windows Basic-titelbalken; Windows Standard-titelbalken; Windows Classic-
-titelbalken; Windows Standard; Windows Classic. Alle drie titelbalkopties werken met of zonder thema’s voor
-besturingselementen. Systeemstandaard past Thema’s uitschakelen toe op het hele venster. De titelbalken van
-Windows Standard en Windows Classic wijzigen het lettertype en het kleurverloop van de achtergrond;
-titelknoppen en 3D-rand behouden de systeemkleuren. Deze titels blijven 10 pt; de standaardgrootte 8 pt geldt
-alleen voor de interne besturingselementen. Beide volledige vensterstijlen vereisen uitgeschakelde thema’s.
+titelbalken; Windows Standard; Windows Classic. Beide volledige vensterstijlen vereisen uitgeschakelde
+thema’s.
 
 ## Licentie
 

@@ -4,9 +4,9 @@
 
 CalClock hija applikazzjoni nattiva Win32/x86 għal Windows Vista u verżjonijiet aktar ġodda, b’arloġġi u kalendarji fuq id-desktop li jistgħu jiġu kkonfigurati separatament. Taħdem fiż-żona tan-notifiki u tappoġġja sa 32 widget u 36 għażla tal-lingwa; il-lingwa tal-programm u ta’ kull widget tintgħażel separatament.
 
-L-arloġġi analogi jużaw il-kontroll tas-sistema Windows `ClockWndMain`, b’detezzjoni awtomatika tad-daqsijiet
-disponibbli u tal-appoġġ għall-id tas-sekondi. Jekk id-daqs magħżul ma jappoġġjax l-id tas-sekondi, il-kmand
-Sekondi jkun diżattivat, iżda l-għażla ssejvjata tinżamm għal daqs ieħor appoġġjat.
+L-arloġġi analogi jużaw il-kontroll tas-sistema Windows, b’detezzjoni awtomatika tad-daqsijiet disponibbli u
+tal-appoġġ għall-id tas-sekondi. Jekk id-daqs magħżul ma jappoġġjax l-id tas-sekondi, il-kmand Sekondi jkun
+diżattivat, iżda l-għażla ssejvjata tinżamm għal daqs ieħor appoġġjat.
 
 ## L-ewwel passi
 
@@ -47,10 +47,10 @@ Meta Allarm attivat ma jkunx magħżul, il-kontrolli l-oħra fit-tab Allarm ikun
 Is-slajder Volum tal-awdjo fit-tab Allarm jikkontrolla d-daqq intern ta’ dak il-widget. Id-default −18 dB iżomm il-livell oriġinali tal-fajl (100%). Lejn il-lemin il-ħoss jiġi amplifikat; il-massimu 0 dB huwa madwar 794%. −∞ dB huwa skiet. Il-bidliet jinstemgħu waqt it-test ukoll. MIDI u fajls li ma jistgħux jiġu dekodifikati u jindaqqu b’metodu ta’ riżerva huma limitati għal 100%.
 
 **Daqq qanpiena integrata**: Fit-tab Allarm, din l-għażla tattiva sitt qniepen integrati. Il-default huwa
-Qanpiena elettronika 1 (Bell3.mp3). Id-daqq jibda minnufih u jirrepeti kull ħames sekondi sakemm jitwaqqaf
-l-allarm. Ittestja jdoqq qanpiena darba. Is-slajder separat tal-volum taħt il-lista juża l-istess skala dB
-bħad-daqq tal-fajls u jaħdem waqt it-test. L-attivazzjoni, l-għażla u l-volum jinħażnu għal kull widget.
-Is-sikket japplika wkoll għall-qanpiena.
+Qanpiena elettronika 1. Id-daqq jibda minnufih u jirrepeti kull ħames sekondi sakemm jitwaqqaf l-allarm.
+Ittestja jdoqq qanpiena darba. Is-slajder separat tal-volum taħt il-lista juża l-istess skala dB bħad-daqq
+tal-fajls u jaħdem waqt it-test. L-attivazzjoni, l-għażla u l-volum jinħażnu għal kull widget. Is-sikket
+japplika wkoll għall-qanpiena.
 
 ## Għażla, tastiera u kkupjar tad-data
 
@@ -85,14 +85,6 @@ Il-bidliet fid-dehra jidhru minnufih fil-previżjoni tal-widget magħżul. `Dehr
 Is-settings jistgħu jiġu esportati f’XML. L-importazzjoni tgħabbi u tissejvja s-settings minnufih fil-ħażna magħżula mingħajr ma tbiddel it-tip tagħha. L-XML awtomatiku huwa %AppData%\FortSoft\CalClock\settings.xml. Il-kitba tal-XML tneħħi ċ-ċavetta HKCU\SOFTWARE\FortSoft\CalClock; il-ħażna fir-reġistru tneħħi l-XML awtomatiku.
 
 Anti-aliasing tal-font joffri ClearType, GDI u Xejn. Żero fil-bidu joffri “Iva” (default), “Le, żomm l-ispazju” u “Le, bla spazju”. “Le, żomm l-ispazju” jaħbi ż-żero iżda jirriżerva l-wisa’ tiegħu fil-font magħżul; iċ-ċifri l-oħra jibqgħu f’posthom anki b’fonts proporzjonali. L-arloġġi tal-iskrin jibqgħu ċċentrati inkluż l-ispazju riżervat. Ir-ringiela UTC tiġi ċċentrata separatament.
-
-L-istili Windows Standard u Windows Classic jeħtieġu Iddiżattiva t-temi u japplikaw biss għal Settings,
-Għajnuna, Dwar, Kalkulatur tal-ħin u Sib. Bil-font tas-sistema predefinit, Windows Standard juża paletta griża
-sħuna u Tahoma 8 pt, filwaqt li Windows Classic juża griż newtrali u Microsoft Sans Serif 8 pt. Font
-personalizzat tal-applikazzjoni għandu prijorità. Il-liċenzja żżomm il-font b’wisa’ fiss. Jistgħu jintgħażlu
-biss GDI jew Xejn. Għażla ssejvjata ta’ ClearType tuża GDI temporanjament u terġa’ tidħol fis-seħħ meta
-jintefa l-istil. Bid-dehra klassika ta’ Windows l-għażliet kollha tad-dehra jidhru mhux magħżula u griżi u ma
-jiġux applikati; l-għażliet issejvjati jinżammu.
 
 ## Kalkulatur tal-ħin
 
@@ -165,12 +157,12 @@ jerġa’ jkun disponibbli jew jintgħażel ħruġ ieħor. Il-lista tal-apparati
 separatament għal kull widget fir-reġistru jew fis-settings XML.
 
 Is-sinjali jingħaqdu awtomatikament għal kull ħruġ. Apparat magħżul speċifikament u Apparat predefinit ta’
-Windows li jirreferi għall-istess apparat jaqsmu ħruġ wieħed. Apparati differenti jaħdmu indipendentement;
-jinżammu l-mewġa sinusojdali, il-kontinwità tal-fażi u l-bidu u t-tmiem tat-toni f’żero. Ħruġ tal-awdjo
-tat-test fit-tab Applikazzjoni jissejvja l-apparat għat-testijiet tal-ġeneratur u l-previżjoni tal-volum.
-Ħoss tas-sistema juri Apparat predefinit ta’ Windows fil-lista griża; l-għażla tal-apparat tat-test issejvjata tinżamm. Il-ħoss tal-allarm u t-toni ta’ qablu jużaw il-ħruġ
-predefinit ta’ Windows. It-toni ta’ qabel l-allarm biss jingħaqdu mas-sinjali regolari tal-ħin fuq l-istess
-ħruġ; il-fajls tal-awdjo tal-allarm jindaqqu separatament.
+Windows li jirreferi għall-istess apparat jaqsmu ħruġ wieħed. Apparati differenti jaħdmu indipendentement.
+Ħruġ tal-awdjo tat-test fit-tab Applikazzjoni jissejvja l-apparat għat-testijiet tal-ġeneratur u l-previżjoni
+tal-volum. Ħoss tas-sistema juri Apparat predefinit ta’ Windows fil-lista griża; l-għażla tal-apparat tat-test
+issejvjata tinżamm. Il-ħoss tal-allarm u t-toni ta’ qablu jużaw il-ħruġ predefinit ta’ Windows. It-toni ta’
+qabel l-allarm biss jingħaqdu mas-sinjali regolari tal-ħin fuq l-istess ħruġ; il-fajls tal-awdjo tal-allarm
+jindaqqu separatament.
 
 ## Arloġġi addizzjonali
 
@@ -243,11 +235,7 @@ Fit-tab Applikazzjoni, Ikona alternattiva tan-notifika tippermetti Ikona ta' not
 jibdlu biss l-ikona tan-notifika wara Applika jew Issejvja.
 
 Dehra tat-twieqi: Tas-sistema; Titli Windows Basic; Titli Windows Standard; Titli Windows Classic; Windows
-Standard; Windows Classic. It-tliet għażliet tal-istrixxa tat-titlu jaħdmu bit-temi tal-kontrolli jew
-mingħajrhom. Il-predefinit tas-sistema japplika Iddiżattiva t-temi għat-tieqa kollha. L-istrixxi tat-titlu
-Windows Standard u Windows Classic ibiddlu l-font u l-gradjent tal-isfond; il-buttuni tat-titlu u l-qafas 3D
-iżommu l-kuluri tas-sistema. Dawn it-titli jibqgħu 10 pt; id-daqs predefinit ta’ 8 pt japplika biss għall-
-kontrolli interni. Iż-żewġ stili sħaħ jeħtieġu temi diżattivati.
+Standard; Windows Classic. Iż-żewġ stili sħaħ jeħtieġu temi diżattivati.
 
 ## Liċenzja
 

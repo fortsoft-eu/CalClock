@@ -4,9 +4,9 @@
 
 CalClock on Windows Vista ja uuemate versioonide Win32/x86-rakendus, mis kuvab töölaual eraldi seadistatavaid hõljuvaid kelli ja kalendreid. See töötab olekualal ning toetab kuni 32 vidinat ja 36 keelevalikut; rakenduse ja iga vidina keel valitakse eraldi.
 
-Analoogkellad kasutavad Windowsi süsteemset juhtelementi `ClockWndMain`, tuvastades automaatselt saadaolevad
-suurused ja sekundiosuti toe. Kui valitud suurus ei toeta sekundiosutit, on käsk Sekundid keelatud, kuid
-salvestatud valik säilib mõne teise toetatud suuruse jaoks.
+Analoogkellad kasutavad Windowsi süsteemset juhtelementi, tuvastades automaatselt saadaolevad suurused ja
+sekundiosuti toe. Kui valitud suurus ei toeta sekundiosutit, on käsk Sekundid keelatud, kuid salvestatud valik
+säilib mõne teise toetatud suuruse jaoks.
 
 ## Alustamine
 
@@ -46,7 +46,7 @@ Kui Äratus lubatud pole märgitud, on vahekaardi Äratus muud juhtelemendid hal
 Vahekaardi Äratus liugur Helitugevus määrab selle vidina sisemise heliesituse tugevuse. Vaikimisi −18 dB säilitab faili algtaseme (100%). Paremale liikumine võimendab heli; maksimaalne 0 dB vastab ligikaudu 794%-le. −∞ dB tähendab vaikust. Muutus kostab ka testi ajal. MIDI ja failid, mida ei saa dekodeerida ning esitatakse varumängijaga, on piiratud 100%-ga.
 
 **Esita sisseehitatud kellahelin**: Vahekaardil Äratus lubab see valik kuus sisseehitatud kellahelinat.
-Vaikimisi on Elektrooniline kell 1 (Bell3.mp3). Helin algab kohe ja kordub iga viie sekundi järel kuni äratuse
+Vaikimisi on Elektrooniline kell 1. Helin algab kohe ja kordub iga viie sekundi järel kuni äratuse
 peatamiseni. Testi esitab ühe helina. Loendi all olev eraldi helitugevuse liugur kasutab sama dB-skaalat nagu
 failiesitus ja toimib testi ajal. Lubamine, valik ja helitugevus salvestatakse iga vidina jaoks. Vaigistamine
 vaigistab ka helina.
@@ -84,14 +84,6 @@ Ilme muutused on kohe valitud vidina eelvaates näha. `Vaikeilme` taastab selle 
 Sätteid saab eksportida XML-i. Import laadib ja salvestab sätted kohe praegusesse salvestuskohta selle tüüpi muutmata. Automaatne XML asub failis %AppData%\FortSoft\CalClock\settings.xml. XML-i kirjutamine eemaldab võtme HKCU\SOFTWARE\FortSoft\CalClock; registrisse salvestamine eemaldab automaatse XML-i.
 
 Fondi silumine pakub ClearType, GDI ja Puudub. Algusnull pakub „Jah“ (vaikimisi), „Ei, säilita ruum“ ja „Ei, ilma ruumita“. „Ei, säilita ruum“ peidab nulli, kuid reserveerib selle laiuse valitud fondis; ülejäänud numbrid säilitavad asukoha ka proportsionaalse fondiga. Ekraanikella keskjoondus arvestab reserveeritud ruumi. UTC-real on oma keskjoondus.
-
-Stiilid Windows Standard ja Windows Classic nõuavad valikut Keela kujundused ning mõjutavad ainult aknaid
-Sätted, Spikker, Teave, Ajakalkulaator ja Otsi. Süsteemi vaikefondiga kasutab Windows Standard sooja halli
-paletti ja Tahoma 8 pt fonti, Windows Classic neutraalset halli paletti ja Microsoft Sans Serif 8 pt fonti.
-Kohandatud rakenduse font on eelistatud. Litsents säilitab püsisammuga fondi. Silumiseks saab valida ainult
-GDI või Puudub. Salvestatud ClearType-valiku korral kasutatakse ajutiselt GDI-d; stiili väljalülitamisel
-taastub kasutaja valik. Windowsi klassikalise ilmega kuvatakse kõik kujundusvalikud märkimata ja hallina ning
-neid ei rakendata; salvestatud eelistused säilivad.
 
 ## Ajakalkulaator
 
@@ -163,11 +155,11 @@ valitakse teine väljund. Seadmeloendit värskendatakse selle avamisel. Valik sa
 registrisse või XML-sätetesse.
 
 Signaalid ühendatakse automaatselt iga väljundi jaoks. Eraldi valitud seade ja samale seadmele viitav Windowsi
-vaikeseade kasutavad ühist väljundit. Erinevad seadmed töötavad sõltumatult; siinuslaine, faasi pidevus ning
-toonide algus ja lõpp nullis säilivad. Testi heliväljund vahekaardil Rakendus salvestab seadme generaatori
-testide ja helitugevuse eelkuulamise jaoks. Süsteemi helisignaal näitab hallis loendis valikut Windowsi vaikeseade; salvestatud testiseade säilib. Äratuse heli ja selle
-eelsignaalid kasutavad Windowsi vaikeväljundit. Korrapäraste ajasignaalidega ühendatakse samal väljundil
-ainult äratuse eelsignaalid; äratuse helifaile esitatakse eraldi.
+vaikeseade kasutavad ühist väljundit. Erinevad seadmed töötavad sõltumatult. Testi heliväljund vahekaardil
+Rakendus salvestab seadme generaatori testide ja helitugevuse eelkuulamise jaoks. Süsteemi helisignaal näitab
+hallis loendis valikut Windowsi vaikeseade; salvestatud testiseade säilib. Äratuse heli ja selle eelsignaalid
+kasutavad Windowsi vaikeväljundit. Korrapäraste ajasignaalidega ühendatakse samal väljundil ainult äratuse
+eelsignaalid; äratuse helifaile esitatakse eraldi.
 
 ## Lisakellad
 
@@ -240,11 +232,7 @@ Rakenduse vahekaardil lubab Alternatiivne teavitusikoon valiku Teavitusala retro
 teavitusikooni pärast Rakenda või Salvesta vajutamist.
 
 Akende kujundus: Süsteemne; Windows Basicu tiitliribad; Windows Standard tiitliribad; Windows Classic
-tiitliribad; Windows Standard; Windows Classic. Kõik kolm tiitliriba valikut töötavad juhtelementide
-kujundustega või ilma. Süsteemi vaikevalik rakendab valikut Keela kujundused kogu aknale. Windows Standardi ja
-Windows Classicu tiitliribad muudavad fonti ja tausta värviüleminekut; tiitlinupud ja 3D-raam säilitavad
-süsteemivärvid. Nende tiitlite suurus jääb 10 pt; vaikesuurus 8 pt kehtib ainult sisemistele juhtelementidele.
-Mõlemad tervikliku akna stiilid nõuavad keelatud kujundusi.
+tiitliribad; Windows Standard; Windows Classic. Mõlemad tervikliku akna stiilid nõuavad keelatud kujundusi.
 
 ## Litsents
 

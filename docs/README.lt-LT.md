@@ -4,9 +4,9 @@
 
 „CalClock“ – Win32/x86 programa, skirta „Windows Vista“ ir naujesnėms versijoms. Ji rodo nepriklausomai nustatomus slankiuosius laikrodžius ir kalendorius darbalaukyje bei veikia pranešimų srityje. Palaikomi iki 32 valdiklių ir 36 kalbų parinktys; programos ir kiekvieno valdiklio kalba pasirenkama atskirai.
 
-Analoginiai laikrodžiai naudoja sistemos „Windows“ valdiklį `ClockWndMain`, automatiškai nustatydami galimus
-dydžius ir sekundinės rodyklės palaikymą. Jei pasirinktas dydis nepalaiko sekundinės rodyklės, komanda
-„Sekundės“ išjungiama, tačiau išsaugota parinktis lieka kitam palaikomam dydžiui.
+Analoginiai laikrodžiai naudoja sistemos „Windows“ valdiklį, automatiškai nustatydami galimus dydžius ir
+sekundinės rodyklės palaikymą. Jei pasirinktas dydis nepalaiko sekundinės rodyklės, komanda „Sekundės“
+išjungiama, tačiau išsaugota parinktis lieka kitam palaikomam dydžiui.
 
 ## Darbo pradžia
 
@@ -46,10 +46,10 @@ Kai Žadintuvas įjungtas nepažymėta, kiti skirtuko Žadintuvas valdikliai pap
 Slankiklis Garsumas skirtuke Žadintuvas valdo šio valdiklio vidinį atkūrimą. Numatytieji −18 dB išlaiko pradinį failo lygį (100%). Slenkant dešinėn garsas stiprinamas; didžiausi 0 dB atitinka maždaug 794%. −∞ dB reiškia tylą. Pakeitimai girdimi ir tikrinant. MIDI ir failams, kurių negalima dekoduoti ir kurie atkuriami atsarginiu būdu, taikoma 100% riba.
 
 **Leisti įtaisytą skambutį**: Skirtuke Žadintuvas ši parinktis įjungia šešis įtaisytus skambučius. Numatytasis
-yra Elektroninis skambutis 1 (Bell3.mp3). Skambėjimas prasideda iškart ir kartojamas kas penkias sekundes, kol
-žadintuvas sustabdomas. Tikrinti paleidžia vieną skambutį. Atskiras garsumo slankiklis po sąrašu naudoja tą
-pačią dB skalę kaip failų atkūrimas ir veikia tikrinant. Įjungimas, pasirinkimas ir garsumas išsaugomi
-kiekvienam valdikliui. Nutildymas nutildo ir skambutį.
+yra Elektroninis skambutis 1. Skambėjimas prasideda iškart ir kartojamas kas penkias sekundes, kol žadintuvas
+sustabdomas. Tikrinti paleidžia vieną skambutį. Atskiras garsumo slankiklis po sąrašu naudoja tą pačią dB
+skalę kaip failų atkūrimas ir veikia tikrinant. Įjungimas, pasirinkimas ir garsumas išsaugomi kiekvienam
+valdikliui. Nutildymas nutildo ir skambutį.
 
 ## Pasirinkimas, klavišai ir datos kopijavimas
 
@@ -84,14 +84,6 @@ Išvaizdos pakeitimai iškart matomi pasirinkto valdiklio peržiūroje. `Numatyt
 Parametrus galima eksportuoti į XML. Importas iškart įkelia ir įrašo parametrus į pasirinktą saugyklą nekeisdamas jos tipo. Automatinis XML yra %AppData%\FortSoft\CalClock\settings.xml. Įrašius XML pašalinamas HKCU\SOFTWARE\FortSoft\CalClock raktas; įrašymas į registrą pašalina automatinį XML.
 
 Šrifto glodinimas siūlo ClearType, GDI ir Nėra. Pradinis nulis siūlo „Taip“ (numatyta), „Ne, palikti vietą“ ir „Ne, be vietos“. „Ne, palikti vietą“ slepia nulį, bet rezervuoja jo plotį pasirinktame šrifte; kiti skaitmenys nepajuda ir naudojant proporcinį šriftą. Ekrano laikrodžių centravimas įskaito rezervuotą vietą. UTC eilutė centruojama atskirai.
-
-Stiliams Windows Standard ir Windows Classic būtina parinktis Išjungti temas; jie taikomi tik langams
-Parametrai, Žinynas, Apie, Laiko skaičiuotuvas ir Rasti. Pasirinkus numatytąjį sistemos šriftą, Windows
-Standard naudoja šiltą pilką paletę ir Tahoma 8 pt, o Windows Classic – neutralią pilką paletę ir Microsoft
-Sans Serif 8 pt. Pasirinktinis programos šriftas turi pirmenybę. Licencija išlaiko lygiaplotį šriftą. Galima
-rinktis tik GDI arba Nėra. Įrašytas ClearType pasirinkimas laikinai naudoja GDI ir atkuriamas išjungus šį
-stilių. Naudojant klasikinę Windows išvaizdą visos išvaizdos parinktys rodomos nepažymėtos ir neaktyvios, jos
-netaikomos; įrašyti pasirinkimai išlieka.
 
 ## Laiko skaičiuotuvas
 
@@ -163,12 +155,12 @@ pasiekiamas arba pasirenkama kita išvestis. Įrenginių sąrašas atnaujinamas 
 valdikliui atskirai įrašomas į registrą arba XML parametrus.
 
 Signalai automatiškai sujungiami kiekvienoje išvestyje. Atskirai pasirinktas įrenginys ir į tą patį įrenginį
-nukreiptas Numatytasis Windows įrenginys naudoja vieną išvestį. Skirtingi įrenginiai veikia nepriklausomai;
-išlaikoma sinusoidė, fazės tolydumas ir tonų pradžia bei pabaiga ties nuliu. Bandymo garso išvestis kortelėje
-Programa išsaugo įrenginį generatoriaus bandymams ir garsumo perklausai. Sistemos pyptelėjimas papilkintame
-sąraše rodo Numatytasis Windows įrenginys; įrašytas bandymo įrenginys išlieka. Žadintuvo garsas ir
-išankstiniai pyptelėjimai naudoja numatytąją Windows išvestį. Su reguliariais laiko signalais toje pačioje
-išvestyje sujungiami tik išankstiniai pyptelėjimai; žadintuvo garso failai atkuriami atskirai.
+nukreiptas Numatytasis Windows įrenginys naudoja vieną išvestį. Skirtingi įrenginiai veikia nepriklausomai.
+Bandymo garso išvestis kortelėje Programa išsaugo įrenginį generatoriaus bandymams ir garsumo perklausai.
+Sistemos pyptelėjimas papilkintame sąraše rodo Numatytasis Windows įrenginys; įrašytas bandymo įrenginys
+išlieka. Žadintuvo garsas ir išankstiniai pyptelėjimai naudoja numatytąją Windows išvestį. Su reguliariais
+laiko signalais toje pačioje išvestyje sujungiami tik išankstiniai pyptelėjimai; žadintuvo garso failai
+atkuriami atskirai.
 
 ## Papildomi laikrodžiai
 
@@ -241,11 +233,7 @@ Kortelėje Programa pasirinkus Alternatyvi pranešimų piktograma įjungiama Ret
 Abi parinktys keičia tik pranešimų piktogramą paspaudus Taikyti arba Įrašyti.
 
 Langų išvaizda: Sistemos; Windows Basic antraštės; Windows Standard antraštės; Windows Classic antraštės;
-Windows Standard; Windows Classic. Visos trys antraštės parinktys veikia su valdiklių temomis arba be jų.
-Sistemos numatytoji parinktis taiko Išjungti temas visam langui. Windows Standard ir Windows Classic antraštės
-keičia šriftą ir fono gradientą; antraštės mygtukai ir trimatis rėmelis išlaiko sistemos spalvas. Šių
-antraščių dydis lieka 10 pt; numatytieji 8 pt taikomi tik vidiniams valdikliams. Abiem visiems langams
-taikomiems stiliams būtina išjungti temas.
+Windows Standard; Windows Classic. Abiem visiems langams taikomiems stiliams būtina išjungti temas.
 
 ## Licencija
 

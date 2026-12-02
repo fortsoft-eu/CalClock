@@ -14,7 +14,7 @@ menu de l’icône de notification.
 
 - Jusqu’à 32 widgets configurables indépendamment
 - Langue, fuseau horaire, décalage, visibilité et maintien au premier plan propres à chaque widget
-- Horloges analogiques fondées sur le contrôle Windows `ClockWndMain`, avec détection des tailles disponibles et prise en charge de la trotteuse
+- Horloges analogiques fondées sur le contrôle Windows, avec détection des tailles disponibles et prise en charge de la trotteuse
 - Horloges numériques avec polices, couleurs, opacité, marges intérieures, bordures, zéro initial facultatif et arrière-plan transparent facultatif
 - Calendriers Windows natifs avec sélection de dates, quatre styles de bordure, couleur de bordure configurable, numéros de semaine, choix du premier jour et 33 formats de copie
 - Panneaux calendrier et horloge avec jusqu’à deux horloges supplémentaires nommées dans des fuseaux indépendants, tailles de cadran distinctes, quatre styles de bordure, couleur configurable, texte UTC, zéro initial et police distincte pour chaque ligne de texte
@@ -89,22 +89,13 @@ Horloges numériques, calendriers et panneaux combinés partagent quatre styles 
 
 La langue de l’application, la police d’interface, le lissage, le stockage, le démarrage Windows et l’accrochage aux bords sont globaux et se règlent dans Application. La désactivation des thèmes dans l’onglet Application concerne les fenêtres Paramètres, Aide, À propos, Calculateur de temps et Rechercher. Chaque widget utilise son propre réglage de thèmes. La source horaire est également globale. Langue du widget, lissage, styles, fuseau, décalage, alarme et signal horaire se règlent indépendamment. Le lissage propose **ClearType**, **GDI** et **Aucun**.
 
-Les styles Windows Standard et Windows Classic nécessitent Désactiver les thèmes et concernent uniquement
-Paramètres, Aide, À propos, Calculateur de temps et Rechercher. Avec la police système par défaut, Windows
-Standard utilise une palette gris chaud et Tahoma 8 pt, tandis que Windows Classic utilise un gris neutre et
-Microsoft Sans Serif 8 pt. Une police d’application personnalisée reste prioritaire. La licence conserve sa
-police à chasse fixe. Seuls GDI et Aucun sont proposés pour le lissage dans ce mode : un choix ClearType
-enregistré utilise temporairement GDI et revient à la désactivation du mode. Si les styles visuels sont
-désactivés dans Windows, les options d’apparence apparaissent décochées et désactivées sans modifier les choix
-enregistrés.
-
 Le curseur **Volume audio** de l’onglet Alarme règle les fichiers lus en interne séparément pour chaque widget et indique le niveau en dB. La valeur par défaut **−18 dB** conserve le niveau d’origine du fichier (**100%**). Vers la droite, le son est amplifié ; le maximum **0 dB** correspond à environ **794%** de l’amplitude initiale. Tout à gauche, **−∞ dB** signifie silence. Les modifications s’appliquent pendant le test audio. L’amplification concerne l’audio décodé, dont WAV, MP3, WMA, AAC, M4A et FLAC si Windows les prend en charge. L’ancienne lecture de fichiers non décodables, comme MIDI, est limitée à 100%.
 
 **Jouer une sonnerie intégrée**: Dans l’onglet Alarme, cette option active six sonneries intégrées. Sonnerie
-électronique 1 (Bell3.mp3) est la valeur par défaut. La sonnerie commence immédiatement et se répète toutes
-les cinq secondes jusqu’à l’arrêt de l’alarme. Tester joue une seule sonnerie. Le curseur de volume séparé
-sous la liste utilise la même échelle en dB que la lecture de fichiers et agit pendant le test. L’activation,
-le choix et le volume sont enregistrés par widget. La coupure du son s’applique aussi à la sonnerie.
+électronique 1 est la valeur par défaut. La sonnerie commence immédiatement et se répète toutes les cinq
+secondes jusqu’à l’arrêt de l’alarme. Tester joue une seule sonnerie. Le curseur de volume séparé sous la
+liste utilise la même échelle en dB que la lecture de fichiers et agit pendant le test. L’activation, le choix
+et le volume sont enregistrés par widget. La coupure du son s’applique aussi à la sonnerie.
 
 Les jours d’alarme suivent le premier jour de semaine de la culture sélectionnée pour l’application. Les jours enregistrés gardent leur signification après un changement de langue. Activer une alarme par le menu sans aucun jour sélectionné ouvre l’onglet Alarme correspondant au lieu d’activer une alarme incapable de se déclencher.
 
@@ -219,12 +210,11 @@ ouverture. Le choix est enregistré séparément pour chaque widget dans le Regi
 
 Les signaux sont fusionnés automatiquement pour chaque sortie. Un périphérique choisi explicitement et
 Périphérique Windows par défaut désignant ce même périphérique partagent une seule sortie. Les périphériques
-différents fonctionnent indépendamment ; la sinusoïde, la continuité de phase et les débuts et fins des sons à
-zéro sont préservés. Sortie audio du test dans l’onglet Application mémorise le périphérique des tests du
-générateur et de l’aperçu du volume. Avec Bip système, ce sélecteur est désactivé et affiche le périphérique
-Windows par défaut tout en conservant le choix enregistré. L’audio de l’alarme et les bips qui la précèdent
-utilisent la sortie Windows par défaut. Seuls ces bips sont fusionnés avec les signaux horaires réguliers sur
-cette sortie.
+différents fonctionnent indépendamment. Sortie audio du test dans l’onglet Application mémorise le
+périphérique des tests du générateur et de l’aperçu du volume. Avec Bip système, ce sélecteur est désactivé et
+affiche le périphérique Windows par défaut tout en conservant le choix enregistré. L’audio de l’alarme et les
+bips qui la précèdent utilisent la sortie Windows par défaut. Seuls ces bips sont fusionnés avec les signaux
+horaires réguliers sur cette sortie.
 
 L’alarme et le signal horaire peuvent aussi être activés dans le menu contextuel de tout widget sonore. L’entrée d’alarme montre son heure et, sauf si tous sont sélectionnés, ses jours actifs. Couper le son agit sur son widget et correspond à la case Son coupé de Général. Un Calendrier autonome ne propose ni alarme, ni signal horaire, ni coupure du son. La commande de notification Couper tous les sons est également accessible avec `M` sur un widget. La réactivation globale ne restaure que les widgets mis en sourdine par l’action globale précédente. L’audio interne continue silencieusement et redevient audible ensuite. Un bip déjà commencé peut se terminer ; les suivants sont ignorés jusqu’à réactivation du son. Les commandes non audio et scripts distants ne sont pas affectés.
 
@@ -236,7 +226,12 @@ analogique ou format de copie de date — puis `Aligner sur une grille`, Calcula
 masquer et Couper tous les sons. La commande `Aligner sur une grille`, séparée des autres groupes, précède les
 commandes de l’application.
 
-Afficher ou restaurer des widgets les place devant les autres fenêtres sans modifier leur maintien au premier plan. CalClock garantit au moins un widget visible au démarrage. Un second lancement active l’instance existante et restaure les widgets masqués en dernier si aucun n’est visible. L’icône de notification est réenregistrée automatiquement après un redémarrage de l’Explorateur Windows. Si `ClockWndMain` ne prend pas en charge la trotteuse à la taille choisie, Secondes est désactivé, mais le choix reste mémorisé pour une autre taille compatible.
+Afficher ou restaurer des widgets les place devant les autres fenêtres sans modifier leur maintien au premier
+plan. CalClock garantit au moins un widget visible au démarrage. Un second lancement active l’instance
+existante et restaure les widgets masqués en dernier si aucun n’est visible. L’icône de notification est
+réenregistrée automatiquement après un redémarrage de l’Explorateur Windows. Si ne prend pas en charge la
+trotteuse à la taille choisie, Secondes est désactivé, mais le choix reste mémorisé pour une autre taille
+compatible.
 
 ## Stockage des paramètres
 
@@ -307,12 +302,8 @@ Dans l’onglet Application, Autre icône de notification active Icône de notif
 modifient uniquement l’icône de notification après Appliquer ou Enregistrer.
 
 Apparence des fenêtres: Système; Barres de titre Windows Basic; Barres de titre Windows Standard; Barres de
-titre Windows Classic; Windows Standard; Windows Classic. Les trois options de barre de titre fonctionnent
-avec ou sans thèmes pour les contrôles. Système applique Désactiver les thèmes à toute la fenêtre. Les barres
-de titre Windows Standard et Windows Classic modifient la police et le dégradé du titre ; les boutons et la
-bordure 3D conservent leurs couleurs système. Ces titres restent à 10 pt ; la taille par défaut de 8 pt
-concerne uniquement les contrôles intérieurs. Les deux styles de fenêtre complets nécessitent des thèmes
-désactivés.
+titre Windows Classic; Windows Standard; Windows Classic. Les deux styles de fenêtre complets nécessitent des
+thèmes désactivés.
 
 ## Licence
 

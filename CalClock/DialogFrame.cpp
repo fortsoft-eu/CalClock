@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.3.1
+ * Last modified for version 1.8.0.0
  */
 
 #define NOMINMAX
@@ -47,6 +47,7 @@ using AdjustWindowRectExForDpiProc = BOOL(WINAPI*)(RECT* rectangle, DWORD style,
     DWORD extendedStyle, UINT dpi);
 
 static constexpr UINT_PTR DIALOG_FRAME_SUBCLASS_ID = 1;
+static constexpr int CLASSIC_CAPTION_HEIGHT = 18;
 static constexpr UINT WM_NCUAHDRAWCAPTION = 0x00AE;
 static constexpr UINT WM_NCUAHDRAWFRAME = 0x00AF;
 static constexpr int CAPTION_HITS[] = { HTCLOSE, HTMAXBUTTON, HTMINBUTTON };
@@ -75,6 +76,15 @@ static constexpr int CONTROL_COLOR_INDICES[] = {
     COLOR_MENUHILIGHT,
     COLOR_MENUBAR
 };
+
+/// Applies the selected classic caption face and weight while retaining the Windows font size.
+static LOGFONTW ClassicCaptionFont(const LOGFONTW& systemFont, bool windowsClassic) {
+    LOGFONTW font = systemFont;
+    font.lfWidth = 0;
+    font.lfWeight = FW_BOLD;
+    wcscpy_s(font.lfFaceName, windowsClassic ? L"Microsoft Sans Serif" : L"Tahoma");
+    return font;
+}
 
 /// Reads native caption metrics, replacing the themed button width with the configured classic width.
 static HRESULT ReadSystemWindowMetrics(NONCLIENTMETRICSW& metrics) {
@@ -106,6 +116,42 @@ static HRESULT ReadSystemWindowMetrics(NONCLIENTMETRICSW& metrics) {
         return HRESULT_FROM_WIN32(ERROR_INVALID_DATA);
     }
     metrics.iCaptionWidth = width;
+    return S_OK;
+}
+
+/// Uses the classic caption minimum and expands it for the actual Windows-sized caption font.
+/// Keeps the configured button aspect ratio when changing the caption and button height together.
+static HRESULT ReadClassicCaptionMetrics(NONCLIENTMETRICSW& metrics, bool windowsClassic) {
+    LOGFONTW description = ClassicCaptionFont(metrics.lfCaptionFont, windowsClassic);
+    HFONT font = CreateFontIndirectW(&description);
+    if (font == nullptr) {
+        return E_FAIL;
+    }
+    HDC context = GetDC(nullptr);
+    if (context == nullptr) {
+        DeleteObject(font);
+        return E_FAIL;
+    }
+    HGDIOBJ previous = SelectObject(context, font);
+    if (previous == nullptr || previous == HGDI_ERROR) {
+        ReleaseDC(nullptr, context);
+        DeleteObject(font);
+        return E_FAIL;
+    }
+    TEXTMETRICW text{};
+    BOOL measured = GetTextMetricsW(context, &text);
+    int systemDpi = GetDeviceCaps(context, LOGPIXELSY);
+    SelectObject(context, previous);
+    ReleaseDC(nullptr, context);
+    DeleteObject(font);
+    if (!measured) {
+        return E_FAIL;
+    }
+    int minimum = MulDiv(CLASSIC_CAPTION_HEIGHT, systemDpi, USER_DEFAULT_SCREEN_DPI);
+    int textHeight = text.tmHeight + 2 * GetSystemMetrics(SM_CYBORDER);
+    int height = std::max(minimum, textHeight);
+    metrics.iCaptionWidth = MulDiv(metrics.iCaptionWidth, height, metrics.iCaptionHeight);
+    metrics.iCaptionHeight = height;
     return S_OK;
 }
 
@@ -245,8 +291,15 @@ bool DialogFrame::ApplyControl(HWND control, HWND dialog) {
     return enumeration.success;
 }
 
-/// Reads DPI-scaled native metrics, using the configured classic caption-button width.
+/// Reads DPI-scaled frame metrics, sharing classic caption and button sizes throughout the frame.
 int DialogFrame::Metric(int index) const {
+    if (windows2000Style && (index == SM_CYCAPTION || index == SM_CYSIZE)) {
+        int height = MulDiv(captionHeight, GetSystemDialogDpi(window), GetSystemDialogDpi(nullptr));
+        if (index == SM_CYCAPTION) {
+            height += Metric(SM_CYBORDER);
+        }
+        return height;
+    }
     if (index == SM_CXSIZE) {
         return MulDiv(captionWidth, GetSystemDialogDpi(window), GetSystemDialogDpi(nullptr));
     }
@@ -408,8 +461,12 @@ bool DialogFrame::Refresh(bool preserveClient) {
         if (FAILED(ReadSystemWindowMetrics(metrics))) {
             return false;
         }
-        captionChanged = captionWidth != metrics.iCaptionWidth;
+        if (windows2000Style && FAILED(ReadClassicCaptionMetrics(metrics, windowsClassic))) {
+            return false;
+        }
+        captionChanged = captionWidth != metrics.iCaptionWidth || captionHeight != metrics.iCaptionHeight;
         captionWidth = metrics.iCaptionWidth;
+        captionHeight = metrics.iCaptionHeight;
     }
     Layout layout = GetLayout();
     SIZE nextSize{ 2 * layout.borderX, 2 * layout.borderY + Metric(SM_CYCAPTION) };
@@ -472,7 +529,8 @@ DialogFrame::Layout DialogFrame::GetLayout() const {
         result.borderY + Metric(SM_CYCAPTION) };
     int insetX = Metric(SM_CXEDGE);
     int insetY = Metric(SM_CYEDGE);
-    int width = std::max(1, Metric(SM_CXSIZE) - 2 * insetX);
+    int buttonInsetX = windows2000Style ? insetX : 2 * insetX;
+    int width = std::max(1, Metric(SM_CXSIZE) - buttonInsetX);
     int height = std::max(1, Metric(SM_CYSIZE) - 2 * insetY);
     LONG right = result.caption.right - insetX;
     for (int index = 0; index < 3; ++index) {
@@ -720,11 +778,8 @@ void DialogFrame::Paint(HDC target) const {
     LOGFONTW font = metrics.lfCaptionFont;
     UINT systemDpi = GetSystemDialogDpi(nullptr);
     if (windows2000Style) {
-        font.lfHeight = -MulDiv(10, systemDpi, 72);
-        font.lfWidth = 0;
-        font.lfWeight = FW_BOLD;
+        font = ClassicCaptionFont(font, windowsClassic);
         font.lfQuality = interfaceDescription.lfQuality;
-        wcscpy_s(font.lfFaceName, windowsClassic ? L"Microsoft Sans Serif" : L"Tahoma");
     }
     font.lfHeight = MulDiv(font.lfHeight, dpi, systemDpi);
     font.lfWidth = MulDiv(font.lfWidth, dpi, systemDpi);

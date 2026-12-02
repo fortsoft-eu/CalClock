@@ -14,7 +14,7 @@ Lopeta.
 
 - Enintään 32 erikseen määritettävää pienoisohjelmaa
 - Oma kieli, aikavyöhyke, aikasiirtymä, näkyvyys ja aina päällimmäisenä -asetus jokaiselle pienoisohjelmalle
-- Windowsin `ClockWndMain`-ohjaimeen perustuvat analogiset kellot, käytettävissä olevien kokojen automaattinen tunnistus ja sekuntiviisarin tuki
+- Windowsin-ohjaimeen perustuvat analogiset kellot, käytettävissä olevien kokojen automaattinen tunnistus ja sekuntiviisarin tuki
 - Digitaaliset kellot, joissa voi valita fontit, värit, peittävyyden, sisämarginaalit, reunukset, etunollan ja läpinäkyvän taustan
 - Windowsin omat kalenterit, joissa on päivämäärän valinta, neljä reunustyyliä, säädettävä reunusväri, viikkonumerot, viikon ensimmäisen päivän valinta ja 33 kopiointimuotoa
 - Kalenterin ja kellon yhdistelmäpaneelit, joissa voi olla kaksi nimettyä lisäkelloa omilla aikavyöhykkeillään, erilliset kellotaulujen koot, neljä reunustyyliä, säädettävä väri, UTC-teksti, etunolla ja oma fontti jokaiselle tekstiriville
@@ -88,21 +88,13 @@ Digitaaliset kellot, kalenterit ja yhdistelmäpaneelit jakavat neljä reunustyyl
 
 Sovelluksen kieli, käyttöliittymäfontti, pehmennys, tallennus, Windows-käynnistys ja reunoihin tarttuminen ovat yleisiä asetuksia Sovellus-välilehdellä. Teemojen poistaminen käytöstä Sovellus-välilehdellä vaikuttaa Asetukset-, Ohje-, Tietoja-, Aikalaskin- ja Etsi-ikkunoihin. Kukin pienoisohjelma käyttää omaa teema-asetustaan. Myös ajan lähde on yleinen. Pienoisohjelman kieli, pehmennys, tyylit, vyöhyke, siirtymä, herätys ja aikamerkki asetetaan erikseen. Pehmennyksessä on **ClearType**, **GDI** ja **Ei mitään**.
 
-Windows Standard- ja Windows Classic -tyylit edellyttävät valintaa Poista teemat käytöstä ja koskevat vain
-Asetukset-, Ohje-, Tietoja-, Aikalaskin- ja Etsi-ikkunoita. Järjestelmän oletusfontilla Windows Standard
-käyttää lämmintä harmaata palettia ja Tahoma 8 pt -fonttia, Windows Classic neutraalia harmaata palettia ja
-Microsoft Sans Serif 8 pt -fonttia. Sovelluksen oma fontti on etusijalla. Lisenssiteksti säilyttää
-tasalevyisen fontin. Pehmennykseksi voi valita GDI tai Ei mitään. Tallennettua ClearType-valintaa käytetään
-GDI:nä ja se palautuu tyylin poistamisen jälkeen. Windowsin perinteisessä ulkoasussa kaikki ulkoasuvalinnat
-näkyvät valitsemattomina ja harmaina eikä niitä sovelleta; tallennetut valinnat säilyvät.
-
 Herätyksen **Äänenvoimakkuus**-liukusäädin säätää sisäisesti toistettavia tiedostoja pienoisohjelmakohtaisesti ja näyttää tason dB-yksiköissä. Oletus **−18 dB** säilyttää tiedoston alkuperäisen tason (**100%**). Oikealle siirtäminen vahvistaa ääntä; enimmäistaso **0 dB** vastaa noin **794%** alkuperäisestä amplitudista. Vasemmassa ääriasennossa **−∞ dB** tarkoittaa hiljaisuutta. Muutokset vaikuttavat äänitestin aikana. Vahvistus koskee purettua ääntä, kuten WAV-, MP3-, WMA-, AAC-, M4A- ja FLAC-tiedostoja Windowsin tukemissa muodoissa. Vanhempi toistotapa tiedostoille, joita ei voida purkaa, kuten MIDI, rajoittuu 100%:iin.
 
 **Toista sisäinen soittoääni**: Herätys-välilehdellä tämä valinta ottaa käyttöön kuusi sisäistä soittoääntä.
-Oletus on Elektroninen kello 1 (Bell3.mp3). Soitto alkaa heti ja toistuu viiden sekunnin välein, kunnes
-herätys pysäytetään. Testaa toistaa yhden soiton. Erillinen äänenvoimakkuusliukusäädin luettelon alla käyttää
-samaa dB-asteikkoa kuin tiedostotoisto ja vaikuttaa testin aikana. Käyttöönotto, valinta ja voimakkuus
-tallennetaan pienoisohjelmakohtaisesti. Mykistys koskee myös soittoääntä.
+Oletus on Elektroninen kello 1. Soitto alkaa heti ja toistuu viiden sekunnin välein, kunnes herätys
+pysäytetään. Testaa toistaa yhden soiton. Erillinen äänenvoimakkuusliukusäädin luettelon alla käyttää samaa
+dB-asteikkoa kuin tiedostotoisto ja vaikuttaa testin aikana. Käyttöönotto, valinta ja voimakkuus tallennetaan
+pienoisohjelmakohtaisesti. Mykistys koskee myös soittoääntä.
 
 Herätyksen viikonpäivät seuraavat sovelluksen valitun kulttuurin ensimmäistä viikonpäivää. Tallennetut päivät säilyttävät merkityksensä kieltä vaihdettaessa. Jos herätys otetaan käyttöön valikosta ilman valittuja päiviä, avataan kyseisen pienoisohjelman Herätys-välilehti sen sijaan, että käyttöön tulisi herätys, joka ei voi soida.
 
@@ -203,12 +195,12 @@ käytettävissä tai valitaan toinen lähtö. Laiteluettelo päivittyy avattaess
 pienoisohjelmalle rekisteriin tai XML-asetuksiin.
 
 Aikamerkit yhdistetään automaattisesti kussakin äänilähdössä. Erikseen valittu laite ja samaan laitteeseen
-viittaava Windowsin oletuslaite käyttävät yhtä lähtöä. Eri laitteet toimivat itsenäisesti; siniaalto, vaiheen
-jatkuvuus sekä äänten alkaminen ja päättyminen nollassa säilyvät. Testin äänilähtö Sovellus-välilehdellä
-tallentaa laitteen generaattorin testeille ja äänenvoimakkuuden esikuuntelulle. Järjestelmän äänimerkki
-näyttää tässä Windowsin oletuslaitteen harmaana; tallennettu testilaite säilyy. Herätyksen ääni ja sitä
-edeltävät aikamerkit käyttävät Windowsin oletuslähtöä. Vain herätyksen aikamerkit yhdistetään samassa lähdössä
-soiviin säännöllisiin aikamerkkeihin; herätyksen äänitiedostot toistetaan erikseen.
+viittaava Windowsin oletuslaite käyttävät yhtä lähtöä. Eri laitteet toimivat itsenäisesti. Testin äänilähtö
+Sovellus-välilehdellä tallentaa laitteen generaattorin testeille ja äänenvoimakkuuden esikuuntelulle.
+Järjestelmän äänimerkki näyttää tässä Windowsin oletuslaitteen harmaana; tallennettu testilaite säilyy.
+Herätyksen ääni ja sitä edeltävät aikamerkit käyttävät Windowsin oletuslähtöä. Vain herätyksen aikamerkit
+yhdistetään samassa lähdössä soiviin säännöllisiin aikamerkkeihin; herätyksen äänitiedostot toistetaan
+erikseen.
 
 Herätyksen ja aikamerkin voi vaihtaa myös ääntä tukevan pienoisohjelman pikavalikossa. Herätyskohta näyttää ajan ja aktiiviset päivät, jos kaikkia päiviä ei ole valittu. Mykistä koskee kyseistä pienoisohjelmaa ja vastaa Yleiset-välilehden valintaa. Erillinen Kalenteri ei tue herätystä, aikamerkkiä eikä mykistystä. Ilmoitusalueen komento on Mykistä kaikki; `M` missä tahansa pienoisohjelmassa tekee saman yleisen vaihdon. Yleinen mykistyksen poisto palauttaa vain edellisen yleisen toiminnon mykistämät pienoisohjelmat. Sisäinen ääni jatkuu hiljaisena ja kuuluu taas mykistyksen poistuttua. Jo alkanut piippaus voi päättyä; seuraavat jätetään pois, kunnes ääni otetaan käyttöön. Muut komennot ja etäkomentosarjat eivät muutu.
 
@@ -220,7 +212,12 @@ Tietoja ja Lopeta. Ilmoitusalueen valikko luettelee pienoisohjelmat järjestysnu
 kaikki, Piilota kaikki ja Mykistä kaikki. Erikseen ryhmitelty `Järjestä ruudukkoon` seuraa ennen sovelluksen
 komentoja.
 
-Näyttäminen tai palauttaminen nostaa pienoisohjelmat muiden ikkunoiden eteen muuttamatta aina päällimmäisenä -asetusta. CalClock varmistaa ainakin yhden näkyvän pienoisohjelman käynnistyksen jälkeen. Toinen käynnistys aktivoi olemassa olevan sovellusinstanssin ja palauttaa viimeksi piilotetut pienoisohjelmat, jos yhtään ei näy. Ilmoituskuvake rekisteröidään automaattisesti uudelleen Resurssienhallinnan käynnistyessä uudelleen. Jos `ClockWndMain` ei tue sekuntiviisaria valitussa koossa, Sekunnit-komento poistuu käytöstä, mutta valinta säilytetään muuta tuettua kokoa varten.
+Näyttäminen tai palauttaminen nostaa pienoisohjelmat muiden ikkunoiden eteen muuttamatta aina päällimmäisenä
+-asetusta. CalClock varmistaa ainakin yhden näkyvän pienoisohjelman käynnistyksen jälkeen. Toinen käynnistys
+aktivoi olemassa olevan sovellusinstanssin ja palauttaa viimeksi piilotetut pienoisohjelmat, jos yhtään ei
+näy. Ilmoituskuvake rekisteröidään automaattisesti uudelleen Resurssienhallinnan käynnistyessä uudelleen. Jos
+ei tue sekuntiviisaria valitussa koossa, Sekunnit-komento poistuu käytöstä, mutta valinta säilytetään muuta
+tuettua kokoa varten.
 
 ## Asetusten tallennus
 
@@ -290,11 +287,7 @@ Sovellus-välilehdellä Vaihtoehtoinen ilmoituskuvake ottaa käyttöön Ilmoitus
 Molemmat muuttavat vain ilmoituskuvaketta Käytä- tai Tallenna-painikkeen painamisen jälkeen.
 
 Ikkunoiden ulkoasu: Järjestelmä; Windows Basic -otsikot; Windows Standard -otsikot; Windows Classic -otsikot;
-Windows Standard; Windows Classic. Kaikkia kolmea otsikkovaihtoehtoa voi käyttää ohjausobjektien teemojen
-kanssa tai ilman niitä. Järjestelmä noudattaa teemojen poistovalintaa koko ikkunassa. Windows Standard- ja
-Windows Classic -otsikot muuttavat fontin ja taustan liukuvärin; otsikkopainikkeet ja 3D-reunus säilyttävät
-järjestelmävärit. Näiden otsikoiden koko pysyy 10 pt:nä; oletuskoko 8 pt koskee vain sisäisiä ohjausobjekteja.
-Molemmat koko ikkunan tyylit edellyttävät poistettuja teemoja.
+Windows Standard; Windows Classic. Molemmat koko ikkunan tyylit edellyttävät poistettuja teemoja.
 
 ## Lisenssi
 

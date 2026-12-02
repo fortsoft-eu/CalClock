@@ -14,7 +14,7 @@ menu.
 
 - Up to 32 independently configured widgets
 - Per-widget language, time zone, time offset, visibility, and always-on-top state
-- Analog clocks based on the Windows `ClockWndMain` control, with platform-detected sizes and second-hand support
+- Analog clocks based on the Windows control, with platform-detected sizes and second-hand support
 - Configurable digital clocks with fonts, colours, opacity, padding, borders, an optional leading zero, and an optional transparent background
 - Native Windows calendars with selectable dates, four border styles, configurable border colour, week numbers, first-day settings, and 33 clipboard formats
 - Calendar-and-clock panels with up to two additional named clocks in independent time zones, separate clock-face sizes, four border styles, configurable border colour, UTC text, a leading-zero option, and separate fonts for each text row
@@ -88,21 +88,13 @@ Digital clocks, calendars, and combined panels share four border styles. The sin
 
 Application language, UI font, font smoothing, settings storage, Windows startup, and work-area edge snapping are global and are configured on the Application tab. Disabling themes on the Application tab affects Settings, Help, About, Time Calculator, and Find. Each widget uses its own theme setting. The time source is also global. Widget language, font smoothing, visual styles, time zone, offset, alarm, and audible time signal are configured independently. Font antialiasing offers **ClearType**, **GDI**, and **None**.
 
-The Windows Standard and Windows Classic styles require Disable themes and apply only to Settings, Help,
-About, Time Calculator, and Find. With the default system font selected, Windows Standard uses a warm-grey
-palette and Tahoma 8 pt, while Windows Classic uses a neutral-grey palette and Microsoft Sans Serif 8 pt. A
-custom application font takes precedence. The licence keeps its monospaced font. Only GDI and None are
-available for font antialiasing in this mode: a saved ClearType choice temporarily uses GDI and returns when
-the mode is turned off. If Windows itself has visual styles turned off, all appearance options appear
-unchecked and disabled without changing the saved choices.
-
 The **Audio volume** slider on the Alarm tab controls internally played audio files separately for each widget and shows the level in dB. The default is **−18 dB**, which preserves the file’s original level (**100%**). Moving the slider to the right amplifies the audio; the **0 dB** maximum is approximately **794%** of the original amplitude. The leftmost position is **−∞ dB** (silence). Changes take effect during the audio test. Amplification applies to decoded audio, including WAV, MP3, WMA, AAC, M4A, and FLAC when supported by Windows. Legacy playback for files that cannot be decoded, such as MIDI, is limited to 100%.
 
-**Play built-in bell**: On the Alarm tab, this option enables six built-in bells. Electronic bell 1
-(Bell3.mp3) is the default. Ringing starts immediately and repeats every five seconds until the alarm is
-stopped. Test plays one chime. The separate volume slider below the selector uses the same dB scale as file
-playback and changes the volume during the test. Enablement, the selected bell and its volume are saved per
-widget. Muting also silences the bell.
+**Play built-in bell**: On the Alarm tab, this option enables six built-in bells. Electronic bell 1 is the
+default. Ringing starts immediately and repeats every five seconds until the alarm is stopped. Test plays one
+chime. The separate volume slider below the selector uses the same dB scale as file playback and changes the
+volume during the test. Enablement, the selected bell and its volume are saved per widget. Muting also
+silences the bell.
 
 The alarm weekday controls follow the first day of the week used by the selected application culture. Stored alarm days retain their meaning when the application language changes. Enabling an alarm from a widget menu when no weekday is selected opens that widget's Alarm tab instead of enabling an alarm that cannot run.
 
@@ -213,11 +205,10 @@ output is selected. The device list refreshes when opened. The selection is save
 registry or XML settings.
 
 Signals merge automatically for each output. An explicit device choice and Windows default device pointing to
-that same device share one output. Different devices operate independently; the sine waveform, continuous
-phase, and starts and ends at zero amplitude are preserved. Test audio output on the Application tab saves the
-device for generator tests and volume previews. With System beep, this selector is disabled and shows the
-Windows default device while retaining the saved choice. Alarm audio and pre-alarm pips use the Windows
-default output. Only the pips merge with regular time signals on that output.
+that same device share one output. Different devices operate independently. Test audio output on the
+Application tab saves the device for generator tests and volume previews. With System beep, this selector is
+disabled and shows the Windows default device while retaining the saved choice. Alarm audio and pre-alarm pips
+use the Windows default output. Only the pips merge with regular time signals on that output.
 
 Alarm and time-signal enablement can also be toggled in each sound-capable widget's context menu. The alarm item shows its time and, unless all days are selected, its active weekdays. The checked Mute command affects its widget and is reflected by Muted on the General tab. A standalone Calendar supports neither alarms, time signals nor muting. The notification-area command is named Mute all; pressing `M` on any widget performs the same global toggle. Global unmute restores only the widgets muted by the preceding global action. Internal audio continues silently and resumes when unmuted. A pip already in progress may finish, while subsequent pips are skipped until sound is enabled again. Non-audio commands and remote scripts are unaffected.
 
@@ -228,7 +219,12 @@ analog size, or date-copy format—followed by `Arrange in a grid`, Time Calcula
 Exit. The notification-area menu lists every widget with its ordinal number, then provides Show all, Hide all,
 and Mute all. The separately grouped `Arrange in a grid` command follows before the application commands.
 
-Showing or restoring widgets brings them in front of other windows without changing their always-on-top setting. CalClock ensures that at least one widget is visible after startup. A second launch activates the existing CalClock instance and restores the widgets hidden most recently when none are visible. The notification icon is registered again automatically if Windows Explorer restarts. If the system `ClockWndMain` control does not support a second hand at the selected size, the Seconds command is disabled while the stored preference is retained for another supported size.
+Showing or restoring widgets brings them in front of other windows without changing their always-on-top
+setting. CalClock ensures that at least one widget is visible after startup. A second launch activates the
+existing CalClock instance and restores the widgets hidden most recently when none are visible. The
+notification icon is registered again automatically if Windows Explorer restarts. If the system control does
+not support a second hand at the selected size, the Seconds command is disabled while the stored preference is
+retained for another supported size.
 
 ## Settings storage
 
@@ -295,11 +291,7 @@ On the Application tab, Alternative notification icon enables Old school icon. B
 notification icon and take effect after Apply or Save.
 
 Window appearance: System default; Windows Basic title bars; Windows Standard title bars; Windows Classic
-title bars; Windows Standard; Windows Classic. All three title-bar choices work with control themes enabled or
-disabled. System default follows Disable themes for the entire window. Windows Standard and Windows Classic
-title bars change the caption font and background gradient; caption buttons and the 3D border retain system
-colours. These captions remain at 10 pt; the default 8 pt size applies only to interior controls. Both
-complete-window styles require disabled themes.
+title bars; Windows Standard; Windows Classic. Both complete-window styles require disabled themes.
 
 ## Licence
 

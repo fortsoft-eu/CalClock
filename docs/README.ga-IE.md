@@ -4,9 +4,9 @@
 
 Is feidhmchlár dúchasach Win32/x86 é CalClock do Windows Vista agus leaganacha níos nuaí, a thaispeánann cloig agus féilirí ar snámh is féidir a chumrú go neamhspleách. Ritheann sé sa limistéar fógraí agus tacaíonn sé le suas le 32 giuirléid agus 36 rogha teanga; roghnaítear teanga an fheidhmchláir agus gach giuirléide ar leith.
 
-Úsáideann cloig analógacha rialtán córais Windows `ClockWndMain`, agus braitear na méideanna atá ar fáil agus
-tacaíocht don lámh soicindí go huathoibríoch. Mura dtacaíonn an mhéid roghnaithe leis an lámh soicindí,
-díchumasaítear an t-ordú Soicindí, ach coimeádtar an rogha shábháilte le haghaidh méid eile a thacaíonn léi.
+Úsáideann cloig analógacha rialtán córais Windows, agus braitear na méideanna atá ar fáil agus tacaíocht don
+lámh soicindí go huathoibríoch. Mura dtacaíonn an mhéid roghnaithe leis an lámh soicindí, díchumasaítear an
+t-ordú Soicindí, ach coimeádtar an rogha shábháilte le haghaidh méid eile a thacaíonn léi.
 
 ## Tús a chur leis
 
@@ -48,10 +48,10 @@ Nuair nach bhfuil Aláram cumasaithe roghnaithe, bíonn na rialtáin eile ar an 
 Socraíonn Airde na fuaime ar an gcluaisín Aláram leibhéal na gcomhad a sheinntear go hinmheánach don ghiuirléid sin. Coinníonn an réamhshocrú −18 dB leibhéal bunaidh an chomhaid (100%). Méadaíonn bogadh ar dheis an fhuaim; is ionann an t-uasmhéid 0 dB agus thart ar 794%. Is tost é −∞ dB. Cloistear athruithe le linn tástála freisin. Tá MIDI agus comhaid a sheinntear le seinnteoir cúltaca toisc nach féidir iad a dhíchódú teoranta do 100%.
 
 **Seinn cloigín ionsuite**: Ar an gcluaisín Aláram, cumasaíonn an rogha seo sé chloigín ionsuite. Is é Cloigín
-leictreonach 1 (Bell3.mp3) an réamhshocrú. Tosaíonn an fáinneáil láithreach agus athdhéantar í gach cúig
-shoicind go dtí go stoptar an t-aláram. Seinneann Tástáil cling amháin. Úsáideann an sleamhnán fuaime ar leith
-faoin liosta an scála dB céanna le hathsheinm comhaid agus oibríonn sé le linn na tástála. Sábháiltear cumasú,
-rogha agus airde fuaime do gach giuirléid. Balbhaíonn balbhú an cloigín freisin.
+leictreonach 1 an réamhshocrú. Tosaíonn an fáinneáil láithreach agus athdhéantar í gach cúig shoicind go dtí
+go stoptar an t-aláram. Seinneann Tástáil cling amháin. Úsáideann an sleamhnán fuaime ar leith faoin liosta an
+scála dB céanna le hathsheinm comhaid agus oibríonn sé le linn na tástála. Sábháiltear cumasú, rogha agus
+airde fuaime do gach giuirléid. Balbhaíonn balbhú an cloigín freisin.
 
 ## Roghnú, eochracha agus cóipeáil dátaí
 
@@ -89,14 +89,6 @@ Feictear athruithe cuma láithreach i réamhamharc na giuirléide roghnaithe. At
 Is féidir socruithe a easpórtáil mar XML. Lódálann agus sábhálann iompórtáil XML na socruithe láithreach sa stóras roghnaithe gan a chineál a athrú. Is é %AppData%\FortSoft\CalClock\settings.xml an XML uathoibríoch. Tar éis XML a scríobh, baintear HKCU\SOFTWARE\FortSoft\CalClock; baineann stóráil sa chlárlann an XML uathoibríoch.
 
 Tugann Frithailiasáil cló ClearType, GDI agus Gan frithailiasáil. Tugann Nialas tosaigh “Tá” (réamhshocrú), “Níl, coinnigh an spás” agus “Níl, gan spás”. Folaíonn “Níl, coinnigh an spás” an nialas ach coimeádann sé a leithead sa chló roghnaithe; fanann digití eile ina n-áit le clónna comhréireacha freisin. Fanann cloig scáileáin lárnaithe agus an spás sin san áireamh. Tá lárnú ar leith ag sraith UTC.
-
-Éilíonn na stíleanna Windows Standard agus Windows Classic an rogha Díchumasaigh téamaí agus ní bhaineann siad
-ach le Socruithe, Cabhair, Maidir leis, Áireamhán ama agus Aimsigh. Le cló réamhshocraithe an chórais,
-úsáideann Windows Standard pailéad te liath agus Tahoma 8 pt, agus úsáideann Windows Classic liath neodrach
-agus Microsoft Sans Serif 8 pt. Bíonn tús áite ag cló saincheaptha an fheidhmchláir. Coinníonn an ceadúnas a
-chló aonleithid. Ní féidir ach GDI nó Gan frithailiasáil a roghnú. Úsáidtear GDI go sealadach do rogha
-shábháilte ClearType; filleann an rogha nuair a mhúchtar an stíl. Le cuma chlasaiceach Windows, taispeántar na
-roghanna cuma gan tic agus liath agus ní chuirtear i bhfeidhm iad; coinnítear na roghanna sábháilte.
 
 ## Áireamhán ama
 
@@ -172,11 +164,11 @@ Sábháiltear an rogha ar leith do gach giuirléid sa chlárlann nó sna socruit
 
 Cumaisctear comharthaí go huathoibríoch do gach aschur. Roinneann gléas a roghnaítear go sonrach agus Gléas
 réamhshocraithe Windows a thagraíonn don ghléas céanna aon aschur amháin. Oibríonn gléasanna éagsúla go
-neamhspleách; caomhnaítear an tonn sínis, leanúnachas an phas agus tús agus deireadh na dton ag nialas.
-Sábhálann Aschur fuaime tástála ar an gcluaisín Feidhmchlár an gléas le haghaidh tástálacha gineadóra agus
-réamhéisteachta toirte. Taispeánann Bíp an chórais Gléas réamhshocraithe Windows sa liosta liath; coinnítear an gléas tástála sábháilte. Úsáideann fuaim an aláraim agus a
-chuid bípeanna roimh ré aschur réamhshocraithe Windows. Ní chumaisctear ach na bípeanna roimh ré le comharthaí
-ama rialta ar an aschur céanna; seinntear comhaid fuaime an aláraim ar leithligh.
+neamhspleách. Sábhálann Aschur fuaime tástála ar an gcluaisín Feidhmchlár an gléas le haghaidh tástálacha
+gineadóra agus réamhéisteachta toirte. Taispeánann Bíp an chórais Gléas réamhshocraithe Windows sa liosta
+liath; coinnítear an gléas tástála sábháilte. Úsáideann fuaim an aláraim agus a chuid bípeanna roimh ré aschur
+réamhshocraithe Windows. Ní chumaisctear ach na bípeanna roimh ré le comharthaí ama rialta ar an aschur
+céanna; seinntear comhaid fuaime an aláraim ar leithligh.
 
 ## Cloig bhreise
 
@@ -249,11 +241,7 @@ Ar an gcluaisín Feidhmchlár, cumasaíonn Deilbhín fógra eile an rogha Deilbh
 na roghanna ach an deilbhín fógra tar éis Cuir i bhfeidhm nó Sábháil.
 
 Cuma na bhfuinneog: Réamhshocrú córais; Teidil Windows Basic; Teidil Windows Standard; Teidil Windows Classic;
-Windows Standard; Windows Classic. Oibríonn na trí rogha barra teidil le téamaí rialtán nó gan iad. Cuireann
-Réamhshocrú an chórais Díchumasaigh téamaí i bhfeidhm ar an bhfuinneog iomlán. Athraíonn barraí teidil Windows
-Standard agus Windows Classic an cló agus grádán an chúlra; coinníonn cnaipí teidil agus an fráma 3T dathanna
-an chórais. Fanann na teidil seo ag 10 pt; ní bhaineann an réamhshocrú 8 pt ach leis na rialtáin istigh.
-Éilíonn an dá stíl iomlán go mbeidh téamaí díchumasaithe.
+Windows Standard; Windows Classic. Éilíonn an dá stíl iomlán go mbeidh téamaí díchumasaithe.
 
 ## Ceadúnas
 

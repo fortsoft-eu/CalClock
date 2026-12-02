@@ -4,9 +4,9 @@
 
 CalClock je izvorna aplikacija Win32/x86 za Windows Vista i noviji, s neovisno prilagodljivim plutajućim satovima i kalendarima. Radi u području obavijesti. Podržava do 32 widgeta i 36 jezičnih varijanti; jezik programa i svakog widgeta bira se zasebno.
 
-Analogni satovi koriste sistemsku kontrolu Windowsa `ClockWndMain`, uz automatsko otkrivanje dostupnih
-veličina i podrške za sekundnu kazaljku. Ako odabrana veličina ne podržava sekundnu kazaljku, naredba Sekunde
-je onemogućena, ali se spremljeni izbor zadržava za drugu podržanu veličinu.
+Analogni satovi koriste sistemsku kontrolu Windowsa, uz automatsko otkrivanje dostupnih veličina i podrške za
+sekundnu kazaljku. Ako odabrana veličina ne podržava sekundnu kazaljku, naredba Sekunde je onemogućena, ali se
+spremljeni izbor zadržava za drugu podržanu veličinu.
 
 ## Prvi koraci
 
@@ -46,10 +46,10 @@ Kada je alarm isključen, ostale kontrole na kartici Alarm nisu dostupne, ali po
 Klizač Glasnoća zvuka na kartici Alarm podešava glasnoću zvučnih datoteka koje program reproducira za taj widget. Zadanih −18 dB čuva izvornu razinu datoteke (100%). Pomicanje udesno pojačava zvuk; najvećih 0 dB odgovara približno 794%. Položaj −∞ dB znači tišinu. Promjene se čuju i tijekom testa. MIDI i datoteke koje se ne mogu dekodirati pa se reproduciraju zamjenskim načinom ograničene su na 100%.
 
 **Reproduciraj ugrađeno zvono**: Na kartici Alarm ova mogućnost uključuje šest ugrađenih zvona. Zadano je
-Elektroničko zvono 1 (Bell3.mp3). Zvonjenje počinje odmah i ponavlja se svakih pet sekundi dok se alarm ne
-zaustavi. Test reproducira jedno zvono. Poseban klizač glasnoće ispod popisa koristi istu dB ljestvicu kao
-reprodukcija datoteka i djeluje tijekom testa. Uključivanje, odabir i glasnoća spremaju se za svaki widget.
-Isključivanje zvuka vrijedi i za zvono.
+Elektroničko zvono 1. Zvonjenje počinje odmah i ponavlja se svakih pet sekundi dok se alarm ne zaustavi. Test
+reproducira jedno zvono. Poseban klizač glasnoće ispod popisa koristi istu dB ljestvicu kao reprodukcija
+datoteka i djeluje tijekom testa. Uključivanje, odabir i glasnoća spremaju se za svaki widget. Isključivanje
+zvuka vrijedi i za zvono.
 
 ## Odabir, tipke i kopiranje datuma
 
@@ -86,14 +86,6 @@ i redak Danas uvijek se ažuriraju.
 Promjene izgleda odmah se prikazuju u pretpregledu odabranog widgeta. `Zadani izgled` vraća zadane vrijednosti za tu vrstu widgeta. Pri zatvaranju postavki s neprimijenjenim promjenama pojavljuje se upit o njihovu spremanju. Upozorenje je uključeno prema zadanim postavkama i može se isključiti na kartici Program. Digitalni satovi nude font, izglađivanje, boje, neprozirnost, unutarnji razmak, širinu obruba i prozirnu pozadinu. Digitalni satovi, kalendari i ploče dijele četiri stila obruba; boja jednostrukog obruba može se odabrati. Ploča ima odvojene fontove gornjeg retka, vremena i donjeg retka, početnu nulu i odabir veličine brojčanika. Prilagođeni fontovi kalendara podržani su uz klasični izgled Windowsa ili kada su teme isključene za widget. Postavke se mogu izvesti u XML. Uvoz XML-a odmah učitava i sprema postavke u odabrano spremište bez promjene njegove vrste. Automatska XML datoteka je %AppData%\FortSoft\CalClock\settings.xml. Nakon zapisivanja XML-a uklanja se ključ HKCU\SOFTWARE\FortSoft\CalClock; spremanje u registar uklanja automatsku XML datoteku.
 
 Izglađivanje fonta nudi ClearType, GDI i Nema. Početna nula nudi „Da” (zadano), „Ne, zadrži razmak” i „Ne, bez razmaka”. „Ne, zadrži razmak” skriva nulu, ali rezervira njezinu širinu u odabranom fontu, pa ostale znamenke zadržavaju položaj i kod proporcionalnih fontova. Satovi na zaslonu ostaju centrirani, uključujući rezervirani razmak. Redak UTC ima vlastito centriranje.
-
-Stilovi Windows Standard i Windows Classic zahtijevaju opciju Onemogući teme i vrijede samo za Postavke,
-Pomoć, O programu, Kalkulator vremena i Pronađi. Uz zadani sistemski font Windows Standard koristi toplu sivu
-paletu i Tahoma 8 pt, a Windows Classic neutralnu sivu paletu i Microsoft Sans Serif 8 pt. Prilagođeni font
-aplikacije ima prednost. Licenca zadržava font jednake širine znakova. Dostupno je izglađivanje GDI ili Nema.
-Spremljeni ClearType privremeno se zamjenjuje s GDI i vraća nakon isključivanja ovog stila. Kada Windows
-koristi klasični izgled, sve su opcije izgleda nedostupne i ne primjenjuju se; spremljeni odabiri ostaju
-nepromijenjeni.
 
 ## Kalkulator vremena
 
@@ -169,9 +161,11 @@ dostupan ili se odabere drugi izlaz. Popis uređaja osvježava se pri otvaranju.
 widget u registar ili XML postavke.
 
 Signali se automatski spajaju za svaki izlaz. Izričito odabrani uređaj i Zadani uređaj sustava Windows koji
-upućuje na isti uređaj dijele jedan izlaz. Različiti uređaji rade neovisno; sinusni val, neprekidnost faze te
-početak i završetak tonova u nuli ostaju očuvani. Zvučni izlaz testa na kartici Program pamti uređaj za
-testove generatora i pretpregled glasnoće. Uz sistemski zvučni signal ovaj je popis onemogućen i prikazuje zadani uređaj sustava Windows; spremljeni odabir ostaje nepromijenjen. Zvuk alarma i zvučni signali prije alarma koriste zadani izlaz sustava Windows. S redovitim signalima na istom izlazu spajaju se samo signali prije alarma.
+upućuje na isti uređaj dijele jedan izlaz. Različiti uređaji rade neovisno. Zvučni izlaz testa na kartici
+Program pamti uređaj za testove generatora i pretpregled glasnoće. Uz sistemski zvučni signal ovaj je popis
+onemogućen i prikazuje zadani uređaj sustava Windows; spremljeni odabir ostaje nepromijenjen. Zvuk alarma i
+zvučni signali prije alarma koriste zadani izlaz sustava Windows. S redovitim signalima na istom izlazu
+spajaju se samo signali prije alarma.
 
 ## Dodatni satovi
 
@@ -249,11 +243,7 @@ otvaranje modernog okvira koriste klasični okvir.
 Na kartici Program opcija Alternativna ikona obavijesti omogućuje Retro ikona u području obavijesti. Obje mijenjaju samo ikonu obavijesti nakon Primijeni ili Spremi.
 
 Izgled prozora: Sistemski; Zaglavlja Windows Basic; Zaglavlja Windows Standard; Zaglavlja Windows Classic;
-Windows Standard; Windows Classic. Sve tri mogućnosti naslovne trake rade s temama kontrola ili bez njih.
-Sistemski primjenjuje Onemogući teme na cijeli prozor. Naslovne trake Windows Standard i Windows Classic
-mijenjaju font i gradijent pozadine; gumbi naslova i 3D okvir zadržavaju sistemske boje. Ti naslovi ostaju
-veličine 10 pt; zadanih 8 pt vrijedi samo za unutarnje kontrole. Oba potpuna stila zahtijevaju isključene
-teme.
+Windows Standard; Windows Classic. Oba potpuna stila zahtijevaju isključene teme.
 
 ## Licencija
 
