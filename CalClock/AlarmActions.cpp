@@ -258,15 +258,15 @@ static HRESULT AddAudioGainFilters(IGraphBuilder* graph, const AudioThreadParame
     return S_OK;
 }
 
-/// Streams decoded PCM through short waveOut buffers, applying live gain and honoring loop and stop settings.
+/// Streams decoded PCM through full waveOut buffers across decoder-block boundaries with live gain and stop.
 /// Releases output resources before returning; true means playback started or cancellation was handled.
 static bool StreamDecodedAudio(AudioDecoder& decoder, const AudioThreadParameters& parameters) {
     HWAVEOUT output = nullptr;
     if (waveOutOpen(&output, WAVE_MAPPER, decoder.GetWaveFormat(), 0, 0, CALLBACK_NULL) != MMSYSERR_NOERROR) {
         return false;
     }
-    std::array<AudioOutputBuffer, 3> buffers;
-    size_t frames = std::max<DWORD>(1, decoder.GetWaveFormat()->nSamplesPerSec / 50);
+    std::array<AudioOutputBuffer, 4> buffers;
+    size_t frames = std::max<DWORD>(1, decoder.GetWaveFormat()->nSamplesPerSec / 20);
     size_t chunkSize = frames * decoder.GetWaveFormat()->nBlockAlign;
     for (AudioOutputBuffer& buffer : buffers) {
         buffer.data.resize(chunkSize);
@@ -298,39 +298,50 @@ static bool StreamDecodedAudio(AudioDecoder& decoder, const AudioThreadParameter
                 break;
             }
         }
-        if (decodedOffset == decoded.size()) {
-            if (end) {
-                if (!parameters.loop || !hasSamples) {
-                    break;
-                }
-                result = decoder.Restart(parameters.path);
-                end = false;
-                hasSamples = false;
-            }
-            if (SUCCEEDED(result)) {
-                result = decoder.Read(decoded, end);
-            }
-            decodedOffset = 0;
-            if (FAILED(result)) {
+        size_t length = 0;
+        while (length < chunkSize) {
+            stopped = WaitForAudioStop(parameters.stopEvent, 0);
+            if (stopped) {
                 break;
             }
-            if (decoded.empty()) {
-                stopped = WaitForAudioStop(parameters.stopEvent, 1);
-                if (stopped) {
+            if (decodedOffset == decoded.size()) {
+                if (end) {
+                    if (!parameters.loop || !hasSamples) {
+                        break;
+                    }
+                    result = decoder.Restart(parameters.path);
+                    end = false;
+                    hasSamples = false;
+                }
+                if (SUCCEEDED(result)) {
+                    result = decoder.Read(decoded, end);
+                }
+                decodedOffset = 0;
+                if (FAILED(result)) {
                     break;
                 }
-                continue;
+                if (decoded.empty()) {
+                    stopped = WaitForAudioStop(parameters.stopEvent, 1);
+                    if (stopped) {
+                        break;
+                    }
+                    continue;
+                }
+                hasSamples = true;
             }
-            hasSamples = true;
+            size_t copied = std::min(chunkSize - length, decoded.size() - decodedOffset);
+            std::memcpy(buffer.data.data() + length, decoded.data() + decodedOffset, copied);
+            decodedOffset += copied;
+            length += copied;
         }
-        size_t length = std::min(chunkSize, decoded.size() - decodedOffset);
-        std::memcpy(buffer.data.data(), decoded.data() + decodedOffset, length);
+        if (FAILED(result) || stopped || length == 0) {
+            break;
+        }
         result = ApplyAudioGain(buffer.data.data(), length, decoder.GetSampleFormat(),
             AudioPlaybackGain(parameters));
         if (FAILED(result)) {
             break;
         }
-        decodedOffset += length;
         buffer.header = WAVEHDR{};
         buffer.header.lpData = reinterpret_cast<LPSTR>(buffer.data.data());
         buffer.header.dwBufferLength = static_cast<DWORD>(length);
