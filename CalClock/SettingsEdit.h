@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.6.0.0
+ * Last modified for version 1.8.0.0
  */
 
 #pragma once
@@ -67,7 +67,7 @@ private:
     /// Fills the viewport with the brush supplied by the original parent for the current native edit state.
     void PaintBackground(HDC dc) const;
 
-    /// Requests repainting of the viewport background and border after a native control-state change.
+    /// Repaints the viewport, native edit and border together after a native control-state change.
     void InvalidateFrame() const;
 
     /// Paints the nonclient border and falls back to the default window procedure when themed drawing is unavailable.

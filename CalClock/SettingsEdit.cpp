@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.1.0
+ * Last modified for version 1.8.0.0
  */
 
 #define NOMINMAX
@@ -190,9 +190,10 @@ void SettingsEdit::PaintBackground(HDC dc) const {
     RestoreDC(dc, saved);
 }
 
-/// Refreshes the edit border after native focus, hover, read-only, enable, or theme changes.
+/// Repaints the viewport, native edit and border together after a native control-state change.
 void SettingsEdit::InvalidateFrame() const {
-    RedrawWindow(frame, nullptr, nullptr, RDW_INVALIDATE | RDW_ERASE | RDW_FRAME | RDW_NOCHILDREN);
+    RedrawWindow(frame, nullptr, nullptr,
+        RDW_INVALIDATE | RDW_ERASE | RDW_FRAME | RDW_ALLCHILDREN | RDW_UPDATENOW);
 }
 
 /// Paints the native themed border and retains the default nonclient rendering when no theme can draw it.
@@ -273,6 +274,7 @@ LRESULT CALLBACK SettingsEdit::FrameProc(HWND window, UINT message, WPARAM wPara
         case WM_PRINT:
             return state->OnPrint(wParam, lParam);
         case WM_THEMECHANGED:
+        case WM_SYSCOLORCHANGE:
             state->InvalidateFrame();
             break;
         case WM_ERASEBKGND:
@@ -310,6 +312,7 @@ LRESULT CALLBACK SettingsEdit::EditProc(HWND window, UINT message, WPARAM wParam
         case WM_KILLFOCUS:
         case EM_SETREADONLY:
         case WM_THEMECHANGED:
+        case WM_SYSCOLORCHANGE:
             state->InvalidateFrame();
             break;
         case WM_ENABLE:

@@ -922,6 +922,9 @@ static HFONT CreateCalendarUiFont(const WidgetConfig& config, UINT dpi = 0);
 /// Returns a control's resource-authored bounds in pixels using the current dialog units.
 static RECT GetSettingsResourceRect(HWND parent, int id);
 
+/// Scales a control's authored position and size from its extended dialog resource using the current font.
+static RECT DialogResourceControlRect(int resourceId, int id, HFONT font);
+
 /// Maps a vertical dialog-unit distance using the current interface font and existing button height limit.
 static int SettingsDialogHeight(int value);
 
@@ -4905,7 +4908,7 @@ static void SpaceSettingsControls(HWND parent, int stepId, int divisor, bool hor
     }
 }
 
-/// Preserves authored row and column strides before native font-baseline alignment across settings pages.
+/// Aligns settings rows and columns to native text baselines using each page's dialog-unit gaps.
 static void LayoutSettingsControlGrids() {
     const HWND textRows[] = { hOpacityLabel, hFontSizeLabel, hFontLabel };
     const HWND sizeColumns[] = { hSizeCombo, hAdditionalSizeCombos[0], hAdditionalSizeCombos[1] };
@@ -4957,8 +4960,9 @@ static void LayoutSettingsControlGrids() {
     const HWND timeActions[] = { hNtpServersEdit, hNtpSyncButton, hNtpStatus };
     HWND days[ALARM_DAY_COUNT] = {};
     int firstDay = GetCultureFirstAlarmDay(appLanguage);
-    RECT alarmSpacing = GetSettingsResourceRect(hAlarmPage, IDC_GRID_ROW_ALARM);
-    LONG alarmStep = alarmSpacing.bottom - alarmSpacing.top;
+    RECT alarmOrigin = DialogResourceControlRect(IDD_SETTINGS_ALARM, ID_ALARM_ENABLED, hUiFont);
+    RECT alarmBounds = GetSettingsResourceRect(hAlarmPage, ID_ALARM_ENABLED);
+    RECT firstDayBounds = GetSettingsResourceRect(hAlarmPage, IDC_ALARM_DAY_SLOT_BASE);
     RECT signalSpacing = GetSettingsResourceRect(hTimeSignalPage, IDC_GRID_ROW_SIGNAL);
     LONG signalStep = signalSpacing.bottom - signalSpacing.top;
     RECT signalOuterSpacing = GetSettingsResourceRect(hTimeSignalPage, IDC_GRID_ROW_SIGNAL_OUTER);
@@ -4975,15 +4979,18 @@ static void LayoutSettingsControlGrids() {
     }
     SpaceSettingsControls(hAppearancePage, IDC_GRID_COLUMN_SIZE, 2, true, sizeColumns,
         ARRAYSIZE(sizeColumns));
+    SetControlPosition(days[0], alarmBounds.left, firstDayBounds.top,
+        firstDayBounds.right - firstDayBounds.left, firstDayBounds.bottom - firstDayBounds.top);
     SpaceSettingsControls(hAlarmPage, IDC_GRID_COLUMN_WEEKDAY, 2, true, days, ARRAYSIZE(days));
     for (HWND day : days) {
         RECT bounds = GetSettingsResourceRect(hAlarmPage, GetDlgCtrlID(day));
         SetControlPosition(day, bounds.left, bounds.top, bounds.right - bounds.left,
             bounds.bottom - bounds.top);
     }
-    AlignSettingsFirstRow(hAlarmEnabledCheck, hAlarmPage, alarmSpacing.top);
+    AlignSettingsFirstRow(hAlarmEnabledCheck, hAlarmPage, alarmOrigin.top);
     for (int index = 1; index < ARRAYSIZE(alarmRows); index++) {
-        AlignSettingsControl(alarmRows[index], alarmRows[0], index * alarmStep);
+        RECT bounds = DialogResourceControlRect(IDD_SETTINGS_ALARM, GetDlgCtrlID(alarmRows[index]), hUiFont);
+        AlignSettingsControl(alarmRows[index], alarmRows[0], bounds.top - alarmOrigin.top);
     }
     for (int index = 1; index < ALARM_DAY_COUNT; index++) {
         AlignSettingsControl(hAlarmDayChecks[index], hAlarmDayChecks[0]);
@@ -17017,13 +17024,13 @@ static const WORD* SkipDialogTemplateString(const WORD* value) {
     return value + 1;
 }
 
-/// Scales a control's authored dimensions from its extended dialog resource using the current font.
-SIZE DialogResourceControlSize(int resourceId, int id, HFONT font) {
+/// Scales a control's authored position and size from its extended dialog resource using the current font.
+static RECT DialogResourceControlRect(int resourceId, int id, HFONT font) {
     HRSRC resource = FindResourceW(hInstance, MAKEINTRESOURCEW(resourceId), RT_DIALOG);
     HGLOBAL loaded = resource == nullptr ? nullptr : LoadResource(hInstance, resource);
     const WORD* definition = loaded == nullptr ? nullptr : static_cast<const WORD*>(LockResource(loaded));
     if (definition == nullptr || SizeofResource(hInstance, resource) < 26 || definition[1] != 0xFFFF) {
-        return SIZE{};
+        return RECT{};
     }
     WORD count = definition[8];
     const WORD* item = SkipDialogTemplateString(definition + 13);
@@ -17036,14 +17043,24 @@ SIZE DialogResourceControlSize(int resourceId, int id, HFONT font) {
         item = reinterpret_cast<const WORD*>(reinterpret_cast<UINT_PTR>(item) + 3 & ~UINT_PTR{ 3 });
         int controlId = item[10] | item[11] << 16;
         if (controlId == id) {
-            return InformationDialogUnits(font, static_cast<short>(item[8]), static_cast<short>(item[9]));
+            SIZE position = InformationDialogUnits(font, static_cast<short>(item[6]),
+                static_cast<short>(item[7]));
+            SIZE size = InformationDialogUnits(font, static_cast<short>(item[8]),
+                static_cast<short>(item[9]));
+            return RECT{ position.cx, position.cy, position.cx + size.cx, position.cy + size.cy };
         }
         item = SkipDialogTemplateString(item + 12);
         item = SkipDialogTemplateString(item);
         WORD bytes = *item++;
         item = reinterpret_cast<const WORD*>(reinterpret_cast<const BYTE*>(item) + bytes);
     }
-    return SIZE{};
+    return RECT{};
+}
+
+/// Scales a control's authored dimensions from its extended dialog resource using the current font.
+SIZE DialogResourceControlSize(int resourceId, int id, HFONT font) {
+    RECT bounds = DialogResourceControlRect(resourceId, id, font);
+    return SIZE{ bounds.right - bounds.left, bounds.bottom - bounds.top };
 }
 
 /// Measures the native Close button using its resource dimensions, current font and caption width.

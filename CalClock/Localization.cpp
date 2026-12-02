@@ -14590,7 +14590,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         },
     }),
     DefineLanguage(LANG_EL, std::initializer_list<LocalizedText>{
-        LocalizedText{ TXT_INTERNAL_BELL, L"Αναπαραγωγή ενσωματωμένου κουδουνιού" },
+        LocalizedText{ TXT_INTERNAL_BELL, L"Χρήση ενσωματωμένου κουδουνιού" },
         LocalizedText{ TXT_BELL_MECHANICAL, L"Ηλεκτρομηχανικό κουδούνι %u" },
         LocalizedText{ TXT_BELL_ELECTRONIC, L"Ηλεκτρονικό κουδούνι %u" },
         LocalizedText{ TXT_BELL_RESOURCES_FAILED,
@@ -14895,7 +14895,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"διατηρούν το αρχικό επίπεδο του αρχείου (100%). Προς τα δεξιά ο ήχος ενισχύεται· τα μέγιστα 0 "
             L"dB αντιστοιχούν περίπου σε 794%. Το −∞ dB είναι σιωπή. Οι αλλαγές ακούγονται και στη δοκιμή. "
             L"MIDI και αρχεία που δεν αποκωδικοποιούνται και αναπαράγονται με εφεδρική μέθοδο περιορίζονται "
-            L"στο 100%.\r\n\r\nΑναπαραγωγή ενσωματωμένου κουδουνιού: Στην καρτέλα Ξυπνητήρι, αυτή η επιλογή "
+            L"στο 100%.\r\n\r\nΧρήση ενσωματωμένου κουδουνιού: Στην καρτέλα Ξυπνητήρι, αυτή η επιλογή "
             L"ενεργοποιεί έξι ενσωματωμένα κουδούνια. Προεπιλογή είναι το Ηλεκτρονικό κουδούνι 1 "
             L"(Bell3.mp3). Το κουδούνισμα αρχίζει αμέσως και επαναλαμβάνεται κάθε πέντε δευτερόλεπτα μέχρι "
             L"να σταματήσει το ξυπνητήρι. Η Δοκιμή παίζει ένα κουδούνισμα. Το χωριστό ρυθμιστικό έντασης "
@@ -18076,7 +18076,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         },
     }),
     DefineLanguage(LANG_BG, std::initializer_list<LocalizedText>{
-        LocalizedText{ TXT_INTERNAL_BELL, L"Възпроизвеждане на вграден звънец" },
+        LocalizedText{ TXT_INTERNAL_BELL, L"Възпроизвеждай вградения звънец" },
         LocalizedText{ TXT_BELL_MECHANICAL, L"Електромеханичен звънец %u" },
         LocalizedText{ TXT_BELL_ELECTRONIC, L"Електронен звънец %u" },
         LocalizedText{ TXT_BELL_RESOURCES_FAILED,
@@ -18375,7 +18375,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"този модул. Стойността по подразбиране −18 dB запазва първоначалното ниво на файла (100%). "
             L"Преместването надясно усилва звука; максимумът 0 dB съответства на около 794%. −∞ dB означава "
             L"тишина. Промените се чуват и при тест. MIDI и файловете, които не могат да бъдат декодирани и "
-            L"се възпроизвеждат по резервния начин, са ограничени до 100%.\r\n\r\nВъзпроизвеждане на вграден "
+            L"се възпроизвеждат по резервния начин, са ограничени до 100%.\r\n\r\nВъзпроизвеждай вградения "
             L"звънец: В раздела Аларма тази опция включва шест вградени звънеца. По подразбиране е "
             L"Електронен звънец 1 (Bell3.mp3). Звъненето започва веднага и се повтаря на всеки пет секунди "
             L"до спирането на алармата. Тестът възпроизвежда едно позвъняване. Отделният плъзгач за сила на "
@@ -20420,7 +20420,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         },
     }),
     DefineLanguage(LANG_RU, std::initializer_list<LocalizedText>{
-        LocalizedText{ TXT_INTERNAL_BELL, L"Воспроизводить встроенный звонок" },
+        LocalizedText{ TXT_INTERNAL_BELL, L"Проигрывать встроенный звонок" },
         LocalizedText{ TXT_BELL_MECHANICAL, L"Электромеханический звонок %u" },
         LocalizedText{ TXT_BELL_ELECTRONIC, L"Электронный звонок %u" },
         LocalizedText{ TXT_BELL_RESOURCES_FAILED,
@@ -20718,7 +20718,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"исходный уровень файла (100%). Перемещение вправо усиливает звук; максимум 0 дБ соответствует "
             L"примерно 794%. Положение −∞ дБ отключает звук. Изменения слышны и во время проверки. Для MIDI "
             L"и файлов, которые не удалось декодировать и которые воспроизводятся резервным проигрывателем, "
-            L"уровень ограничен 100%.\r\n\r\nВоспроизводить встроенный звонок: На вкладке Будильник этот "
+            L"уровень ограничен 100%.\r\n\r\nПроигрывать встроенный звонок: На вкладке Будильник этот "
             L"параметр включает шесть встроенных звонков. По умолчанию выбран Электронный звонок 1 "
             L"(Bell3.mp3). Звонок начинается сразу и повторяется каждые пять секунд до остановки будильника. "
             L"Проверка воспроизводит один звонок. Отдельный ползунок громкости под списком использует ту же "
