@@ -531,6 +531,8 @@ struct AdditionalClockConfig {
 
 /// Contains the persistent identity, layout, appearance, time, calendar, and alarm settings of one widget.
 struct WidgetConfig {
+    DWORD options = 0;
+    DWORD fontOptions = 0;
     int id = 0;
     WidgetType type = WIDGET_ANALOG;
     std::wstring name;

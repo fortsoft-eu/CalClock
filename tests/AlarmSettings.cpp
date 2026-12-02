@@ -545,7 +545,7 @@ static void TestPersistence() {
     }
 }
 
-/// Checks legacy and malformed wake attributes cannot opt a user into waking the computer.
+/// Checks missing or malformed packed options and rejects obsolete individual wake attributes.
 static void TestWakePersistenceDefaults() {
     for (int type = 0; type < WIDGET_TYPE_COUNT; ++type) {
         WidgetConfig defaults = DefaultConfig(static_cast<WidgetType>(type), 0);
@@ -555,26 +555,38 @@ static void TestWakePersistenceDefaults() {
     std::vector<BYTE> bytes;
     Require(SerializeWidgetClipboardData(source, &bytes), "serialize wake persistence fixture");
     std::string xml(bytes.begin(), bytes.end());
-    const std::string attribute = " alarmWakeComputer=\"1\"";
-    size_t position = xml.find(attribute);
-    Require(position != std::string::npos, "serialized fixture explicitly enables computer wake");
+    size_t widget = xml.find("<Widget ");
+    size_t position = xml.find(" options=\"", widget);
+    Require(position != std::string::npos, "serialized widget contains packed options");
     if (position == std::string::npos) {
         return;
     }
-    const char* replacements[] = { "", " alarmWakeComputer=\"not-a-number\"", " alarmWakeComputer=\"0\"" };
+    size_t end = xml.find('"', position + 10);
+    const char* replacements[] = {
+        " alarmWakeComputer=\"1\"",
+        " options=\"not-a-number\" alarmWakeComputer=\"1\"",
+        " options=\"-1\" alarmWakeComputer=\"1\"",
+        " options=\"4294967296\" alarmWakeComputer=\"1\"",
+        " options=\"0\" alarmWakeComputer=\"1\""
+    };
     for (const char* replacement : replacements) {
         std::string changed = xml;
-        changed.replace(position, attribute.size(), replacement);
+        changed.replace(position, end - position + 1, replacement);
         bytes.assign(changed.begin(), changed.end());
         std::vector<WidgetConfig> restored = source;
         Require(DeserializeWidgetClipboardData(bytes, LANG_EN_US, CreateStoredWidgetDefaults, &restored),
-            "older or malformed optional wake value does not reject otherwise valid settings");
+            "missing or invalid packed switches leave otherwise valid settings readable");
         Require(restored.size() == 1, "wake fixture restores one widget");
         if (restored.size() == 1) {
             WidgetConfig expected = source.front();
+            expected.alarmEnabled = false;
             expected.alarmWakeComputer = false;
+            expected.alarmTimeSignal = false;
+            expected.runCommand = false;
+            expected.loopAudio = false;
+            expected.callRemoteScript = false;
             Require(SameAlarm(restored.front(), expected),
-                "absent, malformed or false wake preserves other preferences and stays disabled");
+                "invalid packed switches use defaults without reading obsolete individual flags");
         }
     }
 }
@@ -639,17 +651,32 @@ static void TestRegistryReader() {
         Require(status == ERROR_SUCCESS, "install process-local registry override");
         if (status == ERROR_SUCCESS) {
             for (int scenario = 0; scenario < 4; ++scenario) {
-                expected.alarmEnabled = scenario % 2 == 0;
+                expected = AlarmConfiguration(1);
+                expected.alarmEnabled = scenario == 0;
                 expected.alarmWakeComputer = scenario == 0;
-                WriteRegistryFixtureNumber(item, L"AlarmEnabled", expected.alarmEnabled);
                 if (scenario < 2) {
-                    WriteRegistryFixtureNumber(item, L"AlarmWakeComputer", expected.alarmWakeComputer);
-                } else if (scenario == 2) {
-                    Require(RegDeleteValueW(item, L"AlarmWakeComputer") == ERROR_SUCCESS,
-                        "remove optional wake value from older registry fixture");
+                    DWORD options = 0x00390000;
+                    if (expected.alarmEnabled) {
+                        options |= 0x00008000;
+                    }
+                    if (expected.alarmWakeComputer) {
+                        options |= 0x00020000;
+                    }
+                    WriteRegistryFixtureNumber(item, L"Options", options);
                 } else {
-                    WriteRegistryFixtureText(item, L"AlarmWakeComputer", L"1");
+                    expected.alarmTimeSignal = false;
+                    expected.runCommand = false;
+                    expected.loopAudio = false;
+                    expected.callRemoteScript = false;
+                    if (scenario == 2) {
+                        Require(RegDeleteValueW(item, L"Options") == ERROR_SUCCESS,
+                            "remove packed options from the isolated fixture");
+                    } else {
+                        WriteRegistryFixtureText(item, L"Options", L"1");
+                    }
                 }
+                WriteRegistryFixtureNumber(item, L"AlarmEnabled", !expected.alarmEnabled);
+                WriteRegistryFixtureNumber(item, L"AlarmWakeComputer", !expected.alarmWakeComputer);
                 SettingsSnapshot defaults{};
                 SettingsSnapshot restored{};
                 Require(ReadRegistrySettings(defaults, CreateStoredWidgetDefaults, &restored),
@@ -657,7 +684,7 @@ static void TestRegistryReader() {
                 Require(restored.widgets.size() == 1, "registry reader restores one fixture");
                 if (restored.widgets.size() == 1) {
                     Require(SameAlarm(restored.widgets.front(), expected),
-                        "registry reader retains alarm values and requires an explicit valid wake value");
+                        "registry reads packed options and ignores obsolete alarm switches");
                 }
             }
             WriteRegistryFixtureNumber(collection, L"Count", 0);

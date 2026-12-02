@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.3.2
+ * Last modified for version 1.8.0.0
  */
 
 #define NOMINMAX
@@ -278,11 +278,27 @@ static void TestPackedOptions() {
     value.useNtpTime = true;
     value.alternativeTrayIcon = true;
     value.classicTrayIcon = true;
+    value.helpWindowState.maximized = true;
+    WidgetConfig& widget = value.widgets.front();
+    widget.options = 0x80000000;
+    widget.fontOptions = 0x40000000;
+    widget.visible = true;
+    widget.soundsMuted = true;
+    widget.additionalClocks[0].enabled = true;
+    widget.additionalClocks[1].enabled = true;
+    widget.fontItalic = true;
+    widget.fontStrikeOut = true;
+    widget.panelTopFont.underline = true;
+    widget.panelTopFont.strikeOut = true;
+    widget.panelTimeFont.italic = true;
+    widget.panelTimeFont.strikeOut = true;
+    widget.panelBottomFont.italic = true;
+    widget.panelBottomFont.underline = true;
     Require(WriteSettingsXml(testXmlPath, value), "serialize all packed application options");
     SettingsSnapshot restored = {};
     Require(ReadSettingsXml(testXmlPath, LANG_EN_US, CreateStoredWidgetDefaults, &restored),
         "read packed application options");
-    Require(restored.options == 0x800001FF
+    Require(restored.options == 0x800021FF
             && restored.themesDisabled
             && restored.windows2000Style
             && restored.snapWidgetsToWorkArea
@@ -291,8 +307,28 @@ static void TestPackedOptions() {
             && restored.fontItalic
             && restored.useNtpTime
             && restored.alternativeTrayIcon
-            && restored.classicTrayIcon,
+            && restored.classicTrayIcon
+            && restored.helpWindowState.maximized,
         "all options and unknown bits survive XML round trip");
+    Require(restored.widgets.size() == 1, "packed options preserve one widget");
+    if (restored.widgets.size() == 1) {
+        const WidgetConfig& restoredWidget = restored.widgets.front();
+        Require(restoredWidget.options & 0x80000000
+                && restoredWidget.fontOptions & 0x40000000
+                && restoredWidget.visible
+                && restoredWidget.soundsMuted
+                && restoredWidget.additionalClocks[0].enabled
+                && restoredWidget.additionalClocks[1].enabled
+                && restoredWidget.fontItalic
+                && restoredWidget.fontStrikeOut
+                && restoredWidget.panelTopFont.underline
+                && restoredWidget.panelTopFont.strikeOut
+                && restoredWidget.panelTimeFont.italic
+                && restoredWidget.panelTimeFont.strikeOut
+                && restoredWidget.panelBottomFont.italic
+                && restoredWidget.panelBottomFont.underline,
+            "widget, additional-clock and all four font switches preserve state and unknown bits");
+    }
     std::string xml = ReadTestBytes(testXmlPath);
     std::string root = xml.substr(xml.find("<CalClockSettings"));
     root.resize(root.find('>') + 1);

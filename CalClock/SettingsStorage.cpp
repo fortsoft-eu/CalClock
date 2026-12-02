@@ -57,10 +57,20 @@ struct SettingsOption {
     bool SettingsSnapshot::* value;
 };
 
+/// Associates one widget preference with its persisted Options bit.
+struct WidgetOption {
+    DWORD mask;
+    bool WidgetConfig::* value;
+};
+
 const wchar_t REGISTRY_PATH[] = L"Software\\FortSoft\\CalClock";
 const wchar_t VENDOR_REGISTRY_PATH[] = L"Software\\FortSoft";
 
-static const DWORD settingsOptionsMask = 0x1FFF;
+static const DWORD settingsOptionsMask = 0x3FFF;
+static const DWORD widgetOptionsMask = 0x00FFFFFF;
+static const DWORD widgetFontOptionsMask = 0x00000FFF;
+static const DWORD calculatorOptionsMask = 0x00000003;
+static const size_t maxSettingsStringLength = 32767;
 static const SettingsOption settingsOptions[] = {
     SettingsOption{ 0x0001, &SettingsSnapshot::themesDisabled },
     SettingsOption{ 0x0002, &SettingsSnapshot::windows2000Style },
@@ -75,6 +85,31 @@ static const SettingsOption settingsOptions[] = {
     SettingsOption{ 0x0400, &SettingsSnapshot::windows2000Headers },
     SettingsOption{ 0x0800, &SettingsSnapshot::windowsClassicHeaders },
     SettingsOption{ 0x1000, &SettingsSnapshot::windowsClassicStyle }
+};
+
+static const WidgetOption widgetOptions[] = {
+    WidgetOption{ 0x00000001, &WidgetConfig::visible },
+    WidgetOption{ 0x00000002, &WidgetConfig::topMost },
+    WidgetOption{ 0x00000004, &WidgetConfig::showSeconds },
+    WidgetOption{ 0x00000008, &WidgetConfig::showUtc },
+    WidgetOption{ 0x00000010, &WidgetConfig::showUtcText },
+    WidgetOption{ 0x00000020, &WidgetConfig::panelTimeNotices },
+    WidgetOption{ 0x00000040, &WidgetConfig::blackoutOtherMonitors },
+    WidgetOption{ 0x00000080, &WidgetConfig::showAmPm },
+    WidgetOption{ 0x00000100, &WidgetConfig::transparentBackground },
+    WidgetOption{ 0x00000200, &WidgetConfig::disableThemes },
+    WidgetOption{ 0x00000400, &WidgetConfig::showToday },
+    WidgetOption{ 0x00000800, &WidgetConfig::weekNumbers },
+    WidgetOption{ 0x00001000, &WidgetConfig::sundayFirst },
+    WidgetOption{ 0x00002000, &WidgetConfig::timeSignalEnabled },
+    WidgetOption{ 0x00004000, &WidgetConfig::soundsMuted },
+    WidgetOption{ 0x00008000, &WidgetConfig::alarmEnabled },
+    WidgetOption{ 0x00010000, &WidgetConfig::alarmTimeSignal },
+    WidgetOption{ 0x00020000, &WidgetConfig::alarmWakeComputer },
+    WidgetOption{ 0x00040000, &WidgetConfig::internalBell },
+    WidgetOption{ 0x00080000, &WidgetConfig::runCommand },
+    WidgetOption{ 0x00100000, &WidgetConfig::loopAudio },
+    WidgetOption{ 0x00200000, &WidgetConfig::callRemoteScript }
 };
 
 static const wchar_t* const obsoleteOptionValues[] = {
@@ -95,6 +130,9 @@ static DWORD PackSettingsOptions(const SettingsSnapshot& snapshot) {
         if (snapshot.*option.value) {
             value |= option.mask;
         }
+    }
+    if (snapshot.helpWindowState.maximized) {
+        value |= 0x2000;
     }
     if (!snapshot.themesDisabled) {
         value &= ~0x1002UL;
@@ -120,6 +158,7 @@ static void UnpackSettingsOptions(DWORD value, SettingsSnapshot* snapshot) {
     for (const SettingsOption& option : settingsOptions) {
         snapshot->*option.value = (value & option.mask) != 0;
     }
+    snapshot->helpWindowState.maximized = (value & 0x2000) != 0;
     snapshot->windows2000Style = snapshot->themesDisabled && snapshot->windows2000Style;
     snapshot->windowsClassicStyle = snapshot->themesDisabled
         && snapshot->windowsClassicStyle
@@ -137,6 +176,97 @@ static void UnpackSettingsOptions(DWORD value, SettingsSnapshot* snapshot) {
         && !snapshot->windows2000Headers
         && !snapshot->windowsClassicHeaders;
     snapshot->classicTrayIcon = snapshot->alternativeTrayIcon && snapshot->classicTrayIcon;
+}
+
+/// Packs widget switches and both additional-clock enablement bits, retaining unknown bits.
+static DWORD PackWidgetOptions(const WidgetConfig& config) {
+    DWORD value = config.options & ~widgetOptionsMask;
+    for (const WidgetOption& option : widgetOptions) {
+        if (config.*option.value) {
+            value |= option.mask;
+        }
+    }
+    for (int index = 0; index < ADDITIONAL_CLOCK_COUNT; index++) {
+        if (config.additionalClocks[index].enabled) {
+            value |= 0x00400000UL << index;
+        }
+    }
+    return value;
+}
+
+/// Restores widget switches exclusively from the packed Options value.
+static void UnpackWidgetOptions(DWORD value, WidgetConfig* config) {
+    config->options = value;
+    for (const WidgetOption& option : widgetOptions) {
+        config->*option.value = (value & option.mask) != 0;
+    }
+    for (int index = 0; index < ADDITIONAL_CLOCK_COUNT; index++) {
+        config->additionalClocks[index].enabled = (value & 0x00400000UL << index) != 0;
+    }
+}
+
+/// Packs italic, underline and strikeout for the widget and three panel fonts, retaining unknown bits.
+static DWORD PackWidgetFontOptions(const WidgetConfig& config) {
+    DWORD value = config.fontOptions & ~widgetFontOptionsMask;
+    if (config.fontItalic) {
+        value |= 0x0001;
+    }
+    if (config.fontUnderline) {
+        value |= 0x0002;
+    }
+    if (config.fontStrikeOut) {
+        value |= 0x0004;
+    }
+    const FontSelection* fonts[] = { &config.panelTopFont, &config.panelTimeFont, &config.panelBottomFont };
+    DWORD mask = 0x0008;
+    for (const FontSelection* font : fonts) {
+        if (font->italic) {
+            value |= mask;
+        }
+        if (font->underline) {
+            value |= mask << 1;
+        }
+        if (font->strikeOut) {
+            value |= mask << 2;
+        }
+        mask <<= 3;
+    }
+    return value;
+}
+
+/// Restores all four font styles exclusively from the packed FontOptions value.
+static void UnpackWidgetFontOptions(DWORD value, WidgetConfig* config) {
+    config->fontOptions = value;
+    config->fontItalic = (value & 0x0001) != 0;
+    config->fontUnderline = (value & 0x0002) != 0;
+    config->fontStrikeOut = (value & 0x0004) != 0;
+    FontSelection* fonts[] = { &config->panelTopFont, &config->panelTimeFont, &config->panelBottomFont };
+    DWORD mask = 0x0008;
+    for (FontSelection* font : fonts) {
+        font->italic = (value & mask) != 0;
+        font->underline = (value & mask << 1) != 0;
+        font->strikeOut = (value & mask << 2) != 0;
+        mask <<= 3;
+    }
+}
+
+/// Packs the calculator's Now switches while retaining unrecognized Options bits.
+static DWORD PackCalculatorOptions(const TimeCalculatorState& state) {
+    DWORD value = state.options & ~calculatorOptionsMask;
+    if (state.fromNow) {
+        value |= 0x0001;
+    }
+    if (state.toNow) {
+        value |= 0x0002;
+    }
+    return value;
+}
+
+/// Restores calculator switches exclusively from the packed Options value.
+static void UnpackCalculatorOptions(DWORD value, TimeCalculatorState* state) {
+    state->options = value;
+    state->fromNow = (value & 0x0001) != 0;
+    state->toNow = (value & 0x0002) != 0;
 }
 
 /// Accepts no attachment or at most one remembered edge per axis.
@@ -190,7 +320,8 @@ static bool ReadQword(HKEY key, const wchar_t* name, LONGLONG* value) {
 
 /// Reads a registry string without expanding environment variables, replacing the destination only on
 /// success.
-static bool ReadString(HKEY key, const wchar_t* name, std::wstring* value, size_t maximumLength = SIZE_MAX) {
+static bool ReadString(HKEY key, const wchar_t* name, std::wstring* value,
+        size_t maximumLength = maxSettingsStringLength) {
     DWORD type = 0;
     DWORD size = 0;
     if (RegQueryValueExW(key, name, nullptr, &type, nullptr, &size) != ERROR_SUCCESS
@@ -481,10 +612,7 @@ static HRESULT WriteCalculatorXml(IXmlWriter* writer, const SettingsSnapshot& sn
         result = WriteXmlTextAttribute(writer, zoneNames[index], zones[index]);
     }
     if (SUCCEEDED(result)) {
-        result = WriteXmlNumberAttribute(writer, L"fromNow", state.fromNow);
-    }
-    if (SUCCEEDED(result)) {
-        result = WriteXmlNumberAttribute(writer, L"toNow", state.toNow);
+        result = WriteXmlNumberAttribute(writer, L"options", PackCalculatorOptions(state));
     }
     if (SUCCEEDED(result)) {
         result = WriteXmlNumberAttribute(writer, L"tab", state.tab);
@@ -698,9 +826,6 @@ static bool WriteSettingsXmlStream(IStream* stream, const SettingsSnapshot& snap
         result = WriteXmlNumberAttribute(writer, L"helpHeight", snapshot.helpWindowState.height);
     }
     if (SUCCEEDED(result)) {
-        result = WriteXmlNumberAttribute(writer, L"helpMaximized", snapshot.helpWindowState.maximized);
-    }
-    if (SUCCEEDED(result)) {
         result = WriteXmlNumberAttribute(writer, L"aboutX", snapshot.aboutWindowState.x);
     }
     if (SUCCEEDED(result)) {
@@ -725,19 +850,10 @@ static bool WriteSettingsXmlStream(IStream* stream, const SettingsSnapshot& snap
             result = WriteXmlTextAttribute(writer, L"name", config.name);
         }
         if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"visible", config.visible);
+            result = WriteXmlNumberAttribute(writer, L"options", PackWidgetOptions(config));
         }
         if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"topMost", config.topMost);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"showSeconds", config.showSeconds);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"showUtc", config.showUtc);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"showUtcText", config.showUtcText);
+            result = WriteXmlNumberAttribute(writer, L"fontOptions", PackWidgetFontOptions(config));
         }
         if (SUCCEEDED(result)) {
             result = WriteXmlNumberAttribute(writer, L"language", config.language);
@@ -748,10 +864,7 @@ static bool WriteSettingsXmlStream(IStream* stream, const SettingsSnapshot& snap
         for (int clockIndex = 0; clockIndex < ADDITIONAL_CLOCK_COUNT && SUCCEEDED(result); clockIndex++) {
             const AdditionalClockConfig& clock = config.additionalClocks[clockIndex];
             std::wstring prefix = L"additionalClock" + std::to_wstring(clockIndex + 1);
-            result = WriteXmlNumberAttribute(writer, (prefix + L"Enabled").c_str(), clock.enabled);
-            if (SUCCEEDED(result)) {
-                result = WriteXmlTextAttribute(writer, (prefix + L"Name").c_str(), clock.name);
-            }
+            result = WriteXmlTextAttribute(writer, (prefix + L"Name").c_str(), clock.name);
             if (SUCCEEDED(result)) {
                 result = WriteXmlTextAttribute(writer, (prefix + L"TimeZoneKey").c_str(), clock.timeZoneKey);
             }
@@ -761,9 +874,6 @@ static bool WriteSettingsXmlStream(IStream* stream, const SettingsSnapshot& snap
         }
         if (SUCCEEDED(result)) {
             result = WriteXmlTextAttribute(writer, L"monitorDevices", config.monitorDevices);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"blackoutOtherMonitors", config.blackoutOtherMonitors);
         }
         if (SUCCEEDED(result)) {
             result = WriteXmlNumberAttribute(writer, L"offsetMilliseconds", config.offsetMilliseconds);
@@ -811,31 +921,13 @@ static bool WriteSettingsXmlStream(IStream* stream, const SettingsSnapshot& snap
             result = WriteXmlNumberAttribute(writer, L"leadingZero", config.leadingZeroMode);
         }
         if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"showAmPm", config.showAmPm);
-        }
-        if (SUCCEEDED(result)) {
             result = WriteXmlNumberAttribute(writer, L"timeFormat", config.timeFormat);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"transparentBackground", config.transparentBackground);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"disableThemes", config.disableThemes);
         }
         if (SUCCEEDED(result)) {
             result = WriteXmlTextAttribute(writer, L"fontFace", config.fontFace);
         }
         if (SUCCEEDED(result)) {
             result = WriteXmlNumberAttribute(writer, L"fontWeight", config.fontWeight);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"fontItalic", config.fontItalic);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"fontUnderline", config.fontUnderline);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"fontStrikeOut", config.fontStrikeOut);
         }
         if (SUCCEEDED(result)) {
             result = WriteXmlNumberAttribute(writer, L"fontCharSet", config.fontCharSet);
@@ -850,15 +942,6 @@ static bool WriteSettingsXmlStream(IStream* stream, const SettingsSnapshot& snap
             result = WriteXmlNumberAttribute(writer, L"panelTopFontWeight", config.panelTopFont.weight);
         }
         if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"panelTopFontItalic", config.panelTopFont.italic);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"panelTopFontUnderline", config.panelTopFont.underline);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"panelTopFontStrikeOut", config.panelTopFont.strikeOut);
-        }
-        if (SUCCEEDED(result)) {
             result = WriteXmlNumberAttribute(writer, L"panelTopFontCharSet", config.panelTopFont.charSet);
         }
         if (SUCCEEDED(result)) {
@@ -869,17 +952,6 @@ static bool WriteSettingsXmlStream(IStream* stream, const SettingsSnapshot& snap
         }
         if (SUCCEEDED(result)) {
             result = WriteXmlNumberAttribute(writer, L"panelTimeFontWeight", config.panelTimeFont.weight);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"panelTimeFontItalic", config.panelTimeFont.italic);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"panelTimeFontUnderline",
-                config.panelTimeFont.underline);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"panelTimeFontStrikeOut",
-                config.panelTimeFont.strikeOut);
         }
         if (SUCCEEDED(result)) {
             result = WriteXmlNumberAttribute(writer, L"panelTimeFontCharSet", config.panelTimeFont.charSet);
@@ -895,22 +967,8 @@ static bool WriteSettingsXmlStream(IStream* stream, const SettingsSnapshot& snap
             result = WriteXmlNumberAttribute(writer, L"panelBottomFontWeight", config.panelBottomFont.weight);
         }
         if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"panelBottomFontItalic", config.panelBottomFont.italic);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"panelBottomFontUnderline",
-                config.panelBottomFont.underline);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"panelBottomFontStrikeOut",
-                config.panelBottomFont.strikeOut);
-        }
-        if (SUCCEEDED(result)) {
             result = WriteXmlNumberAttribute(writer, L"panelBottomFontCharSet",
                 config.panelBottomFont.charSet);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"panelTimeNotices", config.panelTimeNotices);
         }
         if (SUCCEEDED(result)) {
             result = WriteXmlNumberAttribute(writer, L"padding", config.padding);
@@ -940,19 +998,7 @@ static bool WriteSettingsXmlStream(IStream* stream, const SettingsSnapshot& snap
                 static_cast<DWORD>(config.alarmBackgroundColor));
         }
         if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"showToday", config.showToday);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"weekNumbers", config.weekNumbers);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"sundayFirst", config.sundayFirst);
-        }
-        if (SUCCEEDED(result)) {
             result = WriteXmlNumberAttribute(writer, L"dateCopyFormat", config.dateCopyFormat);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"timeSignalEnabled", config.timeSignalEnabled);
         }
         if (SUCCEEDED(result)) {
             result = WriteXmlTextAttribute(writer, L"timeSignalOutputDevice", config.timeSignalOutputDevice);
@@ -961,19 +1007,7 @@ static bool WriteSettingsXmlStream(IStream* stream, const SettingsSnapshot& snap
             result = WriteXmlNumberAttribute(writer, L"timeSignal", config.timeSignal);
         }
         if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"soundsMuted", config.soundsMuted);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"alarmEnabled", config.alarmEnabled);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"alarmWakeComputer", config.alarmWakeComputer);
-        }
-        if (SUCCEEDED(result)) {
             result = WriteXmlNumberAttribute(writer, L"alarmDays", config.alarmDays);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"alarmTimeSignal", config.alarmTimeSignal);
         }
         if (SUCCEEDED(result)) {
             result = WriteXmlNumberAttribute(writer, L"alarmHour", config.alarmHour);
@@ -982,28 +1016,16 @@ static bool WriteSettingsXmlStream(IStream* stream, const SettingsSnapshot& snap
             result = WriteXmlNumberAttribute(writer, L"alarmMinute", config.alarmMinute);
         }
         if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"internalBell", config.internalBell);
-        }
-        if (SUCCEEDED(result)) {
             result = WriteXmlNumberAttribute(writer, L"bellIndex", config.bellIndex);
         }
         if (SUCCEEDED(result)) {
             result = WriteXmlNumberAttribute(writer, L"bellVolume", config.bellVolume);
         }
         if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"runCommand", config.runCommand);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"loopAudio", config.loopAudio);
-        }
-        if (SUCCEEDED(result)) {
             result = WriteXmlNumberAttribute(writer, L"alarmVolume", config.alarmVolume);
         }
         if (SUCCEEDED(result)) {
             result = WriteXmlTextAttribute(writer, L"command", config.command);
-        }
-        if (SUCCEEDED(result)) {
-            result = WriteXmlNumberAttribute(writer, L"callRemoteScript", config.callRemoteScript);
         }
         if (SUCCEEDED(result)) {
             result = WriteXmlTextAttribute(writer, L"remoteScriptUrl", config.remoteScriptUrl);
@@ -1145,11 +1167,8 @@ static bool ReadCalculatorXml(IXmlReader* reader, SettingsSnapshot* snapshot) {
         }
     }
     LONGLONG number = 0;
-    if (ReadXmlNumberAttribute(reader, L"fromNow", &number) && number >= 0 && number <= 1) {
-        state.fromNow = number != 0;
-    }
-    if (ReadXmlNumberAttribute(reader, L"toNow", &number) && number >= 0 && number <= 1) {
-        state.toNow = number != 0;
+    if (ReadXmlNumberAttribute(reader, L"options", &number) && number >= 0 && number <= MAXDWORD) {
+        UnpackCalculatorOptions(static_cast<DWORD>(number), &state);
     }
     if (ReadXmlNumberAttribute(reader, L"tab", &number)
             && number >= 0
@@ -1435,20 +1454,8 @@ static void ReadWidgetXml(IXmlReader* reader, int index, AppLanguage defaultLang
     if (ReadXmlAttribute(reader, L"name", &text)) {
         config->name = text;
     }
-    if (ReadXmlNumberAttribute(reader, L"visible", &number)) {
-        config->visible = number != 0;
-    }
-    if (ReadXmlNumberAttribute(reader, L"topMost", &number)) {
-        config->topMost = number != 0;
-    }
-    if (ReadXmlNumberAttribute(reader, L"showSeconds", &number)) {
-        config->showSeconds = number != 0;
-    }
-    if (ReadXmlNumberAttribute(reader, L"showUtc", &number)) {
-        config->showUtc = number != 0;
-    }
-    if (ReadXmlNumberAttribute(reader, L"showUtcText", &number)) {
-        config->showUtcText = number != 0;
+    if (ReadXmlNumberAttribute(reader, L"options", &number) && number >= 0 && number <= MAXDWORD) {
+        UnpackWidgetOptions(static_cast<DWORD>(number), config);
     }
     if (ReadXmlNumberAttribute(reader, L"language", &number) && number >= 0 && number < LANG_COUNT) {
         config->language = static_cast<AppLanguage>(number);
@@ -1459,9 +1466,6 @@ static void ReadWidgetXml(IXmlReader* reader, int index, AppLanguage defaultLang
     for (int clockIndex = 0; clockIndex < ADDITIONAL_CLOCK_COUNT; clockIndex++) {
         AdditionalClockConfig& clock = config->additionalClocks[clockIndex];
         std::wstring prefix = L"additionalClock" + std::to_wstring(clockIndex + 1);
-        if (ReadXmlNumberAttribute(reader, (prefix + L"Enabled").c_str(), &number)) {
-            clock.enabled = number != 0;
-        }
         if (ReadXmlAttribute(reader, (prefix + L"Name").c_str(), &text)) {
             clock.name = text;
         } else {
@@ -1476,9 +1480,6 @@ static void ReadWidgetXml(IXmlReader* reader, int index, AppLanguage defaultLang
     }
     if (ReadXmlAttribute(reader, L"monitorDevices", &text)) {
         config->monitorDevices = text;
-    }
-    if (ReadXmlNumberAttribute(reader, L"blackoutOtherMonitors", &number)) {
-        config->blackoutOtherMonitors = number != 0;
     }
     if (ReadXmlNumberAttribute(reader, L"offsetMilliseconds", &number)) {
         config->offsetMilliseconds = number;
@@ -1541,33 +1542,15 @@ static void ReadWidgetXml(IXmlReader* reader, int index, AppLanguage defaultLang
             && number < TIME_FORMAT_COUNT) {
         config->timeFormat = static_cast<int>(number);
     }
-    if (ReadXmlNumberAttribute(reader, L"showAmPm", &number)) {
-        config->showAmPm = number != 0;
-    }
     if (ReadXmlNumberAttribute(reader, L"leadingZero", &number)) {
         config->leadingZeroMode =
             static_cast<int>(std::clamp<LONGLONG>(number, 0, LEADING_ZERO_MODE_COUNT - 1));
-    }
-    if (ReadXmlNumberAttribute(reader, L"transparentBackground", &number)) {
-        config->transparentBackground = number != 0;
-    }
-    if (ReadXmlNumberAttribute(reader, L"disableThemes", &number)) {
-        config->disableThemes = number != 0;
     }
     if (ReadXmlAttribute(reader, L"fontFace", &text) && text.size() < LF_FACESIZE) {
         config->fontFace = text;
     }
     if (ReadXmlNumberAttribute(reader, L"fontWeight", &number)) {
         config->fontWeight = static_cast<int>(std::clamp<LONGLONG>(number, 0, 1000));
-    }
-    if (ReadXmlNumberAttribute(reader, L"fontItalic", &number)) {
-        config->fontItalic = number != 0;
-    }
-    if (ReadXmlNumberAttribute(reader, L"fontUnderline", &number)) {
-        config->fontUnderline = number != 0;
-    }
-    if (ReadXmlNumberAttribute(reader, L"fontStrikeOut", &number)) {
-        config->fontStrikeOut = number != 0;
     }
     if (ReadXmlNumberAttribute(reader, L"fontCharSet", &number)) {
         config->fontCharSet = static_cast<BYTE>(std::clamp<LONGLONG>(number, 0, 255));
@@ -1584,15 +1567,6 @@ static void ReadWidgetXml(IXmlReader* reader, int index, AppLanguage defaultLang
     if (ReadXmlNumberAttribute(reader, L"panelTopFontWeight", &number)) {
         config->panelTopFont.weight = static_cast<int>(std::clamp<LONGLONG>(number, 0, 1000));
     }
-    if (ReadXmlNumberAttribute(reader, L"panelTopFontItalic", &number)) {
-        config->panelTopFont.italic = number != 0;
-    }
-    if (ReadXmlNumberAttribute(reader, L"panelTopFontUnderline", &number)) {
-        config->panelTopFont.underline = number != 0;
-    }
-    if (ReadXmlNumberAttribute(reader, L"panelTopFontStrikeOut", &number)) {
-        config->panelTopFont.strikeOut = number != 0;
-    }
     if (ReadXmlNumberAttribute(reader, L"panelTopFontCharSet", &number)) {
         config->panelTopFont.charSet = static_cast<BYTE>(std::clamp<LONGLONG>(number, 0, 255));
     }
@@ -1604,15 +1578,6 @@ static void ReadWidgetXml(IXmlReader* reader, int index, AppLanguage defaultLang
     }
     if (ReadXmlNumberAttribute(reader, L"panelTimeFontWeight", &number)) {
         config->panelTimeFont.weight = static_cast<int>(std::clamp<LONGLONG>(number, 0, 1000));
-    }
-    if (ReadXmlNumberAttribute(reader, L"panelTimeFontItalic", &number)) {
-        config->panelTimeFont.italic = number != 0;
-    }
-    if (ReadXmlNumberAttribute(reader, L"panelTimeFontUnderline", &number)) {
-        config->panelTimeFont.underline = number != 0;
-    }
-    if (ReadXmlNumberAttribute(reader, L"panelTimeFontStrikeOut", &number)) {
-        config->panelTimeFont.strikeOut = number != 0;
     }
     if (ReadXmlNumberAttribute(reader, L"panelTimeFontCharSet", &number)) {
         config->panelTimeFont.charSet = static_cast<BYTE>(std::clamp<LONGLONG>(number, 0, 255));
@@ -1626,20 +1591,11 @@ static void ReadWidgetXml(IXmlReader* reader, int index, AppLanguage defaultLang
     if (ReadXmlNumberAttribute(reader, L"panelBottomFontWeight", &number)) {
         config->panelBottomFont.weight = static_cast<int>(std::clamp<LONGLONG>(number, 0, 1000));
     }
-    if (ReadXmlNumberAttribute(reader, L"panelBottomFontItalic", &number)) {
-        config->panelBottomFont.italic = number != 0;
-    }
-    if (ReadXmlNumberAttribute(reader, L"panelBottomFontUnderline", &number)) {
-        config->panelBottomFont.underline = number != 0;
-    }
-    if (ReadXmlNumberAttribute(reader, L"panelBottomFontStrikeOut", &number)) {
-        config->panelBottomFont.strikeOut = number != 0;
-    }
     if (ReadXmlNumberAttribute(reader, L"panelBottomFontCharSet", &number)) {
         config->panelBottomFont.charSet = static_cast<BYTE>(std::clamp<LONGLONG>(number, 0, 255));
     }
-    if (ReadXmlNumberAttribute(reader, L"panelTimeNotices", &number)) {
-        config->panelTimeNotices = number != 0;
+    if (ReadXmlNumberAttribute(reader, L"fontOptions", &number) && number >= 0 && number <= MAXDWORD) {
+        UnpackWidgetFontOptions(static_cast<DWORD>(number), config);
     }
     if (ReadXmlNumberAttribute(reader, L"padding", &number)) {
         int maximumPadding = config->type == WIDGET_FULLSCREEN
@@ -1670,15 +1626,6 @@ static void ReadWidgetXml(IXmlReader* reader, int index, AppLanguage defaultLang
     if (ReadXmlNumberAttribute(reader, L"alarmBackgroundColor", &number)) {
         config->alarmBackgroundColor = static_cast<COLORREF>(number & 0xFFFFFF);
     }
-    if (ReadXmlNumberAttribute(reader, L"showToday", &number)) {
-        config->showToday = number != 0;
-    }
-    if (ReadXmlNumberAttribute(reader, L"weekNumbers", &number)) {
-        config->weekNumbers = number != 0;
-    }
-    if (ReadXmlNumberAttribute(reader, L"sundayFirst", &number)) {
-        config->sundayFirst = number != 0;
-    }
     if (ReadXmlNumberAttribute(reader, L"dateCopyFormat", &number)) {
         config->dateCopyFormat = static_cast<int>(std::clamp<LONGLONG>(number, 0, DATE_FORMAT_COUNT - 1));
     }
@@ -1686,26 +1633,10 @@ static void ReadWidgetXml(IXmlReader* reader, int index, AppLanguage defaultLang
             && number > TIME_SIGNAL_NONE
             && number < TIME_SIGNAL_COUNT) {
         config->timeSignal = static_cast<TimeSignalMode>(number);
-        config->timeSignalEnabled = true;
     }
     ReadXmlAttribute(reader, L"timeSignalOutputDevice", &config->timeSignalOutputDevice);
-    if (ReadXmlNumberAttribute(reader, L"timeSignalEnabled", &number)) {
-        config->timeSignalEnabled = number != 0;
-    }
-    if (ReadXmlNumberAttribute(reader, L"soundsMuted", &number)) {
-        config->soundsMuted = number != 0;
-    }
-    if (ReadXmlNumberAttribute(reader, L"alarmEnabled", &number)) {
-        config->alarmEnabled = number != 0;
-    }
-    if (ReadXmlNumberAttribute(reader, L"alarmWakeComputer", &number)) {
-        config->alarmWakeComputer = number != 0;
-    }
     if (ReadXmlNumberAttribute(reader, L"alarmDays", &number)) {
         config->alarmDays = static_cast<unsigned int>(number) & ALARM_DAYS_ALL;
-    }
-    if (ReadXmlNumberAttribute(reader, L"alarmTimeSignal", &number)) {
-        config->alarmTimeSignal = number != 0;
     }
     if (ReadXmlNumberAttribute(reader, L"alarmHour", &number)) {
         config->alarmHour = static_cast<int>(std::clamp<LONGLONG>(number, 0, 23));
@@ -1713,20 +1644,11 @@ static void ReadWidgetXml(IXmlReader* reader, int index, AppLanguage defaultLang
     if (ReadXmlNumberAttribute(reader, L"alarmMinute", &number)) {
         config->alarmMinute = static_cast<int>(std::clamp<LONGLONG>(number, 0, 59));
     }
-    if (ReadXmlNumberAttribute(reader, L"internalBell", &number)) {
-        config->internalBell = number != 0;
-    }
     if (ReadXmlNumberAttribute(reader, L"bellIndex", &number)) {
         config->bellIndex = std::clamp(static_cast<int>(number), 0, BELL_COUNT - 1);
     }
     if (ReadXmlNumberAttribute(reader, L"bellVolume", &number)) {
         config->bellVolume = std::clamp(static_cast<int>(number), ALARM_VOLUME_MIN, ALARM_VOLUME_MAX);
-    }
-    if (ReadXmlNumberAttribute(reader, L"runCommand", &number)) {
-        config->runCommand = number != 0;
-    }
-    if (ReadXmlNumberAttribute(reader, L"loopAudio", &number)) {
-        config->loopAudio = number != 0;
     }
     if (ReadXmlNumberAttribute(reader, L"alarmVolume", &number)) {
         config->alarmVolume =
@@ -1734,9 +1656,6 @@ static void ReadWidgetXml(IXmlReader* reader, int index, AppLanguage defaultLang
     }
     if (ReadXmlAttribute(reader, L"command", &text)) {
         config->command = text;
-    }
-    if (ReadXmlNumberAttribute(reader, L"callRemoteScript", &number)) {
-        config->callRemoteScript = number != 0;
     }
     if (ReadXmlAttribute(reader, L"remoteScriptUrl", &text)) {
         config->remoteScriptUrl = text;
@@ -1903,9 +1822,6 @@ static bool ReadSettingsXmlStream(IStream* stream, AppLanguage defaultLanguage,
                     && number <= INT_MAX) {
                 loaded.helpWindowState.height = static_cast<int>(number);
             }
-            if (ReadXmlNumberAttribute(reader, L"helpMaximized", &number)) {
-                loaded.helpWindowState.maximized = number != 0;
-            }
             if (ReadXmlNumberAttribute(reader, L"aboutX", &number)
                     && number >= INT_MIN
                     && number <= INT_MAX) {
@@ -2012,20 +1928,8 @@ static void ReadWidgetConfig(HKEY key, WidgetConfig* config) {
         config->type = static_cast<WidgetType>(value);
     }
     ReadString(key, L"Name", &config->name);
-    if (ReadDword(key, L"Visible", &value)) {
-        config->visible = value != 0;
-    }
-    if (ReadDword(key, L"TopMost", &value)) {
-        config->topMost = value != 0;
-    }
-    if (ReadDword(key, L"ShowSeconds", &value)) {
-        config->showSeconds = value != 0;
-    }
-    if (ReadDword(key, L"ShowUtc", &value)) {
-        config->showUtc = value != 0;
-    }
-    if (ReadDword(key, L"ShowUtcText", &value)) {
-        config->showUtcText = value != 0;
+    if (ReadDword(key, L"Options", &value)) {
+        UnpackWidgetOptions(value, config);
     }
     if (ReadDword(key, L"WidgetLanguage", &value) && value < LANG_COUNT) {
         config->language = static_cast<AppLanguage>(value);
@@ -2034,9 +1938,6 @@ static void ReadWidgetConfig(HKEY key, WidgetConfig* config) {
     for (int index = 0; index < ADDITIONAL_CLOCK_COUNT; index++) {
         AdditionalClockConfig& clock = config->additionalClocks[index];
         std::wstring prefix = L"AdditionalClock" + std::to_wstring(index + 1);
-        if (ReadDword(key, (prefix + L"Enabled").c_str(), &value)) {
-            clock.enabled = value != 0;
-        }
         if (!ReadString(key, (prefix + L"Name").c_str(), &clock.name)) {
             clock.name = DefaultAdditionalClockName(config->language, index);
         }
@@ -2046,9 +1947,6 @@ static void ReadWidgetConfig(HKEY key, WidgetConfig* config) {
         }
     }
     ReadString(key, L"MonitorDevices", &config->monitorDevices);
-    if (ReadDword(key, L"BlackoutOtherMonitors", &value)) {
-        config->blackoutOtherMonitors = value != 0;
-    }
     ReadQword(key, L"OffsetMilliseconds", &config->offsetMilliseconds);
     if (ReadDword(key, L"X", &value)) {
         config->x = static_cast<int>(value);
@@ -2103,18 +2001,9 @@ static void ReadWidgetConfig(HKEY key, WidgetConfig* config) {
             && value < TIME_FORMAT_COUNT) {
         config->timeFormat = static_cast<int>(value);
     }
-    if (ReadDword(key, L"ShowAmPm", &value)) {
-        config->showAmPm = value != 0;
-    }
     if (ReadDword(key, L"LeadingZero", &value)) {
         config->leadingZeroMode = std::clamp(static_cast<int>(value),
             0, LEADING_ZERO_MODE_COUNT - 1);
-    }
-    if (ReadDword(key, L"TransparentBackground", &value)) {
-        config->transparentBackground = value != 0;
-    }
-    if (ReadDword(key, L"DisableThemes", &value)) {
-        config->disableThemes = value != 0;
     }
     std::wstring defaultFontFace = config->fontFace;
     ReadString(key, L"FontFace", &config->fontFace);
@@ -2123,15 +2012,6 @@ static void ReadWidgetConfig(HKEY key, WidgetConfig* config) {
     }
     if (ReadDword(key, L"FontWeight", &value)) {
         config->fontWeight = std::clamp(static_cast<int>(value), 0, 1000);
-    }
-    if (ReadDword(key, L"FontItalic", &value)) {
-        config->fontItalic = value != 0;
-    }
-    if (ReadDword(key, L"FontUnderline", &value)) {
-        config->fontUnderline = value != 0;
-    }
-    if (ReadDword(key, L"FontStrikeOut", &value)) {
-        config->fontStrikeOut = value != 0;
     }
     if (ReadDword(key, L"FontCharSet", &value)) {
         config->fontCharSet = static_cast<BYTE>(value);
@@ -2146,15 +2026,6 @@ static void ReadWidgetConfig(HKEY key, WidgetConfig* config) {
     if (ReadDword(key, L"PanelTopFontWeight", &value)) {
         config->panelTopFont.weight = std::clamp(static_cast<int>(value), 0, 1000);
     }
-    if (ReadDword(key, L"PanelTopFontItalic", &value)) {
-        config->panelTopFont.italic = value != 0;
-    }
-    if (ReadDword(key, L"PanelTopFontUnderline", &value)) {
-        config->panelTopFont.underline = value != 0;
-    }
-    if (ReadDword(key, L"PanelTopFontStrikeOut", &value)) {
-        config->panelTopFont.strikeOut = value != 0;
-    }
     if (ReadDword(key, L"PanelTopFontCharSet", &value)) {
         config->panelTopFont.charSet = static_cast<BYTE>(value);
     }
@@ -2164,15 +2035,6 @@ static void ReadWidgetConfig(HKEY key, WidgetConfig* config) {
     }
     if (ReadDword(key, L"PanelTimeFontWeight", &value)) {
         config->panelTimeFont.weight = std::clamp(static_cast<int>(value), 0, 1000);
-    }
-    if (ReadDword(key, L"PanelTimeFontItalic", &value)) {
-        config->panelTimeFont.italic = value != 0;
-    }
-    if (ReadDword(key, L"PanelTimeFontUnderline", &value)) {
-        config->panelTimeFont.underline = value != 0;
-    }
-    if (ReadDword(key, L"PanelTimeFontStrikeOut", &value)) {
-        config->panelTimeFont.strikeOut = value != 0;
     }
     if (ReadDword(key, L"PanelTimeFontCharSet", &value)) {
         config->panelTimeFont.charSet = static_cast<BYTE>(value);
@@ -2184,20 +2046,11 @@ static void ReadWidgetConfig(HKEY key, WidgetConfig* config) {
     if (ReadDword(key, L"PanelBottomFontWeight", &value)) {
         config->panelBottomFont.weight = std::clamp(static_cast<int>(value), 0, 1000);
     }
-    if (ReadDword(key, L"PanelBottomFontItalic", &value)) {
-        config->panelBottomFont.italic = value != 0;
-    }
-    if (ReadDword(key, L"PanelBottomFontUnderline", &value)) {
-        config->panelBottomFont.underline = value != 0;
-    }
-    if (ReadDword(key, L"PanelBottomFontStrikeOut", &value)) {
-        config->panelBottomFont.strikeOut = value != 0;
-    }
     if (ReadDword(key, L"PanelBottomFontCharSet", &value)) {
         config->panelBottomFont.charSet = static_cast<BYTE>(value);
     }
-    if (ReadDword(key, L"PanelTimeNotices", &value)) {
-        config->panelTimeNotices = value != 0;
+    if (ReadDword(key, L"FontOptions", &value)) {
+        UnpackWidgetFontOptions(value, config);
     }
     if (ReadDword(key, L"Padding", &value)) {
         int maximumPadding = config->type == WIDGET_FULLSCREEN
@@ -2226,15 +2079,6 @@ static void ReadWidgetConfig(HKEY key, WidgetConfig* config) {
     if (ReadDword(key, L"AlarmBackgroundColor", &value)) {
         config->alarmBackgroundColor = static_cast<COLORREF>(value);
     }
-    if (ReadDword(key, L"ShowToday", &value)) {
-        config->showToday = value != 0;
-    }
-    if (ReadDword(key, L"WeekNumbers", &value)) {
-        config->weekNumbers = value != 0;
-    }
-    if (ReadDword(key, L"SundayFirst", &value)) {
-        config->sundayFirst = value != 0;
-    }
     if (ReadDword(key, L"DateCopyFormat", &value)
             && value < DATE_FORMAT_COUNT) {
         config->dateCopyFormat = static_cast<int>(value);
@@ -2243,26 +2087,10 @@ static void ReadWidgetConfig(HKEY key, WidgetConfig* config) {
             && value > TIME_SIGNAL_NONE
             && value < TIME_SIGNAL_COUNT) {
         config->timeSignal = static_cast<TimeSignalMode>(value);
-        config->timeSignalEnabled = true;
     }
     ReadString(key, L"TimeSignalOutputDevice", &config->timeSignalOutputDevice);
-    if (ReadDword(key, L"TimeSignalEnabled", &value)) {
-        config->timeSignalEnabled = value != 0;
-    }
-    if (ReadDword(key, L"SoundsMuted", &value)) {
-        config->soundsMuted = value != 0;
-    }
-    if (ReadDword(key, L"AlarmEnabled", &value)) {
-        config->alarmEnabled = value != 0;
-    }
-    if (ReadDword(key, L"AlarmWakeComputer", &value)) {
-        config->alarmWakeComputer = value != 0;
-    }
     if (ReadDword(key, L"AlarmDays", &value)) {
         config->alarmDays = value & ALARM_DAYS_ALL;
-    }
-    if (ReadDword(key, L"AlarmTimeSignal", &value)) {
-        config->alarmTimeSignal = value != 0;
     }
     if (ReadDword(key, L"AlarmHour", &value) && value < 24) {
         config->alarmHour = static_cast<int>(value);
@@ -2270,29 +2098,17 @@ static void ReadWidgetConfig(HKEY key, WidgetConfig* config) {
     if (ReadDword(key, L"AlarmMinute", &value) && value < 60) {
         config->alarmMinute = static_cast<int>(value);
     }
-    if (ReadDword(key, L"InternalBell", &value)) {
-        config->internalBell = value != 0;
-    }
     if (ReadDword(key, L"BellIndex", &value)) {
         config->bellIndex = std::clamp(static_cast<int>(value), 0, BELL_COUNT - 1);
     }
     if (ReadDword(key, L"BellVolume", &value)) {
         config->bellVolume = std::clamp(static_cast<int>(value), ALARM_VOLUME_MIN, ALARM_VOLUME_MAX);
     }
-    if (ReadDword(key, L"RunCommand", &value)) {
-        config->runCommand = value != 0;
-    }
-    if (ReadDword(key, L"LoopAudio", &value)) {
-        config->loopAudio = value != 0;
-    }
     if (ReadDword(key, L"AlarmVolume", &value)) {
         config->alarmVolume = std::clamp(static_cast<int>(value),
             ALARM_VOLUME_MIN, ALARM_VOLUME_MAX);
     }
     ReadString(key, L"Command", &config->command);
-    if (ReadDword(key, L"CallRemoteScript", &value)) {
-        config->callRemoteScript = value != 0;
-    }
     ReadString(key, L"RemoteScriptUrl", &config->remoteScriptUrl);
 }
 
@@ -2302,23 +2118,18 @@ static void WriteWidgetConfig(HKEY key, const WidgetConfig& config) {
     WriteDword(key, L"Id", config.id);
     WriteDword(key, L"Type", config.type);
     WriteString(key, L"Name", config.name);
-    WriteDword(key, L"Visible", config.visible);
-    WriteDword(key, L"TopMost", config.topMost);
-    WriteDword(key, L"ShowSeconds", config.showSeconds);
-    WriteDword(key, L"ShowUtc", config.showUtc);
-    WriteDword(key, L"ShowUtcText", config.showUtcText);
+    WriteDword(key, L"Options", PackWidgetOptions(config));
+    WriteDword(key, L"FontOptions", PackWidgetFontOptions(config));
     WriteDword(key, L"WidgetLanguage", config.language);
     WriteString(key, L"TimeZoneKey", config.timeZoneKey);
     for (int index = 0; index < ADDITIONAL_CLOCK_COUNT; index++) {
         const AdditionalClockConfig& clock = config.additionalClocks[index];
         std::wstring prefix = L"AdditionalClock" + std::to_wstring(index + 1);
-        WriteDword(key, (prefix + L"Enabled").c_str(), clock.enabled);
         WriteString(key, (prefix + L"Name").c_str(), clock.name);
         WriteString(key, (prefix + L"TimeZoneKey").c_str(), clock.timeZoneKey);
         WriteDword(key, (prefix + L"Size").c_str(), clock.size);
     }
     WriteString(key, L"MonitorDevices", config.monitorDevices);
-    WriteDword(key, L"BlackoutOtherMonitors", config.blackoutOtherMonitors);
     WriteQword(key, L"OffsetMilliseconds", config.offsetMilliseconds);
     WriteDword(key, L"X", config.x);
     WriteDword(key, L"Y", config.y);
@@ -2334,38 +2145,22 @@ static void WriteWidgetConfig(HKEY key, const WidgetConfig& config) {
     WriteDword(key, L"FontDialogSize", config.fontDialogSize);
     WriteDword(key, L"FontAntialiasing", config.fontAntialiasing);
     WriteDword(key, L"LeadingZero", config.leadingZeroMode);
-    WriteDword(key, L"ShowAmPm", config.showAmPm);
     WriteDword(key, L"TimeFormat", config.timeFormat);
-    WriteDword(key, L"TransparentBackground", config.transparentBackground);
-    WriteDword(key, L"DisableThemes", config.disableThemes);
     WriteString(key, L"FontFace", config.fontFace);
     WriteDword(key, L"FontWeight", config.fontWeight);
-    WriteDword(key, L"FontItalic", config.fontItalic);
-    WriteDword(key, L"FontUnderline", config.fontUnderline);
-    WriteDword(key, L"FontStrikeOut", config.fontStrikeOut);
     WriteDword(key, L"FontCharSet", config.fontCharSet);
     WriteString(key, L"PanelTopFontFace", config.panelTopFont.face);
     WriteDword(key, L"PanelTopFontSize", config.panelTopFont.dialogSize);
     WriteDword(key, L"PanelTopFontWeight", config.panelTopFont.weight);
-    WriteDword(key, L"PanelTopFontItalic", config.panelTopFont.italic);
-    WriteDword(key, L"PanelTopFontUnderline", config.panelTopFont.underline);
-    WriteDword(key, L"PanelTopFontStrikeOut", config.panelTopFont.strikeOut);
     WriteDword(key, L"PanelTopFontCharSet", config.panelTopFont.charSet);
     WriteString(key, L"PanelTimeFontFace", config.panelTimeFont.face);
     WriteDword(key, L"PanelTimeFontSize", config.panelTimeFont.dialogSize);
     WriteDword(key, L"PanelTimeFontWeight", config.panelTimeFont.weight);
-    WriteDword(key, L"PanelTimeFontItalic", config.panelTimeFont.italic);
-    WriteDword(key, L"PanelTimeFontUnderline", config.panelTimeFont.underline);
-    WriteDword(key, L"PanelTimeFontStrikeOut", config.panelTimeFont.strikeOut);
     WriteDword(key, L"PanelTimeFontCharSet", config.panelTimeFont.charSet);
     WriteString(key, L"PanelBottomFontFace", config.panelBottomFont.face);
     WriteDword(key, L"PanelBottomFontSize", config.panelBottomFont.dialogSize);
     WriteDword(key, L"PanelBottomFontWeight", config.panelBottomFont.weight);
-    WriteDword(key, L"PanelBottomFontItalic", config.panelBottomFont.italic);
-    WriteDword(key, L"PanelBottomFontUnderline", config.panelBottomFont.underline);
-    WriteDword(key, L"PanelBottomFontStrikeOut", config.panelBottomFont.strikeOut);
     WriteDword(key, L"PanelBottomFontCharSet", config.panelBottomFont.charSet);
-    WriteDword(key, L"PanelTimeNotices", config.panelTimeNotices);
     WriteDword(key, L"Padding", config.padding);
     WriteDword(key, L"BorderStyle", config.borderStyle);
     WriteDword(key, L"BorderWidth", config.borderWidth);
@@ -2374,28 +2169,16 @@ static void WriteWidgetConfig(HKEY key, const WidgetConfig& config) {
     WriteDword(key, L"BackgroundColor", config.backgroundColor);
     WriteDword(key, L"AlarmTextColor", config.alarmTextColor);
     WriteDword(key, L"AlarmBackgroundColor", config.alarmBackgroundColor);
-    WriteDword(key, L"ShowToday", config.showToday);
-    WriteDword(key, L"WeekNumbers", config.weekNumbers);
-    WriteDword(key, L"SundayFirst", config.sundayFirst);
     WriteDword(key, L"DateCopyFormat", config.dateCopyFormat);
     WriteString(key, L"TimeSignalOutputDevice", config.timeSignalOutputDevice);
-    WriteDword(key, L"TimeSignalEnabled", config.timeSignalEnabled);
     WriteDword(key, L"TimeSignal", config.timeSignal);
-    WriteDword(key, L"SoundsMuted", config.soundsMuted);
-    WriteDword(key, L"AlarmEnabled", config.alarmEnabled);
-    WriteDword(key, L"AlarmWakeComputer", config.alarmWakeComputer);
     WriteDword(key, L"AlarmDays", config.alarmDays);
-    WriteDword(key, L"AlarmTimeSignal", config.alarmTimeSignal);
     WriteDword(key, L"AlarmHour", config.alarmHour);
     WriteDword(key, L"AlarmMinute", config.alarmMinute);
-    WriteDword(key, L"InternalBell", config.internalBell);
     WriteDword(key, L"BellIndex", config.bellIndex);
     WriteDword(key, L"BellVolume", static_cast<DWORD>(config.bellVolume));
-    WriteDword(key, L"RunCommand", config.runCommand);
-    WriteDword(key, L"LoopAudio", config.loopAudio);
     WriteDword(key, L"AlarmVolume", static_cast<DWORD>(config.alarmVolume));
     WriteString(key, L"Command", config.command);
-    WriteDword(key, L"CallRemoteScript", config.callRemoteScript);
     WriteString(key, L"RemoteScriptUrl", config.remoteScriptUrl);
 }
 
@@ -2465,11 +2248,8 @@ static void ReadCalculatorRegistry(HKEY root, SettingsSnapshot* snapshot) {
         }
     }
     DWORD number = 0;
-    if (ReadDword(calculator, L"FromNow", &number) && number <= 1) {
-        state.fromNow = number != 0;
-    }
-    if (ReadDword(calculator, L"ToNow", &number) && number <= 1) {
-        state.toNow = number != 0;
+    if (ReadDword(calculator, L"Options", &number)) {
+        UnpackCalculatorOptions(number, &state);
     }
     if (ReadDword(calculator, L"Tab", &number) && number < TIME_CALCULATOR_PAGE_COUNT) {
         state.tab = static_cast<int>(number);
@@ -2504,8 +2284,7 @@ static bool WriteCalculatorRegistry(HKEY root, const SettingsSnapshot& snapshot)
     WriteString(calculator, L"FromZone", state.fromZone);
     WriteString(calculator, L"ToZone", state.toZone);
     WriteString(calculator, L"StartZone", state.startZone);
-    WriteDword(calculator, L"FromNow", state.fromNow);
-    WriteDword(calculator, L"ToNow", state.toNow);
+    WriteDword(calculator, L"Options", PackCalculatorOptions(state));
     WriteDword(calculator, L"Tab", state.tab);
     WriteDword(calculator, L"Highlights", state.highlights);
     WriteDword(calculator, L"X", snapshot.calculatorWindowState.x);
@@ -2586,9 +2365,6 @@ bool ReadRegistrySettings(const SettingsSnapshot& defaults, WidgetDefaultsFactor
     if (ReadDword(root, L"HelpHeight", &value) && value > 0 && value <= INT_MAX) {
         loaded.helpWindowState.height = static_cast<int>(value);
     }
-    if (ReadDword(root, L"HelpMaximized", &value)) {
-        loaded.helpWindowState.maximized = value != 0;
-    }
     if (ReadDword(root, L"AboutX", &value)) {
         loaded.aboutWindowState.x = static_cast<int>(value);
     }
@@ -2638,7 +2414,7 @@ bool WriteRegistrySettings(const SettingsSnapshot& snapshot) {
         KEY_SET_VALUE | KEY_CREATE_SUB_KEY, nullptr, &root, &disposition) != ERROR_SUCCESS) {
         return false;
     }
-    WriteDword(root, L"SchemaVersion", 17);
+    WriteDword(root, L"SchemaVersion", 18);
     WriteDword(root, L"Options", PackSettingsOptions(snapshot));
     for (const wchar_t* name : obsoleteOptionValues) {
         RegDeleteValueW(root, name);
@@ -2666,7 +2442,6 @@ bool WriteRegistrySettings(const SettingsSnapshot& snapshot) {
     WriteDword(root, L"HelpY", snapshot.helpWindowState.y);
     WriteDword(root, L"HelpWidth", snapshot.helpWindowState.width);
     WriteDword(root, L"HelpHeight", snapshot.helpWindowState.height);
-    WriteDword(root, L"HelpMaximized", snapshot.helpWindowState.maximized);
     WriteDword(root, L"AboutX", snapshot.aboutWindowState.x);
     WriteDword(root, L"AboutY", snapshot.aboutWindowState.y);
     bool calculatorWritten = WriteCalculatorRegistry(root, snapshot);

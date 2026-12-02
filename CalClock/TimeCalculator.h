@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.2.2
+ * Last modified for version 1.8.0.0
  */
 
 #pragma once
@@ -102,6 +102,7 @@ struct TimeCalculatorState {
     bool toNow = false;
     int tab = 0;
     DWORD highlights = TIME_CALCULATOR_DEFAULT_HIGHLIGHTS;
+    DWORD options = 0;
 };
 
 /// Calculates calendar units and elapsed UTC durations, keeping display-zone rules separate.
