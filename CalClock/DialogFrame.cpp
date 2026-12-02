@@ -77,9 +77,10 @@ static constexpr int CONTROL_COLOR_INDICES[] = {
     COLOR_MENUBAR
 };
 
-/// Applies the selected classic caption face and weight while retaining the Windows font size.
+/// Applies the selected classic caption face and weight at 8 pt for the appearance preview.
 static LOGFONTW ClassicCaptionFont(const LOGFONTW& systemFont, bool windowsClassic) {
     LOGFONTW font = systemFont;
+    font.lfHeight = -MulDiv(8, GetSystemDialogDpi(nullptr), 72);
     font.lfWidth = 0;
     font.lfWeight = FW_BOLD;
     wcscpy_s(font.lfFaceName, windowsClassic ? L"Microsoft Sans Serif" : L"Tahoma");
@@ -119,7 +120,7 @@ static HRESULT ReadSystemWindowMetrics(NONCLIENTMETRICSW& metrics) {
     return S_OK;
 }
 
-/// Uses the classic caption minimum and expands it for the actual Windows-sized caption font.
+/// Uses the classic caption minimum and expands it for the selected caption font.
 /// Keeps the configured button aspect ratio when changing the caption and button height together.
 static HRESULT ReadClassicCaptionMetrics(NONCLIENTMETRICSW& metrics, bool windowsClassic) {
     LOGFONTW description = ClassicCaptionFont(metrics.lfCaptionFont, windowsClassic);
@@ -677,6 +678,10 @@ void DialogFrame::Paint(HDC target) const {
     }
     int saved = SaveDC(dc);
     Layout layout = GetLayout();
+    RECT captionBounds = layout.caption;
+    if (windows2000Style) {
+        captionBounds.bottom -= Metric(SM_CYBORDER);
+    }
     RECT content = layout.bounds;
     InflateRect(&content, -layout.borderX, -layout.borderY);
     content.top = layout.caption.bottom;
@@ -737,15 +742,15 @@ void DialogFrame::Paint(HDC target) const {
     if (gradient) {
         TRIVERTEX vertices[] = {
             {
-                layout.caption.left,
-                layout.caption.top,
+                captionBounds.left,
+                captionBounds.top,
                 static_cast<COLOR16>(GetRValue(left) << 8),
                 static_cast<COLOR16>(GetGValue(left) << 8),
                 static_cast<COLOR16>(GetBValue(left) << 8),
                 0
             }, {
-                layout.caption.right,
-                layout.caption.bottom,
+                captionBounds.right,
+                captionBounds.bottom,
                 static_cast<COLOR16>(GetRValue(right) << 8),
                 static_cast<COLOR16>(GetGValue(right) << 8),
                 static_cast<COLOR16>(GetBValue(right) << 8),
@@ -755,20 +760,20 @@ void DialogFrame::Paint(HDC target) const {
         GRADIENT_RECT rectangle{ 0, 1 };
         GradientFill(dc, vertices, 2, &rectangle, 1, GRADIENT_FILL_RECT_H);
     } else {
-        FillRect(dc, &layout.caption, GetSysColorBrush(captionColor));
+        FillRect(dc, &captionBounds, GetSysColorBrush(captionColor));
     }
-    LONG textRight = layout.caption.right;
+    LONG textRight = captionBounds.right;
     for (const RECT& button : layout.buttons) {
         if (!IsRectEmpty(&button)) {
             textRight = std::min(textRight, button.left - Metric(SM_CXEDGE));
         }
     }
-    RECT title = layout.caption;
+    RECT title = captionBounds;
     title.right = std::max(title.left, textRight);
     HICON icon = reinterpret_cast<HICON>(SendMessageW(window, WM_GETICON, ICON_SMALL2, 0));
     if (icon != nullptr && GetWindowLongPtrW(window, GWL_STYLE) & WS_SYSMENU) {
         int iconHeight = Metric(SM_CYSMICON);
-        int iconTop = layout.caption.top + (layout.caption.bottom - layout.caption.top - iconHeight) / 2;
+        int iconTop = captionBounds.top + (captionBounds.bottom - captionBounds.top - iconHeight) / 2;
         DrawIconEx(dc, layout.icon.left + Metric(SM_CXEDGE), iconTop, icon,
             Metric(SM_CXSMICON), iconHeight, 0, nullptr, DI_NORMAL);
         title.left = layout.icon.right;
