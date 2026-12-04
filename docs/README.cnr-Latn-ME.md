@@ -237,7 +237,8 @@ modernog dijaloga koriste klasični dijalog.
 
 ## Izgled aplikacije
 
-Na kartici Program opcija Alternativna ikona obavještenja omogućava Retro ikona u oblasti obavještenja. Obje mijenjaju samo ikonu obavještenja nakon Primijeni ili Sačuvaj.
+Na kartici Program označite opciju Alternativna ikona obavještenja i izaberite ikonu. Promjena stupa na snagu
+nakon što kliknete Primijeni ili Sačuvaj.
 
 Izgled prozora: Sistemski; Zaglavlja Windows Basic; Zaglavlja Windows Standard; Zaglavlja Windows Classic;
 Windows Standard; Windows Classic. Oba potpuna stila zahtijevaju isključene teme.

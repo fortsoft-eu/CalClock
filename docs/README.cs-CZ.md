@@ -285,8 +285,8 @@ klasický tiskový dialog.
 
 ## Vzhled aplikace
 
-Na kartě Aplikace volba Alternativní oznamovací ikona zpřístupní volbu Retro oznamovací ikona. Obě volby mění
-pouze ikonu v oznamovací oblasti a projeví se po stisknutí Použít nebo Uložit.
+Na kartě Aplikace zaškrtněte Alternativní oznamovací ikona a vyberte ikonu. Změna se projeví po stisknutí
+Použít nebo Uložit.
 
 Vzhled oken: Systémový; Záhlaví Windows Basic; Záhlaví Windows Standard; Záhlaví Windows Classic; Windows
 Standard; Windows Classic. Oba styly celých oken vyžadují vypnuté motivy.

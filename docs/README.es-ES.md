@@ -293,8 +293,8 @@ o un fallo al abrir el diálogo moderno utilizan el diálogo clásico.
 
 ## Apariencia de la aplicación
 
-En la pestaña Aplicación, Icono de notificación alternativo habilita Icono de notificación retro. Ambas
-opciones solo cambian el icono de notificación tras Aplicar o Guardar.
+En la pestaña Aplicación, marca Icono de notificación alternativo y elige un icono. El cambio se aplica al
+pulsar Aplicar o Guardar.
 
 Apariencia de las ventanas: Sistema; Títulos de Windows Basic; Títulos de Windows Standard; Títulos de Windows
 Classic; Windows Standard; Windows Classic. Ambos estilos completos requieren temas desactivados.

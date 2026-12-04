@@ -292,8 +292,8 @@ falha ao abrir a caixa moderna utilizam a caixa clássica.
 
 ## Aspeto da aplicação
 
-No separador Aplicação, Ícone de notificação alternativo ativa Ícone de notificação retro. Ambas as opções
-alteram apenas o ícone de notificação após Aplicar ou Guardar.
+No separador Aplicação, selecione Ícone de notificação alternativo e escolha um ícone. A alteração é aplicada
+após selecionar Aplicar ou Guardar.
 
 Aspeto das janelas: Sistema; Títulos Windows Basic; Títulos Windows Standard; Títulos Windows Classic; Windows
 Standard; Windows Classic. Ambos os estilos completos exigem temas desativados.

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.8.0.0
+ * Last modified for version 1.8.1.0
  */
 
 #include "Localization.h"
@@ -88,7 +88,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_BELL_ELECTRONIC, L"Elektronický zvonek %u" },
         LocalizedText{ TXT_BELL_RESOURCES_FAILED, L"Nelze připravit interní zvonky (0x%08X)." },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Alternativní oznamovací ikona" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Retro oznamovací ikona" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Světlé hodiny" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Tmavé hodiny jedna" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Tmavé hodiny dvě" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Ploché hodiny" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Stopky" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Kalendář s hodinami" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED, L"Nelze připravit knihovnu prostředků (0x%08X)." },
         LocalizedText{ TXT_FIND_BACKWARD, L"Hledat &pozpátku" },
         LocalizedText{ TXT_FIND_ENDS_WITH, L"K&onec řádku" },
@@ -568,11 +573,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"posledních 30 hledání během běhu aplikace.\r\n\r\nTISK NÁPOVĚDY A LICENCE\r\nV nápovědě nebo v "
             L"textu licence v okně O programu vytiskne Ctrl+P celý text. Windows 11 používá moderní tiskové "
             L"okno; starší Windows, spuštění s oprávněními správce nebo neúspěšné otevření moderního okna "
-            L"používají klasický tiskový dialog.\r\n\r\nVZHLED APLIKACE\r\nNa kartě Aplikace volba "
-            L"Alternativní oznamovací ikona zpřístupní volbu Retro oznamovací ikona. Obě volby mění pouze "
-            L"ikonu v oznamovací oblasti a projeví se po stisknutí Použít nebo Uložit.\r\n\r\nVzhled oken: "
-            L"Systémový; Záhlaví Windows Basic; Záhlaví Windows Standard; Záhlaví Windows Classic; Windows "
-            L"Standard; Windows Classic. Oba styly celých oken vyžadují vypnuté motivy."
+            L"používají klasický tiskový dialog.\r\n\r\nVZHLED APLIKACE\r\nNa kartě Aplikace zaškrtněte "
+            L"Alternativní oznamovací ikona a vyberte ikonu. Změna se projeví po stisknutí Použít nebo "
+            L"Uložit.\r\n\r\nVzhled oken: Systémový; Záhlaví Windows Basic; Záhlaví Windows Standard; "
+            L"Záhlaví Windows Classic; Windows Standard; Windows Classic. Oba styly celých oken vyžadují "
+            L"vypnuté motivy."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Hodiny a kalendáře\r\n\r\nNativní aplikace Win32 až pro 32 samostatně nastavených plovoucích "
@@ -654,7 +659,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"The built-in bell sounds could not be prepared (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Alternative notification icon" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Old school icon" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Light Clock" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Dark Clock One" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Dark Clock Two" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Flat Clock" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Stopwatch" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Calendar with Clock" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED, L"Cannot prepare the resource library (0x%08X)." },
         LocalizedText{ TXT_FIND_BACKWARD, L"Search &backward" },
         LocalizedText{ TXT_FIND_ENDS_WITH, L"&End of line" },
@@ -1134,10 +1144,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"application session.\r\n\r\nPRINTING HELP AND THE LICENSE\r\nIn Help or the license text in "
             L"About, Ctrl+P prints the full text. Windows 11 uses the modern print dialog; older Windows "
             L"versions, elevated runs, or failure to open the modern dialog use the classic print "
-            L"dialog.\r\n\r\nAPPLICATION APPEARANCE\r\nOn the Application tab, Alternative notification icon "
-            L"enables Old school icon. Both options affect only the notification icon and take effect after "
-            L"Apply or Save.\r\n\r\nWindow appearance: System default; Windows Basic title bars; Windows "
-            L"Standard title bars; Windows Classic title bars; Windows Standard; Windows Classic. Both "
+            L"dialog.\r\n\r\nAPPLICATION APPEARANCE\r\nOn the Application tab, select Alternative "
+            L"notification icon to choose an icon. The change takes effect after Apply or "
+            L"Save.\r\n\r\nWindow appearance: System default; Windows Basic title bars; Windows Standard "
+            L"title bars; Windows Classic title bars; Windows Standard; Windows Classic. Both "
             L"complete-window styles require disabled themes."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
@@ -1222,7 +1232,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"The built-in bell sounds could not be prepared (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Alternative notification icon" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Old school icon" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Light Clock" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Dark Clock One" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Dark Clock Two" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Flat Clock" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Stopwatch" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Calendar with Clock" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED, L"Cannot prepare the resource library (0x%08X)." },
         LocalizedText{ TXT_FIND_BACKWARD, L"Search &backward" },
         LocalizedText{ TXT_FIND_ENDS_WITH, L"&End of line" },
@@ -1702,11 +1717,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"searches for the current application session.\r\n\r\nPRINTING HELP AND THE LICENSE\r\nIn Help "
             L"or the license text in About, Ctrl+P prints the full text. Windows 11 uses the modern print "
             L"dialog; older Windows versions, elevated runs, or failure to open the modern dialog use the "
-            L"classic print dialog.\r\n\r\nAPPLICATION APPEARANCE\r\nOn the Application tab, Alternative "
-            L"notification icon enables Old school icon. Both options affect only the notification icon and "
-            L"take effect after Apply or Save.\r\n\r\nWindow appearance: System default; Windows Basic title "
-            L"bars; Windows Standard title bars; Windows Classic title bars; Windows Standard; Windows "
-            L"Classic. Both complete-window styles require disabled themes."
+            L"classic print dialog.\r\n\r\nAPPLICATION APPEARANCE\r\nOn the Application tab, select "
+            L"Alternative notification icon to choose an icon. The change takes effect after Apply or "
+            L"Save.\r\n\r\nWindow appearance: System default; Windows Basic title bars; Windows Standard "
+            L"title bars; Windows Classic title bars; Windows Standard; Windows Classic. Both "
+            L"complete-window styles require disabled themes."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Clocks and calendars\r\n\r\nA native Win32 application for up to 32 independently configured "
@@ -1790,7 +1805,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"The built-in bell sounds could not be prepared (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Alternative notification icon" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Old school icon" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Light Clock" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Dark Clock One" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Dark Clock Two" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Flat Clock" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Stopwatch" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Calendar with Clock" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED, L"Cannot prepare the resource library (0x%08X)." },
         LocalizedText{ TXT_FIND_BACKWARD, L"Search &backward" },
         LocalizedText{ TXT_FIND_ENDS_WITH, L"&End of line" },
@@ -2270,11 +2290,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"searches for the current application session.\r\n\r\nPRINTING HELP AND THE LICENSE\r\nIn Help "
             L"or the license text in About, Ctrl+P prints the full text. Windows 11 uses the modern print "
             L"dialog; older Windows versions, elevated runs, or failure to open the modern dialog use the "
-            L"classic print dialog.\r\n\r\nAPPLICATION APPEARANCE\r\nOn the Application tab, Alternative "
-            L"notification icon enables Old school icon. Both options affect only the notification icon and "
-            L"take effect after Apply or Save.\r\n\r\nWindow appearance: System default; Windows Basic title "
-            L"bars; Windows Standard title bars; Windows Classic title bars; Windows Standard; Windows "
-            L"Classic. Both complete-window styles require disabled themes."
+            L"classic print dialog.\r\n\r\nAPPLICATION APPEARANCE\r\nOn the Application tab, select "
+            L"Alternative notification icon to choose an icon. The change takes effect after Apply or "
+            L"Save.\r\n\r\nWindow appearance: System default; Windows Basic title bars; Windows Standard "
+            L"title bars; Windows Classic title bars; Windows Standard; Windows Classic. Both "
+            L"complete-window styles require disabled themes."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Clocks and calendars\r\n\r\nA native Win32 application for up to 32 independently configured "
@@ -2358,7 +2378,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Die internen Klingeltöne konnten nicht vorbereitet werden (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Alternatives Benachrichtigungssymbol" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Retro-Symbol im Infobereich" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Helle Uhr" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Dunkle Uhr eins" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Dunkle Uhr zwei" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Flache Uhr" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Stoppuhr" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Kalender mit Uhr" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED,
             L"Die Ressourcenbibliothek kann nicht vorbereitet werden (0x%08X)."
         },
@@ -2881,13 +2906,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Sitzung.\r\n\r\nHILFE UND LIZENZ DRUCKEN\r\nIn der Hilfe oder im Lizenztext unter Info druckt "
             L"Strg+P den gesamten Text. Windows 11 verwendet den modernen Druckdialog; ältere "
             L"Windows-Versionen, der Start mit Administratorrechten oder ein Fehler beim Öffnen des modernen "
-            L"Dialogs verwenden den klassischen Druckdialog.\r\n\r\nANWENDUNGSDARSTELLUNG\r\nAuf der "
-            L"Registerkarte Anwendung aktiviert das alternative Benachrichtigungssymbol die Option "
-            L"Retro-Symbol im Infobereich. Beide Optionen ändern nur das Benachrichtigungssymbol und werden "
-            L"mit Übernehmen oder Speichern wirksam.\r\n\r\nFensterdarstellung: Systemstandard; "
-            L"Windows-Basic-Titelleisten; Windows Standard-Titelleisten; Windows Classic-Titelleisten; "
-            L"Windows Standard; Windows Classic. Beide vollständigen Fensterstile setzen deaktivierte "
-            L"Designs voraus."
+            L"Dialogs verwenden den klassischen Druckdialog.\r\n\r\nANWENDUNGSDARSTELLUNG\r\nAktivieren Sie "
+            L"auf der Registerkarte Anwendung die Option für das alternative Benachrichtigungssymbol und "
+            L"wählen Sie ein Symbol aus. Die Änderung wird mit Übernehmen oder Speichern "
+            L"wirksam.\r\n\r\nFensterdarstellung: Systemstandard; Windows-Basic-Titelleisten; Windows "
+            L"Standard-Titelleisten; Windows Classic-Titelleisten; Windows Standard; Windows Classic. Beide "
+            L"vollständigen Fensterstile setzen deaktivierte Designs voraus."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Uhren und Kalender\r\n\r\nNative Win32-Anwendung für bis zu 32 unabhängig konfigurierte "
@@ -2978,7 +3002,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Impossible de préparer les sonneries intégrées (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Autre icône de notification" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Icône de notification rétro" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Horloge claire" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Horloge sombre 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Horloge sombre 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Horloge plate" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Chronomètre" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Calendrier avec horloge" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED,
             L"Impossible de préparer la bibliothèque de ressources (0x%08X)."
         },
@@ -3506,12 +3535,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"de la fenêtre À propos, Ctrl+P imprime tout le texte. Windows 11 utilise la boîte de dialogue "
             L"d’impression moderne ; les anciennes versions de Windows, l’exécution avec des droits "
             L"d’administrateur ou l’échec de son ouverture utilisent la boîte de dialogue "
-            L"classique.\r\n\r\nAPPARENCE DE L’APPLICATION\r\nDans l’onglet Application, Autre icône de "
-            L"notification active Icône de notification rétro. Ces options modifient uniquement l’icône de "
-            L"notification après Appliquer ou Enregistrer.\r\n\r\nApparence des fenêtres: Système; Barres de "
-            L"titre Windows Basic; Barres de titre Windows Standard; Barres de titre Windows Classic; "
-            L"Windows Standard; Windows Classic. Les deux styles de fenêtre complets nécessitent des thèmes "
-            L"désactivés."
+            L"classique.\r\n\r\nAPPARENCE DE L’APPLICATION\r\nDans l’onglet Application, cochez Autre icône "
+            L"de notification, puis choisissez une icône. La modification prend effet après Appliquer ou "
+            L"Enregistrer.\r\n\r\nApparence des fenêtres: Système; Barres de titre Windows Basic; Barres de "
+            L"titre Windows Standard; Barres de titre Windows Classic; Windows Standard; Windows Classic. "
+            L"Les deux styles de fenêtre complets nécessitent des thèmes désactivés."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Horloges et calendriers\r\n\r\nApplication Win32 native pour plusieurs horloges et calendriers "
@@ -3601,7 +3629,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"No se pudieron preparar los timbres integrados (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Icono de notificación alternativo" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Icono de notificación retro" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Reloj claro" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Reloj oscuro 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Reloj oscuro 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Reloj plano" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Cronómetro" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Calendario con reloj" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED,
             L"No se puede preparar la biblioteca de recursos (0x%08X)."
         },
@@ -4110,11 +4143,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Acerca de, Ctrl+P imprime todo el texto. Windows 11 utiliza el diálogo de impresión moderno; "
             L"las versiones anteriores de Windows, la ejecución con permisos de administrador o un fallo al "
             L"abrir el diálogo moderno utilizan el diálogo clásico.\r\n\r\nAPARIENCIA DE LA APLICACIÓN\r\nEn "
-            L"la pestaña Aplicación, Icono de notificación alternativo habilita Icono de notificación retro. "
-            L"Ambas opciones solo cambian el icono de notificación tras Aplicar o Guardar.\r\n\r\nApariencia "
-            L"de las ventanas: Sistema; Títulos de Windows Basic; Títulos de Windows Standard; Títulos de "
-            L"Windows Classic; Windows Standard; Windows Classic. Ambos estilos completos requieren temas "
-            L"desactivados."
+            L"la pestaña Aplicación, marca Icono de notificación alternativo y elige un icono. El cambio se "
+            L"aplica al pulsar Aplicar o Guardar.\r\n\r\nApariencia de las ventanas: Sistema; Títulos de "
+            L"Windows Basic; Títulos de Windows Standard; Títulos de Windows Classic; Windows Standard; "
+            L"Windows Classic. Ambos estilos completos requieren temas desactivados."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Relojes y calendarios\r\n\r\nAplicación Win32 nativa para varios relojes y calendarios "
@@ -4200,7 +4232,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_BELL_ELECTRONIC, L"Suoneria elettronica %u" },
         LocalizedText{ TXT_BELL_RESOURCES_FAILED, L"Impossibile preparare le suonerie integrate (0x%08X)." },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Icona di notifica alternativa" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Icona di notifica retrò" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Orologio chiaro" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Orologio scuro 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Orologio scuro 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Orologio piatto" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Cronometro" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Calendario con orologio" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED,
             L"Impossibile preparare la libreria di risorse (0x%08X)."
         },
@@ -4712,11 +4749,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Informazioni, Ctrl+P stampa tutto il testo. Windows 11 utilizza la finestra di stampa moderna; "
             L"le versioni precedenti di Windows, l’esecuzione con privilegi di amministratore o un errore "
             L"nell’apertura della finestra moderna utilizzano la finestra classica.\r\n\r\nASPETTO "
-            L"DELL’APPLICAZIONE\r\nNella scheda Applicazione, Icona di notifica alternativa abilita Icona di "
-            L"notifica retrò. Le due opzioni modificano solo l’icona di notifica dopo Applica o "
-            L"Salva.\r\n\r\nAspetto delle finestre: Sistema; Titoli Windows Basic; Titoli Windows Standard; "
-            L"Titoli Windows Classic; Windows Standard; Windows Classic. Entrambi gli stili completi "
-            L"richiedono temi disattivati."
+            L"DELL’APPLICAZIONE\r\nNella scheda Applicazione, seleziona Icona di notifica alternativa e "
+            L"scegli un’icona. La modifica ha effetto dopo Applica o Salva.\r\n\r\nAspetto delle finestre: "
+            L"Sistema; Titoli Windows Basic; Titoli Windows Standard; Titoli Windows Classic; Windows "
+            L"Standard; Windows Classic. Entrambi gli stili completi richiedono temi disattivati."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Orologi e calendari\r\n\r\nApplicazione Win32 nativa per più orologi e calendari mobili "
@@ -4803,7 +4839,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Não foi possível preparar as campainhas integradas (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Ícone de notificação alternativo" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Ícone de notificação retro" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Relógio claro" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Relógio escuro 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Relógio escuro 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Relógio plano" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Cronómetro" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Calendário com relógio" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED,
             L"Não é possível preparar a biblioteca de recursos (0x%08X)."
         },
@@ -5270,10 +5311,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Ctrl+P imprime todo o texto. O Windows 11 utiliza a caixa de diálogo de impressão moderna; "
             L"versões anteriores do Windows, a execução com direitos de administrador ou uma falha ao abrir "
             L"a caixa moderna utilizam a caixa clássica.\r\n\r\nASPETO DA APLICAÇÃO\r\nNo separador "
-            L"Aplicação, Ícone de notificação alternativo ativa Ícone de notificação retro. Ambas as opções "
-            L"alteram apenas o ícone de notificação após Aplicar ou Guardar.\r\n\r\nAspeto das janelas: "
-            L"Sistema; Títulos Windows Basic; Títulos Windows Standard; Títulos Windows Classic; Windows "
-            L"Standard; Windows Classic. Ambos os estilos completos exigem temas desativados."
+            L"Aplicação, selecione Ícone de notificação alternativo e escolha um ícone. A alteração é "
+            L"aplicada após selecionar Aplicar ou Guardar.\r\n\r\nAspeto das janelas: Sistema; Títulos "
+            L"Windows Basic; Títulos Windows Standard; Títulos Windows Classic; Windows Standard; Windows "
+            L"Classic. Ambos os estilos completos exigem temas desativados."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Relógios e calendários\r\n\r\nAplicação Win32 nativa para até 32 relógios e calendários "
@@ -5358,7 +5399,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_BELL_ELECTRONIC, L"Dzwonek elektroniczny %u" },
         LocalizedText{ TXT_BELL_RESOURCES_FAILED, L"Nie można przygotować wbudowanych dzwonków (0x%08X)." },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Alternatywna ikona powiadomień" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Ikona powiadomień w stylu retro" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Jasny zegar" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Ciemny zegar 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Ciemny zegar 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Płaski zegar" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Stoper" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Kalendarz z zegarem" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED, L"Nie można przygotować biblioteki zasobów (0x%08X)." },
         LocalizedText{ TXT_FIND_BACKWARD, L"Szuka&j wstecz" },
         LocalizedText{ TXT_FIND_ENDS_WITH, L"&Koniec wiersza" },
@@ -5847,11 +5893,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"LICENCJI\r\nW pomocy lub tekście licencji w oknie O programie Ctrl+P drukuje cały tekst. "
             L"Windows 11 używa nowoczesnego okna drukowania; starsze wersje Windows, uruchomienie z "
             L"uprawnieniami administratora lub nieudane otwarcie nowoczesnego okna używają klasycznego okna "
-            L"drukowania.\r\n\r\nWYGLĄD APLIKACJI\r\nNa karcie Aplikacja opcja Alternatywna ikona "
-            L"powiadomień udostępnia opcję Ikona powiadomień w stylu retro. Obie zmieniają wyłącznie ikonę "
-            L"powiadomień po Zastosuj lub Zapisz.\r\n\r\nWygląd okien: Systemowy; Paski tytułu Windows "
-            L"Basic; Paski tytułu Windows Standard; Paski tytułu Windows Classic; Windows Standard; Windows "
-            L"Classic. Oba pełne style wymagają wyłączonych motywów."
+            L"drukowania.\r\n\r\nWYGLĄD APLIKACJI\r\nNa karcie Aplikacja zaznacz opcję Alternatywna ikona "
+            L"powiadomień i wybierz ikonę. Zmiana zacznie obowiązywać po kliknięciu Zastosuj lub "
+            L"Zapisz.\r\n\r\nWygląd okien: Systemowy; Paski tytułu Windows Basic; Paski tytułu Windows "
+            L"Standard; Paski tytułu Windows Classic; Windows Standard; Windows Classic. Oba pełne style "
+            L"wymagają wyłączonych motywów."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Zegary i kalendarze\r\n\r\nNatywna aplikacja Win32 obsługująca wiele niezależnie "
@@ -5931,7 +5977,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_BELL_ELECTRONIC, L"Elektronický zvonček %u" },
         LocalizedText{ TXT_BELL_RESOURCES_FAILED, L"Nemožno pripraviť interné zvončeky (0x%08X)." },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Alternatívna ikona v oblasti oznámení" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Retro ikona v oblasti oznámení" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Svetlé hodiny" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Tmavé hodiny jeden" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Tmavé hodiny dva" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Ploché hodiny" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Stopky" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Kalendár s hodinami" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED,
             L"Knižnicu prostriedkov sa nepodarilo pripraviť (0x%08X)."
         },
@@ -6404,11 +6455,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"LICENCIE\r\nV pomocníkovi alebo v texte licencie v okne O programe vytlačí Ctrl+P celý text. "
             L"Windows 11 používa moderné tlačové okno; staršie Windows, spustenie s oprávneniami správcu "
             L"alebo neúspešné otvorenie moderného okna používajú klasický tlačový dialóg.\r\n\r\nVZHĽAD "
-            L"APLIKÁCIE\r\nNa karte Aplikácia voľba Alternatívna ikona v oblasti oznámení sprístupní voľbu "
-            L"Retro ikona v oblasti oznámení. Obe voľby menia iba ikonu v oblasti oznámení a prejavia sa po "
-            L"stlačení Použiť alebo Uložiť.\r\n\r\nVzhľad okien: Systémový; Záhlavia Windows Basic; Záhlavia "
-            L"Windows Standard; Záhlavia Windows Classic; Windows Standard; Windows Classic. Oba štýly "
-            L"celých okien vyžadujú vypnuté motívy."
+            L"APLIKÁCIE\r\nNa karte Aplikácia začiarknite voľbu Alternatívna ikona v oblasti oznámení a "
+            L"vyberte ikonu. Zmena sa prejaví po stlačení Použiť alebo Uložiť.\r\n\r\nVzhľad okien: "
+            L"Systémový; Záhlavia Windows Basic; Záhlavia Windows Standard; Záhlavia Windows Classic; "
+            L"Windows Standard; Windows Classic. Oba štýly celých okien vyžadujú vypnuté motívy."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Hodiny a kalendáre\r\n\r\nNatívna aplikácia Win32 pre najviac 32 samostatne nastavených "
@@ -6491,7 +6541,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"De indbyggede ringetoner kunne ikke klargøres (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Alternativt meddelelsesikon" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Retroikon i meddelelsesområdet" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Lyst ur" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Mørkt ur 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Mørkt ur 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Fladt ur" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Stopur" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Kalender med ur" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED, L"Ressourcebiblioteket kunne ikke klargøres (0x%08X)." },
         LocalizedText{ TXT_FIND_BACKWARD, L"Søg &baglæns" },
         LocalizedText{ TXT_FIND_ENDS_WITH, L"&Linjeslutning" },
@@ -6935,11 +6990,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"AF HJÆLP OG LICENS\r\nI Hjælp eller licensteksten i Om udskriver Ctrl+P hele teksten. Windows "
             L"11 bruger den moderne udskriftsdialog; ældre Windows-versioner, kørsel med "
             L"administratorrettigheder eller fejl ved åbning af den moderne dialog bruger den klassiske "
-            L"udskriftsdialog.\r\n\r\nPROGRAMMETS UDSEENDE\r\nPå fanen Program aktiverer Alternativt "
-            L"meddelelsesikon valget Retroikon i meddelelsesområdet. Begge indstillinger ændrer kun "
-            L"meddelelsesikonet efter Anvend eller Gem.\r\n\r\nVinduers udseende: Systemstandard; Windows "
-            L"Basic-titellinjer; Windows Standard-titellinjer; Windows Classic-titellinjer; Windows "
-            L"Standard; Windows Classic. Begge komplette vinduesstile kræver deaktiverede temaer."
+            L"udskriftsdialog.\r\n\r\nPROGRAMMETS UDSEENDE\r\nPå fanen Program skal du markere Alternativt "
+            L"meddelelsesikon og vælge et ikon. Ændringen træder i kraft, når du klikker på Anvend eller "
+            L"Gem.\r\n\r\nVinduers udseende: Systemstandard; Windows Basic-titellinjer; Windows "
+            L"Standard-titellinjer; Windows Classic-titellinjer; Windows Standard; Windows Classic. Begge "
+            L"komplette vinduesstile kræver deaktiverede temaer."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Ure og kalendere\r\n\r\nEt Win32-program til op til 32 flydende ure og kalendere med separate "
@@ -7023,7 +7078,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_BELL_ELECTRONIC, L"Elektroninen kello %u" },
         LocalizedText{ TXT_BELL_RESOURCES_FAILED, L"Sisäisiä soittoääniä ei voitu valmistella (0x%08X)." },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Vaihtoehtoinen ilmoituskuvake" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Ilmoitusalueen retrokuvake" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Vaalea kello" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Tumma kello 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Tumma kello 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Litteä kello" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Sekuntikello" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Kalenteri ja kello" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED, L"Resurssikirjastoa ei voi valmistella (0x%08X)." },
         LocalizedText{ TXT_FIND_BACKWARD, L"Etsi &taaksepäin" },
         LocalizedText{ TXT_FIND_ENDS_WITH, L"Rivin &loppu" },
@@ -7495,12 +7555,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"TULOSTAMINEN\r\nOhjeessa tai Tietoja-ikkunan lisenssitekstissä Ctrl+P tulostaa koko tekstin. "
             L"Windows 11 käyttää modernia tulostusikkunaa; vanhemmat Windows-versiot, suoritus "
             L"järjestelmänvalvojana tai modernin ikkunan avaamisvirhe käyttävät perinteistä "
-            L"tulostusikkunaa.\r\n\r\nSOVELLUKSEN ULKOASU\r\nSovellus-välilehdellä Vaihtoehtoinen "
-            L"ilmoituskuvake ottaa käyttöön Ilmoitusalueen retrokuvake -valinnan. Molemmat muuttavat vain "
-            L"ilmoituskuvaketta Käytä- tai Tallenna-painikkeen painamisen jälkeen.\r\n\r\nIkkunoiden "
-            L"ulkoasu: Järjestelmä; Windows Basic -otsikot; Windows Standard -otsikot; Windows Classic "
-            L"-otsikot; Windows Standard; Windows Classic. Molemmat koko ikkunan tyylit edellyttävät "
-            L"poistettuja teemoja."
+            L"tulostusikkunaa.\r\n\r\nSOVELLUKSEN ULKOASU\r\nValitse Sovellus-välilehdellä Vaihtoehtoinen "
+            L"ilmoituskuvake ja valitse kuvake. Muutos tulee voimaan, kun painat Käytä tai "
+            L"Tallenna.\r\n\r\nIkkunoiden ulkoasu: Järjestelmä; Windows Basic -otsikot; Windows Standard "
+            L"-otsikot; Windows Classic -otsikot; Windows Standard; Windows Classic. Molemmat koko ikkunan "
+            L"tyylit edellyttävät poistettuja teemoja."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Kellot ja kalenterit\r\n\r\nNatiivi Win32-sovellus enintään 32 erikseen määritettävälle "
@@ -7584,7 +7643,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Ekki tókst að undirbúa innbyggðu bjölluhljóðin (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Annað tilkynningatákn" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Retrótákn á tilkynningasvæði" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Ljós klukka" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Dökk klukka 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Dökk klukka 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Flöt klukka" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Skeiðklukka" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Dagatal með klukku" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED, L"Ekki tókst að undirbúa tilfangasafnið (0x%08X)." },
         LocalizedText{ TXT_FIND_BACKWARD, L"Leita &afturábak" },
         LocalizedText{ TXT_FIND_ENDS_WITH, L"&Línulok" },
@@ -8028,11 +8092,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"leitir í núverandi keyrslu.\r\n\r\nPRENTUN HJÁLPAR OG LEYFIS\r\nÍ hjálpinni eða leyfistextanum "
             L"í Um prentar Ctrl+P allan textann. Windows 11 notar nútímalega prentgluggann; eldri "
             L"Windows-útgáfur, keyrsla með stjórnandaréttindum eða villa við að opna nútímalega gluggann "
-            L"nota hefðbundna prentgluggann.\r\n\r\nÚTLIT FORRITSINS\r\nÁ flipanum Forrit virkjar Annað "
-            L"tilkynningatákn valkostinn Retrótákn á tilkynningasvæði. Báðir valkostir breyta aðeins "
-            L"tilkynningatákninu eftir Nota eða Vista.\r\n\r\nÚtlit glugga: Kerfissjálfgefið; Windows Basic "
-            L"titilstikur; Windows Standard titilstikur; Windows Classic titilstikur; Windows Standard; "
-            L"Windows Classic. Báðir heildarstílarnir krefjast þess að slökkt sé á þemum."
+            L"nota hefðbundna prentgluggann.\r\n\r\nÚTLIT FORRITSINS\r\nÁ flipanum Forrit skaltu merkja við "
+            L"Annað tilkynningatákn og velja tákn. Breytingin tekur gildi þegar þú velur Nota eða "
+            L"Vista.\r\n\r\nÚtlit glugga: Kerfissjálfgefið; Windows Basic titilstikur; Windows Standard "
+            L"titilstikur; Windows Classic titilstikur; Windows Standard; Windows Classic. Báðir "
+            L"heildarstílarnir krefjast þess að slökkt sé á þemum."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Klukkur og dagatöl\r\n\r\nWin32-forrit fyrir allt að 32 fljótandi klukkur og dagatöl með "
@@ -8117,7 +8181,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"De innebygde ringetonene kunne ikke klargjøres (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Alternativt varslingsikon" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Retroikon i systemstatusfeltet" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Lys klokke" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Mørk klokke 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Mørk klokke 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Flat klokke" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Stoppeklokke" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Kalender med klokke" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED, L"Kan ikke klargjøre ressursbiblioteket (0x%08X)." },
         LocalizedText{ TXT_FIND_BACKWARD, L"Søk &bakover" },
         LocalizedText{ TXT_FIND_ENDS_WITH, L"Linjesl&utt" },
@@ -8565,11 +8634,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Ctrl+P ut hele teksten. Windows 11 bruker den moderne utskriftsdialogen; eldre "
             L"Windows-versjoner, kjøring med administratorrettigheter eller feil ved åpning av den moderne "
             L"dialogen bruker den klassiske utskriftsdialogen.\r\n\r\nPROGRAMMETS UTSEENDE\r\nPå fanen "
-            L"Program aktiverer Alternativt varslingsikon valget Retroikon i systemstatusfeltet. Begge "
-            L"valgene endrer bare varslingsikonet etter Bruk eller Lagre.\r\n\r\nVindusutseende: "
-            L"Systemstandard; Windows Basic-tittellinjer; Windows Standard-tittellinjer; Windows "
-            L"Classic-tittellinjer; Windows Standard; Windows Classic. Begge komplette vindusstiler krever "
-            L"deaktiverte temaer."
+            L"Program merker du av for Alternativt varslingsikon og velger et ikon. Endringen trer i kraft "
+            L"når du klikker Bruk eller Lagre.\r\n\r\nVindusutseende: Systemstandard; Windows "
+            L"Basic-tittellinjer; Windows Standard-tittellinjer; Windows Classic-tittellinjer; Windows "
+            L"Standard; Windows Classic. Begge komplette vindusstiler krever deaktiverte temaer."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Klokker og kalendere\r\n\r\nEt Win32-program for opptil 32 flytende klokker og kalendere med "
@@ -8655,7 +8723,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"De inbyggda ringsignalerna kunde inte förberedas (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Alternativ meddelandeikon" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Retroikon i meddelandefältet" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Ljus klocka" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Mörk klocka 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Mörk klocka 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Platt klocka" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Stoppur" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Kalender med klocka" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED,
             L"Det går inte att förbereda resursbiblioteket (0x%08X)."
         },
@@ -9107,11 +9180,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"licenstexten i Om skriver Ctrl+P ut hela texten. Windows 11 använder den moderna "
             L"utskriftsdialogen; äldre Windows-versioner, körning med administratörsrättigheter eller fel "
             L"när den moderna dialogen öppnas använder den klassiska utskriftsdialogen.\r\n\r\nPROGRAMMETS "
-            L"UTSEENDE\r\nPå fliken Program aktiverar Alternativ meddelandeikon alternativet Retroikon i "
-            L"meddelandefältet. Båda alternativen ändrar endast meddelandeikonen efter Verkställ eller "
-            L"Spara.\r\n\r\nFönsterutseende: Systemstandard; Windows Basic-namnlister; Windows "
-            L"Standard-namnlister; Windows Classic-namnlister; Windows Standard; Windows Classic. Båda "
-            L"fullständiga fönsterstilarna kräver inaktiverade teman."
+            L"UTSEENDE\r\nPå fliken Program markerar du Alternativ meddelandeikon och väljer en ikon. "
+            L"Ändringen träder i kraft när du klickar på Verkställ eller Spara.\r\n\r\nFönsterutseende: "
+            L"Systemstandard; Windows Basic-namnlister; Windows Standard-namnlister; Windows "
+            L"Classic-namnlister; Windows Standard; Windows Classic. Båda fullständiga fönsterstilarna "
+            L"kräver inaktiverade teman."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Klockor och kalendrar\r\n\r\nEtt Win32-program för upp till 32 flytande klockor och kalendrar "
@@ -9196,7 +9269,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_BELL_ELECTRONIC, L"Elektronik zil %u" },
         LocalizedText{ TXT_BELL_RESOURCES_FAILED, L"Dahili zil sesleri hazırlanamadı (0x%08X)." },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Alternatif bildirim simgesi" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Retro bildirim simgesi" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Açık renkli saat" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Koyu renkli saat 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Koyu renkli saat 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Düz saat" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Kronometre" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Saatli takvim" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED, L"Kaynak kitaplığı hazırlanamadı (0x%08X)." },
         LocalizedText{ TXT_FIND_BACKWARD, L"&Geriye doğru ara" },
         LocalizedText{ TXT_FIND_ENDS_WITH, L"Satır so&nu" },
@@ -9648,11 +9726,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"LISANSI YAZDIRMA\r\nYardımda veya Hakkında penceresindeki lisans metninde Ctrl+P tüm metni "
             L"yazdırır. Windows 11 modern yazdırma iletişim kutusunu kullanır; eski Windows sürümleri, "
             L"yönetici olarak çalıştırma veya modern kutunun açılamaması durumunda klasik yazdırma iletişim "
-            L"kutusu kullanılır.\r\n\r\nUYGULAMA GÖRÜNÜMÜ\r\nUygulama sekmesinde Alternatif bildirim "
-            L"simgesi, Retro bildirim simgesi seçeneğini etkinleştirir. Her iki seçenek de yalnızca bildirim "
-            L"simgesini Uygula veya Kaydet sonrasında değiştirir.\r\n\r\nPencere görünümü: Sistem; Windows "
-            L"Basic başlıkları; Windows Standard başlıkları; Windows Classic başlıkları; Windows Standard; "
-            L"Windows Classic. İki tam pencere stili de temaların devre dışı olmasını gerektirir."
+            L"kutusu kullanılır.\r\n\r\nUYGULAMA GÖRÜNÜMÜ\r\nUygulama sekmesinde Alternatif bildirim simgesi "
+            L"seçeneğini işaretleyip bir simge seçin. Değişiklik Uygula veya Kaydet düğmesine basınca "
+            L"geçerli olur.\r\n\r\nPencere görünümü: Sistem; Windows Basic başlıkları; Windows Standard "
+            L"başlıkları; Windows Classic başlıkları; Windows Standard; Windows Classic. İki tam pencere "
+            L"stili de temaların devre dışı olmasını gerektirir."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Saatler ve takvimler\r\n\r\nBağımsız olarak yapılandırılan en fazla 32 kayan saat ve takvim "
@@ -9735,7 +9813,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Sisseehitatud kellahelisid ei saanud ette valmistada (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Alternatiivne teavitusikoon" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Teavitusala retroikoon" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Hele kell" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Tume kell 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Tume kell 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Lame kell" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Stopper" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Kalender kellaga" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED, L"Ressursiteeki ei saa ette valmistada (0x%08X)." },
         LocalizedText{ TXT_FIND_BACKWARD, L"Otsi ta&gurpidi" },
         LocalizedText{ TXT_FIND_ENDS_WITH, L"Rea &lõpp" },
@@ -10201,11 +10284,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"akna Teave litsentsitekstis prindib Ctrl+P kogu teksti. Windows 11 kasutab moodsat "
             L"printimisdialoogi; vanemad Windowsi versioonid, administraatorina käivitamine või moodsa "
             L"dialoogi avamise tõrge kasutavad klassikalist printimisdialoogi.\r\n\r\nRAKENDUSE "
-            L"ILME\r\nRakenduse vahekaardil lubab Alternatiivne teavitusikoon valiku Teavitusala retroikoon. "
-            L"Mõlemad muudavad ainult teavitusikooni pärast Rakenda või Salvesta vajutamist.\r\n\r\nAkende "
-            L"kujundus: Süsteemne; Windows Basicu tiitliribad; Windows Standard tiitliribad; Windows Classic "
-            L"tiitliribad; Windows Standard; Windows Classic. Mõlemad tervikliku akna stiilid nõuavad "
-            L"keelatud kujundusi."
+            L"ILME\r\nMärgi vahekaardil Rakendus ruut Alternatiivne teavitusikoon ja vali ikoon. Muudatus "
+            L"jõustub pärast nupu Rakenda või Salvesta vajutamist.\r\n\r\nAkende kujundus: Süsteemne; "
+            L"Windows Basicu tiitliribad; Windows Standard tiitliribad; Windows Classic tiitliribad; Windows "
+            L"Standard; Windows Classic. Mõlemad tervikliku akna stiilid nõuavad keelatud kujundusi."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Kellad ja kalendrid\r\n\r\nWin32-rakendus kuni 32 eraldi seadistatava hõljuva kella ja "
@@ -10288,7 +10370,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Níorbh fhéidir fuaimeanna an chloigín ionsuite a ullmhú (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Deilbhín fógra eile" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Deilbhín fógra i stíl retró" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Clog geal" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Clog dorcha 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Clog dorcha 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Clog cothrom" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Staduaireadóir" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Féilire le clog" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED,
             L"Ní féidir an leabharlann acmhainní a ullmhú (0x%08X)."
         },
@@ -10796,11 +10883,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Eolas, priontálann Ctrl+P an téacs iomlán. Úsáideann Windows 11 an dialóg priontála "
             L"nua-aimseartha; úsáideann leaganacha níos sine de Windows, rith le cearta riarthóra nó teip ar "
             L"oscailt na dialóige nua-aimseartha an dialóg chlasaiceach.\r\n\r\nCUMA AN FHEIDHMCHLÁIR\r\nAr "
-            L"an gcluaisín Feidhmchlár, cumasaíonn Deilbhín fógra eile an rogha Deilbhín fógra i stíl retró. "
-            L"Ní athraíonn na roghanna ach an deilbhín fógra tar éis Cuir i bhfeidhm nó Sábháil.\r\n\r\nCuma "
-            L"na bhfuinneog: Réamhshocrú córais; Teidil Windows Basic; Teidil Windows Standard; Teidil "
-            L"Windows Classic; Windows Standard; Windows Classic. Éilíonn an dá stíl iomlán go mbeidh téamaí "
-            L"díchumasaithe."
+            L"an gcluaisín Feidhmchlár, cuir tic leis an rogha Deilbhín fógra malartach agus roghnaigh "
+            L"deilbhín. Tagann an t-athrú i bhfeidhm nuair a chliceálann tú Cuir i bhfeidhm nó "
+            L"Sábháil.\r\n\r\nCuma na bhfuinneog: Réamhshocrú córais; Teidil Windows Basic; Teidil Windows "
+            L"Standard; Teidil Windows Classic; Windows Standard; Windows Classic. Éilíonn an dá stíl iomlán "
+            L"go mbeidh téamaí díchumasaithe."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Cloig agus féilirí\r\n\r\nFeidhmchlár dúchasach Win32 le haghaidh suas le 32 clog agus féilire "
@@ -10892,7 +10979,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_BELL_ELECTRONIC, L"Elektroninis skambutis %u" },
         LocalizedText{ TXT_BELL_RESOURCES_FAILED, L"Nepavyko paruošti įtaisytų skambučių garsų (0x%08X)." },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Alternatyvi pranešimų piktograma" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Retro pranešimų srities piktograma" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Šviesus laikrodis" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Tamsus laikrodis 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Tamsus laikrodis 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Plokščias laikrodis" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Chronometras" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Kalendorius su laikrodžiu" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED, L"Nepavyko paruošti išteklių bibliotekos (0x%08X)." },
         LocalizedText{ TXT_FIND_BACKWARD, L"Ieškoti &atgal" },
         LocalizedText{ TXT_FIND_ENDS_WITH, L"Eilutės pabai&ga" },
@@ -11380,11 +11472,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"SPAUSDINIMAS\r\nŽinyne arba lango Apie licencijos tekste Ctrl+P spausdina visą tekstą. Windows "
             L"11 naudoja modernų spausdinimo dialogą; senesnės Windows versijos, paleidimas "
             L"administratoriaus teisėmis arba nepavykęs modernaus dialogo atidarymas naudoja klasikinį "
-            L"dialogą.\r\n\r\nPROGRAMOS IŠVAIZDA\r\nKortelėje Programa pasirinkus Alternatyvi pranešimų "
-            L"piktograma įjungiama Retro pranešimų srities piktograma. Abi parinktys keičia tik pranešimų "
-            L"piktogramą paspaudus Taikyti arba Įrašyti.\r\n\r\nLangų išvaizda: Sistemos; Windows Basic "
-            L"antraštės; Windows Standard antraštės; Windows Classic antraštės; Windows Standard; Windows "
-            L"Classic. Abiem visiems langams taikomiems stiliams būtina išjungti temas."
+            L"dialogą.\r\n\r\nPROGRAMOS IŠVAIZDA\r\nKortelėje Programa pažymėkite Alternatyvi pranešimų "
+            L"srities piktograma ir pasirinkite piktogramą. Pakeitimas įsigalioja paspaudus Taikyti arba "
+            L"Įrašyti.\r\n\r\nLangų išvaizda: Sistemos; Windows Basic antraštės; Windows Standard antraštės; "
+            L"Windows Classic antraštės; Windows Standard; Windows Classic. Abiem visiems langams taikomiems "
+            L"stiliams būtina išjungti temas."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Laikrodžiai ir kalendoriai\r\n\r\nWin32 programa, rodanti iki 32 atskirai nustatomų slankiųjų "
@@ -11468,7 +11560,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_BELL_ELECTRONIC, L"Elektronisks zvans %u" },
         LocalizedText{ TXT_BELL_RESOURCES_FAILED, L"Neizdevās sagatavot iebūvēto zvanu skaņas (0x%08X)." },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Alternatīva paziņojumu ikona" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Retro paziņojumu apgabala ikona" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Gaišs pulkstenis" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Tumšs pulkstenis 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Tumšs pulkstenis 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Plakans pulkstenis" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Hronometrs" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Kalendārs ar pulksteni" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED, L"Neizdevās sagatavot resursu bibliotēku (0x%08X)." },
         LocalizedText{ TXT_FIND_BACKWARD, L"Meklēt at&pakaļ" },
         LocalizedText{ TXT_FIND_ENDS_WITH, L"Rindas &beigas" },
@@ -11943,11 +12040,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"DRUKĀŠANA\r\nPalīdzībā vai loga Par licences tekstā Ctrl+P drukā visu tekstu. Windows 11 "
             L"izmanto moderno drukas dialogu; vecākas Windows versijas, palaišana ar administratora tiesībām "
             L"vai kļūme, atverot moderno dialogu, izmanto klasisko dialogu.\r\n\r\nLIETOTNES "
-            L"IZSKATS\r\nCilnē Programma opcija Alternatīva paziņojumu ikona iespējo Retro paziņojumu "
-            L"apgabala ikona. Abas opcijas maina tikai paziņojumu ikonu pēc Lietot vai Saglabāt "
-            L"nospiešanas.\r\n\r\nLogu izskats: Sistēmas; Windows Basic virsraksti; Windows Standard "
-            L"virsraksti; Windows Classic virsraksti; Windows Standard; Windows Classic. Abiem pilna loga "
-            L"stiliem vajadzīgi atspējoti dizaini."
+            L"IZSKATS\r\nCilnē Programma atzīmējiet opciju Alternatīva paziņojumu ikona un izvēlieties "
+            L"ikonu. Izmaiņa stājas spēkā pēc noklikšķināšanas uz Lietot vai Saglabāt.\r\n\r\nLogu izskats: "
+            L"Sistēmas; Windows Basic virsraksti; Windows Standard virsraksti; Windows Classic virsraksti; "
+            L"Windows Standard; Windows Classic. Abiem pilna loga stiliem vajadzīgi atspējoti dizaini."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Pulksteņi un kalendāri\r\n\r\nWin32 programma līdz 32 neatkarīgi iestatāmiem peldošiem "
@@ -12029,7 +12125,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"A beépített csengőhangok előkészítése sikertelen (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Másik értesítési ikon" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Retró értesítési ikon" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Világos óra" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Sötét óra 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Sötét óra 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Lapos óra" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Stopperóra" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Naptár órával" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED, L"Az erőforráskönyvtár nem készíthető elő (0x%08X)." },
         LocalizedText{ TXT_FIND_BACKWARD, L"Keresés v&isszafelé" },
         LocalizedText{ TXT_FIND_ENDS_WITH, L"Sor &vége" },
@@ -12526,9 +12627,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"licencszövegében a Ctrl+P a teljes szöveget nyomtatja. A Windows 11 a modern nyomtatási "
             L"párbeszédablakot használja; a régebbi Windows-verziók, a rendszergazdai futtatás vagy a modern "
             L"ablak megnyitási hibája a klasszikus ablakot használják.\r\n\r\nAZ ALKALMAZÁS "
-            L"MEGJELENÉSE\r\nAz Alkalmazás lapon a Másik értesítési ikon engedélyezi a Retró értesítési ikon "
-            L"lehetőséget. Mindkettő csak az értesítési ikont módosítja az Alkalmaz vagy Mentés megnyomása "
-            L"után.\r\n\r\nAblakok megjelenése: Rendszer szerinti; Windows Basic-címsorok; Windows "
+            L"MEGJELENÉSE\r\nAz Alkalmazás lapon jelölje be a Másik értesítési ikon lehetőséget, majd "
+            L"válasszon ikont. A módosítás az Alkalmaz vagy a Mentés gombra kattintva lép "
+            L"életbe.\r\n\r\nAblakok megjelenése: Rendszer szerinti; Windows Basic-címsorok; Windows "
             L"Standard-címsorok; Windows Classic-címsorok; Windows Standard; Windows Classic. Mindkét teljes "
             L"ablakstílushoz letiltott témák szükségesek."
         },
@@ -12616,7 +12717,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Il-ħsejjes tal-qniepen integrati ma setgħux jitħejjew (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Ikona alternattiva tan-notifika" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Ikona ta' notifika retro" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Arloġġ ċar" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Arloġġ skur 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Arloġġ skur 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Arloġġ ċatt" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Kronometru" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Kalendarju bl-arloġġ" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED,
             L"Ma setgħetx titħejja l-librerija tar-riżorsi (0x%08X)."
         },
@@ -13106,11 +13212,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"TAL-GĦAJNUNA U TAL-LIĊENZJA\r\nFl-għajnuna jew fit-test tal-liċenzja f’Dwar, Ctrl+P jistampa "
             L"t-test kollu. Windows 11 juża d-djalogu modern tal-istampar; verżjonijiet eqdem ta’ Windows, "
             L"tħaddim bi drittijiet ta’ amministratur jew nuqqas li jinfetaħ id-djalogu modern jużaw "
-            L"id-djalogu klassiku.\r\n\r\nDEHRA TAL-APPLIKAZZJONI\r\nFit-tab Applikazzjoni, Ikona "
-            L"alternattiva tan-notifika tippermetti Ikona ta' notifika retro. Iż-żewġ għażliet jibdlu biss "
-            L"l-ikona tan-notifika wara Applika jew Issejvja.\r\n\r\nDehra tat-twieqi: Tas-sistema; Titli "
-            L"Windows Basic; Titli Windows Standard; Titli Windows Classic; Windows Standard; Windows "
-            L"Classic. Iż-żewġ stili sħaħ jeħtieġu temi diżattivati."
+            L"id-djalogu klassiku.\r\n\r\nDEHRA TAL-APPLIKAZZJONI\r\nFit-tab Applikazzjoni, immarka l-għażla "
+            L"Ikona alternattiva ta’ notifika u agħżel ikona. Il-bidla tidħol fis-seħħ meta tikklikkja "
+            L"Applika jew Issejvja.\r\n\r\nDehra tat-twieqi: Tas-sistema; Titli Windows Basic; Titli Windows "
+            L"Standard; Titli Windows Classic; Windows Standard; Windows Classic. Iż-żewġ stili sħaħ "
+            L"jeħtieġu temi diżattivati."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Arloġġi u kalendarji\r\n\r\nApplikazzjoni nattiva Win32 għal sa 32 arloġġ u kalendarju li "
@@ -13196,7 +13302,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"De ingebouwde belgeluiden konden niet worden voorbereid (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Alternatief meldingspictogram" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Retro-pictogram in het systeemvak" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Lichte klok" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Donkere klok 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Donkere klok 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Platte klok" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Stopwatch" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Kalender met klok" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED,
             L"De bronbibliotheek kan niet worden voorbereid (0x%08X)."
         },
@@ -13688,12 +13799,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"sessie.\r\n\r\nHELP EN DE LICENTIE AFDRUKKEN\r\nIn Help of de licentietekst in Info drukt "
             L"Ctrl+P de volledige tekst af. Windows 11 gebruikt het moderne afdrukvenster; oudere "
             L"Windows-versies, uitvoering met beheerdersrechten of een fout bij het openen van het moderne "
-            L"venster gebruiken het klassieke afdrukvenster.\r\n\r\nVORMGEVING VAN DE TOEPASSING\r\nOp het "
-            L"tabblad Toepassing schakelt Alternatief meldingspictogram de optie Retro-pictogram in het "
-            L"systeemvak in. Beide wijzigen alleen het meldingspictogram na Toepassen of "
-            L"Opslaan.\r\n\r\nVensterweergave: Systeemstandaard; Windows Basic-titelbalken; Windows "
-            L"Standard-titelbalken; Windows Classic-titelbalken; Windows Standard; Windows Classic. Beide "
-            L"volledige vensterstijlen vereisen uitgeschakelde thema’s."
+            L"venster gebruiken het klassieke afdrukvenster.\r\n\r\nVORMGEVING VAN DE TOEPASSING\r\nVink op "
+            L"het tabblad Toepassing Alternatief meldingspictogram aan en kies een pictogram. De wijziging "
+            L"gaat in zodra u op Toepassen of Opslaan klikt.\r\n\r\nVensterweergave: Systeemstandaard; "
+            L"Windows Basic-titelbalken; Windows Standard-titelbalken; Windows Classic-titelbalken; Windows "
+            L"Standard; Windows Classic. Beide volledige vensterstijlen vereisen uitgeschakelde thema’s."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Klokken en kalenders\r\n\r\nEen native Win32-toepassing voor maximaal 32 afzonderlijk "
@@ -13783,7 +13893,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Sunetele soneriilor integrate nu au putut fi pregătite (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Pictogramă de notificare alternativă" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Pictogramă de notificare retro" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Ceas deschis la culoare" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Ceas închis la culoare 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Ceas închis la culoare 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Ceas plat" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Cronometru" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Calendar cu ceas" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED,
             L"Biblioteca de resurse nu poate fi pregătită (0x%08X)."
         },
@@ -14275,11 +14390,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"licenței din Despre, Ctrl+P tipărește întregul text. Windows 11 folosește dialogul modern de "
             L"tipărire; versiunile Windows mai vechi, executarea cu drepturi de administrator sau eșecul "
             L"deschiderii dialogului modern folosesc dialogul clasic.\r\n\r\nASPECTUL APLICAȚIEI\r\nÎn fila "
-            L"Aplicație, Pictogramă de notificare alternativă activează Pictogramă de notificare retro. "
-            L"Ambele opțiuni schimbă doar pictograma de notificare după Aplicare sau "
-            L"Salvare.\r\n\r\nAspectul ferestrelor: Sistem; Titluri Windows Basic; Titluri Windows Standard; "
-            L"Titluri Windows Classic; Windows Standard; Windows Classic. Ambele stiluri complete necesită "
-            L"teme dezactivate."
+            L"Aplicație, bifați Pictogramă de notificare alternativă și alegeți o pictogramă. Modificarea "
+            L"intră în vigoare după ce apăsați Aplicare sau Salvare.\r\n\r\nAspectul ferestrelor: Sistem; "
+            L"Titluri Windows Basic; Titluri Windows Standard; Titluri Windows Classic; Windows Standard; "
+            L"Windows Classic. Ambele stiluri complete necesită teme dezactivate."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Ceasuri și calendare\r\n\r\nAplicație nativă Win32 pentru până la 32 de ceasuri și calendare "
@@ -14366,7 +14480,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Δεν ήταν δυνατή η προετοιμασία των ενσωματωμένων ήχων κουδουνιού (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Εναλλακτικό εικονίδιο ειδοποίησης" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Ρετρό εικονίδιο ειδοποιήσεων" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Ανοιχτόχρωμο ρολόι" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Σκουρόχρωμο ρολόι 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Σκουρόχρωμο ρολόι 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Επίπεδο ρολόι" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Χρονόμετρο" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Ημερολόγιο με ρολόι" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED,
             L"Δεν είναι δυνατή η προετοιμασία της βιβλιοθήκης πόρων (0x%08X)."
         },
@@ -14877,11 +14996,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"στο κείμενο άδειας του παραθύρου Σχετικά, το Ctrl+P εκτυπώνει όλο το κείμενο. Τα Windows 11 "
             L"χρησιμοποιούν το σύγχρονο παράθυρο εκτύπωσης· παλαιότερες εκδόσεις Windows, η εκτέλεση με "
             L"δικαιώματα διαχειριστή ή αποτυχία ανοίγματος του σύγχρονου παραθύρου χρησιμοποιούν το κλασικό "
-            L"παράθυρο.\r\n\r\nΕΜΦΆΝΙΣΗ ΕΦΑΡΜΟΓΉΣ\r\nΣτην καρτέλα Εφαρμογή, το Εναλλακτικό εικονίδιο "
-            L"ειδοποίησης ενεργοποιεί το Ρετρό εικονίδιο ειδοποιήσεων. Και οι δύο επιλογές αλλάζουν μόνο το "
-            L"εικονίδιο ειδοποίησης μετά την επιλογή Εφαρμογή ή Αποθήκευση.\r\n\r\nΕμφάνιση παραθύρων: "
-            L"Συστήματος; Τίτλοι Windows Basic; Τίτλοι Windows Standard; Τίτλοι Windows Classic; Windows "
-            L"Standard; Windows Classic. Και τα δύο πλήρη στυλ απαιτούν απενεργοποιημένα θέματα."
+            L"παράθυρο.\r\n\r\nΕΜΦΆΝΙΣΗ ΕΦΑΡΜΟΓΉΣ\r\nΣτην καρτέλα Εφαρμογή, ενεργοποιήστε το Εναλλακτικό "
+            L"εικονίδιο ειδοποίησης και επιλέξτε εικονίδιο. Η αλλαγή ισχύει μόλις πατήσετε Εφαρμογή ή "
+            L"Αποθήκευση.\r\n\r\nΕμφάνιση παραθύρων: Συστήματος; Τίτλοι Windows Basic; Τίτλοι Windows "
+            L"Standard; Τίτλοι Windows Classic; Windows Standard; Windows Classic. Και τα δύο πλήρη στυλ "
+            L"απαιτούν απενεργοποιημένα θέματα."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Ρολόγια και ημερολόγια\r\n\r\nΕγγενής εφαρμογή Win32 για έως 32 ανεξάρτητα ρυθμιζόμενα "
@@ -14973,7 +15092,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Nije moguće pripremiti zvukove ugrađenih zvona (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Alternativna ikona obavijesti" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Retro ikona u području obavijesti" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Svijetli sat" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Tamni sat 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Tamni sat 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Ravni sat" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Štoperica" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Kalendar sa satom" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED, L"Nije moguće pripremiti biblioteku resursa (0x%08X)." },
         LocalizedText{ TXT_FIND_BACKWARD, L"Traži &unazad" },
         LocalizedText{ TXT_FIND_ENDS_WITH, L"&Kraj reda" },
@@ -15456,11 +15580,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"trenutnoj sesiji.\r\n\r\nŠTAMPANJE POMOĆI I LICENCE\r\nU pomoći ili tekstu licence u prozoru O "
             L"programu, Ctrl+P štampa cijeli tekst. Windows 11 koristi moderni dijalog za štampanje; starije "
             L"verzije Windowsa, pokretanje s administratorskim pravima ili neuspjelo otvaranje modernog "
-            L"dijaloga koriste klasični dijalog.\r\n\r\nIZGLED APLIKACIJE\r\nNa kartici Program opcija "
-            L"Alternativna ikona obavijesti omogućava Retro ikona u području obavijesti. Obje opcije "
-            L"mijenjaju samo ikonu obavijesti nakon Primijeni ili Sačuvaj.\r\n\r\nIzgled prozora: Sistemski; "
-            L"Zaglavlja Windows Basic; Zaglavlja Windows Standard; Zaglavlja Windows Classic; Windows "
-            L"Standard; Windows Classic. Oba potpuna stila zahtijevaju isključene teme."
+            L"dijaloga koriste klasični dijalog.\r\n\r\nIZGLED APLIKACIJE\r\nNa kartici Program označite "
+            L"opciju Alternativna ikona obavijesti i odaberite ikonu. Promjena stupa na snagu nakon što "
+            L"kliknete Primijeni ili Sačuvaj.\r\n\r\nIzgled prozora: Sistemski; Zaglavlja Windows Basic; "
+            L"Zaglavlja Windows Standard; Zaglavlja Windows Classic; Windows Standard; Windows Classic. Oba "
+            L"potpuna stila zahtijevaju isključene teme."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Satovi i kalendari\r\n\r\nIzvorni Win32 program za do 32 nezavisno podesiva plutajuća sata i "
@@ -15547,7 +15671,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Nije moguće pripremiti zvukove ugrađenih zvona (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Alternativna ikona obavijesti" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Retro ikona u području obavijesti" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Svijetli sat" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Tamni sat 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Tamni sat 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Ravni sat" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Štoperica" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Kalendar sa satom" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED, L"Nije moguće pripremiti biblioteku resursa (0x%08X)." },
         LocalizedText{ TXT_FIND_BACKWARD, L"Traži &unatrag" },
         LocalizedText{ TXT_FIND_ENDS_WITH, L"&Kraj retka" },
@@ -16030,11 +16159,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"trenutačnoj sesiji.\r\n\r\nISPIS POMOĆI I LICENCE\r\nU pomoći ili tekstu licence u prozoru O "
             L"programu, Ctrl+P ispisuje cijeli tekst. Windows 11 koristi moderni dijaloški okvir za ispis; "
             L"starije verzije Windowsa, pokretanje s administratorskim pravima ili neuspjelo otvaranje "
-            L"modernog okvira koriste klasični okvir.\r\n\r\nIZGLED APLIKACIJE\r\nNa kartici Program opcija "
-            L"Alternativna ikona obavijesti omogućuje Retro ikona u području obavijesti. Obje mijenjaju samo "
-            L"ikonu obavijesti nakon Primijeni ili Spremi.\r\n\r\nIzgled prozora: Sistemski; Zaglavlja "
-            L"Windows Basic; Zaglavlja Windows Standard; Zaglavlja Windows Classic; Windows Standard; "
-            L"Windows Classic. Oba potpuna stila zahtijevaju isključene teme."
+            L"modernog okvira koriste klasični okvir.\r\n\r\nIZGLED APLIKACIJE\r\nNa kartici Program "
+            L"označite opciju Alternativna ikona obavijesti i odaberite ikonu. Promjena stupa na snagu nakon "
+            L"što kliknete Primijeni ili Spremi.\r\n\r\nIzgled prozora: Sistemski; Zaglavlja Windows Basic; "
+            L"Zaglavlja Windows Standard; Zaglavlja Windows Classic; Windows Standard; Windows Classic. Oba "
+            L"potpuna stila zahtijevaju isključene teme."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Satovi i kalendari\r\n\r\nIzvorni Win32 program za do 32 neovisno podesiva plutajuća sata i "
@@ -16119,7 +16248,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Zvokov vgrajenih zvoncev ni bilo mogoče pripraviti (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Druga ikona za obvestila" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Retro ikona v območju za obvestila" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Svetla ura" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Temna ura 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Temna ura 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Ploska ura" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Štoparica" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Koledar z uro" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED, L"Knjižnice virov ni mogoče pripraviti (0x%08X)." },
         LocalizedText{ TXT_FIND_BACKWARD, L"Išči n&azaj" },
         LocalizedText{ TXT_FIND_ENDS_WITH, L"&Konec vrstice" },
@@ -16582,11 +16716,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"pomoči ali besedilu licence v oknu O programu Ctrl+P natisne celotno besedilo. Windows 11 "
             L"uporablja sodobno pogovorno okno za tiskanje; starejše različice Windows, zagon s skrbniškimi "
             L"pravicami ali neuspešno odpiranje sodobnega okna uporabljajo klasično okno.\r\n\r\nVIDEZ "
-            L"APLIKACIJE\r\nNa zavihku Program možnost Druga ikona za obvestila omogoči Retro ikona v "
-            L"območju za obvestila. Obe možnosti spremenita samo ikono za obvestila po Uporabi ali "
-            L"Shrani.\r\n\r\nVidez oken: Sistemski; Glave Windows Basic; Glave Windows Standard; Glave "
-            L"Windows Classic; Windows Standard; Windows Classic. Oba celotna sloga zahtevata izključene "
-            L"teme."
+            L"APLIKACIJE\r\nNa zavihku Program označite možnost Druga ikona za obvestila in izberite ikono. "
+            L"Sprememba začne veljati, ko kliknete Uporabi ali Shrani.\r\n\r\nVidez oken: Sistemski; Glave "
+            L"Windows Basic; Glave Windows Standard; Glave Windows Classic; Windows Standard; Windows "
+            L"Classic. Oba celotna sloga zahtevata izključene teme."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Ure in koledarji\r\n\r\nIzvorni program Win32 za do 32 neodvisno nastavljenih plavajočih ur in "
@@ -16670,7 +16803,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Nije moguće pripremiti zvukove ugrađenih zvona (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Alternativna ikona obavještenja" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Retro ikona u oblasti obavještenja" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Svijetli sat" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Tamni sat 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Tamni sat 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Ravni sat" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Štoperica" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Kalendar sa satom" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED, L"Nije moguće pripremiti biblioteku resursa (0x%08X)." },
         LocalizedText{ TXT_FIND_BACKWARD, L"Traži &unazad" },
         LocalizedText{ TXT_FIND_ENDS_WITH, L"&Kraj reda" },
@@ -17139,11 +17277,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"tekstu licence u prozoru O programu, Ctrl+P štampa cijeli tekst. Windows 11 koristi moderni "
             L"dijalog za štampanje; starije verzije Windowsa, pokretanje s administratorskim pravima ili "
             L"neuspjelo otvaranje modernog dijaloga koriste klasični dijalog.\r\n\r\nIZGLED APLIKACIJE\r\nNa "
-            L"kartici Program opcija Alternativna ikona obavještenja omogućava Retro ikona u oblasti "
-            L"obavještenja. Obje mijenjaju samo ikonu obavještenja nakon Primijeni ili "
-            L"Sačuvaj.\r\n\r\nIzgled prozora: Sistemski; Zaglavlja Windows Basic; Zaglavlja Windows "
-            L"Standard; Zaglavlja Windows Classic; Windows Standard; Windows Classic. Oba potpuna stila "
-            L"zahtijevaju isključene teme."
+            L"kartici Program označite opciju Alternativna ikona obavještenja i izaberite ikonu. Promjena "
+            L"stupa na snagu nakon što kliknete Primijeni ili Sačuvaj.\r\n\r\nIzgled prozora: Sistemski; "
+            L"Zaglavlja Windows Basic; Zaglavlja Windows Standard; Zaglavlja Windows Classic; Windows "
+            L"Standard; Windows Classic. Oba potpuna stila zahtijevaju isključene teme."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Satovi i kalendari\r\n\r\nIzvorna Win32 aplikacija za do 32 nezavisno podešena plutajuća sata "
@@ -17228,7 +17365,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Не ўдалося падрыхтаваць гукі ўбудаваных званкоў (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Іншы значок апавяшчэнняў" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Рэтразначок апавяшчэнняў" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Светлы гадзіннік" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Цёмны гадзіннік 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Цёмны гадзіннік 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Плоскі гадзіннік" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Секундамер" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Каляндар з гадзіннікам" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED,
             L"Не ўдалося падрыхтаваць бібліятэку рэсурсаў (0x%08X)."
         },
@@ -17710,10 +17852,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"тэксце ліцэнзіі ў акне Пра праграму Ctrl+P друкуе ўвесь тэкст. Windows 11 выкарыстоўвае "
             L"сучаснае акно друку; старыя версіі Windows, запуск з правамі адміністратара або няўдалае "
             L"адкрыццё сучаснага акна выкарыстоўваюць класічнае акно.\r\n\r\nВЫГЛЯД ПРАГРАМЫ\r\nНа ўкладцы "
-            L"Праграма выбар іншага значка апавяшчэнняў уключае рэтразначок апавяшчэнняў. Абодва параметры "
-            L"змяняюць толькі значок апавяшчэнняў пасля Ужыць або Захаваць.\r\n\r\nВыгляд вокнаў: Сістэмны; "
-            L"Загалоўкі Windows Basic; Загалоўкі Windows Standard; Загалоўкі Windows Classic; Windows "
-            L"Standard; Windows Classic. Абодва поўныя стылі патрабуюць адключаных тэм."
+            L"Праграма ўключыце параметр Іншы значок апавяшчэнняў і выберыце значок. Змена ўступае ў сілу "
+            L"пасля націскання Ужыць або Захаваць.\r\n\r\nВыгляд вокнаў: Сістэмны; Загалоўкі Windows Basic; "
+            L"Загалоўкі Windows Standard; Загалоўкі Windows Classic; Windows Standard; Windows Classic. "
+            L"Абодва поўныя стылі патрабуюць адключаных тэм."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Гадзіннікі і календары\r\n\r\nПраграма Win32 для паказу да 32 незалежна наладжаных рухомых "
@@ -17795,7 +17937,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Звуците на вградените звънци не могат да бъдат подготвени (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Алтернативна икона за известия" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Ретро икона за известяване" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Светъл часовник" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Тъмен часовник 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Тъмен часовник 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Плосък часовник" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Хронометър" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Календар с часовник" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED,
             L"Библиотеката с ресурси не може да се подготви (0x%08X)."
         },
@@ -18290,11 +18437,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"помощта или текста на лиценза в прозореца Относно Ctrl+P отпечатва целия текст. Windows 11 "
             L"използва модерния диалог за печат; по-старите версии на Windows, стартирането с "
             L"администраторски права или неуспешното отваряне на модерния диалог използват класическия "
-            L"диалог.\r\n\r\nИЗГЛЕД НА ПРИЛОЖЕНИЕТО\r\nВ раздела Програма опцията Алтернативна икона за "
-            L"известия активира Ретро икона за известяване. И двете променят само иконата за известия след "
-            L"Прилагане или Запази.\r\n\r\nОблик на прозорците: Системен; Заглавия Windows Basic; Заглавия "
-            L"Windows Standard; Заглавия Windows Classic; Windows Standard; Windows Classic. И двата пълни "
-            L"стила изискват забранени теми."
+            L"диалог.\r\n\r\nИЗГЛЕД НА ПРИЛОЖЕНИЕТО\r\nВ раздела Програма отметнете Алтернативна икона за "
+            L"известия и изберете икона. Промяната влиза в сила след натискане на Прилагане или "
+            L"Запази.\r\n\r\nОблик на прозорците: Системен; Заглавия Windows Basic; Заглавия Windows "
+            L"Standard; Заглавия Windows Classic; Windows Standard; Windows Classic. И двата пълни стила "
+            L"изискват забранени теми."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Часовници и календари\r\n\r\nПриложение Win32 за до 32 независимо настроени плаващи часовника "
@@ -18377,7 +18524,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Не може да се подготват звуците на вградените ѕвончиња (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Алтернативна икона за известувања" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Ретро икона за известувања" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Светол часовник" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Темен часовник 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Темен часовник 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Рамен часовник" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Штоперица" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Календар со часовник" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED,
             L"Не може да се подготви библиотеката со ресурси (0x%08X)."
         },
@@ -18869,11 +19021,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"За програмата, Ctrl+P го печати целиот текст. Windows 11 го користи модерниот дијалог за "
             L"печатење; постарите верзии на Windows, стартување со администраторски права или неуспешно "
             L"отворање на модерниот дијалог го користат класичниот дијалог.\r\n\r\nИЗГЛЕД НА "
-            L"АПЛИКАЦИЈАТА\r\nВо јазичето Програма опцијата Алтернативна икона за известувања овозможува "
-            L"Ретро икона за известувања. Двете го менуваат само икончето за известувања по Примени или "
-            L"Зачувај.\r\n\r\nИзглед на прозорците: Системски; Заглавија Windows Basic; Заглавија Windows "
-            L"Standard; Заглавија Windows Classic; Windows Standard; Windows Classic. Двата целосни стила "
-            L"бараат оневозможени теми."
+            L"АПЛИКАЦИЈАТА\r\nВо јазичето Програма означете Алтернативна икона за известувања и изберете "
+            L"икона. Промената важи откако ќе кликнете Примени или Зачувај.\r\n\r\nИзглед на прозорците: "
+            L"Системски; Заглавија Windows Basic; Заглавија Windows Standard; Заглавија Windows Classic; "
+            L"Windows Standard; Windows Classic. Двата целосни стила бараат оневозможени теми."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Часовници и календари\r\n\r\nПрограма Win32 за до 32 независно поставени лебдечки часовници и "
@@ -18965,7 +19116,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Није могуће припремити звукове уграђених звона (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Алтернативна икона обавештења" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Ретро икона у области обавештења" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Светли сат" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Тамни сат 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Тамни сат 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Равни сат" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Штоперица" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Календар са сатом" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED, L"Није могуће припремити библиотеку ресурса (0x%08X)." },
         LocalizedText{ TXT_FIND_BACKWARD, L"Тражи &уназад" },
         LocalizedText{ TXT_FIND_ENDS_WITH, L"&Крај реда" },
@@ -19429,10 +19585,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"помоћи или тексту лиценце у прозору О програму, Ctrl+P штампа цео текст. Windows 11 користи "
             L"модерни дијалог за штампање; старије верзије Windowsа, покретање с администраторским правима "
             L"или неуспешно отварање модерног дијалога користе класични дијалог.\r\n\r\nИЗГЛЕД "
-            L"АПЛИКАЦИЈЕ\r\nНа картици Програм опција Алтернативна икона обавештења омогућава Ретро икона у "
-            L"области обавештења. Обе мењају само икону обавештења након Примени или Сачувај.\r\n\r\nИзглед "
-            L"прозора: Системски; Заглавља Windows Basic; Заглавља Windows Standard; Заглавља Windows "
-            L"Classic; Windows Standard; Windows Classic. Оба потпуна стила захтевају искључене теме."
+            L"АПЛИКАЦИЈЕ\r\nНа картици Програм означите опцију Алтернативна икона обавештења и изаберите "
+            L"икону. Промена ступа на снагу када кликнете на Примени или Сачувај.\r\n\r\nИзглед прозора: "
+            L"Системски; Заглавља Windows Basic; Заглавља Windows Standard; Заглавља Windows Classic; "
+            L"Windows Standard; Windows Classic. Оба потпуна стила захтевају искључене теме."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Сатови и календари\r\n\r\nИзворна Win32 апликација за до 32 независно подешена плутајућа сата "
@@ -19516,7 +19672,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Не вдалося підготувати звуки вбудованих дзвінків (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Інша піктограма сповіщень" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Ретропіктограма сповіщень" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Світлий годинник" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Темний годинник 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Темний годинник 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Плаский годинник" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Секундомір" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Календар із годинником" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED, L"Не вдалося підготувати бібліотеку ресурсів (0x%08X)." },
         LocalizedText{ TXT_FIND_BACKWARD, L"Шукати &назад" },
         LocalizedText{ TXT_FIND_ENDS_WITH, L"&Кінець рядка" },
@@ -20020,10 +20181,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"довідці або тексті ліцензії у вікні Про програму Ctrl+P друкує весь текст. Windows 11 "
             L"використовує сучасне вікно друку; старіші версії Windows, запуск із правами адміністратора або "
             L"невдале відкриття сучасного вікна використовують класичне вікно.\r\n\r\nВИГЛЯД ПРОГРАМИ\r\nНа "
-            L"вкладці Програма вибір іншої піктограми сповіщень вмикає ретропіктограму сповіщень. Обидва "
-            L"параметри змінюють лише піктограму сповіщень після Застосувати або Зберегти.\r\n\r\nВигляд "
-            L"вікон: Системний; Заголовки Windows Basic; Заголовки Windows Standard; Заголовки Windows "
-            L"Classic; Windows Standard; Windows Classic. Обидва повні стилі потребують вимкнених тем."
+            L"вкладці Програма позначте Інша піктограма сповіщень і виберіть піктограму. Зміна набуває "
+            L"чинності після натискання Застосувати або Зберегти.\r\n\r\nВигляд вікон: Системний; Заголовки "
+            L"Windows Basic; Заголовки Windows Standard; Заголовки Windows Classic; Windows Standard; "
+            L"Windows Classic. Обидва повні стилі потребують вимкнених тем."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Годинники та календарі\r\n\r\nПрограма Win32 для показу до 32 незалежно налаштованих рухомих "
@@ -20106,7 +20267,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Не удалось подготовить звуки встроенных звонков (0x%08X)."
         },
         LocalizedText{ TXT_ALTERNATIVE_TRAY_ICON, L"Другой значок уведомлений" },
-        LocalizedText{ TXT_CLASSIC_TRAY_ICON, L"Ретрозначок уведомлений" },
+        LocalizedText{ TXT_TRAY_LIGHT_CLOCK, L"Светлые часы" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_ONE, L"Тёмные часы 1" },
+        LocalizedText{ TXT_TRAY_DARK_CLOCK_TWO, L"Тёмные часы 2" },
+        LocalizedText{ TXT_TRAY_FLAT_CLOCK, L"Плоские часы" },
+        LocalizedText{ TXT_TRAY_STOPWATCH, L"Секундомер" },
+        LocalizedText{ TXT_TRAY_CALENDAR_WITH_CLOCK, L"Календарь с часами" },
         LocalizedText{ TXT_RESOURCE_LIBRARY_FAILED, L"Не удалось подготовить библиотеку ресурсов (0x%08X)." },
         LocalizedText{ TXT_FIND_BACKWARD, L"Искать н&азад" },
         LocalizedText{ TXT_FIND_ENDS_WITH, L"&Конец строки" },
@@ -20613,11 +20779,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"поисков текущего сеанса.\r\n\r\nПЕЧАТЬ СПРАВКИ И ЛИЦЕНЗИИ\r\nВ справке или тексте лицензии в "
             L"окне О программе Ctrl+P печатает весь текст. Windows 11 использует современное окно печати; "
             L"старые версии Windows, запуск с правами администратора или неудачное открытие современного "
-            L"окна используют классическое окно.\r\n\r\nВНЕШНИЙ ВИД ПРИЛОЖЕНИЯ\r\nНа вкладке Программа выбор "
-            L"другого значка уведомлений включает ретрозначок уведомлений. Оба параметра меняют только "
-            L"значок уведомлений после Применить или Сохранить.\r\n\r\nВид окон: Системный; Заголовки "
-            L"Windows Basic; Заголовки Windows Standard; Заголовки Windows Classic; Windows Standard; "
-            L"Windows Classic. Оба полных стиля требуют отключённых тем."
+            L"окна используют классическое окно.\r\n\r\nВНЕШНИЙ ВИД ПРИЛОЖЕНИЯ\r\nНа вкладке Программа "
+            L"включите параметр Другой значок уведомлений и выберите значок. Изменение вступает в силу после "
+            L"нажатия Применить или Сохранить.\r\n\r\nВид окон: Системный; Заголовки Windows Basic; "
+            L"Заголовки Windows Standard; Заголовки Windows Classic; Windows Standard; Windows Classic. Оба "
+            L"полных стиля требуют отключённых тем."
         },
         LocalizedText{ TXT_ABOUT_TEXT,
             L"Часы и календари\r\n\r\nПрограмма Win32 для показа до 32 независимо настроенных перемещаемых "

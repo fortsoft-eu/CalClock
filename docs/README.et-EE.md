@@ -228,8 +228,8 @@ tõrge kasutavad klassikalist printimisdialoogi.
 
 ## Rakenduse ilme
 
-Rakenduse vahekaardil lubab Alternatiivne teavitusikoon valiku Teavitusala retroikoon. Mõlemad muudavad ainult
-teavitusikooni pärast Rakenda või Salvesta vajutamist.
+Märgi vahekaardil Rakendus ruut Alternatiivne teavitusikoon ja vali ikoon. Muudatus jõustub pärast nupu
+Rakenda või Salvesta vajutamist.
 
 Akende kujundus: Süsteemne; Windows Basicu tiitliribad; Windows Standard tiitliribad; Windows Classic
 tiitliribad; Windows Standard; Windows Classic. Mõlemad tervikliku akna stiilid nõuavad keelatud kujundusi.

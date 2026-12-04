@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.3.1
+ * Last modified for version 1.8.1.0
  */
 
 #define wmain AlarmSettingsRegressionEntry
@@ -2640,6 +2640,8 @@ int wmain(int argc, wchar_t** argv) {
     InstallCalendarLocaleHook();
     LoadTimeZoneList(&timeZones);
     hInstance = GetModuleHandleW(nullptr);
+    Require(SUCCEEDED(programIcons.Initialize(hInstance, calculatorArtifacts + L"\\calculator-icons")),
+        "load the embedded program icons for Settings");
     WNDCLASSW controller = {};
     controller.lpfnWndProc = CalculatorTestController;
     controller.hInstance = hInstance;

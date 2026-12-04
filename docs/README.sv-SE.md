@@ -285,8 +285,8 @@ dialogen öppnas använder den klassiska utskriftsdialogen.
 
 ## Programmets utseende
 
-På fliken Program aktiverar Alternativ meddelandeikon alternativet Retroikon i meddelandefältet. Båda
-alternativen ändrar endast meddelandeikonen efter Verkställ eller Spara.
+På fliken Program markerar du Alternativ meddelandeikon och väljer en ikon. Ändringen träder i kraft när du
+klickar på Verkställ eller Spara.
 
 Fönsterutseende: Systemstandard; Windows Basic-namnlister; Windows Standard-namnlister; Windows Classic-
 namnlister; Windows Standard; Windows Classic. Båda fullständiga fönsterstilarna kräver inaktiverade teman.

@@ -231,8 +231,8 @@ id-djalogu modern jużaw id-djalogu klassiku.
 
 ## Dehra tal-applikazzjoni
 
-Fit-tab Applikazzjoni, Ikona alternattiva tan-notifika tippermetti Ikona ta' notifika retro. Iż-żewġ għażliet
-jibdlu biss l-ikona tan-notifika wara Applika jew Issejvja.
+Fit-tab Applikazzjoni, immarka l-għażla Ikona alternattiva ta’ notifika u agħżel ikona. Il-bidla tidħol fis-
+seħħ meta tikklikkja Applika jew Issejvja.
 
 Dehra tat-twieqi: Tas-sistema; Titli Windows Basic; Titli Windows Standard; Titli Windows Classic; Windows
 Standard; Windows Classic. Iż-żewġ stili sħaħ jeħtieġu temi diżattivati.

@@ -285,8 +285,8 @@ bruger den klassiske udskriftsdialog.
 
 ## Programmets udseende
 
-På fanen Program aktiverer Alternativt meddelelsesikon valget Retroikon i meddelelsesområdet. Begge
-indstillinger ændrer kun meddelelsesikonet efter Anvend eller Gem.
+På fanen Program skal du markere Alternativt meddelelsesikon og vælge et ikon. Ændringen træder i kraft, når
+du klikker på Anvend eller Gem.
 
 Vinduers udseende: Systemstandard; Windows Basic-titellinjer; Windows Standard-titellinjer; Windows Classic-
 titellinjer; Windows Standard; Windows Classic. Begge komplette vinduesstile kræver deaktiverede temaer.

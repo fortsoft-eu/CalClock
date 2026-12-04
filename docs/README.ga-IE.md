@@ -237,8 +237,8 @@ ar oscailt na dialóige nua-aimseartha an dialóg chlasaiceach.
 
 ## Cuma an fheidhmchláir
 
-Ar an gcluaisín Feidhmchlár, cumasaíonn Deilbhín fógra eile an rogha Deilbhín fógra i stíl retró. Ní athraíonn
-na roghanna ach an deilbhín fógra tar éis Cuir i bhfeidhm nó Sábháil.
+Ar an gcluaisín Feidhmchlár, cuir tic leis an rogha Deilbhín fógra malartach agus roghnaigh deilbhín. Tagann
+an t-athrú i bhfeidhm nuair a chliceálann tú Cuir i bhfeidhm nó Sábháil.
 
 Cuma na bhfuinneog: Réamhshocrú córais; Teidil Windows Basic; Teidil Windows Standard; Teidil Windows Classic;
 Windows Standard; Windows Classic. Éilíonn an dá stíl iomlán go mbeidh téamaí díchumasaithe.

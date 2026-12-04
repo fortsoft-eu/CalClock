@@ -236,8 +236,8 @@ sodobnega okna uporabljajo klasično okno.
 
 ## Videz aplikacije
 
-Na zavihku Program možnost Druga ikona za obvestila omogoči Retro ikona v območju za obvestila. Obe možnosti
-spremenita samo ikono za obvestila po Uporabi ali Shrani.
+Na zavihku Program označite možnost Druga ikona za obvestila in izberite ikono. Sprememba začne veljati, ko
+kliknete Uporabi ali Shrani.
 
 Videz oken: Sistemski; Glave Windows Basic; Glave Windows Standard; Glave Windows Classic; Windows Standard;
 Windows Classic. Oba celotna sloga zahtevata izključene teme.

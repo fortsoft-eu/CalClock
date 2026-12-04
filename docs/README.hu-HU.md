@@ -233,8 +233,8 @@ ablak megnyitási hibája a klasszikus ablakot használják.
 
 ## Az alkalmazás megjelenése
 
-Az Alkalmazás lapon a Másik értesítési ikon engedélyezi a Retró értesítési ikon lehetőséget. Mindkettő csak az
-értesítési ikont módosítja az Alkalmaz vagy Mentés megnyomása után.
+Az Alkalmazás lapon jelölje be a Másik értesítési ikon lehetőséget, majd válasszon ikont. A módosítás az
+Alkalmaz vagy a Mentés gombra kattintva lép életbe.
 
 Ablakok megjelenése: Rendszer szerinti; Windows Basic-címsorok; Windows Standard-címsorok; Windows Classic-
 címsorok; Windows Standard; Windows Classic. Mindkét teljes ablakstílushoz letiltott témák szükségesek.

@@ -276,8 +276,8 @@ durumunda klasik yazdırma iletişim kutusu kullanılır.
 
 ## Uygulama görünümü
 
-Uygulama sekmesinde Alternatif bildirim simgesi, Retro bildirim simgesi seçeneğini etkinleştirir. Her iki
-seçenek de yalnızca bildirim simgesini Uygula veya Kaydet sonrasında değiştirir.
+Uygulama sekmesinde Alternatif bildirim simgesi seçeneğini işaretleyip bir simge seçin. Değişiklik Uygula veya
+Kaydet düğmesine basınca geçerli olur.
 
 Pencere görünümü: Sistem; Windows Basic başlıkları; Windows Standard başlıkları; Windows Classic başlıkları;
 Windows Standard; Windows Classic. İki tam pencere stili de temaların devre dışı olmasını gerektirir.

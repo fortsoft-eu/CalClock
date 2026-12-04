@@ -287,8 +287,8 @@ older Windows versions, elevated runs, or failure to open the modern dialog use 
 
 ## Application appearance
 
-On the Application tab, Alternative notification icon enables Old school icon. Both options affect only the
-notification icon and take effect after Apply or Save.
+On the Application tab, select Alternative notification icon to choose an icon. The change takes effect after
+Apply or Save.
 
 Window appearance: System default; Windows Basic title bars; Windows Standard title bars; Windows Classic
 title bars; Windows Standard; Windows Classic. Both complete-window styles require disabled themes.

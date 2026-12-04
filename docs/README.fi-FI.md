@@ -283,8 +283,8 @@ käyttävät perinteistä tulostusikkunaa.
 
 ## Sovelluksen ulkoasu
 
-Sovellus-välilehdellä Vaihtoehtoinen ilmoituskuvake ottaa käyttöön Ilmoitusalueen retrokuvake -valinnan.
-Molemmat muuttavat vain ilmoituskuvaketta Käytä- tai Tallenna-painikkeen painamisen jälkeen.
+Valitse Sovellus-välilehdellä Vaihtoehtoinen ilmoituskuvake ja valitse kuvake. Muutos tulee voimaan, kun
+painat Käytä tai Tallenna.
 
 Ikkunoiden ulkoasu: Järjestelmä; Windows Basic -otsikot; Windows Standard -otsikot; Windows Classic -otsikot;
 Windows Standard; Windows Classic. Molemmat koko ikkunan tyylit edellyttävät poistettuja teemoja.

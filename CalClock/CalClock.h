@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.8.0.0
+ * Last modified for version 1.8.1.0
  */
 
 #pragma once
@@ -66,6 +66,7 @@ const int FULLSCREEN_PADDING_MAX = 400;
 const int DIGITAL_BORDER_WIDTH_MAX = 200;
 const unsigned int ALARM_DAYS_ALL = 0x7F;
 const int SETTINGS_TAB_COUNT = 6;
+constexpr int ALTERNATIVE_TRAY_ICON_INDICES[] = { 1, 4, 5, 6, 7, 8, 2 };
 const int MONITOR_COLUMN_COUNT = 8;
 
 /// Identifies the shared keyboard-navigation subclass for About and Help text controls.
@@ -478,7 +479,12 @@ enum TextId {
     TXT_CALCULATOR_SELECT_OFFSET,
     TXT_CALCULATOR_TIME_GAP,
     TXT_ALTERNATIVE_TRAY_ICON,
-    TXT_CLASSIC_TRAY_ICON,
+    TXT_TRAY_LIGHT_CLOCK,
+    TXT_TRAY_DARK_CLOCK_ONE,
+    TXT_TRAY_DARK_CLOCK_TWO,
+    TXT_TRAY_FLAT_CLOCK,
+    TXT_TRAY_STOPWATCH,
+    TXT_TRAY_CALENDAR_WITH_CLOCK,
     TXT_RESOURCE_LIBRARY_FAILED,
     TXT_FIND_BACKWARD,
     TXT_FIND_ENDS_WITH,
@@ -613,7 +619,7 @@ struct SettingsSnapshot {
     AppLanguage language = LANG_EN_US;
     DWORD options = 0;
     bool alternativeTrayIcon = false;
-    bool classicTrayIcon = false;
+    int alternativeTrayIconIndex = ALTERNATIVE_TRAY_ICON_INDICES[0];
     bool themesDisabled = false;
     bool windows2000Style = false;
     bool basicWindowHeaders = false;

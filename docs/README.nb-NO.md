@@ -274,8 +274,8 @@ moderne dialogen bruker den klassiske utskriftsdialogen.
 
 ## Programmets utseende
 
-På fanen Program aktiverer Alternativt varslingsikon valget Retroikon i systemstatusfeltet. Begge valgene
-endrer bare varslingsikonet etter Bruk eller Lagre.
+På fanen Program merker du av for Alternativt varslingsikon og velger et ikon. Endringen trer i kraft når du
+klikker Bruk eller Lagre.
 
 Vindusutseende: Systemstandard; Windows Basic-tittellinjer; Windows Standard-tittellinjer; Windows Classic-
 tittellinjer; Windows Standard; Windows Classic. Begge komplette vindusstiler krever deaktiverte temaer.

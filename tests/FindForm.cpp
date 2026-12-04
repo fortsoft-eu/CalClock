@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.8.0.0
+ * Last modified for version 1.8.1.0
  */
 
 #define NOMINMAX
@@ -115,7 +115,7 @@ static void TestProgramIcons(const std::wstring& directory) {
     Require(CompareFileTime(&before.ftLastWriteTime, &after.ftLastWriteTime) == 0,
         "valid library cache is not rewritten");
     const int sizes[] = { 16, 20, 24, 32, 48, 64, 256 };
-    for (int index = 0; index < 5; index++) {
+    for (int index = 0; index <= 8; index++) {
         for (int size : sizes) {
             HICON icon = programIcons.LoadIconAtIndex(index, size, size);
             Require(icon != nullptr, "load every indexed icon at every requested native size");
@@ -277,7 +277,7 @@ static void TestPackedOptions() {
     value.fontItalic = true;
     value.useNtpTime = true;
     value.alternativeTrayIcon = true;
-    value.classicTrayIcon = true;
+    value.alternativeTrayIconIndex = 4;
     value.helpWindowState.maximized = true;
     WidgetConfig& widget = value.widgets.front();
     widget.options = 0x80000000;
@@ -298,7 +298,7 @@ static void TestPackedOptions() {
     SettingsSnapshot restored = {};
     Require(ReadSettingsXml(testXmlPath, LANG_EN_US, CreateStoredWidgetDefaults, &restored),
         "read packed application options");
-    Require(restored.options == 0x800021FF
+    Require(restored.options == 0x800020FF
             && restored.themesDisabled
             && restored.windows2000Style
             && restored.snapWidgetsToWorkArea
@@ -307,7 +307,7 @@ static void TestPackedOptions() {
             && restored.fontItalic
             && restored.useNtpTime
             && restored.alternativeTrayIcon
-            && restored.classicTrayIcon
+            && restored.alternativeTrayIconIndex == 4
             && restored.helpWindowState.maximized,
         "all options and unknown bits survive XML round trip");
     Require(restored.widgets.size() == 1, "packed options preserve one widget");
@@ -341,9 +341,13 @@ static void TestPackedOptions() {
     Require(WriteSettingsXml(testXmlPath, value), "serialize disabled parent options");
     Require(ReadSettingsXml(testXmlPath, LANG_EN_US, CreateStoredWidgetDefaults, &restored),
         "read disabled parent options");
-    Require(!restored.windows2000Style && !restored.classicTrayIcon,
-        "dependent style and classic-icon flags require their parent options");
+    Require(!restored.windows2000Style
+            && !restored.alternativeTrayIcon
+            && restored.alternativeTrayIconIndex == 4,
+        "turning off the alternative icon preserves the stored choice");
     xml = ReadTestBytes(testXmlPath);
+    Require(xml.find(" alternativeTrayIconIndex=\"4\"") != std::string::npos,
+        "XML stores the actual resource index as a number");
     size_t start = xml.find("options=\"");
     Require(start != std::string::npos, "serialized XML contains one packed Options value");
     if (start != std::string::npos) {
@@ -495,7 +499,7 @@ static void TestSharedProgramIcons() {
     HICON alternativeIcon = trayIcon.hIcon;
     Require(alternativeIcon != nullptr && alternativeIcon != defaultIcon,
         "the alternative notification icon uses its own cached handle");
-    classicTrayIcon = true;
+    alternativeTrayIconIndex = 4;
     UpdateTrayIcon();
     HICON classicIcon = trayIcon.hIcon;
     Require(classicIcon != nullptr && classicIcon != alternativeIcon,
@@ -505,7 +509,7 @@ static void TestSharedProgramIcons() {
     RemoveTrayIcon();
     RequireUsableIcon(classicIcon, "removing the notification icon preserves its cached handle");
     alternativeTrayIcon = false;
-    classicTrayIcon = false;
+    alternativeTrayIconIndex = 1;
     hController = controller;
 }
 
@@ -876,9 +880,13 @@ static void TestApplicationHeaderDraft() {
 }
 
 /// Captures native client painting into memory without displaying or activating a test window.
-static std::vector<BYTE> CaptureControlPixels(HWND control) {
+static std::vector<BYTE> CaptureControlPixels(HWND control, const RECT* area = nullptr) {
     RECT bounds = {};
-    GetClientRect(control, &bounds);
+    if (area != nullptr) {
+        bounds = *area;
+    } else {
+        GetClientRect(control, &bounds);
+    }
     int width = bounds.right - bounds.left;
     int height = bounds.bottom - bounds.top;
     HDC dc = CreateCompatibleDC(nullptr);
@@ -896,6 +904,7 @@ static std::vector<BYTE> CaptureControlPixels(HWND control) {
         HGDIOBJ previous = SelectObject(dc, bitmap);
         size_t length = static_cast<size_t>(width) * height * 4;
         std::fill_n(static_cast<BYTE*>(bits), length, static_cast<BYTE>(0xFF));
+        SetViewportOrgEx(dc, -bounds.left, -bounds.top, nullptr);
         SendMessageW(control, WM_PRINTCLIENT, reinterpret_cast<WPARAM>(dc), PRF_CLIENT | PRF_ERASEBKGND);
         GdiFlush();
         pixels.assign(static_cast<BYTE*>(bits), static_cast<BYTE*>(bits) + length);
@@ -1279,9 +1288,9 @@ static void TestTrayIconDraft() {
     useNtpTime = false;
     themesDisabled = false;
     alternativeTrayIcon = false;
-    classicTrayIcon = false;
+    alternativeTrayIconIndex = 1;
     settingsAlternativeTrayIcon = false;
-    settingsClassicTrayIcon = false;
+    settingsAlternativeTrayIconIndex = 1;
     hSettings = CreateSettingsDialog(IDD_SETTINGS, nullptr, SettingsDialogProc, 0);
     Require(hSettings != nullptr && CreateSettingsControls(5), "create actual Application settings page");
     LoadAlarm(AlarmConfiguration(1));
@@ -1297,45 +1306,128 @@ static void TestTrayIconDraft() {
     widgets[0]->window = TestCreateWindowExW(WS_EX_NOACTIVATE, L"STATIC", L"", WS_POPUP,
         0, 0, 1, 1, nullptr, nullptr, hInstance, nullptr);
     TestSystemStyleRecreation();
-    if (hAlternativeTrayIconCheck != nullptr && hClassicTrayIconCheck != nullptr) {
-        Require(!IsWindowEnabled(hClassicTrayIconCheck), "classic icon initially requires alternative icon");
+    if (hAlternativeTrayIconCheck != nullptr && hTrayIconCombo != nullptr) {
+        const wchar_t* labels[] = {
+            L"Light Clock",
+            L"Dark Clock One",
+            L"Dark Clock Two",
+            L"Flat Clock",
+            L"Alarm",
+            L"Stopwatch",
+            L"Calendar with Clock"
+        };
+        const int indexes[] = { 1, 4, 5, 6, 7, 8, 2 };
+        Require(!IsWindowEnabled(hTrayIconCombo), "the alternative icon selector initially appears disabled");
+        Require(CompareStringOrdinal(GetControlText(hAlternativeTrayIconCheck).c_str(), -1,
+                L"Alternative notification icon", -1, TRUE) == CSTR_EQUAL,
+            "the parent option identifies the selector's purpose");
+        RECT checkbox = ControlRect(hAlternativeTrayIconCheck, hApplicationPage);
+        RECT field = ControlRect(hTrayIconCombo, hApplicationPage);
+        RECT authored = DialogResourceControlUnits(IDD_SETTINGS_APPLICATION, ID_TRAY_ICON_CHOICE);
+        Require(authored.left == 5 && authored.right - authored.left == 127,
+            "the dialog template sets the selector's left edge and 127 DLU width");
+        Require(field.left == checkbox.left && field.right - field.left == SettingsDialogWidth(127),
+            "the actual selector is flush with the checkboxes and uses the template width");
+        Require(ControlTextBaseline(hTrayIconCombo) == ControlTextBaseline(hApplicationStyleRadios[1]),
+            "the alternative icon selector and title-bar radio share a text baseline");
+        Require(SendMessageW(hTrayIconCombo, CB_GETCOUNT, 0, 0) == ARRAYSIZE(indexes),
+            "all seven choices are available");
+        HIMAGELIST images = reinterpret_cast<HIMAGELIST>(SendMessageW(hTrayIconCombo,
+            CBEM_GETIMAGELIST, 0, 0));
+        Require(images != nullptr && ImageList_GetImageCount(images) == ARRAYSIZE(indexes),
+            "all seven items have native icons");
         SetCheck(hAlternativeTrayIconCheck, true);
         HandleSettingsCommand(ID_ALTERNATIVE_TRAY_ICON, BN_CLICKED);
-        Require(IsWindowEnabled(hClassicTrayIconCheck)
-                && settingsAlternativeTrayIcon
-                && !alternativeTrayIcon
-                && TrayIconIndex() == 0,
-            "changing the icon draft has no tray effect");
-        SetCheck(hClassicTrayIconCheck, true);
-        HandleSettingsCommand(ID_CLASSIC_TRAY_ICON, BN_CLICKED);
-        Require(settingsClassicTrayIcon && !classicTrayIcon, "classic draft waits for Apply or OK");
+        Require(IsWindowEnabled(hTrayIconCombo) && settingsAlternativeTrayIcon && TrayIconIndex() == 0,
+            "enabling the selector has no immediate tray effect");
+        HWND nativeCombo = GetSettingsComboBox(hTrayIconCombo);
+        Require((GetWindowLongPtrW(hSettings, GWL_EXSTYLE) & WS_EX_NOACTIVATE) != 0,
+            "the private Settings window is nonactivating");
+        SetWindowPos(hSettings, nullptr, 0, 0, 0, 0,
+            SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+        SetWindowPos(hApplicationPage, nullptr, 0, 0, 0, 0,
+            SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+        const HWND lowerChecks[] = {
+            hUseXmlSettingsCheck,
+            hSnapToWorkAreaCheck,
+            hStartWithWindowsCheck,
+            hWarnUnsavedChangesCheck
+        };
+        const HWND adjacentRadios[] = {
+            hApplicationStyleRadios[2],
+            hApplicationStyleRadios[4],
+            hApplicationStyleRadios[3],
+            hApplicationStyleRadios[5]
+        };
+        const LONG expectedOffset = SettingsDialogHeight(4);
+        RECT page = {};
+        GetClientRect(hApplicationPage, &page);
+        for (int index = 0; index < ARRAYSIZE(lowerChecks); index++) {
+            HWND lower = lowerChecks[index];
+            HWND radio = adjacentRadios[index];
+            RECT lowerUnits = DialogResourceControlUnits(IDD_SETTINGS_APPLICATION, GetDlgCtrlID(lower));
+            RECT radioUnits = DialogResourceControlUnits(IDD_SETTINGS_APPLICATION, GetDlgCtrlID(radio));
+            Require(lowerUnits.top - radioUnits.top == 4,
+                "the resource places each lower checkbox 4 DLU down");
+            Require(ControlTextBaseline(lower) - ControlTextBaseline(radio) == expectedOffset,
+                "each lower checkbox baseline is 4 DLU below the adjacent radio");
+            LONG lowerText = RenderedControlTextTop(lower);
+            LONG radioText = RenderedControlTextTop(radio);
+            Require(lowerText != LONG_MIN && radioText != LONG_MIN && lowerText - radioText == expectedOffset,
+                "the actual lower checkbox text is painted 4 DLU below the adjacent radio");
+            Require(ControlRect(lower, hApplicationPage).bottom <= page.bottom,
+                "the shifted checkbox is fully inside the Application page");
+        }
+        UpdateComboBoxDropDownMetrics(hTrayIconCombo);
+        LONGLONG fieldWidth = static_cast<LONGLONG>(field.right) - field.left;
+        Require(SendMessageW(nativeCombo, CB_GETDROPPEDWIDTH, 0, 0) == fieldWidth,
+            "the dropdown retains the field width when all items fit");
+        RECT iconArea = {};
+        int iconWidth = 0;
+        int iconHeight = 0;
+        Require(ComboBoxTextRect(nativeCombo, &iconArea)
+                && ImageList_GetIconSize(images, &iconWidth, &iconHeight),
+            "the selected icon occupies the leading part of the native selection rectangle");
+        iconArea.right = iconArea.left + iconWidth;
+        std::vector<BYTE> previous;
+        for (int index = 0; index < ARRAYSIZE(indexes); index++) {
+            wchar_t label[64] = {};
+            COMBOBOXEXITEMW item = {};
+            item.mask = CBEIF_TEXT | CBEIF_IMAGE | CBEIF_SELECTEDIMAGE;
+            item.iItem = index;
+            item.pszText = label;
+            item.cchTextMax = ARRAYSIZE(label);
+            Require(SendMessageW(hTrayIconCombo, CBEM_GETITEMW, 0, reinterpret_cast<LPARAM>(&item))
+                    && wcscmp(label, labels[index]) == 0
+                    && item.iImage == index
+                    && item.iSelectedImage == index,
+                "every icon item has its localized caption and the matching image slot");
+            SetComboSelection(hTrayIconCombo, index);
+            SendMessageW(hApplicationPage, WM_COMMAND, MAKEWPARAM(ID_TRAY_ICON_CHOICE, CBN_SELCHANGE),
+                reinterpret_cast<LPARAM>(hTrayIconCombo));
+            Require(settingsAlternativeTrayIconIndex == indexes[index] && TrayIconIndex() == 0,
+                "the selected resource index remains a draft until Apply");
+            std::vector<BYTE> pixels = CaptureControlPixels(nativeCombo, &iconArea);
+            Require(!pixels.empty() && pixels != previous, "the selected field paints each choice's icon");
+            previous.swap(pixels);
+        }
         SetCheck(hAlternativeTrayIconCheck, false);
         HandleSettingsCommand(ID_ALTERNATIVE_TRAY_ICON, BN_CLICKED);
-        Require(!IsWindowEnabled(hClassicTrayIconCheck)
-                && !GetCheck(hClassicTrayIconCheck)
-                && !settingsClassicTrayIcon,
-            "turning off the parent disables and clears the classic draft");
-        alternativeTrayIcon = true;
-        classicTrayIcon = false;
-        Require(TrayIconIndex() == 1, "committed alternative selects index one");
-        classicTrayIcon = true;
-        Require(TrayIconIndex() == 4, "committed classic selects index four");
-        alternativeTrayIcon = false;
-        Require(TrayIconIndex() == 0, "default tray uses index zero");
-        classicTrayIcon = false;
+        Require(!IsWindowEnabled(hTrayIconCombo)
+                && GetSettingsComboSelection(hTrayIconCombo) == 6
+                && settingsAlternativeTrayIconIndex == 2,
+            "disabling the selector retains the selected icon");
+        Require(CaptureControlPixels(nativeCombo, &iconArea) != previous,
+            "the unavailable selection paints a disabled icon");
         SetCheck(hAlternativeTrayIconCheck, true);
         HandleSettingsCommand(ID_ALTERNATIVE_TRAY_ICON, BN_CLICKED);
-        SetCheck(hClassicTrayIconCheck, true);
-        HandleSettingsCommand(ID_CLASSIC_TRAY_ICON, BN_CLICKED);
         HandleSettingsCommand(ID_APPLY, BN_CLICKED);
-        Require(alternativeTrayIcon && classicTrayIcon && TrayIconIndex() == 4,
-            "actual Apply commits both icon options");
+        Require(alternativeTrayIcon && TrayIconIndex() == 2, "Apply commits the selected resource index");
         SetCheck(hAlternativeTrayIconCheck, false);
         HandleSettingsCommand(ID_ALTERNATIVE_TRAY_ICON, BN_CLICKED);
         warnOnUnsavedChanges = false;
         HandleSettingsCommand(ID_CANCEL, BN_CLICKED);
-        Require(alternativeTrayIcon && classicTrayIcon && TrayIconIndex() == 4,
-            "actual Cancel discards pending icon changes");
+        Require(alternativeTrayIcon && TrayIconIndex() == 2, "Cancel discards pending icon changes");
     }
     if (hSettings != nullptr) {
         DestroySettingsChildControls();

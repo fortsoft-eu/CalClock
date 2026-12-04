@@ -298,8 +298,8 @@ d’administrateur ou l’échec de son ouverture utilisent la boîte de dialogu
 
 ## Apparence de l’application
 
-Dans l’onglet Application, Autre icône de notification active Icône de notification rétro. Ces options
-modifient uniquement l’icône de notification après Appliquer ou Enregistrer.
+Dans l’onglet Application, cochez Autre icône de notification, puis choisissez une icône. La modification
+prend effet après Appliquer ou Enregistrer.
 
 Apparence des fenêtres: Système; Barres de titre Windows Basic; Barres de titre Windows Standard; Barres de
 titre Windows Classic; Windows Standard; Windows Classic. Les deux styles de fenêtre complets nécessitent des

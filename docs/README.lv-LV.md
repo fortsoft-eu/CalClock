@@ -227,7 +227,8 @@ klasisko dialogu.
 
 ## Lietotnes izskats
 
-Cilnē Programma opcija Alternatīva paziņojumu ikona iespējo Retro paziņojumu apgabala ikona. Abas opcijas maina tikai paziņojumu ikonu pēc Lietot vai Saglabāt nospiešanas.
+Cilnē Programma atzīmējiet opciju Alternatīva paziņojumu ikona un izvēlieties ikonu. Izmaiņa stājas spēkā pēc
+noklikšķināšanas uz Lietot vai Saglabāt.
 
 Logu izskats: Sistēmas; Windows Basic virsraksti; Windows Standard virsraksti; Windows Classic virsraksti;
 Windows Standard; Windows Classic. Abiem pilna loga stiliem vajadzīgi atspējoti dizaini.

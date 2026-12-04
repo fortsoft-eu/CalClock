@@ -275,8 +275,8 @@ hefðbundna prentgluggann.
 
 ## Útlit forritsins
 
-Á flipanum Forrit virkjar Annað tilkynningatákn valkostinn Retrótákn á tilkynningasvæði. Báðir valkostir
-breyta aðeins tilkynningatákninu eftir Nota eða Vista.
+Á flipanum Forrit skaltu merkja við Annað tilkynningatákn og velja tákn. Breytingin tekur gildi þegar þú velur
+Nota eða Vista.
 
 Útlit glugga: Kerfissjálfgefið; Windows Basic titilstikur; Windows Standard titilstikur; Windows Classic
 titilstikur; Windows Standard; Windows Classic. Báðir heildarstílarnir krefjast þess að slökkt sé á þemum.

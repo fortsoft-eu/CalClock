@@ -276,8 +276,8 @@ nowoczesnego okna używają klasycznego okna drukowania.
 
 ## Wygląd aplikacji
 
-Na karcie Aplikacja opcja Alternatywna ikona powiadomień udostępnia opcję Ikona powiadomień w stylu retro.
-Obie zmieniają wyłącznie ikonę powiadomień po Zastosuj lub Zapisz.
+Na karcie Aplikacja zaznacz opcję Alternatywna ikona powiadomień i wybierz ikonę. Zmiana zacznie obowiązywać
+po kliknięciu Zastosuj lub Zapisz.
 
 Wygląd okien: Systemowy; Paski tytułu Windows Basic; Paski tytułu Windows Standard; Paski tytułu Windows
 Classic; Windows Standard; Windows Classic. Oba pełne style wymagają wyłączonych motywów.

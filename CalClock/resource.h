@@ -28,7 +28,7 @@
 #define IDR_BELL_6                              125
 #define IDD_FIND                                119
 #define ID_ALTERNATIVE_TRAY_ICON                5153
-#define ID_CLASSIC_TRAY_ICON                    5154
+#define ID_TRAY_ICON_CHOICE                     5154
 #define ID_HELP_CONTENTS                        40001
 #define IDC_FIND_LABEL                          5200
 #define IDC_FIND_TEXT                           5201

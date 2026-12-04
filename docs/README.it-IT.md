@@ -295,8 +295,8 @@ un errore nell’apertura della finestra moderna utilizzano la finestra classica
 
 ## Aspetto dell’applicazione
 
-Nella scheda Applicazione, Icona di notifica alternativa abilita Icona di notifica retrò. Le due opzioni
-modificano solo l’icona di notifica dopo Applica o Salva.
+Nella scheda Applicazione, seleziona Icona di notifica alternativa e scegli un’icona. La modifica ha effetto
+dopo Applica o Salva.
 
 Aspetto delle finestre: Sistema; Titoli Windows Basic; Titoli Windows Standard; Titoli Windows Classic;
 Windows Standard; Windows Classic. Entrambi gli stili completi richiedono temi disattivati.

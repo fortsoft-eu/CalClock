@@ -272,8 +272,8 @@ používajú klasický tlačový dialóg.
 
 ## Vzhľad aplikácie
 
-Na karte Aplikácia voľba Alternatívna ikona v oblasti oznámení sprístupní voľbu Retro ikona v oblasti
-oznámení. Obe voľby menia iba ikonu v oblasti oznámení a prejavia sa po stlačení Použiť alebo Uložiť.
+Na karte Aplikácia začiarknite voľbu Alternatívna ikona v oblasti oznámení a vyberte ikonu. Zmena sa prejaví
+po stlačení Použiť alebo Uložiť.
 
 Vzhľad okien: Systémový; Záhlavia Windows Basic; Záhlavia Windows Standard; Záhlavia Windows Classic; Windows
 Standard; Windows Classic. Oba štýly celých okien vyžadujú vypnuté motívy.

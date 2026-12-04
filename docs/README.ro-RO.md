@@ -232,8 +232,8 @@ deschiderii dialogului modern folosesc dialogul clasic.
 
 ## Aspectul aplicației
 
-În fila Aplicație, Pictogramă de notificare alternativă activează Pictogramă de notificare retro. Ambele
-opțiuni schimbă doar pictograma de notificare după Aplicare sau Salvare.
+În fila Aplicație, bifați Pictogramă de notificare alternativă și alegeți o pictogramă. Modificarea intră în
+vigoare după ce apăsați Aplicare sau Salvare.
 
 Aspectul ferestrelor: Sistem; Titluri Windows Basic; Titluri Windows Standard; Titluri Windows Classic;
 Windows Standard; Windows Classic. Ambele stiluri complete necesită teme dezactivate.

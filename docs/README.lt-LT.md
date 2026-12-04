@@ -229,8 +229,8 @@ atidarymas naudoja klasikinį dialogą.
 
 ## Programos išvaizda
 
-Kortelėje Programa pasirinkus Alternatyvi pranešimų piktograma įjungiama Retro pranešimų srities piktograma.
-Abi parinktys keičia tik pranešimų piktogramą paspaudus Taikyti arba Įrašyti.
+Kortelėje Programa pažymėkite Alternatyvi pranešimų srities piktograma ir pasirinkite piktogramą. Pakeitimas
+įsigalioja paspaudus Taikyti arba Įrašyti.
 
 Langų išvaizda: Sistemos; Windows Basic antraštės; Windows Standard antraštės; Windows Classic antraštės;
 Windows Standard; Windows Classic. Abiem visiems langams taikomiems stiliams būtina išjungti temas.

@@ -297,9 +297,8 @@ modernen Dialogs verwenden den klassischen Druckdialog.
 
 ## Anwendungsdarstellung
 
-Auf der Registerkarte Anwendung aktiviert das alternative Benachrichtigungssymbol die Option Retro-Symbol im
-Infobereich. Beide Optionen ändern nur das Benachrichtigungssymbol und werden mit Übernehmen oder Speichern
-wirksam.
+Aktivieren Sie auf der Registerkarte Anwendung die Option für das alternative Benachrichtigungssymbol und
+wählen Sie ein Symbol aus. Die Änderung wird mit Übernehmen oder Speichern wirksam.
 
 Fensterdarstellung: Systemstandard; Windows-Basic-Titelleisten; Windows Standard-Titelleisten; Windows
 Classic-Titelleisten; Windows Standard; Windows Classic. Beide vollständigen Fensterstile setzen deaktivierte

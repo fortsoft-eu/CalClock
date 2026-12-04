@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.8.0.0
+ * Last modified for version 1.8.1.0
  */
 
 #define NOMINMAX
@@ -903,6 +903,8 @@ int wmain(int argc, wchar_t** argv) {
         ICC_WIN95_CLASSES | ICC_STANDARD_CLASSES | ICC_USEREX_CLASSES };
     InitCommonControlsEx(&common);
     hInstance = GetModuleHandleW(nullptr);
+    Require(SUCCEEDED(programIcons.Initialize(hInstance, testXmlPath + L".icons")),
+        "load the embedded program icons for Settings");
     appLanguage = LANG_EN_US;
     useNtpTime = false;
     winsockReady = false;

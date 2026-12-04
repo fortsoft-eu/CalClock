@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.8.0.0
+ * Last modified for version 1.8.1.0
  */
 
 #define NOMINMAX
@@ -515,7 +515,7 @@ HWND hDisableThemesCheck = nullptr;
 HWND hApplicationStyleGroup = nullptr;
 HWND hApplicationStyleRadios[APPLICATION_STYLE_COUNT] = {};
 HWND hAlternativeTrayIconCheck = nullptr;
-HWND hClassicTrayIconCheck = nullptr;
+HWND hTrayIconCombo = nullptr;
 HWND hLanguageCombo = nullptr;
 HWND hSnapToWorkAreaCheck = nullptr;
 HWND hTimeSignalSoundCombo = nullptr;
@@ -597,9 +597,9 @@ static bool settingsWindows2000Headers = false;
 static bool settingsWindowsClassicHeaders = false;
 static bool settingsWindowsClassicStyle = false;
 static bool settingsAlternativeTrayIcon = false;
-static bool settingsClassicTrayIcon = false;
+static int settingsAlternativeTrayIconIndex = ALTERNATIVE_TRAY_ICON_INDICES[0];
+int alternativeTrayIconIndex = ALTERNATIVE_TRAY_ICON_INDICES[0];
 bool alternativeTrayIcon = false;
-bool classicTrayIcon = false;
 bool appFontItalic = false;
 bool displayRefreshPending = false;
 bool ntpHasSynchronized = false;
@@ -923,6 +923,7 @@ static HFONT CreateCalendarUiFont(const WidgetConfig& config, UINT dpi = 0);
 static RECT GetSettingsResourceRect(HWND parent, int id);
 
 /// Scales a control's authored position and size from its extended dialog resource using the current font.
+static RECT DialogResourceControlUnits(int resourceId, int id);
 static RECT DialogResourceControlRect(int resourceId, int id, HFONT font);
 
 /// Maps a vertical dialog-unit distance using the current interface font and existing button height limit.
@@ -960,6 +961,7 @@ static void SetControlText(HWND control, const wchar_t* text);
 static void SetControlCaption(HWND control, const wchar_t* caption);
 
 /// Changes a nonnull control's enabled state and keeps its associated color preview in the same state.
+static SIZE ApplicationIconSize(HWND window, bool smallIcon);
 static void SetControlEnabled(HWND control, bool enabled);
 
 /// Changes a nonnull control's own visibility style and keeps its associated color preview in the same state.
@@ -1842,7 +1844,7 @@ static SettingsSnapshot CaptureSettingsSnapshot() {
     snapshot.language = appLanguage;
     snapshot.options = applicationOptions;
     snapshot.alternativeTrayIcon = alternativeTrayIcon;
-    snapshot.classicTrayIcon = classicTrayIcon;
+    snapshot.alternativeTrayIconIndex = alternativeTrayIconIndex;
     snapshot.themesDisabled = themesDisabled;
     snapshot.windows2000Style = windows2000Style;
     snapshot.basicWindowHeaders = basicWindowHeaders;
@@ -1885,7 +1887,7 @@ static void ApplySettingsSnapshot(const SettingsSnapshot& snapshot) {
     appLanguage = snapshot.language;
     applicationOptions = snapshot.options;
     alternativeTrayIcon = snapshot.alternativeTrayIcon;
-    classicTrayIcon = alternativeTrayIcon && snapshot.classicTrayIcon;
+    alternativeTrayIconIndex = snapshot.alternativeTrayIconIndex;
     themesDisabled = snapshot.themesDisabled;
     windows2000Style = themesDisabled && snapshot.windows2000Style;
     windowsClassicStyle = themesDisabled && snapshot.windowsClassicStyle && !windows2000Style;
@@ -4014,6 +4016,40 @@ static bool GetSettingsTextMetrics(HWND control, TEXTMETRICW* metrics) {
     return measured;
 }
 
+/// Updates the tray choices' image list for the current native icon size and available row height.
+static void UpdateTrayIconComboImages(HWND control, LONG maximumHeight) {
+    SIZE size = ApplicationIconSize(control, true);
+    if (size.cy > maximumHeight) {
+        size.cx = MulDiv(size.cx, maximumHeight, size.cy);
+        size.cy = maximumHeight;
+    }
+    HIMAGELIST previous = reinterpret_cast<HIMAGELIST>(SendMessageW(control, CBEM_GETIMAGELIST, 0, 0));
+    int width = 0;
+    int height = 0;
+    if (previous != nullptr
+            && ImageList_GetIconSize(previous, &width, &height)
+            && width == size.cx
+            && height == size.cy) {
+        return;
+    }
+    HIMAGELIST images = ImageList_Create(size.cx, size.cy, ILC_COLOR32 | ILC_MASK,
+        ARRAYSIZE(ALTERNATIVE_TRAY_ICON_INDICES), 0);
+    if (images == nullptr) {
+        return;
+    }
+    for (int index : ALTERNATIVE_TRAY_ICON_INDICES) {
+        HICON icon = programIcons.LoadIconAtIndex(index, size.cx, size.cy);
+        if (icon == nullptr || ImageList_AddIcon(images, icon) == -1) {
+            ImageList_Destroy(images);
+            return;
+        }
+    }
+    SendMessageW(control, CBEM_SETIMAGELIST, 0, reinterpret_cast<LPARAM>(images));
+    if (previous != nullptr) {
+        ImageList_Destroy(previous);
+    }
+}
+
 /// Sizes combo rows from their font and native borders, limiting only oversized fields to the fixed height
 /// cap.
 void UpdateSettingsComboMetrics(HWND control) {
@@ -4031,13 +4067,24 @@ void UpdateSettingsComboMetrics(HWND control) {
         return;
     }
     LONG chromeHeight = bounds.bottom - bounds.top - static_cast<LONG>(selectionHeight);
-    LONG desired = std::max(1L, std::min(metrics.tmHeight + 2 * GetSystemMetrics(SM_CYBORDER),
-        MAX_SETTINGS_FIELD_HEIGHT - chromeHeight));
+    LONG maximumHeight = std::max(1L, MAX_SETTINGS_FIELD_HEIGHT - chromeHeight);
+    HFONT font = reinterpret_cast<HFONT>(SendMessageW(combo, WM_GETFONT, 0, 0));
+    LONG itemHeight = std::min(metrics.tmHeight, InformationDialogUnits(font, 0, 11).cy);
+    LONG desired = std::min(metrics.tmHeight + 2 * GetSystemMetrics(SM_CYBORDER), maximumHeight);
+    if (control == hTrayIconCombo) {
+        UpdateTrayIconComboImages(control, maximumHeight);
+        HIMAGELIST images = reinterpret_cast<HIMAGELIST>(SendMessageW(control, CBEM_GETIMAGELIST, 0, 0));
+        int width = 0;
+        int height = 0;
+        if (images != nullptr && ImageList_GetIconSize(images, &width, &height)) {
+            desired = std::max<LONG>(desired, height);
+            itemHeight = std::max<LONG>(itemHeight, height);
+        }
+        selectionHeight = SendMessageW(combo, CB_GETITEMHEIGHT, static_cast<WPARAM>(-1), 0);
+    }
     if (selectionHeight != desired) {
         SendMessageW(combo, CB_SETITEMHEIGHT, static_cast<WPARAM>(-1), desired);
     }
-    HFONT font = reinterpret_cast<HFONT>(SendMessageW(combo, WM_GETFONT, 0, 0));
-    LONG itemHeight = std::min(metrics.tmHeight, InformationDialogUnits(font, 0, 11).cy);
     if (SendMessageW(combo, CB_GETITEMHEIGHT, 0, 0) != itemHeight) {
         SendMessageW(combo, CB_SETITEMHEIGHT, 0, itemHeight);
     }
@@ -4935,10 +4982,7 @@ static void LayoutSettingsControlGrids() {
         hTestAudioOutputLabel,
         hTimeSignalVolumeLabel
     };
-    const HWND applicationChecks[] = {
-        hDisableThemesCheck,
-        hAlternativeTrayIconCheck,
-        hClassicTrayIconCheck,
+    const HWND lowerApplicationChecks[] = {
         hUseXmlSettingsCheck,
         hSnapToWorkAreaCheck,
         hStartWithWindowsCheck,
@@ -5005,15 +5049,21 @@ static void LayoutSettingsControlGrids() {
     for (int index = 1; index < ARRAYSIZE(applicationRows); index++) {
         AlignSettingsControl(applicationRows[index], applicationRows[0], index * applicationStep);
     }
-    AlignSettingsControl(applicationChecks[0], hTimeSignalVolumeLabel,
+    AlignSettingsControl(hDisableThemesCheck, hTimeSignalVolumeLabel,
         applicationSpacing.top + applicationStep);
-    for (int index = 1; index < ARRAYSIZE(applicationChecks); index++) {
-        AlignSettingsControl(applicationChecks[index], applicationChecks[0], index * applicationCheckStep);
-    }
     AlignSettingsControl(hApplicationStyleGroup, hDisableThemesCheck);
     for (int index = 0; index < ARRAYSIZE(applicationStyleRows); index++) {
-        AlignSettingsControl(applicationStyleRows[index], applicationChecks[0],
+        AlignSettingsControl(applicationStyleRows[index], hDisableThemesCheck,
             (index + 1) * applicationCheckStep);
+    }
+    AlignSettingsControl(hAlternativeTrayIconCheck, applicationStyleRows[0]);
+    AlignSettingsControl(hTrayIconCombo, applicationStyleRows[1]);
+    for (int index = 0; index < ARRAYSIZE(lowerApplicationChecks); index++) {
+        HWND checkbox = lowerApplicationChecks[index];
+        HWND radio = applicationStyleRows[index + 2];
+        RECT checkboxUnits = DialogResourceControlUnits(IDD_SETTINGS_APPLICATION, GetDlgCtrlID(checkbox));
+        RECT radioUnits = DialogResourceControlUnits(IDD_SETTINGS_APPLICATION, GetDlgCtrlID(radio));
+        AlignSettingsControl(checkbox, radio, SettingsDialogHeight(checkboxUnits.top - radioUnits.top));
     }
     UpdateApplicationStyleGroupBounds();
     for (int index = 1; index < ARRAYSIZE(timeFields); index++) {
@@ -5136,6 +5186,7 @@ static void AlignSettingsControls() {
 static void UpdateSettingsControlMetrics() {
     EnumChildWindows(hSettings, UpdateSettingsFieldMetrics, 0);
     AlignSettingsControls();
+    UpdateComboBoxDropDownMetrics(hTrayIconCombo);
     UpdateNtpLabelHeights();
     ntpLogColumnsInitialized = false;
     monitorColumnsInitialized = false;
@@ -8791,16 +8842,16 @@ static void ToggleAllFromTray() {
     RestoreLastHiddenWidgets();
 }
 
-/// Returns the committed notification-area icon index, including the dependent classic variant.
+/// Returns the committed notification-area icon.
 static int TrayIconIndex() {
-    if (!alternativeTrayIcon) {
-        return 0;
+    if (alternativeTrayIcon) {
+        return alternativeTrayIconIndex;
     }
-    return classicTrayIcon ? 4 : 1;
+    return 0;
 }
 
-/// Borrows a cached library icon at the target window's native small or large icon size.
-static HICON LoadApplicationIcon(HWND window, bool smallIcon, int iconIndex = 0) {
+/// Returns the target window's native small or large icon size.
+static SIZE ApplicationIconSize(HWND window, bool smallIcon) {
     HMODULE module = GetModuleHandleW(L"user32.dll");
     GetSystemMetricsForDpiProc getMetrics = nullptr;
     if (module != nullptr) {
@@ -8814,7 +8865,13 @@ static HICON LoadApplicationIcon(HWND window, bool smallIcon, int iconIndex = 0)
         width = getMetrics(smallIcon ? SM_CXSMICON : SM_CXICON, dpi);
         height = getMetrics(smallIcon ? SM_CYSMICON : SM_CYICON, dpi);
     }
-    return programIcons.LoadIconAtIndex(iconIndex, width, height);
+    return SIZE{ width, height };
+}
+
+/// Borrows a cached library icon at the target window's native small or large icon size.
+static HICON LoadApplicationIcon(HWND window, bool smallIcon, int iconIndex = 0) {
+    SIZE size = ApplicationIconSize(window, smallIcon);
+    return programIcons.LoadIconAtIndex(iconIndex, size.cx, size.cy);
 }
 
 /// Applies shared small and large window icons for the current DPI.
@@ -10310,7 +10367,7 @@ static LRESULT DrawSettingsComboSelection(HWND window, WPARAM wParam, LPARAM lPa
         if (font != nullptr) {
             SelectObject(item->hDC, font);
         }
-        bool disabled = (item->itemState & ODS_DISABLED) != 0;
+        bool disabled = (item->itemState & ODS_DISABLED) != 0 || !IsWindowEnabled(window);
         bool selected = !disabled && (item->itemState & ODS_SELECTED) != 0 && !themed;
         if (selected) {
             RECT selection = item->rcItem;
@@ -10330,6 +10387,18 @@ static LRESULT DrawSettingsComboSelection(HWND window, WPARAM wParam, LPARAM lPa
         SetTextColor(item->hDC, DialogFrame::GetColor(window, textColor));
         SetBkMode(item->hDC, selected ? OPAQUE : TRANSPARENT);
         RECT content = item->rcItem;
+        if (window == hTrayIconCombo) {
+            HIMAGELIST images = reinterpret_cast<HIMAGELIST>(SendMessageW(window, CBEM_GETIMAGELIST, 0, 0));
+            int width = 0;
+            int height = 0;
+            if (images != nullptr && ImageList_GetIconSize(images, &width, &height)) {
+                int top = content.top + (content.bottom - content.top - height) / 2;
+                COLORREF blend = disabled ? DialogFrame::GetColor(window, COLOR_GRAYTEXT) : CLR_DEFAULT;
+                ImageList_DrawEx(images, item->itemID, item->hDC, content.left, top, 0, 0, CLR_NONE, blend,
+                    disabled ? ILD_BLEND50 : ILD_NORMAL);
+                content.left += width + GetSystemMetrics(SM_CXEDGE);
+            }
+        }
         DrawTextW(item->hDC, text.data(), static_cast<int>(length), &content,
             DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
         RestoreDC(item->hDC, saved);
@@ -10419,6 +10488,13 @@ LRESULT CALLBACK ApplicationControlSubclassProc(HWND window, UINT msg, WPARAM wP
         case WM_NCDESTROY:
             if (window == settingsComboState.open) {
                 settingsComboState = ApplicationComboState{};
+            }
+            if (window == hTrayIconCombo) {
+                HIMAGELIST images = reinterpret_cast<HIMAGELIST>(
+                    SendMessageW(window, CBEM_SETIMAGELIST, 0, 0));
+                if (images != nullptr) {
+                    ImageList_Destroy(images);
+                }
             }
             RemovePropW(window, SETTINGS_FIELD_LABEL_PROPERTY);
             RemovePropW(window, SETTINGS_COLOR_PREVIEW_PROPERTY);
@@ -11136,6 +11212,7 @@ static INT_PTR CALLBACK SettingsDialogProc(HWND window, UINT message, WPARAM wPa
     }
     if (message == WM_DPICHANGED || message == WM_SETTINGCHANGE) {
         UpdateApplicationWindowIcons(window);
+        PostMessageW(window, WM_UPDATE_SETTINGS_CONTROL_METRICS, 0, 0);
     }
     if (message == WM_NCDESTROY) {
         ReleaseApplicationWindowIcons(window);
@@ -13350,6 +13427,15 @@ static void UpdateSettingControlAvailability(bool updateLayout) {
     }
 }
 
+/// Returns how many whole items fit above or below a combo within the monitor's work area.
+static int SettingsComboVisibleRows(int count, int rowHeight, LONG chromeHeight, const RECT& combo,
+        const RECT& workArea) {
+    LONG available = std::clamp(std::max(workArea.bottom - combo.bottom, combo.top - workArea.top),
+        0L, workArea.bottom - workArea.top);
+    return std::min(std::clamp(count, 1, SETTINGS_COMBO_VISIBLE_ITEMS),
+        static_cast<int>(std::max(0L, available - chromeHeight) / rowHeight));
+}
+
 /// Fits dropdowns to the work area with one to thirteen whole rows and retains native scrolling.
 /// Removes the positioning subclass when the native list window is destroyed.
 static LRESULT CALLBACK ComboBoxDropDownSubclassProc(HWND window, UINT msg, WPARAM wParam, LPARAM lParam,
@@ -13401,14 +13487,10 @@ static LRESULT CALLBACK ComboBoxDropDownSubclassProc(HWND window, UINT msg, WPAR
                     RECT client = {};
                     if (count >= 0 && rowHeight > 0 && GetClientRect(window, &client)) {
                         LONG chromeHeight = current.bottom - current.top - (client.bottom - client.top);
-                        LONG workHeight = information.rcWork.bottom - information.rcWork.top;
                         LONG below = std::clamp(information.rcWork.bottom - comboRect.bottom, 0L,
-                            workHeight);
-                        LONG above = std::clamp(comboRect.top - information.rcWork.top, 0L, workHeight);
-                        int rows = std::clamp(count, 1, SETTINGS_COMBO_VISIBLE_ITEMS);
-                        LONG available = std::max(below, above);
-                        rows = std::min(rows,
-                            static_cast<int>(std::max(0L, available - chromeHeight) / rowHeight));
+                            information.rcWork.bottom - information.rcWork.top);
+                        int rows = SettingsComboVisibleRows(count, rowHeight, chromeHeight, comboRect,
+                            information.rcWork);
                         LONG height = rows * rowHeight + chromeHeight;
                         LONG top = height <= below ? comboRect.bottom : comboRect.top - height;
                         top = std::clamp(top, information.rcWork.top,
@@ -13567,6 +13649,14 @@ void UpdateComboBoxDropDownMetrics(HWND combo) {
     SelectObject(dc, previousFont);
     ReleaseDC(list, dc);
     LONG width = maximumWidth + 2 * GetSystemMetrics(SM_CXEDGE);
+    if (combo == hTrayIconCombo) {
+        HIMAGELIST images = reinterpret_cast<HIMAGELIST>(SendMessageW(combo, CBEM_GETIMAGELIST, 0, 0));
+        int imageWidth = 0;
+        int imageHeight = 0;
+        if (images != nullptr && ImageList_GetIconSize(images, &imageWidth, &imageHeight)) {
+            width += imageWidth + GetSystemMetrics(SM_CXEDGE);
+        }
+    }
     DWORD listStyle = WS_BORDER;
     DWORD listExtendedStyle = 0;
     if (information.hwndList != nullptr) {
@@ -13579,12 +13669,31 @@ void UpdateComboBoxDropDownMetrics(HWND combo) {
     } else {
         width += 2 * GetSystemMetrics(SM_CXBORDER);
     }
-    width += GetSystemMetrics(SM_CXVSCROLL);
+    HWND nativeCombo = GetSettingsComboBox(combo);
     RECT rect = {};
-    if (GetWindowRect(combo, &rect)) {
-        width = std::max(width, rect.right - rect.left);
+    GetWindowRect(combo, &rect);
+    bool needsScrollbar = true;
+    if (combo == hTrayIconCombo && information.hwndList != nullptr) {
+        WINDOWINFO listInfo = {};
+        listInfo.cbSize = sizeof(listInfo);
+        MONITORINFO monitor = {};
+        monitor.cbSize = sizeof(monitor);
+        int rowHeight = static_cast<int>(SendMessageW(nativeCombo, CB_GETITEMHEIGHT, 0, 0));
+        HMONITOR display = MonitorFromWindow(combo, MONITOR_DEFAULTTONEAREST);
+        if (rowHeight > 0
+                && GetMonitorInfoW(display, &monitor)
+                && GetWindowInfo(information.hwndList, &listInfo)) {
+            LONG chromeHeight = listInfo.rcWindow.bottom - listInfo.rcWindow.top
+                - (listInfo.rcClient.bottom - listInfo.rcClient.top);
+            needsScrollbar = SettingsComboVisibleRows(count, rowHeight, chromeHeight, rect,
+                monitor.rcWork) < count;
+        }
     }
-    SendMessageW(GetSettingsComboBox(combo), CB_SETDROPPEDWIDTH, width, 0);
+    if (needsScrollbar) {
+        width += GetSystemMetrics(SM_CXVSCROLL);
+    }
+    width = std::max(width, rect.right - rect.left);
+    SendMessageW(nativeCombo, CB_SETDROPPEDWIDTH, width, 0);
 }
 
 /// Refreshes date-format captions and examples for the widget language and displayed date while retaining
@@ -14150,7 +14259,7 @@ static bool HasPendingSettingsChanges() {
             || settingsWindowsClassicHeaders != windowsClassicHeaders
             || settingsWindowsClassicStyle != windowsClassicStyle
             || settingsAlternativeTrayIcon != alternativeTrayIcon
-            || settingsClassicTrayIcon != classicTrayIcon
+            || settingsAlternativeTrayIconIndex != alternativeTrayIconIndex
             || GetCheck(hStartWithWindowsCheck) != startWithWindows
             || GetCheck(hUseXmlSettingsCheck) != storageUsesXml
             || GetCheck(hSnapToWorkAreaCheck) != snapWidgetsToWorkArea
@@ -14908,7 +15017,7 @@ static bool ApplySettingsDraft() {
         && !windows2000Headers
         && !windowsClassicHeaders;
     alternativeTrayIcon = settingsAlternativeTrayIcon;
-    classicTrayIcon = alternativeTrayIcon && settingsClassicTrayIcon;
+    alternativeTrayIconIndex = settingsAlternativeTrayIconIndex;
     int previousAppFontAntialiasing = appFontAntialiasing;
     appFontAntialiasing = settingsAppFontAntialiasing;
     appFontFace = settingsAppFontFace;
@@ -15980,6 +16089,39 @@ static bool CreateSettingsTimeControls() {
     return true;
 }
 
+/// Associates each localized caption with its resource icon and selects the saved index.
+static bool PopulateTrayIconCombo() {
+    if (hTrayIconCombo == nullptr) {
+        return false;
+    }
+    constexpr TextId labels[] = {
+        TXT_TRAY_LIGHT_CLOCK,
+        TXT_TRAY_DARK_CLOCK_ONE,
+        TXT_TRAY_DARK_CLOCK_TWO,
+        TXT_TRAY_FLAT_CLOCK,
+        TXT_ALARM,
+        TXT_TRAY_STOPWATCH,
+        TXT_TRAY_CALENDAR_WITH_CLOCK
+    };
+    static_assert(ARRAYSIZE(labels) == ARRAYSIZE(ALTERNATIVE_TRAY_ICON_INDICES));
+    for (int position = 0; position < ARRAYSIZE(labels); position++) {
+        COMBOBOXEXITEMW item = {};
+        item.mask = CBEIF_TEXT | CBEIF_IMAGE | CBEIF_SELECTEDIMAGE;
+        item.iItem = position;
+        item.pszText = const_cast<wchar_t*>(T(labels[position]));
+        item.iImage = position;
+        item.iSelectedImage = position;
+        if (SendMessageW(hTrayIconCombo, CBEM_INSERTITEMW, 0, reinterpret_cast<LPARAM>(&item)) == CB_ERR) {
+            return false;
+        }
+        if (ALTERNATIVE_TRAY_ICON_INDICES[position] == settingsAlternativeTrayIconIndex) {
+            SetComboSelection(hTrayIconCombo, position);
+        }
+    }
+    UpdateSettingsComboMetrics(hTrayIconCombo);
+    return SendMessageW(hTrayIconCombo, CBEM_GETIMAGELIST, 0, 0) != 0;
+}
+
 /// Creates and populates the Application page without exposing unfinished controls.
 static bool CreateSettingsApplicationControls() {
     hApplicationPage = CreateSettingsPage(IDD_SETTINGS_APPLICATION);
@@ -16041,10 +16183,11 @@ static bool CreateSettingsApplicationControls() {
     hAlternativeTrayIconCheck = BindSettingsControl(hApplicationPage, ID_ALTERNATIVE_TRAY_ICON,
         T(TXT_ALTERNATIVE_TRAY_ICON), &applicationControls);
     SetCheck(hAlternativeTrayIconCheck, settingsAlternativeTrayIcon);
-    hClassicTrayIconCheck = BindSettingsControl(hApplicationPage, ID_CLASSIC_TRAY_ICON,
-        T(TXT_CLASSIC_TRAY_ICON), &applicationControls);
-    SetCheck(hClassicTrayIconCheck, settingsClassicTrayIcon);
-    EnableWindow(hClassicTrayIconCheck, settingsAlternativeTrayIcon);
+    hTrayIconCombo = BindSettingsControl(hApplicationPage, ID_TRAY_ICON_CHOICE, L"", &applicationControls);
+    if (!PopulateTrayIconCombo()) {
+        return false;
+    }
+    SetControlEnabled(hTrayIconCombo, settingsAlternativeTrayIcon);
     hUseXmlSettingsCheck = BindSettingsControl(hApplicationPage, ID_USE_XML_SETTINGS,
         T(TXT_XML_STORAGE_LABEL), &applicationControls);
     SetCheck(hUseXmlSettingsCheck, storageUsesXml);
@@ -16284,7 +16427,7 @@ static void DestroySettingsChildControls() {
         radio = nullptr;
     }
     hAlternativeTrayIconCheck = nullptr;
-    hClassicTrayIconCheck = nullptr;
+    hTrayIconCombo = nullptr;
     hUseXmlSettingsCheck = nullptr;
     hSnapToWorkAreaCheck = nullptr;
     hWarnUnsavedChangesCheck = nullptr;
@@ -16477,7 +16620,7 @@ static void CloseSettingsWindow() {
         radio = nullptr;
     }
     hAlternativeTrayIconCheck = nullptr;
-    hClassicTrayIconCheck = nullptr;
+    hTrayIconCombo = nullptr;
     hUseXmlSettingsCheck = nullptr;
     hSnapToWorkAreaCheck = nullptr;
     hWarnUnsavedChangesCheck = nullptr;
@@ -16661,7 +16804,7 @@ static void CreateSettingsWindow(int widgetId) {
     settingsWindowsClassicHeaders = windowsClassicHeaders;
     settingsWindowsClassicStyle = windowsClassicStyle;
     settingsAlternativeTrayIcon = alternativeTrayIcon;
-    settingsClassicTrayIcon = classicTrayIcon;
+    settingsAlternativeTrayIconIndex = alternativeTrayIconIndex;
     settingsDraft.clear();
     for (size_t index = 0; index < widgets.size(); index++) {
         settingsDraft.push_back(widgets[index]->config);
@@ -17024,8 +17167,8 @@ static const WORD* SkipDialogTemplateString(const WORD* value) {
     return value + 1;
 }
 
-/// Scales a control's authored position and size from its extended dialog resource using the current font.
-static RECT DialogResourceControlRect(int resourceId, int id, HFONT font) {
+/// Reads a control's position and size in dialog units from its extended dialog resource.
+static RECT DialogResourceControlUnits(int resourceId, int id) {
     HRSRC resource = FindResourceW(hInstance, MAKEINTRESOURCEW(resourceId), RT_DIALOG);
     HGLOBAL loaded = resource == nullptr ? nullptr : LoadResource(hInstance, resource);
     const WORD* definition = loaded == nullptr ? nullptr : static_cast<const WORD*>(LockResource(loaded));
@@ -17043,11 +17186,9 @@ static RECT DialogResourceControlRect(int resourceId, int id, HFONT font) {
         item = reinterpret_cast<const WORD*>(reinterpret_cast<UINT_PTR>(item) + 3 & ~UINT_PTR{ 3 });
         int controlId = item[10] | item[11] << 16;
         if (controlId == id) {
-            SIZE position = InformationDialogUnits(font, static_cast<short>(item[6]),
-                static_cast<short>(item[7]));
-            SIZE size = InformationDialogUnits(font, static_cast<short>(item[8]),
-                static_cast<short>(item[9]));
-            return RECT{ position.cx, position.cy, position.cx + size.cx, position.cy + size.cy };
+            LONG left = static_cast<short>(item[6]);
+            LONG top = static_cast<short>(item[7]);
+            return RECT{ left, top, left + static_cast<short>(item[8]), top + static_cast<short>(item[9]) };
         }
         item = SkipDialogTemplateString(item + 12);
         item = SkipDialogTemplateString(item);
@@ -17055,6 +17196,14 @@ static RECT DialogResourceControlRect(int resourceId, int id, HFONT font) {
         item = reinterpret_cast<const WORD*>(reinterpret_cast<const BYTE*>(item) + bytes);
     }
     return RECT{};
+}
+
+/// Scales a control's authored position and size from its extended dialog resource using the current font.
+static RECT DialogResourceControlRect(int resourceId, int id, HFONT font) {
+    RECT units = DialogResourceControlUnits(resourceId, id);
+    SIZE position = InformationDialogUnits(font, units.left, units.top);
+    SIZE size = InformationDialogUnits(font, units.right - units.left, units.bottom - units.top);
+    return RECT{ position.cx, position.cy, position.cx + size.cx, position.cy + size.cy };
 }
 
 /// Scales a control's authored dimensions from its extended dialog resource using the current font.
@@ -17442,12 +17591,14 @@ static void HandleSettingsCommand(int id, int notification) {
     } else if (id == ID_APP_ANTIALIAS && notification == CBN_SELCHANGE) {
         settingsAppFontAntialiasing = SelectedFontAntialiasing(hAppAntialiasCombo,
             settingsAppFontAntialiasing);
-    } else if ((id == ID_ALTERNATIVE_TRAY_ICON || id == ID_CLASSIC_TRAY_ICON)
-            && notification == BN_CLICKED) {
+    } else if (id == ID_ALTERNATIVE_TRAY_ICON && notification == BN_CLICKED) {
         settingsAlternativeTrayIcon = GetCheck(hAlternativeTrayIconCheck);
-        settingsClassicTrayIcon = settingsAlternativeTrayIcon && GetCheck(hClassicTrayIconCheck);
-        SetCheck(hClassicTrayIconCheck, settingsClassicTrayIcon);
-        EnableWindow(hClassicTrayIconCheck, settingsAlternativeTrayIcon);
+        SetControlEnabled(hTrayIconCombo, settingsAlternativeTrayIcon);
+    } else if (id == ID_TRAY_ICON_CHOICE && notification == CBN_SELCHANGE) {
+        int selection = GetSettingsComboSelection(hTrayIconCombo);
+        if (selection >= 0 && selection < ARRAYSIZE(ALTERNATIVE_TRAY_ICON_INDICES)) {
+            settingsAlternativeTrayIconIndex = ALTERNATIVE_TRAY_ICON_INDICES[selection];
+        }
     } else if ((id == ID_VISUAL_STYLES
                 || id >= ID_STYLE_SYSTEM && id <= ID_STYLE_2000_FORMS
                 || id == ID_STYLE_CLASSIC_HEADER

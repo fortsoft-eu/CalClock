@@ -246,8 +246,8 @@ moderne venster gebruiken het klassieke afdrukvenster.
 
 ## Vormgeving van de toepassing
 
-Op het tabblad Toepassing schakelt Alternatief meldingspictogram de optie Retro-pictogram in het systeemvak
-in. Beide wijzigen alleen het meldingspictogram na Toepassen of Opslaan.
+Vink op het tabblad Toepassing Alternatief meldingspictogram aan en kies een pictogram. De wijziging gaat in
+zodra u op Toepassen of Opslaan klikt.
 
 Vensterweergave: Systeemstandaard; Windows Basic-titelbalken; Windows Standard-titelbalken; Windows Classic-
 titelbalken; Windows Standard; Windows Classic. Beide volledige vensterstijlen vereisen uitgeschakelde

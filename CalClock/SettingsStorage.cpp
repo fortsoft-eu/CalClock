@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.8.0.0
+ * Last modified for version 1.8.1.0
  */
 
 #define NOMINMAX
@@ -80,7 +80,6 @@ static const SettingsOption settingsOptions[] = {
     SettingsOption{ 0x0020, &SettingsSnapshot::fontItalic },
     SettingsOption{ 0x0040, &SettingsSnapshot::useNtpTime },
     SettingsOption{ 0x0080, &SettingsSnapshot::alternativeTrayIcon },
-    SettingsOption{ 0x0100, &SettingsSnapshot::classicTrayIcon },
     SettingsOption{ 0x0200, &SettingsSnapshot::basicWindowHeaders },
     SettingsOption{ 0x0400, &SettingsSnapshot::windows2000Headers },
     SettingsOption{ 0x0800, &SettingsSnapshot::windowsClassicHeaders },
@@ -146,9 +145,6 @@ static DWORD PackSettingsOptions(const SettingsSnapshot& snapshot) {
     } else if (snapshot.windowsClassicHeaders) {
         value &= ~0x0200UL;
     }
-    if (!snapshot.alternativeTrayIcon) {
-        value &= ~0x0100UL;
-    }
     return value;
 }
 
@@ -175,7 +171,11 @@ static void UnpackSettingsOptions(DWORD value, SettingsSnapshot* snapshot) {
         && !snapshot->windowsClassicStyle
         && !snapshot->windows2000Headers
         && !snapshot->windowsClassicHeaders;
-    snapshot->classicTrayIcon = snapshot->alternativeTrayIcon && snapshot->classicTrayIcon;
+}
+
+/// Checks that a stored icon index is one of the alternatives offered in Settings.
+static bool IsAlternativeTrayIconIndex(LONGLONG index) {
+    return std::ranges::find(ALTERNATIVE_TRAY_ICON_INDICES, index) != std::end(ALTERNATIVE_TRAY_ICON_INDICES);
 }
 
 /// Packs widget switches and both additional-clock enablement bits, retaining unknown bits.
@@ -769,6 +769,10 @@ static bool WriteSettingsXmlStream(IStream* stream, const SettingsSnapshot& snap
     }
     if (SUCCEEDED(result)) {
         result = WriteXmlNumberAttribute(writer, L"options", PackSettingsOptions(snapshot));
+    }
+    if (SUCCEEDED(result)) {
+        result = WriteXmlNumberAttribute(writer, L"alternativeTrayIconIndex",
+            snapshot.alternativeTrayIconIndex);
     }
     if (SUCCEEDED(result)) {
         result = WriteXmlTextAttribute(writer, L"testAudioOutputDevice", snapshot.testAudioOutputDevice);
@@ -1737,6 +1741,10 @@ static bool ReadSettingsXmlStream(IStream* stream, AppLanguage defaultLanguage,
                     && number <= MAXDWORD) {
                 UnpackSettingsOptions(static_cast<DWORD>(number), &loaded);
             }
+            if (ReadXmlNumberAttribute(reader, L"alternativeTrayIconIndex", &number)
+                    && IsAlternativeTrayIconIndex(number)) {
+                loaded.alternativeTrayIconIndex = static_cast<int>(number);
+            }
             if (ReadXmlNumberAttribute(reader, L"language", &number)
                     && number >= 0
                     && number < LANG_COUNT) {
@@ -2314,6 +2322,9 @@ bool ReadRegistrySettings(const SettingsSnapshot& defaults, WidgetDefaultsFactor
     if (ReadDword(root, L"Options", &value)) {
         UnpackSettingsOptions(value, &loaded);
     }
+    if (ReadDword(root, L"AlternativeTrayIconIndex", &value) && IsAlternativeTrayIconIndex(value)) {
+        loaded.alternativeTrayIconIndex = static_cast<int>(value);
+    }
     ReadString(root, L"TestAudioOutputDevice", &loaded.testAudioOutputDevice);
     double volume = 0.0;
     if (ReadTimeSignalVolume(root, &volume)) {
@@ -2416,6 +2427,7 @@ bool WriteRegistrySettings(const SettingsSnapshot& snapshot) {
     }
     WriteDword(root, L"SchemaVersion", 18);
     WriteDword(root, L"Options", PackSettingsOptions(snapshot));
+    WriteDword(root, L"AlternativeTrayIconIndex", snapshot.alternativeTrayIconIndex);
     for (const wchar_t* name : obsoleteOptionValues) {
         RegDeleteValueW(root, name);
     }
