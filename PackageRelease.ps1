@@ -21,7 +21,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Last modified for version 1.7.0.0
+Last modified for version 1.8.1.0
 #>
 
 [CmdletBinding()]
@@ -39,41 +39,185 @@ param (
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-$root = Split-Path -Parent $PSCommandPath
-$solutionName = "CalClock"
-$platform = "win32"
-$archive = Join-Path $root ($solutionName + ".zip")
+# Returns executable and screen-saver project paths in the order listed by the solution.
+function Get-SolutionProjectPaths {
+    param ([Parameter(Mandatory)][IO.FileInfo]$Solution)
 
-# The release executable and license are placed directly in the ZIP root.
-$projects = @(
-    [PSCustomObject]@{
-        Name    = "CalClock"
-        Files   = @(
-            (Join-Path $root "Release\CalClock.exe")
-        )
-        License = Join-Path $root "license.txt"
+    $text = Get-Content -LiteralPath $Solution.FullName -Raw
+    if ($Solution.Extension -eq ".slnx") {
+        [xml]$document = $text
+        foreach ($project in $document.SelectNodes("//Project")) {
+            $project.GetAttribute("Path")
+        }
+    } else {
+        $pattern = '(?mi)^Project\("[^"]+"\)\s*=\s*"[^"]+",\s*"([^"]+\.(?:vcxproj|csproj))"'
+        foreach ($project in [regex]::Matches($text, $pattern)) {
+            $project.Groups[1].Value
+        }
     }
-)
+}
+
+# Reads the executable's name, release output and version source from a Visual Studio project.
+function Get-VisualStudioTarget {
+    param (
+        [Parameter(Mandatory)][string]$Path,
+        [Parameter(Mandatory)][string]$Output
+    )
+
+    [xml]$document = Get-Content -LiteralPath $Path -Raw
+    $directory = Split-Path -Parent $Path
+    $extension = ".exe"
+    $name = [IO.Path]::GetFileNameWithoutExtension($Path)
+    $projectName = $name
+    $assemblyInfoPath = $null
+    if ([IO.Path]::GetExtension($Path) -eq ".csproj") {
+        $type = $document.SelectSingleNode("//*[local-name()='OutputType']")
+        if (-not $type -or $type.InnerText -notin "Exe", "WinExe") {
+            return
+        }
+
+        $assembly = $document.SelectSingleNode("//*[local-name()='AssemblyName']")
+        if ($assembly) {
+            $name = $assembly.InnerText
+        }
+
+        $group = "//*[local-name()='PropertyGroup' and contains(@Condition,'Release')]"
+        $release = $document.SelectSingleNode("$group/*[local-name()='OutputPath']")
+        if (-not $release) {
+            throw "Release OutputPath is missing from '$Path'."
+        }
+        $Output = Join-Path $directory $release.InnerText
+
+        $assemblyInfo = $document.SelectNodes("//*[local-name()='Compile']") | Where-Object {
+            [IO.Path]::GetFileName($_.GetAttribute("Include")) -eq "AssemblyInfo.cs"
+        } | Select-Object -First 1
+        if (-not $assemblyInfo) {
+            throw "AssemblyInfo.cs is missing from '$Path'."
+        }
+        $assemblyInfoPath = Join-Path $directory $assemblyInfo.GetAttribute("Include")
+    } else {
+        $application = $document.SelectSingleNode("//*[local-name()='ConfigurationType' and .='Application']")
+        if (-not $application) {
+            return
+        }
+
+        $targetName = $document.SelectSingleNode("//*[local-name()='TargetName']")
+        $targetExt = $document.SelectSingleNode("//*[local-name()='TargetExt']")
+        if ($targetName) {
+            $name = $targetName.InnerText
+        }
+        if ($targetExt) {
+            $extension = $targetExt.InnerText
+        }
+    }
+
+    $invalidName = $name.IndexOfAny([IO.Path]::GetInvalidFileNameChars()) -ge 0
+    if ([string]::IsNullOrWhiteSpace($name) -or $invalidName) {
+        throw "The executable name must be a file name in '$Path'."
+    }
+
+    [PSCustomObject]@{
+        Name         = $name
+        ProjectName  = $projectName
+        Extension    = $extension
+        Directory    = $directory
+        Output       = $Output
+        AssemblyInfo = $assemblyInfoPath
+    }
+}
+
+$root = $PSScriptRoot
+$projectFiles = @(Get-ChildItem -LiteralPath $root -File |
+    Where-Object { $_.Extension -in ".dpr", ".sln", ".slnx" })
+if ($projectFiles.Count -ne 1) {
+    throw "Expected one Delphi project (.dpr) or Visual Studio solution (.sln or .slnx) in '$root'."
+}
+
+$projectFile = $projectFiles[0]
+$solutionName = $projectFile.BaseName
+if ($projectFile.Extension -eq ".dpr") {
+    $output = Join-Path $root "Build"
+    $targets = @(
+        [PSCustomObject]@{
+            Name         = $solutionName
+            ProjectName  = $solutionName
+            Extension    = ".exe"
+            Directory    = $root
+            Output       = $output
+            AssemblyInfo = $null
+        }
+    )
+} else {
+    $output = Join-Path $root "Release"
+    $targets = @(foreach ($relativePath in Get-SolutionProjectPaths -Solution $projectFile) {
+        if ([IO.Path]::GetExtension($relativePath) -in ".vcxproj", ".csproj") {
+            Get-VisualStudioTarget -Path (Join-Path $root $relativePath) -Output $output
+        }
+    })
+}
+
+$executables = @($targets | Where-Object { $_.Extension -eq ".exe" })
+$screenSavers = @($targets | Where-Object { $_.Extension -eq ".scr" })
+$useEmbeddedLicenses = $screenSavers.Count -gt 0
+$managed = @($executables | Where-Object { $_.AssemblyInfo }).Count -gt 0
+$useProjectDirectories = $managed -or $useEmbeddedLicenses
+if (-not $useProjectDirectories -and $executables.Count -gt 1) {
+    $executables = @($executables | Where-Object { $_.Name -ieq $solutionName })
+}
+if ($executables.Count -eq 0) {
+    throw "No release executable project was found in '$($projectFile.FullName)'."
+}
+
+$projects = @(foreach ($executable in $executables) {
+    $files = @(Join-Path $executable.Output ($executable.Name + ".exe"))
+    foreach ($screenSaver in $screenSavers | Where-Object { $_.Name -eq $executable.Name }) {
+        $files += Join-Path $screenSaver.Output ($screenSaver.Name + $screenSaver.Extension)
+    }
+
+    $licenseDirectory = $executable.Output
+    if (-not $executable.AssemblyInfo) {
+        $licenseDirectory = Join-Path $executable.Directory (Split-Path -Leaf $executable.Output)
+    }
+    $licenseFiles = @(Join-Path $licenseDirectory "license.utf8")
+    if (-not $useEmbeddedLicenses) {
+        $licenseFiles += Join-Path $executable.Output "license.utf8"
+        $licenseFiles += Join-Path $root "license.txt"
+    }
+    $license = $licenseFiles | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } |
+        Select-Object -First 1
+
+    [PSCustomObject]@{
+        Name         = $executable.ProjectName
+        Files        = $files
+        Directory    = $executable.Directory
+        License      = $license
+        AssemblyInfo = $executable.AssemblyInfo
+    }
+})
 
 # Remove archives from previous runs before packaging. A later failure must not leave a stale ZIP behind.
-$staleArchives = @($archive)
-$versionedArchivePattern = "^{0}-\d+\.\d+\.\d+\.\d+-{1}\.zip`$" -f
-    [regex]::Escape($solutionName), [regex]::Escape($platform)
-$versionedArchives = Get-ChildItem -LiteralPath $root -Filter "$solutionName-*-$platform.zip" -File
+$archiveSuffix = if ($managed) { "" } else { "-win32" }
+$staleArchives = @(Join-Path $root ($solutionName + ".zip"))
+if ($useEmbeddedLicenses) {
+    $staleArchives += @($projects | ForEach-Object { Join-Path $root ($_.Name + ".zip") })
+}
+$versionedArchivePattern = "^{0}-\d+\.\d+\.\d+\.\d+{1}\.zip{2}" -f
+    [regex]::Escape($solutionName), [regex]::Escape($archiveSuffix), '$'
+$versionedArchives = Get-ChildItem -LiteralPath $root -Filter "$solutionName-*.zip" -File
 foreach ($versionedArchive in $versionedArchives) {
     if ($versionedArchive.Name -match $versionedArchivePattern) {
         $staleArchives += $versionedArchive.FullName
     }
 }
 foreach ($staleArchive in ($staleArchives | Select-Object -Unique)) {
-    if (Test-Path -LiteralPath $staleArchive) {
+    if (Test-Path -LiteralPath $staleArchive -PathType Leaf) {
         Remove-Item -LiteralPath $staleArchive -Force
         Write-Host "Removed previous package: $staleArchive"
     }
 }
 
-# Returns the four-part file version of the Release executable used to name the solution package.
-function Get-PackageVersion {
+# Reads the version resource used to name the release archive.
+function Get-PackageVersionInfo {
     param (
         [Parameter(Mandatory)][string]$Path
     )
@@ -87,8 +231,104 @@ function Get-PackageVersion {
         throw "The Release executable has no file version: $Path"
     }
 
-    return "{0}.{1}.{2}.{3}" -f $versionInfo.FileMajorPart, $versionInfo.FileMinorPart,
-        $versionInfo.FileBuildPart, $versionInfo.FilePrivatePart
+    return $versionInfo
+}
+
+# Formats the numeric version of a compiled executable.
+function Format-PackageVersion {
+    param ([Parameter(Mandatory)][Diagnostics.FileVersionInfo]$Version)
+
+    "{0}.{1}.{2}.{3}" -f $Version.FileMajorPart, $Version.FileMinorPart,
+        $Version.FileBuildPart, $Version.FilePrivatePart
+}
+
+# Reads the version declared by an AssemblyInfo.cs used by a release build.
+function Get-AssemblyFileVersion {
+    param ([Parameter(Mandatory)][string]$Path)
+
+    $definition = [regex]::Match((Get-Content -LiteralPath $Path -Raw),
+        '(?m)^\s*\[assembly:\s*AssemblyFileVersion\("(\d+\.\d+\.\d+\.\d+)"\)\]')
+    if (-not $definition.Success) {
+        throw "A four-part AssemblyFileVersion was not found in '$Path'."
+    }
+    $definition.Groups[1].Value
+}
+
+# Copies the licence resource from a compiled executable without loading its code.
+function Copy-EmbeddedLicense {
+    param (
+        [Parameter(Mandatory)][string]$Path,
+        [Parameter(Mandatory)][string]$ProjectDirectory,
+        [Parameter(Mandatory)][string]$Destination
+    )
+
+    $header = Join-Path $ProjectDirectory "resource.h"
+    $definition = [regex]::Match([IO.File]::ReadAllText($header),
+        '(?m)^[ \t]*#[ \t]*define[ \t]+IDR_LICENSE[ \t]+(\d+)\b')
+    if (-not $definition.Success) {
+        throw "IDR_LICENSE is missing from '$header'."
+    }
+
+    if (-not ("PackageResourceReader" -as [type])) {
+        Add-Type -TypeDefinition @'
+using System;
+using System.ComponentModel;
+using System.IO;
+using System.Runtime.InteropServices;
+
+public static class PackageResourceReader {
+    private const int RawDataResource = 10;
+    private const uint LoadLibraryAsDataFile = 0x00000002;
+    private const uint LoadLibraryAsImageResource = 0x00000020;
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern IntPtr LoadLibraryEx(string path, IntPtr file, uint flags);
+
+    [DllImport("kernel32.dll", EntryPoint = "FindResourceW", SetLastError = true)]
+    private static extern IntPtr FindResource(IntPtr module, IntPtr name, IntPtr type);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern uint SizeofResource(IntPtr module, IntPtr resource);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern IntPtr LoadResource(IntPtr module, IntPtr resource);
+
+    [DllImport("kernel32.dll")]
+    private static extern IntPtr LockResource(IntPtr resource);
+
+    [DllImport("kernel32.dll")]
+    private static extern bool FreeLibrary(IntPtr module);
+
+    public static void CopyLicense(string path, int resourceId, string destination) {
+        IntPtr module = LoadLibraryEx(path, IntPtr.Zero, LoadLibraryAsDataFile | LoadLibraryAsImageResource);
+        if (module == IntPtr.Zero) {
+            throw new Win32Exception(Marshal.GetLastWin32Error(), "Opening resources in " + path);
+        }
+
+        try {
+            IntPtr resource = FindResource(module, new IntPtr(resourceId), new IntPtr(RawDataResource));
+            if (resource == IntPtr.Zero) {
+                throw new Win32Exception(Marshal.GetLastWin32Error(), "Finding the licence in " + path);
+            }
+
+            uint size = SizeofResource(module, resource);
+            IntPtr data = LockResource(LoadResource(module, resource));
+            if (size == 0 || data == IntPtr.Zero) {
+                throw new IOException("Could not read the licence resource from " + path);
+            }
+
+            byte[] bytes = new byte[checked((int)size)];
+            Marshal.Copy(data, bytes, 0, bytes.Length);
+            File.WriteAllBytes(destination, bytes);
+        } finally {
+            FreeLibrary(module);
+        }
+    }
+}
+'@
+    }
+
+    [PackageResourceReader]::CopyLicense($Path, [int]$definition.Groups[1].Value, $Destination)
 }
 
 # Returns the newest valid current-user code-signing certificate with a private key that matches the supplied
@@ -272,8 +512,23 @@ function Find-SevenZip {
     return $null
 }
 
-$version = Get-PackageVersion -Path $projects[0].Files[0]
-$archiveName = "{0}-{1}-{2}.zip" -f $solutionName, $version, $platform
+$versionInfo = Get-PackageVersionInfo -Path $projects[0].Files[0]
+$internalName = $versionInfo.InternalName -replace "\.exe$", ""
+if ($internalName -ieq $solutionName) {
+    $solutionName = $internalName
+}
+$version = Format-PackageVersion -Version $versionInfo
+if ($managed) {
+    $version = Get-AssemblyFileVersion -Path $projects[0].AssemblyInfo
+    foreach ($project in $projects) {
+        $declaredVersion = Get-AssemblyFileVersion -Path $project.AssemblyInfo
+        $buildVersion = Format-PackageVersion -Version (Get-PackageVersionInfo -Path $project.Files[0])
+        if ($declaredVersion -ne $version -or $buildVersion -ne $version) {
+            throw "The Release executable for '$($project.Name)' does not match version $version."
+        }
+    }
+}
+$archiveName = "{0}-{1}{2}.zip" -f $solutionName, $version, $archiveSuffix
 $archive = Join-Path $root $archiveName
 
 $certificate = Find-SignerCertificate -Name $SignerName -Thumbprint $CertificateThumbprint
@@ -293,17 +548,23 @@ if ($SignerName -or $CertificateThumbprint) {
 
 $staging = Join-Path ([IO.Path]::GetTempPath()) `
     ($solutionName + "-package-" + [guid]::NewGuid().ToString("N"))
+$packageDirectory = Join-Path $staging "files"
+$packageArchive = Join-Path $staging $archiveName
 $unsignedBinaries = [Collections.Generic.List[string]]::new()
 
 try {
-    New-Item -ItemType Directory -Path $staging | Out-Null
+    New-Item -ItemType Directory -Path $packageDirectory -Force | Out-Null
 
     foreach ($project in $projects) {
-        if (-not (Test-Path -LiteralPath $project.License -PathType Leaf)) {
-            throw "Missing license for '$($project.Name)': $($project.License)"
+        if (-not $useEmbeddedLicenses -and -not $project.License) {
+            throw "Missing license for '$($project.Name)'. Expected license.utf8 or license.txt."
         }
 
-        $destination = $staging
+        $destination = $packageDirectory
+        if ($useProjectDirectories) {
+            $destination = Join-Path $packageDirectory $project.Name
+            New-Item -ItemType Directory -Path $destination | Out-Null
+        }
 
         foreach ($file in $project.Files) {
             if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
@@ -326,7 +587,7 @@ try {
                     -RequestedSignerName $SignerName -TimestampUrl $TimestampServer
                 $hasValidSignature = $true
             } else {
-                $unsignedBinaries.Add([IO.Path]::GetFileName($file)) | Out-Null
+                $unsignedBinaries.Add($stagedFile.Substring($packageDirectory.Length + 1)) | Out-Null
             }
 
             if ($hasValidSignature) {
@@ -337,14 +598,20 @@ try {
             }
         }
 
-        Copy-Item -LiteralPath $project.License -Destination (Join-Path $destination "license.txt")
+        $licensePath = Join-Path $destination "license.txt"
+        if ($project.License) {
+            Copy-Item -LiteralPath $project.License -Destination $licensePath
+        } else {
+            Copy-EmbeddedLicense -Path $project.Files[0] -ProjectDirectory $project.Directory `
+                -Destination $licensePath
+        }
     }
 
     $sevenZip = Find-SevenZip
     if ($sevenZip) {
-        Push-Location $staging
+        Push-Location -LiteralPath $packageDirectory
         try {
-            & $sevenZip a -tzip -mx=9 -mmt=on -y $archive "*"
+            & $sevenZip a -tzip -mx=9 -mmt=on -y $packageArchive "*"
             if ($LASTEXITCODE -ne 0) {
                 throw "7-Zip failed to create '$archive'."
             }
@@ -354,9 +621,10 @@ try {
     } else {
         Add-Type -AssemblyName System.IO.Compression.FileSystem
         [IO.Compression.ZipFile]::CreateFromDirectory(
-            $staging, $archive, [IO.Compression.CompressionLevel]::Optimal, $false)
+            $packageDirectory, $packageArchive, [IO.Compression.CompressionLevel]::Optimal, $false)
     }
 
+    Move-Item -LiteralPath $packageArchive -Destination $archive -Force
     Write-Host "Created solution package: $archive"
     if ($unsignedBinaries.Count -eq 0) {
         Write-Host "The package contains only verified Authenticode-signed binaries."

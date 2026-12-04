@@ -187,10 +187,23 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
-  <Target Name="PrepareApplicationResources" BeforeTargets="ResourceCompile" Inputs="$(ProjectDir)Resources\Resources.dll;$(ProjectDir)prepare.ps1;$(ProjectDir)ResourceIcons.cs;$(ProjectDir)ResourcePacker.cs;$(ProjectDir)Resources\Bell.zip" Outputs="$(ProjectDir)$(IntDir)CalClock.ico;$(ProjectDir)$(IntDir)Resources.dll.bin;$(ProjectDir)$(IntDir)Bell1.mp3.bin;$(ProjectDir)$(IntDir)Bell2.mp3.bin;$(ProjectDir)$(IntDir)Bell3.mp3.bin;$(ProjectDir)$(IntDir)Bell4.mp3.bin;$(ProjectDir)$(IntDir)Bell5.mp3.bin;$(ProjectDir)$(IntDir)Bell6.mp3.bin">
+  <Target Name="PrepareApplicationResources" BeforeTargets="ResourceCompile" Inputs="$(MSBuildProjectFullPath);$(ProjectDir)Resources\Resources.dll;$(ProjectDir)prepare.ps1;$(ProjectDir)ResourceIcons.cs;$(ProjectDir)ResourcePacker.cs;$(ProjectDir)Resources\Bell.zip" Outputs="$(ProjectDir)$(IntDir)CalClock.ico;$(ProjectDir)$(IntDir)Resources.dll.bin;$(ProjectDir)$(IntDir)Bell1.mp3.bin;$(ProjectDir)$(IntDir)Bell2.mp3.bin;$(ProjectDir)$(IntDir)Bell3.mp3.bin;$(ProjectDir)$(IntDir)Bell4.mp3.bin;$(ProjectDir)$(IntDir)Bell5.mp3.bin;$(ProjectDir)$(IntDir)Bell6.mp3.bin">
     <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)prepare.ps1&quot; -OutputDirectory &quot;$(ProjectDir)$(IntDir).&quot;" />
     <ItemGroup>
       <FileWrites Include="$(ProjectDir)$(IntDir)CalClock.ico;$(ProjectDir)$(IntDir)Resources.dll.bin;$(ProjectDir)$(IntDir)Bell1.mp3.bin;$(ProjectDir)$(IntDir)Bell2.mp3.bin;$(ProjectDir)$(IntDir)Bell3.mp3.bin;$(ProjectDir)$(IntDir)Bell4.mp3.bin;$(ProjectDir)$(IntDir)Bell5.mp3.bin;$(ProjectDir)$(IntDir)Bell6.mp3.bin;$(ProjectDir)$(IntDir)Bell1.mp3;$(ProjectDir)$(IntDir)Bell2.mp3;$(ProjectDir)$(IntDir)Bell3.mp3;$(ProjectDir)$(IntDir)Bell4.mp3;$(ProjectDir)$(IntDir)Bell5.mp3;$(ProjectDir)$(IntDir)Bell6.mp3" />
     </ItemGroup>
   </Target>
+  <ItemGroup Label="PrepareResources">
+    <PrepareIcon Include="Resources\Resources.dll">
+      <Index>0</Index>
+      <Destination>CalClock.ico</Destination>
+    </PrepareIcon>
+    <PreparePack Include="Resources\Resources.dll">
+      <RawData>true</RawData>
+      <Suffix>.bin</Suffix>
+    </PreparePack>
+    <PrepareArchive Include="Resources\Bell.zip">
+      <Entries>Bell1.mp3;Bell2.mp3;Bell3.mp3;Bell4.mp3;Bell5.mp3;Bell6.mp3</Entries>
+    </PrepareArchive>
+  </ItemGroup>
 </Project>
