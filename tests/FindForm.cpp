@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.8.1.0
+ * Last modified for version 1.8.2.0
  */
 
 #define NOMINMAX
@@ -115,7 +115,7 @@ static void TestProgramIcons(const std::wstring& directory) {
     Require(CompareFileTime(&before.ftLastWriteTime, &after.ftLastWriteTime) == 0,
         "valid library cache is not rewritten");
     const int sizes[] = { 16, 20, 24, 32, 48, 64, 256 };
-    for (int index = 0; index <= 8; index++) {
+    for (int index = 0; index <= 9; index++) {
         for (int size : sizes) {
             HICON icon = programIcons.LoadIconAtIndex(index, size, size);
             Require(icon != nullptr, "load every indexed icon at every requested native size");
@@ -277,7 +277,7 @@ static void TestPackedOptions() {
     value.fontItalic = true;
     value.useNtpTime = true;
     value.alternativeTrayIcon = true;
-    value.alternativeTrayIconIndex = 4;
+    value.alternativeTrayIconIndex = 9;
     value.helpWindowState.maximized = true;
     WidgetConfig& widget = value.widgets.front();
     widget.options = 0x80000000;
@@ -307,7 +307,7 @@ static void TestPackedOptions() {
             && restored.fontItalic
             && restored.useNtpTime
             && restored.alternativeTrayIcon
-            && restored.alternativeTrayIconIndex == 4
+            && restored.alternativeTrayIconIndex == 9
             && restored.helpWindowState.maximized,
         "all options and unknown bits survive XML round trip");
     Require(restored.widgets.size() == 1, "packed options preserve one widget");
@@ -343,10 +343,10 @@ static void TestPackedOptions() {
         "read disabled parent options");
     Require(!restored.windows2000Style
             && !restored.alternativeTrayIcon
-            && restored.alternativeTrayIconIndex == 4,
+            && restored.alternativeTrayIconIndex == 9,
         "turning off the alternative icon preserves the stored choice");
     xml = ReadTestBytes(testXmlPath);
-    Require(xml.find(" alternativeTrayIconIndex=\"4\"") != std::string::npos,
+    Require(xml.find(" alternativeTrayIconIndex=\"9\"") != std::string::npos,
         "XML stores the actual resource index as a number");
     size_t start = xml.find("options=\"");
     Require(start != std::string::npos, "serialized XML contains one packed Options value");
@@ -1277,6 +1277,8 @@ static void TestSystemStyleRecreation() {
 
 /// Checks Application-page text baselines, icon controls, draft isolation and dependency gating.
 static void TestTrayIconDraft() {
+    AppLanguage previousLanguage = appLanguage;
+    appLanguage = LANG_CS;
     std::unique_ptr<Widget> widget = std::make_unique<Widget>();
     widget->config = AlarmConfiguration(1);
     widgets.push_back(std::move(widget));
@@ -1308,18 +1310,19 @@ static void TestTrayIconDraft() {
     TestSystemStyleRecreation();
     if (hAlternativeTrayIconCheck != nullptr && hTrayIconCombo != nullptr) {
         const wchar_t* labels[] = {
-            L"Light Clock",
-            L"Dark Clock One",
-            L"Dark Clock Two",
-            L"Flat Clock",
-            L"Alarm",
-            L"Stopwatch",
-            L"Calendar with Clock"
+            L"Světlé hodiny",
+            L"Tmavé hodiny 1",
+            L"Tmavé hodiny 2",
+            L"Ploché hodiny 1",
+            L"Ploché hodiny 2",
+            L"Budík",
+            L"Stopky",
+            L"Kalendář s hodinami"
         };
-        const int indexes[] = { 1, 4, 5, 6, 7, 8, 2 };
+        const int indexes[] = { 1, 4, 5, 6, 7, 8, 9, 2 };
         Require(!IsWindowEnabled(hTrayIconCombo), "the alternative icon selector initially appears disabled");
         Require(CompareStringOrdinal(GetControlText(hAlternativeTrayIconCheck).c_str(), -1,
-                L"Alternative notification icon", -1, TRUE) == CSTR_EQUAL,
+                L"Alternativní oznamovací ikona", -1, TRUE) == CSTR_EQUAL,
             "the parent option identifies the selector's purpose");
         RECT checkbox = ControlRect(hAlternativeTrayIconCheck, hApplicationPage);
         RECT field = ControlRect(hTrayIconCombo, hApplicationPage);
@@ -1331,11 +1334,11 @@ static void TestTrayIconDraft() {
         Require(ControlTextBaseline(hTrayIconCombo) == ControlTextBaseline(hApplicationStyleRadios[1]),
             "the alternative icon selector and title-bar radio share a text baseline");
         Require(SendMessageW(hTrayIconCombo, CB_GETCOUNT, 0, 0) == ARRAYSIZE(indexes),
-            "all seven choices are available");
+            "all eight choices are available");
         HIMAGELIST images = reinterpret_cast<HIMAGELIST>(SendMessageW(hTrayIconCombo,
             CBEM_GETIMAGELIST, 0, 0));
         Require(images != nullptr && ImageList_GetImageCount(images) == ARRAYSIZE(indexes),
-            "all seven items have native icons");
+            "all eight items have native icons");
         SetCheck(hAlternativeTrayIconCheck, true);
         HandleSettingsCommand(ID_ALTERNATIVE_TRAY_ICON, BN_CLICKED);
         Require(IsWindowEnabled(hTrayIconCombo) && settingsAlternativeTrayIcon && TrayIconIndex() == 0,
@@ -1414,7 +1417,7 @@ static void TestTrayIconDraft() {
         SetCheck(hAlternativeTrayIconCheck, false);
         HandleSettingsCommand(ID_ALTERNATIVE_TRAY_ICON, BN_CLICKED);
         Require(!IsWindowEnabled(hTrayIconCombo)
-                && GetSettingsComboSelection(hTrayIconCombo) == 6
+                && GetSettingsComboSelection(hTrayIconCombo) == 7
                 && settingsAlternativeTrayIconIndex == 2,
             "disabling the selector retains the selected icon");
         Require(CaptureControlPixels(nativeCombo, &iconArea) != previous,
@@ -1438,6 +1441,7 @@ static void TestTrayIconDraft() {
     DestroyWidgetWindows();
     widgets.clear();
     settingsDraft.clear();
+    appLanguage = previousLanguage;
 }
 
 /// Runs real native controls on an unshown private desktop under an isolated registry root.

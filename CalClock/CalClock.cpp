@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.8.1.0
+ * Last modified for version 1.8.2.0
  */
 
 #define NOMINMAX
@@ -16098,7 +16098,8 @@ static bool PopulateTrayIconCombo() {
         TXT_TRAY_LIGHT_CLOCK,
         TXT_TRAY_DARK_CLOCK_ONE,
         TXT_TRAY_DARK_CLOCK_TWO,
-        TXT_TRAY_FLAT_CLOCK,
+        TXT_TRAY_FLAT_CLOCK_ONE,
+        TXT_TRAY_FLAT_CLOCK_TWO,
         TXT_ALARM,
         TXT_TRAY_STOPWATCH,
         TXT_TRAY_CALENDAR_WITH_CLOCK
