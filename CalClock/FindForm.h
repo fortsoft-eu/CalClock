@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.3.0
+ * Last modified for version 1.8.2.1
  */
 
 #pragma once
@@ -159,9 +159,6 @@ private:
 
     /// Supplies the measured minimum width while PersistWindowState fixes the form's height.
     INT_PTR HandleMinMax(LPARAM lParam) const;
-
-    /// Preserves the reference form's Insert overwrite mode through native edit selection.
-    void PrepareOverwrite(MSG* message) const;
 
     /// Dispatches native modeless form messages without changing the shared selection component.
     static INT_PTR CALLBACK DialogProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam);

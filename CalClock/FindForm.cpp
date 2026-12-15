@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.4.0
+ * Last modified for version 1.8.2.1
  */
 
 #include "FindForm.h"
@@ -861,25 +861,6 @@ INT_PTR CALLBACK FindForm::DialogProc(HWND window, UINT message, WPARAM wParam, 
     return FALSE;
 }
 
-/// Preserves the reference form's Insert overwrite mode through native edit selection.
-void FindForm::PrepareOverwrite(MSG* message) const {
-    HWND input = FindHistoryEdit(window);
-    if (message->message != WM_CHAR || message->hwnd != input || !(GetKeyState(VK_INSERT) & 1)) {
-        return;
-    }
-    wchar_t character = static_cast<wchar_t>(message->wParam);
-    WORD type = 0;
-    if (!GetStringTypeW(CT_CTYPE1, &character, 1, &type) || type & C1_CNTRL) {
-        return;
-    }
-    DWORD start = 0;
-    DWORD end = 0;
-    SendMessageW(input, EM_GETSEL, reinterpret_cast<WPARAM>(&start), reinterpret_cast<LPARAM>(&end));
-    if (start == end && start < static_cast<DWORD>(GetWindowTextLengthW(input))) {
-        SendMessageW(input, EM_SETSEL, start, start + 1);
-    }
-}
-
 /// Routes search shortcuts and native dialog navigation only for this form and its children.
 bool FindForm::Translate(MSG* message) {
     if (!window || message->hwnd != window && !IsChild(window, message->hwnd)) {
@@ -898,7 +879,6 @@ bool FindForm::Translate(MSG* message) {
             return true;
         }
     }
-    PrepareOverwrite(message);
     return IsDialogMessageW(window, message) != FALSE;
 }
 

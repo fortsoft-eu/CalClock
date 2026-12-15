@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.8.2.0
+ * Last modified for version 1.8.2.1
  */
 
 #define NOMINMAX
@@ -35,6 +35,7 @@
 static HWND findTestActiveWindow = nullptr;
 static bool findTestControl = false;
 static bool findTestShift = false;
+static bool findTestInsert = false;
 
 /// Supplies logical active-window state without activating any test window.
 static HWND WINAPI FindTestGetActiveWindow() {
@@ -43,6 +44,9 @@ static HWND WINAPI FindTestGetActiveWindow() {
 
 /// Supplies shortcut modifiers without sending input or changing the keyboard layout.
 static SHORT WINAPI FindTestGetKeyState(int key) {
+    if (key == VK_INSERT) {
+        return findTestInsert ? 1 : 0;
+    }
     return (key == VK_CONTROL && findTestControl || key == VK_SHIFT && findTestShift)
         ? static_cast<SHORT>(0x8000)
         : 0;
@@ -641,6 +645,36 @@ static void TestEmptyFindDropDown(HWND dialog) {
     find.RefreshStyle();
 }
 
+/// Checks native text insertion and selected-text replacement with either Insert toggle state.
+static void TestFindTextInput(HWND dialog) {
+    HWND edit = FindHistoryEdit(dialog);
+    MSG character = {};
+    character.hwnd = edit;
+    character.message = WM_CHAR;
+    character.wParam = L'X';
+    character.lParam = 1;
+    for (bool insert : { false, true }) {
+        findTestInsert = insert;
+        SetWindowTextW(edit, L"abc");
+        SendMessageW(edit, EM_SETSEL, 1, 1);
+        if (!find.Translate(&character)) {
+            DispatchMessageW(&character);
+        }
+        wchar_t actual[16] = {};
+        GetWindowTextW(edit, actual, ARRAYSIZE(actual));
+        Require(wcscmp(actual, L"aXbc") == 0, "typing inserts text with either Insert toggle state");
+        SetWindowTextW(edit, L"abc");
+        SendMessageW(edit, EM_SETSEL, 1, 2);
+        if (!find.Translate(&character)) {
+            DispatchMessageW(&character);
+        }
+        GetWindowTextW(edit, actual, ARRAYSIZE(actual));
+        Require(wcscmp(actual, L"aXc") == 0, "typing still replaces explicitly selected text");
+    }
+    findTestInsert = false;
+    SetWindowTextW(edit, L"");
+}
+
 /// Checks native query editing, history, matching, keyboard routing and independent target changes.
 static void TestFindControls(HWND owner) {
     HWND text = GetDlgItem(owner, ID_INFO_TEXT);
@@ -661,6 +695,7 @@ static void TestFindControls(HWND owner) {
         "search test window remains hidden and nonactivating");
     Require(!IsWindowEnabled(GetDlgItem(dialog, IDOK)), "empty query disables Find Next");
     TestEmptyFindDropDown(dialog);
+    TestFindTextInput(dialog);
     SearchFor(owner, L"beta");
     RequireSelection(text, 6, 10);
     SearchFor(owner, L"beta", false);
