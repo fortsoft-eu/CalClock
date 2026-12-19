@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.8.2.0
+ * Last modified for version 1.8.2.2
  */
 
 #define NOMINMAX
@@ -12377,9 +12377,10 @@ static bool SettingsControlComesFirst(const PositionedControl& left, const Posit
     if (right.window == hDefaultAppearanceButton) {
         return true;
     }
-    return left.rect.top == right.rect.top
-        ? left.rect.left < right.rect.left
-        : left.rect.top < right.rect.top;
+    if (left.rect.top == right.rect.top) {
+        return left.rect.left < right.rect.left;
+    }
+    return left.rect.top < right.rect.top;
 }
 
 /// Collects visible, enabled tab-stop controls for the active page, using spatial order on the Appearance
@@ -19334,8 +19335,7 @@ static void RevealFindTarget(HWND target, HWND search) {
     if (GetWindowLongPtrW(search, GWL_EXSTYLE) & WS_EX_TOPMOST) {
         after = HWND_TOP;
     }
-    SetWindowPos(target, after, 0, 0, 0, 0,
-        SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+    SetWindowPos(target, after, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
 }
 
 /// Selects the edit in the last active information form while retaining it during search input.

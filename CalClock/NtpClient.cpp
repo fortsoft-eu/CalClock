@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.6.0.0
+ * Last modified for version 1.8.2.2
  */
 
 #define NOMINMAX
@@ -223,9 +223,11 @@ static bool QueryNtpServer(const std::wstring& server, std::atomic<bool>* stopRe
             ULONGLONG systemReceivedTime = CurrentFileTimeValue();
             closesocket(socketHandle);
             if (received == SOCKET_ERROR) {
-                logEntry->error = receiveError == WSAETIMEDOUT
-                    ? NtpQueryError::Timeout
-                    : NtpQueryError::Network;
+                if (receiveError == WSAETIMEDOUT) {
+                    logEntry->error = NtpQueryError::Timeout;
+                } else {
+                    logEntry->error = NtpQueryError::Network;
+                }
                 logEntry->errorCode = receiveError;
                 continue;
             }
@@ -255,8 +257,8 @@ static bool QueryNtpServer(const std::wstring& server, std::atomic<bool>* stopRe
             if (t3 < t2) {
                 continue;
             }
-            LONGLONG networkDelay =
-                static_cast<LONGLONG>(receivedTime - sentTime) - static_cast<LONGLONG>(t3 - t2);
+            LONGLONG networkDelay = static_cast<LONGLONG>(receivedTime - sentTime)
+                - static_cast<LONGLONG>(t3 - t2);
             if (networkDelay < 0 || networkDelay > 10LL * 10000000LL) {
                 continue;
             }

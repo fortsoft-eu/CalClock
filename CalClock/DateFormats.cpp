@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.1.0
+ * Last modified for version 1.8.2.2
  */
 
 #include "DateFormats.h"
@@ -100,12 +100,18 @@ std::wstring FormatWidgetDate(const WidgetConfig& config, const SYSTEMTIME& date
 /// Returns the language's short or long date pattern, or its localized label if Windows cannot supply the
 /// pattern.
 static std::wstring GetLocaleDatePattern(const WidgetConfig& config, int formatIndex) {
-    LCTYPE type = formatIndex == DATE_LOCAL_LONG ? LOCALE_SLONGDATE : LOCALE_SSHORTDATE;
+    LCTYPE type;
+    if (formatIndex == DATE_LOCAL_LONG) {
+        type = LOCALE_SLONGDATE;
+    } else {
+        type = LOCALE_SSHORTDATE;
+    }
     wchar_t pattern[160] = {};
     if (GetLocaleInfoEx(GetLanguageLocale(config.language), type, pattern, ARRAYSIZE(pattern)) == 0) {
-        return formatIndex == DATE_LOCAL_LONG
-            ? GetLocalizedText(config.language, TXT_LOCAL_LONG_LABEL)
-            : GetLocalizedText(config.language, TXT_LOCAL_SHORT_LABEL);
+        if (formatIndex == DATE_LOCAL_LONG) {
+            return GetLocalizedText(config.language, TXT_LOCAL_LONG_LABEL);
+        }
+        return GetLocalizedText(config.language, TXT_LOCAL_SHORT_LABEL);
     }
     return pattern;
 }
@@ -114,14 +120,19 @@ static std::wstring GetLocaleDatePattern(const WidgetConfig& config, int formatI
 std::wstring DateFormatCaption(const WidgetConfig& config, const SYSTEMTIME& date, int formatIndex) {
     int selected = std::clamp(formatIndex, 0, DATE_FORMAT_COUNT - 1);
     const DateFormatDefinition& definition = DATE_FORMAT_DEFINITIONS[selected];
-    std::wstring name = definition.caption == nullptr
-        ? GetLocaleDatePattern(config, selected)
-        : definition.caption;
+    std::wstring name;
+    if (definition.caption == nullptr) {
+        name = GetLocaleDatePattern(config, selected);
+    } else {
+        name = definition.caption;
+    }
     if (selected == DATE_LOCAL_SHORT || selected == DATE_LOCAL_LONG) {
         name += L" (";
-        name += selected == DATE_LOCAL_SHORT
-            ? GetLocalizedText(config.language, TXT_LOCAL_SHORT_LABEL)
-            : GetLocalizedText(config.language, TXT_LOCAL_LONG_LABEL);
+        if (selected == DATE_LOCAL_SHORT) {
+            name += GetLocalizedText(config.language, TXT_LOCAL_SHORT_LABEL);
+        } else {
+            name += GetLocalizedText(config.language, TXT_LOCAL_LONG_LABEL);
+        }
         name += L")";
     }
     return name + L"  —  " + FormatWidgetDate(config, date, selected);

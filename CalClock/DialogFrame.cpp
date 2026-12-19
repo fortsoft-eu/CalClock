@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.8.0.0
+ * Last modified for version 1.8.2.2
  */
 
 #define NOMINMAX
@@ -431,7 +431,12 @@ BOOL DialogFrame::AdjustRect(HWND window, RECT* rectangle, DWORD style, DWORD ex
         }
     }
     if (style & WS_VSCROLL) {
-        int width = frame == nullptr ? GetSystemMetrics(SM_CXVSCROLL) : frame->Metric(SM_CXVSCROLL);
+        int width;
+        if (frame == nullptr) {
+            width = GetSystemMetrics(SM_CXVSCROLL);
+        } else {
+            width = frame->Metric(SM_CXVSCROLL);
+        }
         if (extendedStyle & WS_EX_LEFTSCROLLBAR) {
             rectangle->left -= width;
         } else {
@@ -439,7 +444,11 @@ BOOL DialogFrame::AdjustRect(HWND window, RECT* rectangle, DWORD style, DWORD ex
         }
     }
     if (style & WS_HSCROLL) {
-        rectangle->bottom += frame == nullptr ? GetSystemMetrics(SM_CYHSCROLL) : frame->Metric(SM_CYHSCROLL);
+        if (frame == nullptr) {
+            rectangle->bottom += GetSystemMetrics(SM_CYHSCROLL);
+        } else {
+            rectangle->bottom += frame->Metric(SM_CYHSCROLL);
+        }
     }
     return TRUE;
 }
@@ -843,12 +852,27 @@ LRESULT DialogFrame::HitTest(POINT point) const {
             return HTBORDER;
         }
         if (top) {
-            return left ? HTTOPLEFT : right ? HTTOPRIGHT : HTTOP;
+            if (left) {
+                return HTTOPLEFT;
+            }
+            if (right) {
+                return HTTOPRIGHT;
+            }
+            return HTTOP;
         }
         if (bottom) {
-            return left ? HTBOTTOMLEFT : right ? HTBOTTOMRIGHT : HTBOTTOM;
+            if (left) {
+                return HTBOTTOMLEFT;
+            }
+            if (right) {
+                return HTBOTTOMRIGHT;
+            }
+            return HTBOTTOM;
         }
-        return left ? HTLEFT : HTRIGHT;
+        if (left) {
+            return HTLEFT;
+        }
+        return HTRIGHT;
     }
     for (int index = 0; index < 3; ++index) {
         if (PtInRect(&layout.buttons[index], local)) {
@@ -856,7 +880,10 @@ LRESULT DialogFrame::HitTest(POINT point) const {
         }
     }
     if (PtInRect(&layout.caption, local)) {
-        return style & WS_SYSMENU && PtInRect(&layout.icon, local) ? HTSYSMENU : HTCAPTION;
+        if ((style & WS_SYSMENU) && PtInRect(&layout.icon, local)) {
+            return HTSYSMENU;
+        }
+        return HTCAPTION;
     }
     for (LONG object : { OBJID_VSCROLL, OBJID_HSCROLL }) {
         SCROLLBARINFO scroll{ sizeof(scroll) };
@@ -864,7 +891,10 @@ LRESULT DialogFrame::HitTest(POINT point) const {
             && !(scroll.rgstate[0] & STATE_SYSTEM_INVISIBLE)
             && PtInRect(&scroll.rcScrollBar, point);
         if (scrollBarHit) {
-            return object == OBJID_VSCROLL ? HTVSCROLL : HTHSCROLL;
+            if (object == OBJID_VSCROLL) {
+                return HTVSCROLL;
+            }
+            return HTHSCROLL;
         }
     }
     return HTCLIENT;

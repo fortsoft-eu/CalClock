@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.0.6
+ * Last modified for version 1.8.2.2
  */
 
 #define NOMINMAX
@@ -154,7 +154,10 @@ static void AddFixedTimeZones(std::vector<DYNAMIC_TIME_ZONE_INFORMATION>* zones)
 /// Looks up an exported function in an already loaded module, returning null when unavailable.
 static FARPROC FindProcedure(const wchar_t* moduleName, const char* procedureName) {
     HMODULE module = GetModuleHandleW(moduleName);
-    return module == nullptr ? nullptr : GetProcAddress(module, procedureName);
+    if (module == nullptr) {
+        return nullptr;
+    }
+    return GetProcAddress(module, procedureName);
 }
 
 /// Caches the optional dynamic time-zone enumeration entry point for compatibility with older Windows

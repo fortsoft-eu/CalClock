@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.0.5
+ * Last modified for version 1.8.2.2
  */
 
 #define NOMINMAX
@@ -181,12 +181,14 @@ static bool FindNoticeTransition(const DYNAMIC_TIME_ZONE_INFORMATION& zone, cons
                     &candidate)) {
                 continue;
             }
-            if (candidate.utcValue > now.QuadPart && candidate.utcValue - now.QuadPart <= NOTICE_WINDOW_TICKS
+            if (candidate.utcValue > now.QuadPart
+                    && candidate.utcValue - now.QuadPart <= NOTICE_WINDOW_TICKS
                     && (!foundNext || candidate.utcValue < next.utcValue)) {
                 next = candidate;
                 foundNext = true;
             }
-            if (candidate.utcValue < now.QuadPart && now.QuadPart - candidate.utcValue <= NOTICE_WINDOW_TICKS
+            if (candidate.utcValue < now.QuadPart
+                    && now.QuadPart - candidate.utcValue <= NOTICE_WINDOW_TICKS
                     && (!foundPrevious || candidate.utcValue > previous.utcValue)) {
                 previous = candidate;
                 foundPrevious = true;
@@ -202,15 +204,21 @@ static bool FindNoticeTransition(const DYNAMIC_TIME_ZONE_INFORMATION& zone, cons
 static std::wstring ReadNoticeString(HMODULE module, UINT identity) {
     const wchar_t* text = nullptr;
     int length = LoadStringW(module, identity, reinterpret_cast<LPWSTR>(&text), 0);
-    return length > 0 ? std::wstring(text, length) : std::wstring();
+    if (length > 0) {
+        return std::wstring(text, length);
+    }
+    return std::wstring();
 }
 
 /// Expands Windows resource inserts through its native message formatter.
 static std::wstring FormatNoticeString(const std::wstring& format, DWORD_PTR* arguments) {
     wchar_t text[1024] = {};
-    DWORD length = FormatMessageW(FORMAT_MESSAGE_FROM_STRING | FORMAT_MESSAGE_ARGUMENT_ARRAY, format.c_str(),
-        0, 0, text, ARRAYSIZE(text), reinterpret_cast<va_list*>(arguments));
-    return length > 0 ? std::wstring(text, length) : std::wstring();
+    DWORD length = FormatMessageW(FORMAT_MESSAGE_FROM_STRING | FORMAT_MESSAGE_ARGUMENT_ARRAY,
+        format.c_str(), 0, 0, text, ARRAYSIZE(text), reinterpret_cast<va_list*>(arguments));
+    if (length > 0) {
+        return std::wstring(text, length);
+    }
+    return std::wstring();
 }
 
 /// Formats the native transition announcement and its matching automatic-adjustment sentence.
@@ -257,7 +265,10 @@ static std::wstring FormatTransitionNotice(HMODULE module, const TimeDateTransit
     LONGLONG shift = transition.shiftMinutes;
     DWORD_PTR actionArguments[] = { static_cast<DWORD_PTR>(shift < 0 ? -shift : shift) };
     std::wstring action = FormatNoticeString(ReadNoticeString(module, actionIdentity), actionArguments);
-    return event.empty() || action.empty() ? std::wstring() : event + L" " + action;
+    if (event.empty() || action.empty()) {
+        return std::wstring();
+    }
+    return event + L" " + action;
 }
 
 /// Returns native date/time flyout notices for the selected zone and already-offset UTC instant.

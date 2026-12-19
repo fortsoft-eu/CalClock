@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.0.5
+ * Last modified for version 1.8.2.2
  */
 
 #define NOMINMAX
@@ -232,9 +232,15 @@ double TimeSignalVolumeFromDecibels(double decibels) {
 /// Returns the short or long pip duration in milliseconds for the selected output method.
 static DWORD TimeSignalToneDuration(bool longTone, bool generatedTone) {
     if (generatedTone) {
-        return longTone ? GENERATOR_LONG_PIP_DURATION : GENERATOR_SHORT_PIP_DURATION;
+        if (longTone) {
+            return GENERATOR_LONG_PIP_DURATION;
+        }
+        return GENERATOR_SHORT_PIP_DURATION;
     }
-    return longTone ? BEEP_LONG_PIP_DURATION : BEEP_SHORT_PIP_DURATION;
+    if (longTone) {
+        return BEEP_LONG_PIP_DURATION;
+    }
+    return BEEP_SHORT_PIP_DURATION;
 }
 
 /// Collects scheduled and preview pips intersecting the requested continuous-clock range under the schedule

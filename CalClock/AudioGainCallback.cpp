@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.3.0
+ * Last modified for version 1.8.2.2
  */
 
 #define NOMINMAX
@@ -30,7 +30,7 @@
 
 /// Retains a reference to playback parameters and copies the initial decoded sample format.
 AudioGainCallback::AudioGainCallback(const AudioThreadParameters& parameters,
-        const AudioSampleFormat& format)
+    const AudioSampleFormat& format)
         : parameters(parameters),
         format(format) {}
 

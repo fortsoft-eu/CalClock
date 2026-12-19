@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.4.1
+ * Last modified for version 1.8.2.2
  */
 
 #define NOMINMAX
@@ -2513,5 +2513,8 @@ INT_PTR CALLBACK TimeCalculatorForm::DialogProc(HWND dialog, UINT message, WPARA
         return FALSE;
     }
     TimeCalculatorForm* form = reinterpret_cast<TimeCalculatorForm*>(GetWindowLongPtrW(dialog, DWLP_USER));
-    return form == nullptr ? FALSE : form->HandleMessage(dialog, message, wParam, lParam);
+    if (form == nullptr) {
+        return FALSE;
+    }
+    return form->HandleMessage(dialog, message, wParam, lParam);
 }
