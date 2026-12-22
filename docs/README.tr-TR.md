@@ -86,15 +86,6 @@ Dijital saatler, takvimler ve birleşik paneller dört kenarlık stilini paylaş
 
 Uygulama dili, arayüz yazı tipi, yumuşatma, saklama, Windows ile başlatma ve kenara yapışma genel ayarlardır ve Uygulama’da yapılır. Uygulama sekmesinde temaları kapatmak Ayarlar, Yardım, Hakkında, Zaman hesaplayıcı ve Bul pencerelerini etkiler. Her araç kendi tema ayarını kullanır. Zaman kaynağı da geneldir. Araç dili, yumuşatma, stiller, saat dilimi, kaydırma, alarm ve zaman sinyali bağımsız ayarlanır. Yumuşatma **ClearType**, **GDI** ve **Yok** seçeneklerini sunar.
 
-Alarm’daki **Ses düzeyi** kaydırıcısı dahili çalınan dosyaları her araç için ayrı ayarlar ve düzeyi dB cinsinden gösterir. Varsayılan **−18 dB**, dosyanın özgün düzeyini (**100%**) korur. Sağa taşımak sesi yükseltir; en yüksek **0 dB**, özgün genliğin yaklaşık **794%** değeridir. En sol **−∞ dB** (sessizlik) konumudur. Değişiklikler ses testi sırasında etkilidir. Yükseltme, Windows desteklediğinde WAV, MP3, WMA, AAC, M4A ve FLAC dahil çözülmüş sese uygulanır. MIDI gibi çözülemeyen dosyaların eski çalma yöntemi 100% ile sınırlıdır.
-
-**Dahili zil sesini çal**: Alarm sekmesindeki bu seçenek altı dahili zil sesini etkinleştirir. Varsayılan
-Elektronik zil 1’dir. Zil hemen başlar ve alarm durdurulana kadar beş saniyede bir tekrarlanır. Test tek bir
-zil çalar. Listenin altındaki ayrı ses kaydırıcısı dosya oynatmayla aynı dB ölçeğini kullanır ve test
-sırasında da etkilidir. Etkinlik, seçim ve ses düzeyi her araç için saklanır. Sessize alma zili de susturur.
-
-Alarmın gün denetimleri seçilen uygulama kültürünün ilk hafta gününü izler. Kaydedilmiş günler dil değişince anlamlarını korur. Hiç gün seçilmeden menüden alarm açmak, çalamayacak bir alarmı etkinleştirmek yerine aracın Alarm sekmesini açar.
-
 **Baştaki sıfır**, **Evet** (varsayılan), **Hayır, yer ayır** ve **Hayır, boşluksuz** seçeneklerini sunar. **Hayır, yer ayır**, sıfırı gizler ama seçili yazı tipindeki gerçek genişliğini korur; diğer rakamlar orantılı yazı tiplerinde bile yerinde kalır. Monitör saatleri varsayılan olarak siyah zemin üzerinde beyaz metin kullanır.
 
 ## Zaman hesaplayıcı
@@ -107,7 +98,8 @@ saatler ayrı olarak `%APPDATA%\FortSoft\CalClock\times.xml` dosyasına kaydedil
 kayıtları içerir. İçe aktarma mevcut kayıtları korur ve yalnızca aynı UTC anına ve tamamen aynı açıklamaya
 sahip kayıtları, görüntüleme saat diliminden bağımsız olarak atlar.
 
-Bugün ile eşleşen seçim, hesap makinesi yeniden açıldığında veya uygulama yeniden başlatıldığında da başlangıç saat dilimindeki güncel tarihi izler. Seçilen diğer tarihler sabit kalır; yalnızca takvim açıkken bugünün tarihiyle eşleşirlerse Bugün’ü izlemeye başlarlar. Takvim görünümü korunur ve Bugün işareti ile satırı her zaman güncellenir.
+Bugün ile eşleşen seçim, hesap makinesi yeniden açıldığında veya uygulama yeniden başlatıldığında da başlangıç
+saat dilimindeki güncel tarihi izler.
 
 Her girişin Ayarlar ile aynı listedeki seçeneklerden kendi saat dilimi vardır. Varsayılan, Windows’un geçerli
 saat dilimidir. Kesin bir UTC anı ve görüntüleme saat dilimi kaydedilir. Saat dilimini değiştirmek anı korur.
@@ -149,13 +141,17 @@ Kaydırma, örneğin yayın stüdyolarında iletim yolunun gecikmesini telafi et
 
 Aracın zaman kaydırması, saat dilimine dönüştürülmeden önce UTC’ye uygulanır; böylece yaz saati uygulamasına geçiş veya uygulamadan çıkış anını da kaydırır. On saniye ileri ayarlanmış saat on saniye erken, on saniye geri ayarlanmış saat on saniye geç değişir. İbreler, dijital gösterim, takvim tarihleri, alarmlar ve saat sinyalleri sonuçta elde edilen zamanı kullanır.
 
-Zaman sekmesi tüm uygulama için Windows zamanını veya NTP sunucularını seçer. NTP yalnızca CalClock'u düzeltir ve Windows'u hiçbir zaman değiştirmez. NTP varsayılandır; otomatik küme bölgeye göre sunucu seçer ve ölçümleri gecikme ile aykırı değerlere göre süzer.
+### Zaman
+
+Zaman sekmesi tüm uygulama için Windows zamanını veya NTP sunucularını seçer. NTP yalnızca CalClock'u düzeltir
+ve Windows'u hiçbir zaman değiştirmez. NTP varsayılandır; otomatik küme bölgeye göre sunucu seçer ve ölçümleri
+gecikme ile aykırı değerlere göre süzer. “**Şimdi eşitle**” zaman kaynağını ve NTP sunucularını kaydeder ve
+ölçümü hemen başlatır.
 
 Eşitlemeden sonra CalClock saati, Windows sistem saatinde daha sonra yapılan değişikliklerden bağımsız olarak ilerler. Bağlantı kesilirse veya sunucular değiştirilirse yeni bir yanıt alınana kadar son geçerli eşitlemeden itibaren ilerlemeye devam eder; bu durum uygulama kapatılana kadar korunur.
 
 Başarılı bir NTP eşitlemesinden sonra otomatik denetimler her saat HH:00:10 anında yapılır. Başarısız
 denemeler, geçerli oturumdaki ilk başarılı eşitlemeye kadar 1 dakika, sonrasında 10 dakika sonra yinelenir.
-Elle eşitleme hemen başlar.
 
 Zaman sekmesi, uygulama başlatıldığından beri NTP sunucu sorgularını kaydeder. Her kayıt tarih ve bilgisayarın yerel saatini, sunucuyu ve durumu içerir. OK geçerli bir yanıtı, θ ise bu yanıtın Windows sistem saatinden farkını gösterir. ERR başarısızlığın nedenini ve varsa hata kodunu belirtir. Kullanılabilir ölçümler varsa sorgu grubunun son kaydı hesaplanan zaman farkını Θ olarak da gösterir.
 
@@ -163,15 +159,30 @@ Zaman farkları milisaniye cinsinden dört ondalık basamakla gösterilir. Pozit
 
 Günlüğü kaydet, zaman farkları ve hata ayrıntıları dahil kayıtları CSV’ye aktarır. Kayıtlar uygulama oturumları arasında korunmaz; saklamak istiyorsanız uygulamadan çıkmadan önce kaydedin.
 
+### Alarm
+
 Saat araçları ayrı seçilen hafta günlerinde alarm sunar; varsayılan olarak yedi gün de etkindir. Alarm gizli aracını gösterir ve her zaman üstte ayarını kalıcı değiştirmeden diğer pencerelerin önüne getirir. WAV, MP3, WMA, MIDI, AAC, M4A ve FLAC tek seferlik veya döngülü dahili çalma için tanınır; gerçek çözme desteği Windows’taki çoklu ortam bileşenlerine bağlıdır. Diğer dosya ve komutlar Windows’a eşzamansız iletilir. Alarm HTTP veya HTTPS adresi de çağırabilir. Bunlardan bağımsız olarak ilk kısa bipin alarm saatinden beş saniye önce başladığı altı bipli zaman sinyalini kullanabilir.
+
+Alarmın gün denetimleri seçilen uygulama kültürünün ilk hafta gününü izler. Kaydedilmiş günler dil değişince anlamlarını korur. Hiç gün seçilmeden menüden alarm açmak, çalamayacak bir alarmı etkinleştirmek yerine aracın Alarm sekmesini açar.
 
 Alarmın ses sinyalleri, saat dilimi dönüşümü ve araç kaydırması uygulandıktan sonraki gerçek alarm anına göre planlanır. Gösterilen saat doğrudan alarm saatine atlasa bile sinyaller bu andan beş gerçek saniye önce başlar. İlkbaharda atlanan bir alarm saati ne alarmı ne de sinyallerini başlatır. Sonbaharda tekrarlanan saatte, aynı tarih ve ayarlı saat için alarm ve sinyalleri yalnızca bir kez çalar.
 
 CalClock çalışmaya devam ediyorsa uyku, hazırda bekletme veya işleme gecikmesinden sonra her araç, yapılandırılmış eylemleriyle birlikte kaçırılan son alarmını bir kez çalıştırır. CalClock yeniden başlatıldığında eski alarmlar tekrarlanmaz; kaçırılan zaman sinyalleri ve alarm öncesi bipler sonradan çalınmaz. “Alarm için bilgisayarı uyandır” varsayılan olarak kapalıdır; CalClock’un çalışmasını ve Windows ile donanımın bu özelliği desteklemesini gerektirir. Yavaş uyanma, alarm öncesi biplerin zamanında çalınmasını engelleyebilir.
 
+**Dosya veya komut çalıştır**
+
 Alarm etkin seçili değilse Alarm sekmesindeki diğer denetimler gri ve devre dışıdır; değerleri korunur. Alarmı devre dışı bırakmak çalışan testi de durdurur.
 
 Test görsel uyarıyı gösterir ve dosya, komut, ses ve uzak betik adresini eşzamansız dener. Test için Alarm etkin ve Dosya veya komut çalıştır seçili olmalı, dosya veya komut alanı boş olmamalıdır. Test, alarmın zaman sinyalini çalmaz. Testi durdur, dahili sesi ve görsel önizlemeyi bitirir.
+
+Alarm’daki **Ses düzeyi** kaydırıcısı dahili çalınan dosyaları her araç için ayrı ayarlar ve düzeyi dB cinsinden gösterir. Varsayılan **−18 dB**, dosyanın özgün düzeyini (**100%**) korur. Sağa taşımak sesi yükseltir; en yüksek **0 dB**, özgün genliğin yaklaşık **794%** değeridir. En sol **−∞ dB** (sessizlik) konumudur. Değişiklikler ses testi sırasında etkilidir. Yükseltme, Windows desteklediğinde WAV, MP3, WMA, AAC, M4A ve FLAC dahil çözülmüş sese uygulanır. MIDI gibi çözülemeyen dosyaların eski çalma yöntemi 100% ile sınırlıdır.
+
+“**Dahili zil sesini çal**” seçeneğiyle altı zil sesinden birini seçebilirsiniz. Varsayılan Elektronik zil
+1’dir. Zil hemen başlar ve alarm durdurulana kadar beş saniyede bir tekrarlanır. Test tek bir zil çalar.
+Listenin altındaki ayrı ses kaydırıcısı dosya oynatmayla aynı dB ölçeğini kullanır ve test sırasında da
+etkilidir. Etkinlik, seçim ve ses düzeyi her araç için saklanır. Sessize alma zili de susturur.
+
+### Sinyal
 
 Sinyal sekmesinde Zaman sinyali etkin onay kutusu ve aracın gösterdiği saate göre 1, 5, 10, 15, 20, 30 veya 60 dakikalık aralıklar için seçenek düğmeleri bulunur. Sinyal başlangıçta kapalıdır ve bir saatlik aralık seçilidir. Araç menüsünde Sinyal seçeneğini kapatıp açmak aralığı korur. Menü, alarm saatini ve sinyal aralığını parantez içinde gösterir. 20 dakikalık aralık bu saatin :00, :20 ve :40 dakikalarında çalar. Düzen **Greenwich Time Signal (GTS)** biçimindedir: beş kısa bip son beş saniyeyi, uzun bip tam sınırı işaretler. Saat dilimleri, UTC, kaydırmalar ve geçerli NTP düzeltmesi dikkate alınır. Alarm sinyali ve Sinyal sekmesi ayrı ayarlanır; zamanları aynı ana denk gelirse CalClock tek bir ortak dizi çalar. Kesirli kaydırmalar korunur; aynı ses çıkışındaki araç, alarm ve test tonları son örtüşme bitene kadar kesintisiz sürer.
 
@@ -198,7 +209,14 @@ varsayılan aygıtı seçeneğini gri gösterir; kayıtlı test aygıtı tercihi
 bipler Windows varsayılan çıkışını kullanır. Yalnızca alarm öncesi bipler aynı çıkıştaki düzenli zaman
 sinyalleriyle birleştirilir; alarm ses dosyaları ayrı çalınır.
 
-Alarm ve zaman sinyali ses destekleyen araçların bağlam menüsünden de açılabilir. Alarm öğesi saatini ve tüm günler seçili değilse etkin günleri gösterir. Sessize al komutu kendi aracını etkiler ve Genel’deki seçimle eşleşir. Bağımsız Takvim alarmı, zaman sinyalini veya sessize almayı desteklemez. Bildirim alanındaki komut Tümünü sessize al’dır; herhangi bir araç üzerinde `M` aynı genel geçişi yapar. Genel sessizliği kaldırmak yalnızca önceki genel eylemin susturduğu araçları geri getirir. Dahili ses sessizce ilerler ve sessizlik kaldırılınca yeniden duyulur. Başlamış bip bitebilir; sonraki bipler ses açılana kadar atlanır. Ses dışı komutlar ve uzak betikler etkilenmez.
+Alarm ve zaman sinyali ses destekleyen araçların bağlam menüsünden de açılabilir. Alarm öğesi saatini ve tüm
+günler seçili değilse etkin günleri gösterir. Sessize al komutu kendi aracını etkiler ve Genel’deki seçimle
+eşleşir. Bağımsız Takvim alarmı, zaman sinyalini veya sessize almayı desteklemez. Bildirim alanındaki komut
+Tümünü sessize al’dır; herhangi bir araç üzerinde `M` aynı genel geçişi yapar. Genel sessizliği kaldırmak
+yalnızca önceki genel eylemin susturduğu araçları geri getirir. Tüm araçlar sessize alınmışsa ve kayıtlı bir
+önceki grup yoksa komut tüm araçların sesini açar. Dahili ses sessizce ilerler ve sessizlik kaldırılınca
+yeniden duyulur. Başlamış bip bitebilir; sonraki bipler ses açılana kadar atlanır. Ses dışı komutlar ve uzak
+betikler etkilenmez.
 
 ## Ayarlar ve menüler
 
@@ -227,7 +245,31 @@ XML saklama Ayarlar’dan etkinleştirilebilir ve şunu kullanır:
 %AppData%\FortSoft\CalClock\settings.xml
 ```
 
-XML içe aktarmak ayarları hemen yükler ve saklama türünü değiştirmeden seçili konuma kaydeder. Sessiz durumu her sesli araç için ayrı saklanır.
+XML içe aktarmak ayarları hemen yükler ve saklama türünü değiştirmeden seçili konuma kaydeder. Sessiz durumu
+her sesli araç için ayrı saklanır. CalClock, ayarları XML dosyasına aktarmadan önce bekleyen değişiklikleri
+uygular.
+
+## Uygulama görünümü
+
+Uygulama sekmesinde Alternatif bildirim simgesi seçeneğini işaretleyip bir simge seçin. Değişiklik Uygula veya
+Kaydet düğmesine basınca geçerli olur. Seçeneği kapattığınızda varsayılan simge geri gelir. Seçiminiz korunur.
+
+**Pencere görünümü**
+
+Sistem, Windows Basic başlıkları, Windows Standard başlıkları, Windows Standard, Windows Classic başlıkları,
+Windows Classic. İki tam pencere stili de temaların devre dışı olmasını gerektirir.
+
+## Yardımda ve lisansta arama
+
+Yardımda ve Hakkında penceresindeki lisansta Ctrl+F aramayı açar. F3 sonraki, Shift+F3 önceki eşleşmeyi bulur.
+Büyük/küçük harf duyarlılığı, tam sözcükler, satır başı ve sonu, geriye arama ve düzenli ifadeler desteklenir.
+Geçmiş, geçerli oturumdaki son 30 aramayı tutar.
+
+## Yardımı ve lisansı yazdırma
+
+Yardımda veya Hakkında penceresindeki lisans metninde Ctrl+P tüm metni yazdırır. Windows 11 modern yazdırma
+iletişim kutusunu kullanır; eski Windows sürümleri, yönetici olarak çalıştırma veya modern kutunun açılamaması
+durumunda klasik yazdırma iletişim kutusu kullanılır.
 
 ## Derleme
 
@@ -237,9 +279,7 @@ Gereksinimler:
 - Windows SDK
 
 Derleme sırasında uygulama simgesi ve paketlenmiş kitaplık, `CalClock/Resources/Resources.dll` dosyasından ara
-dizinde oluşturulur. Her iki kaynak da `CalClock.rc` dosyasının `TEXTINCLUDE 3` bölümü aracılığıyla derleme
-sırasında eklenir. Böylece Visual Studio kaynak düzenleyicisi, derleme çıktıları temizlendikten sonra bile
-oluşturulan dosyalar olmadan iletişim kutularını açabilir.
+dizinde oluşturulur.
 
 Derleme sırasında `CalClock/Resources/Bell.zip` arşivindeki altı zil sesi de çıkarılır ve çalıştırılabilir
 dosyaya gömülür.
@@ -261,26 +301,6 @@ Derlemeden sonra programı ve lisansını içeren `CalClock-<version>-win32.zip`
 İmzalama parametrelerinin varsayılan değerleri Windows kullanıcı ortam değişkenlerinden de okunur:
 `BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Açıkça
 belirtilen komut satırı bağımsız değişkenleri önceliklidir.
-
-## Yardımda ve lisansta arama
-
-Yardımda ve Hakkında penceresindeki lisansta Ctrl+F aramayı açar. F3 sonraki, Shift+F3 önceki eşleşmeyi bulur.
-Büyük/küçük harf duyarlılığı, tam sözcükler, satır başı ve sonu, geriye arama ve düzenli ifadeler desteklenir.
-Geçmiş, geçerli oturumdaki son 30 aramayı tutar.
-
-## Yardımı ve lisansı yazdırma
-
-Yardımda veya Hakkında penceresindeki lisans metninde Ctrl+P tüm metni yazdırır. Windows 11 modern yazdırma
-iletişim kutusunu kullanır; eski Windows sürümleri, yönetici olarak çalıştırma veya modern kutunun açılamaması
-durumunda klasik yazdırma iletişim kutusu kullanılır.
-
-## Uygulama görünümü
-
-Uygulama sekmesinde Alternatif bildirim simgesi seçeneğini işaretleyip bir simge seçin. Değişiklik Uygula veya
-Kaydet düğmesine basınca geçerli olur.
-
-Pencere görünümü: Sistem; Windows Basic başlıkları; Windows Standard başlıkları; Windows Classic başlıkları;
-Windows Standard; Windows Classic. İki tam pencere stili de temaların devre dışı olmasını gerektirir.
 
 ## Lisans
 

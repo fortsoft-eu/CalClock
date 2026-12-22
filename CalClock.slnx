@@ -9,8 +9,6 @@
     <File Path="PackageRelease.ps1" />
   </Folder>
   <Folder Name="/tests/">
-    <File Path="tests\FindForm.cpp" />
-    <File Path="tests\RunFindFormTests.ps1" />
     <File Path="tests\AlarmIntegration.cpp" />
     <File Path="tests\AlarmPlayback.cpp" />
     <File Path="tests\AlarmSchedule.cpp" />

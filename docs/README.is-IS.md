@@ -86,16 +86,6 @@ Stafrænar klukkur, dagatöl og spjöld deila fjórum rammastílum. Einfaldi ram
 
 Tungumál forrits, viðmótsletur, leturmýking, vistun, Windows-ræsing og festing við brúnir eru almennar stillingar á Forrit. Þegar slökkt er á þemum á flipanum Forrit gildir það fyrir Stillingar, Hjálp, Um, Tímareiknivél og Finna. Hver græja notar sína eigin þemastillingu. Tímagjafinn er líka almennur. Tungumál græju, mýking, stílar, tímabelti, hliðrun, vekjari og tímamerki eru sjálfstæð. Leturmýking býður **ClearType**, **GDI** og **Engin**.
 
-Sleðinn **Hljóðstyrkur** á Vekjari stjórnar innri spilun hljóðskráa fyrir hverja græju og sýnir styrk í dB. Sjálfgefið **−18 dB** varðveitir upprunalegan styrk skrárinnar (**100%**). Til hægri magnast hljóðið; hámarkið **0 dB** er um **794%** af upprunalegri sveifluvídd. Lengst til vinstri er **−∞ dB** (þögn). Breytingar virka meðan á prófun stendur. Mögnun gildir um afkóðað hljóð, þar á meðal WAV, MP3, WMA, AAC, M4A og FLAC þegar Windows styður það. Eldri spilun skráa sem ekki er hægt að afkóða, svo sem MIDI, er takmörkuð við 100%.
-
-**Spila innbyggða bjöllu**: Á Vekjari-flipanum virkjar þessi valkostur sex innbyggðar bjöllur. Sjálfgefið er
-Rafræn bjalla 1. Hringingin byrjar strax og endurtekur sig á fimm sekúndna fresti þar til vekjarinn er
-stöðvaður. Prófa spilar eina hringingu. Sérstakur hljóðstyrkssleði undir listanum notar sama dB-kvarða og
-skráaspilun og virkar meðan á prófun stendur. Virkjun, val og hljóðstyrkur eru vistuð fyrir hverja græju.
-Þöggun gildir einnig fyrir bjölluna.
-
-Vikudagar vekjarans fylgja fyrsta vikudegi valinnar menningarstillingar forritsins. Vistaðir dagar halda merkingu sinni þegar tungumál breytist. Ef vekjari er virkjaður úr valmynd án valinna vikudaga opnast Vekjari-flipinn í stað þess að virkja vekjara sem getur ekki hringt.
-
 **Núll fremst** býður **Já** (sjálfgefið), **Nei, halda plássi** og **Nei, án pláss**. **Nei, halda plássi** felur núllið en tekur frá raunverulega breidd þess í völdu letri, svo að aðrir tölustafir haldi stöðu sinni líka í misbreiðu letri. Skjáklukkur nota sjálfgefið hvítan texta á svörtum bakgrunni.
 
 ## Tímareiknivél
@@ -108,7 +98,8 @@ eru vistaðir sérstaklega í `%APPDATA%\FortSoft\CalClock\times.xml`. Útflutni
 færslur. Innflutningur varðveitir fyrirliggjandi færslur og sleppir aðeins færslum með sama UTC-tímapunkt og
 nákvæmlega sömu heildarlýsingu, óháð tímabelti birtingar.
 
-Val sem samsvarar Í dag fylgir núverandi dagsetningu á upphafstímabeltinu, einnig þegar reiknivélin er opnuð aftur eða forritið endurræst. Aðrar valdar dagsetningar haldast óbreyttar; þær byrja aðeins að fylgja Í dag ef þær samsvara deginum í dag á meðan dagatalið er opið. Sýn dagatalsins helst óbreytt og merkingin og línan Í dag eru alltaf uppfærðar.
+Val sem samsvarar Í dag fylgir núverandi dagsetningu á upphafstímabeltinu, einnig þegar reiknivélin er opnuð
+aftur eða forritið endurræst.
 
 Hvert inntak hefur eigið tímabelti úr sama lista og í stillingum. Núverandi tímabelti Windows er sjálfgefið.
 Vistaður er ótvíræður tímapunktur í UTC ásamt tímabelti birtingar. Breyting á tímabelti varðveitir
@@ -150,13 +141,17 @@ Hliðrun er gagnleg til dæmis í útvarpsveri til að bæta upp seinkun í flut
 
 Tímafráviki græjunnar er bætt við UTC áður en tímanum er breytt yfir í tímabeltið. Það færir því einnig augnablikið þegar skipt er yfir í eða úr sumartíma. Klukka sem er tíu sekúndum á undan skiptir tíu sekúndum fyrr, en klukka sem er tíu sekúndum á eftir skiptir tíu sekúndum síðar. Vísar, stafrænn tími, dagsetningar dagatals, vekjarar og tímamerki nota tímann sem þannig fæst.
 
-Tímaflipinn velur Windows-tíma eða NTP-þjóna fyrir allt forritið. NTP leiðréttir aðeins CalClock og breytir aldrei Windows. NTP er sjálfgefið; sjálfvirka safnið velur þjóna eftir svæði og síar mælingar eftir töf og frávikum.
+### Tími
+
+Tímaflipinn velur Windows-tíma eða NTP-þjóna fyrir allt forritið. NTP leiðréttir aðeins CalClock og breytir
+aldrei Windows. NTP er sjálfgefið; sjálfvirka safnið velur þjóna eftir svæði og síar mælingar eftir töf og
+frávikum. „**Samstilla núna**“ vistar tímagjafann og NTP-þjónana og byrjar mælingu strax.
 
 Eftir samstillingu gengur klukka CalClock áfram óháð síðari breytingum á kerfistíma Windows. Ef samband rofnar eða skipt er um þjóna heldur klukkan áfram frá síðustu gildu samstillingu þar til nýtt svar berst; þetta ástand helst þar til forritinu er lokað.
 
 Eftir vel heppnaða NTP-samstillingu fara sjálfvirkar athuganir fram á klukkutíma fresti kl. HH:00:10.
 Misheppnaðar tilraunir eru endurteknar eftir 1 mínútu þar til fyrsta samstilling tekst í núverandi keyrslu og
-eftir 10 mínútur eftir það. Handvirk samstilling hefst strax.
+eftir 10 mínútur eftir það.
 
 Tímaflipinn skráir fyrirspurnir til NTP-þjóna frá ræsingu forritsins. Hver færsla inniheldur dagsetningu og staðartíma tölvunnar, þjón og stöðu. OK merkir gilt svar og θ tímamun þess frá kerfistíma Windows. ERR sýnir ástæðu bilunar og villukóða ef við á. Síðasta færsla í hópi fyrirspurna sýnir einnig reiknaðan tímamun Θ þegar nothæfar mælingar liggja fyrir.
 
@@ -164,15 +159,31 @@ Tímamunur er sýndur í millisekúndum með fjórum aukastöfum. Jákvætt gild
 
 Vista annál flytur færslur út sem CSV, með tímamun og villuupplýsingum. Færslur varðveitast ekki milli keyrslna; vistaðu þær áður en þú lokar forritinu ef þú vilt geyma þær.
 
+### Vekjari
+
 Klukkugræjur styðja vekjara á völdum vikudögum; allir sjö eru virkir sjálfgefið. Vekjari birtir sína földu græju og færir hana fram fyrir aðra glugga án þess að breyta alltaf efst varanlega. WAV, MP3, WMA, MIDI, AAC, M4A og FLAC eru þekkt til innri spilunar einu sinni eða í sífellu; raunveruleg afkóðun ræðst af uppsettum margmiðlunarhlutum Windows. Aðrar skrár og skipanir eru sendar Windows ósamstillt. Vekjari getur líka kallað HTTP- eða HTTPS-slóð. Óháð þessu getur hann notað sex-pípa tímamerkið, þar sem fyrsta stutta pípið hljómar fimm sekúndum fyrir stilltan vekjaratíma.
+
+Vikudagar vekjarans fylgja fyrsta vikudegi valinnar menningarstillingar forritsins. Vistaðir dagar halda merkingu sinni þegar tungumál breytist. Ef vekjari er virkjaður úr valmynd án valinna vikudaga opnast Vekjari-flipinn í stað þess að virkja vekjara sem getur ekki hringt.
 
 Hljóðmerki vekjarans miðast við raunverulegt augnablik næstu vekjarahringingar eftir umreikning í tímabeltið og beitingu tímafráviks græjunnar. Þau hefjast fimm raunverulegum sekúndum fyrr, jafnvel þótt klukkan hoppi beint á stilltan vekjaratíma. Vekjaratími sem er sleppt að vori kveikir hvorki á vekjara né hljóðmerkjum. Þegar klukkustund er endurtekin að hausti hringja vekjarinn og hljóðmerki hans aðeins einu sinni fyrir sömu dagsetningu og stilltan tíma.
 
 Ef CalClock er áfram í gangi virkjar hver græja síðasta missta vekjarann sinn einu sinni eftir svefn, dvala eða vinnslutöf, ásamt stilltum aðgerðum. Endurræsing CalClock endurtekur ekki gamla vekjara; misst tímamerki og forhljóð vekjarans eru ekki spiluð eftir á. „Vekja tölvuna fyrir vekjarann“ er sjálfgefið óvirkt og krefst þess að CalClock sé í gangi og að Windows og vélbúnaður styðji vakningu; hæg vakning getur komið í veg fyrir að forhljóð heyrist tímanlega.
 
+**Keyra skrá eða skipun**
+
 Þegar Vekjari virkur er ekki valið eru aðrir stýrihlutir á Vekjari-flipanum óvirkir, en gildin varðveitast. Slökkt er á prófun sem er í gangi þegar vekjarinn er gerður óvirkur.
 
 Prófa sýnir sjónræna merkingu og prófar skrá, skipun, hljóð og slóð fjarskriftu ósamstillt. Prófa er tiltækt þegar Vekjari virkur og Keyra skrá eða skipun eru valin og reiturinn fyrir skrá eða skipun er ekki auður. Prófunin spilar ekki tímamerki vekjarans. Stöðva prófun lýkur innri hljóðspilun og sjónrænni forskoðun.
+
+Sleðinn **Hljóðstyrkur** á Vekjari stjórnar innri spilun hljóðskráa fyrir hverja græju og sýnir styrk í dB. Sjálfgefið **−18 dB** varðveitir upprunalegan styrk skrárinnar (**100%**). Til hægri magnast hljóðið; hámarkið **0 dB** er um **794%** af upprunalegri sveifluvídd. Lengst til vinstri er **−∞ dB** (þögn). Breytingar virka meðan á prófun stendur. Mögnun gildir um afkóðað hljóð, þar á meðal WAV, MP3, WMA, AAC, M4A og FLAC þegar Windows styður það. Eldri spilun skráa sem ekki er hægt að afkóða, svo sem MIDI, er takmörkuð við 100%.
+
+Með „**Spila innbyggða bjöllu**“ geturðu valið eina af sex bjöllum. Sjálfgefið er Rafræn bjalla 1. Hringingin
+byrjar strax og endurtekur sig á fimm sekúndna fresti þar til vekjarinn er stöðvaður. Prófa spilar eina
+hringingu. Sérstakur hljóðstyrkssleði undir listanum notar sama dB-kvarða og skráaspilun og virkar meðan á
+prófun stendur. Virkjun, val og hljóðstyrkur eru vistuð fyrir hverja græju. Þöggun gildir einnig fyrir
+bjölluna.
+
+### Tímamerki
 
 Tímamerkisflipinn hefur gátreitinn Tímamerki virkt og valhnappa fyrir 1, 5, 10, 15, 20, 30 eða 60 mínútna bil samkvæmt sýndum tíma græjunnar. Í upphafi er slökkt á merkinu og klukkustundarbil valið. Þegar slökkt og kveikt er á Tímamerki í valmynd græjunnar helst bilið óbreytt. Valmyndin sýnir vekjaratímann og tímamerkjabilið innan sviga. 20 mínútna bilið gefur merki við :00, :20 og :40. Mynstrið er **Greenwich Time Signal (GTS)**: fimm stutt píp merkja síðustu fimm sekúndurnar og eitt lengra nákvæm tímamörk. Tímabelti, UTC, hliðrun og gildandi NTP-leiðrétting eru virt. Merki vekjarans og Tímamerki-flipinn eru óháð. Brot úr sekúndu í hliðrun eru virt og skarandi tónar græja, vekjara og prófana hljóma samfellt þar til síðustu skörun lýkur.
 
@@ -198,7 +209,14 @@ tækið fyrir prófanir hljóðgjafans og forskoðun hljóðstyrks. Kerfishljó�
 sjálfgefið úttak Windows. Aðeins tímamerki vekjarans sameinast reglulegum tímamerkjum á sama úttaki;
 hljóðskrár vekjarans eru spilaðar sérstaklega.
 
-Vekjara og tímamerki má líka kveikja og slökkva á í samhengisvalmynd hljóðgræju. Vekjarafærslan sýnir tímann og virka daga ef ekki allir eru valdir. Þöggun gildir fyrir græjuna og samsvarar valinu á Almennt. Sjálfstætt Dagatal styður hvorki vekjara, tímamerki né þöggun. Skipunin á tilkynningasvæðinu er Þagga allt; `M` á hvaða græju sem er framkvæmir sömu almennu breytingu. Almenn afþöggun endurheimtir aðeins þær græjur sem síðasta almenna aðgerð þaggaði. Innri spilun heldur áfram hljóðlaust og verður aftur heyranleg þegar þöggun lýkur. Yfirstandandi píp getur klárast; seinni pípum er sleppt þar til hljóð er virkjað. Aðrar skipanir og fjarskriftur eru óbreyttar.
+Vekjara og tímamerki má líka kveikja og slökkva á í samhengisvalmynd hljóðgræju. Vekjarafærslan sýnir tímann
+og virka daga ef ekki allir eru valdir. Þöggun gildir fyrir græjuna og samsvarar valinu á Almennt. Sjálfstætt
+Dagatal styður hvorki vekjara, tímamerki né þöggun. Skipunin á tilkynningasvæðinu er Þagga allt; `M` á hvaða
+græju sem er framkvæmir sömu almennu breytingu. Almenn afþöggun endurheimtir aðeins þær græjur sem síðasta
+almenna aðgerð þaggaði. Ef slökkt er á hljóði í öllum græjum og enginn fyrri hópur er vistaður kveikir
+skipunin á hljóðinu í þeim öllum. Innri spilun heldur áfram hljóðlaust og verður aftur heyranleg þegar þöggun
+lýkur. Yfirstandandi píp getur klárast; seinni pípum er sleppt þar til hljóð er virkjað. Aðrar skipanir og
+fjarskriftur eru óbreyttar.
 
 ## Stillingar og valmyndir
 
@@ -227,7 +245,31 @@ XML-vistun má virkja í Stillingum og notar:
 %AppData%\FortSoft\CalClock\settings.xml
 ```
 
-XML-innflutningur les og vistar stillingar strax í valinni vistun án þess að skipta um vistunargerð. Þöggun vistast fyrir hverja hljóðgræju.
+XML-innflutningur les og vistar stillingar strax í valinni vistun án þess að skipta um vistunargerð. Þöggun
+vistast fyrir hverja hljóðgræju. CalClock virkjar breytingar sem bíða áður en stillingar eru fluttar út í
+XML-skrá.
+
+## Útlit forritsins
+
+Á flipanum Forrit skaltu merkja við Annað tilkynningatákn og velja tákn. Breytingin tekur gildi þegar þú velur
+Nota eða Vista. Þegar slökkt er á valkostinum birtist sjálfgefna táknið aftur. Valið er vistað.
+
+**Útlit glugga**
+
+Kerfissjálfgefið, Windows Basic titilstikur, Windows Standard titilstikur, Windows Standard, Windows Classic
+titilstikur, Windows Classic. Báðir heildarstílarnir krefjast þess að slökkt sé á þemum.
+
+## Leit í hjálp og leyfi
+
+Í hjálpinni og leyfinu í Um opnar Ctrl+F leit. F3 finnur næstu samsvörun og Shift+F3 þá fyrri. Leitin styður
+há- og lágstafi, heil orð, línubyrjanir og línulok, leit afturábak og reglulegar segðir. Ferillinn geymir
+síðustu 30 leitir í núverandi keyrslu.
+
+## Prentun hjálpar og leyfis
+
+Í hjálpinni eða leyfistextanum í Um prentar Ctrl+P allan textann. Windows 11 notar nútímalega prentgluggann;
+eldri Windows-útgáfur, keyrsla með stjórnandaréttindum eða villa við að opna nútímalega gluggann nota
+hefðbundna prentgluggann.
 
 ## Smíði
 
@@ -237,8 +279,7 @@ Kröfur:
 - Windows SDK
 
 Við smíði eru forritstáknið og pakkaða safnið búin til úr `CalClock/Resources/Resources.dll` í möppunni fyrir
-milliskrár. Bæði tilföngin eru felld inn við þýðingu í gegnum hlutann `TEXTINCLUDE 3` í `CalClock.rc`, svo
-tilfangaritill Visual Studio getur opnað svargluggana án mynduðu skránna, jafnvel eftir hreinsun smíðaskráa.
+milliskrár.
 
 Við smíðina eru bjölluhljóðin sex einnig afþjöppuð úr `CalClock/Resources/Bell.zip` og felld inn í
 keyrsluskrána.
@@ -260,26 +301,6 @@ Eftir smíði skaltu keyra `.\PackageRelease.ps1` til að búa til `CalClock-<ve
 Sjálfgefin gildi undirritunarfæribreyta eru einnig lesin úr umhverfisbreytum Windows-notandans: `BUILD_SIGNER_NAME`,
 `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Bein viðföng á skipanalínu hafa
 forgang.
-
-## Leit í hjálp og leyfi
-
-Í hjálpinni og leyfinu í Um opnar Ctrl+F leit. F3 finnur næstu samsvörun og Shift+F3 þá fyrri. Leitin styður
-há- og lágstafi, heil orð, línubyrjanir og línulok, leit afturábak og reglulegar segðir. Ferillinn geymir
-síðustu 30 leitir í núverandi keyrslu.
-
-## Prentun hjálpar og leyfis
-
-Í hjálpinni eða leyfistextanum í Um prentar Ctrl+P allan textann. Windows 11 notar nútímalega prentgluggann;
-eldri Windows-útgáfur, keyrsla með stjórnandaréttindum eða villa við að opna nútímalega gluggann nota
-hefðbundna prentgluggann.
-
-## Útlit forritsins
-
-Á flipanum Forrit skaltu merkja við Annað tilkynningatákn og velja tákn. Breytingin tekur gildi þegar þú velur
-Nota eða Vista.
-
-Útlit glugga: Kerfissjálfgefið; Windows Basic titilstikur; Windows Standard titilstikur; Windows Classic
-titilstikur; Windows Standard; Windows Classic. Báðir heildarstílarnir krefjast þess að slökkt sé á þemum.
 
 ## Leyfi
 

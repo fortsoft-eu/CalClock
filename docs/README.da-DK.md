@@ -86,16 +86,6 @@ Digitale ure, kalendere og paneler deler fire rammestile. Den enkle ramme har ju
 
 Programsprog, brugerfladeskrift, udjævning, lagring, Windows-start og fastgørelse til kanter er globale indstillinger på Program. Deaktivering af temaer på fanen Program påvirker Indstillinger, Hjælp, Om, Tidsberegner og Find. Hver widget bruger sin egen temaindstilling. Tidskilden er også global. Widgetsprog, udjævning, typografier, tidszone, forskydning, alarm og tidssignal indstilles uafhængigt. Udjævning tilbyder **ClearType**, **GDI** og **Ingen**.
 
-Skyderen **Lydstyrke** på Alarm styrer internt afspillede lydfiler separat for hver widget og viser niveauet i dB. Standardværdien **−18 dB** bevarer filens oprindelige niveau (**100%**). Mod højre forstærkes lyden; maksimum **0 dB** svarer til cirka **794%** af oprindelig amplitude. Yderst til venstre er **−∞ dB** (stilhed). Ændringer virker under lydtesten. Forstærkning gælder afkodet lyd, herunder WAV, MP3, WMA, AAC, M4A og FLAC, når Windows understøtter dem. Ældre afspilning af filer, der ikke kan afkodes, eksempelvis MIDI, er begrænset til 100%.
-
-**Afspil indbygget ringetone**: På fanen Alarm aktiverer denne indstilling seks indbyggede ringetoner.
-Elektronisk ringeklokke 1 er standard. Ringningen begynder straks og gentages hvert femte sekund, indtil
-alarmen stoppes. Test afspiller ét ring. Den separate lydstyrkeskyder under listen bruger samme dB-skala som
-filafspilning og virker under testen. Aktivering, valg og lydstyrke gemmes for hver widget. Dæmpning gælder
-også ringetonen.
-
-Alarmens ugedage følger første ugedag i den valgte programkultur. Gemte dage bevarer deres betydning ved sprogskift. Aktivering fra menuen uden valgte ugedage åbner widgetens Alarm-fane i stedet for at aktivere en alarm, der ikke kan ringe.
-
 **Foranstillet nul** tilbyder **Ja** (standard), **Nej, bevar plads** og **Nej, uden plads**. **Nej, bevar plads** skjuler nullet, men reserverer dets faktiske bredde i den valgte skrifttype, så øvrige cifre bevarer positionen, også med proportionale skrifttyper. Skærmure bruger som standard hvid tekst på sort baggrund.
 
 ## Tidsberegner
@@ -108,7 +98,8 @@ redigere, sortere og slette datoer og tider med beskrivelser. Datoer og tider ge
 eksisterende poster og springer kun poster over med samme UTC-tidspunkt og identisk fuld beskrivelse, uanset
 visningens tidszone.
 
-Et valg, der svarer til I dag, følger den aktuelle dato i starttidszonen, også når beregneren åbnes igen, eller programmet genstartes. Andre valgte datoer forbliver faste; de begynder kun at følge I dag, hvis de svarer til dagens dato, mens kalenderen er åben. Kalendervisningen bevares, og markeringen og rækken I dag opdateres altid.
+Et valg, der svarer til I dag, følger den aktuelle dato i starttidszonen, også når beregneren åbnes igen,
+eller programmet genstartes.
 
 Hvert input har sin egen tidszone fra samme liste som i Indstillinger. Den aktuelle Windows-tidszone er
 standard. Et entydigt UTC-tidspunkt og visningszonen gemmes. Et zoneskift bevarer tidspunktet. Vælg
@@ -148,13 +139,17 @@ Forskydning er nyttig i eksempelvis radiostudier til at kompensere for forsinkel
 
 Widgettens forskydning anvendes på UTC før omregning til tidszonen og forskyder derfor også tidspunktet for skift til eller fra sommertid. Et ur, der går ti sekunder foran, skifter ti sekunder tidligere; et ur, der går ti sekunder bagefter, skifter ti sekunder senere. Visere, digital visning, kalenderdatoer, alarmer og tidssignaler bruger den beregnede tid.
 
-Fanen Tid vælger Windows-tid eller NTP-servere for hele programmet. NTP korrigerer kun CalClock og ændrer aldrig Windows. NTP er standard; det automatiske sæt vælger servere efter område og filtrerer målinger efter forsinkelse og afvigelser.
+### Tid
+
+Fanen Tid vælger Windows-tid eller NTP-servere for hele programmet. NTP korrigerer kun CalClock og ændrer
+aldrig Windows. NTP er standard; det automatiske sæt vælger servere efter område og filtrerer målinger efter
+forsinkelse og afvigelser. »**Synkroniser nu**« gemmer tidskilden og NTP-serverne og starter straks en måling.
 
 Efter synkronisering går CalClock-uret videre uafhængigt af senere ændringer af systemtiden i Windows. Hvis forbindelsen afbrydes, eller serverne ændres, fortsætter uret fra den seneste gyldige synkronisering, indtil et nyt svar modtages; denne tilstand bevares, indtil programmet lukkes.
 
 Efter en vellykket NTP-synkronisering udføres automatiske kontroller hver time kl. HH:00:10. Mislykkede forsøg
 gentages efter 1 minut indtil den første vellykkede synkronisering i den aktuelle session og derefter efter 10
-minutter. Manuel synkronisering starter straks.
+minutter.
 
 Fanen Tid registrerer NTP-serverforespørgsler siden programmets start. Hver post indeholder dato og computerens lokale tid, server og status. OK angiver et gyldigt svar, og θ viser tidsafvigelsen fra Windows-systemtiden. ERR angiver fejlårsagen og en eventuel fejlkode. Den sidste post i en forespørgselsgruppe viser også den beregnede tidsafvigelse Θ, når brugbare målinger er tilgængelige.
 
@@ -162,17 +157,32 @@ Tidsafvigelser vises i millisekunder med fire decimaler. En positiv værdi betyd
 
 Gem log eksporterer posterne til CSV, inklusive tidsafvigelser og fejloplysninger. Poster beholdes ikke mellem programstarter; gem dem før afslutning, hvis du vil beholde dem.
 
+### Alarm
+
 Urwidgets understøtter alarmer på individuelt valgte ugedage; alle syv er aktive som standard. En alarm viser sin skjulte widget og bringer den foran andre vinduer uden permanent at ændre altid øverst. WAV, MP3, WMA, MIDI, AAC, M4A og FLAC genkendes til intern engangsafspilning eller gentagelse; faktisk afkodning afhænger af installerede Windows-mediekomponenter. Andre filer og kommandoer sendes asynkront til Windows. En alarm kan også kalde en HTTP- eller HTTPS-adresse. Uafhængigt heraf kan den bruge tidssignalet med seks bip, hvor første korte bip lyder fem sekunder før alarmtiden.
+
+Alarmens ugedage følger første ugedag i den valgte programkultur. Gemte dage bevarer deres betydning ved sprogskift. Aktivering fra menuen uden valgte ugedage åbner widgetens Alarm-fane i stedet for at aktivere en alarm, der ikke kan ringe.
 
 Alarmtonerne planlægges efter det faktiske tidspunkt for den kommende alarm, efter tidszoneomregning og widgetforskydning. De begynder fem reelle sekunder før dette tidspunkt, også når det viste ur springer direkte til alarmtiden. En alarmtid, der springes over om foråret, udløser hverken alarm eller toner. I den gentagne time om efteråret udløses alarmen og dens toner kun én gang for samme dato og indstillede klokkeslæt.
 
 Hvis CalClock fortsat kører, udløser hver widget sin senest overskredne alarm én gang efter slumretilstand, dvale eller forsinket behandling, inklusive de indstillede handlinger. En ny start af CalClock afspiller ikke gamle alarmer; overskredne tidssignaler og alarmens forudgående bip afspilles ikke bagefter. „Væk computeren til alarmen“ er som standard slået fra og kræver, at CalClock kører, og at Windows og hardwaren understøtter vækning; langsom vækning kan forhindre rettidige alarmbip.
+
+**Kør en fil eller kommando**
 
 Test får urskiven eller panelrammen til at blinke og afprøver den indstillede fil, kommando, lyd og
 HTTP/HTTPS-adresse til fjernscriptet. Bippene før alarmen afspilles ikke. Stop test afslutter den visuelle
 markering og testens interne lyd; stop af alarmen afslutter dens interne lyd. Hvis Alarm aktiv slås fra,
 deaktiveres de øvrige kontroller på fanen Alarm, uden at deres værdier slettes. Testen kræver en aktiv alarm,
 at Kør en fil eller kommando er markeret, og at fil- eller kommandofeltet er udfyldt.
+
+Skyderen **Lydstyrke** på Alarm styrer internt afspillede lydfiler separat for hver widget og viser niveauet i dB. Standardværdien **−18 dB** bevarer filens oprindelige niveau (**100%**). Mod højre forstærkes lyden; maksimum **0 dB** svarer til cirka **794%** af oprindelig amplitude. Yderst til venstre er **−∞ dB** (stilhed). Ændringer virker under lydtesten. Forstærkning gælder afkodet lyd, herunder WAV, MP3, WMA, AAC, M4A og FLAC, når Windows understøtter dem. Ældre afspilning af filer, der ikke kan afkodes, eksempelvis MIDI, er begrænset til 100%.
+
+Med »**Afspil indbygget ringetone**« kan du vælge mellem seks ringetoner. Elektronisk ringeklokke 1 er
+standard. Ringningen begynder straks og gentages hvert femte sekund, indtil alarmen stoppes. Test afspiller ét
+ring. Den separate lydstyrkeskyder under listen bruger samme dB-skala som filafspilning og virker under
+testen. Aktivering, valg og lydstyrke gemmes for hver widget. Dæmpning gælder også ringetonen.
+
+### Signal
 
 Signal-fanen har afkrydsningsfeltet Tidssignal aktivt og alternativknapper til intervaller på 1, 5, 10, 15, 20, 30 eller 60 minutter efter widgetens viste tid. Signalet er som udgangspunkt slået fra med et interval på én time valgt. Når Signal slås fra og til i widgetmenuen, bevares intervallet. Menuen viser alarmtid og signalinterval i parentes. 20-minuttersintervallet lyder ved :00, :20 og :40. Mønstret er **Greenwich Time Signal (GTS)**: fem korte bip markerer de sidste fem sekunder og et længere den nøjagtige grænse. Tidszoner, UTC, forskydninger og aktuel NTP-korrektion respekteres. Alarmens signal og Signal-fanen indstilles uafhængigt. Brøkdele af sekunder i forskydningen respekteres, og overlappende widget-, alarm- og testtoner fortsætter uafbrudt til den sidste overlapning slutter på samme lydudgang.
 
@@ -205,7 +215,13 @@ enheden til generatortest og lydstyrkeprøver. Med Systembip er dette felt deakt
 Windows-standardenheden, mens det gemte valg bevares. Alarmlyd og bippene før alarmen bruger
 Windows-standardudgangen. Kun bippene flettes med regelmæssige tidssignaler på denne udgang.
 
-Alarm og tidssignal kan også slås til eller fra i genvejsmenuen for widgets med lyd. Alarmens punkt viser tiden og aktive ugedage, medmindre alle er valgt. Slå lyd fra gælder widgeten og svarer til Lyd fra på Generelt. En selvstændig Kalender understøtter ikke alarm, tidssignal eller dæmpning. Global genaktivering gendanner kun de widgets, som blev gjort lydløse af forrige globale handling. Intern lyd fortsætter lydløst og bliver hørbar igen ved genaktivering. Et igangværende bip kan afsluttes; efterfølgende bip springes over, til lyden aktiveres. Andre kommandoer og fjernscripts påvirkes ikke.
+Alarm og tidssignal kan også slås til eller fra i genvejsmenuen for widgets med lyd. Alarmens punkt viser
+tiden og aktive ugedage, medmindre alle er valgt. Slå lyd fra gælder widgeten og svarer til Lyd fra på
+Generelt. En selvstændig Kalender understøtter ikke alarm, tidssignal eller dæmpning. Global genaktivering
+gendanner kun de widgets, som blev gjort lydløse af forrige globale handling. Hvis lyden er slået fra for alle
+widgets, og ingen tidligere gruppe er gemt, slår kommandoen lyden til for alle. Intern lyd fortsætter lydløst
+og bliver hørbar igen ved genaktivering. Et igangværende bip kan afsluttes; efterfølgende bip springes over,
+til lyden aktiveres. Andre kommandoer og fjernscripts påvirkes ikke.
 
 ## Indstillinger og menuer
 
@@ -234,9 +250,31 @@ XML-lagring kan aktiveres i Indstillinger og bruger:
 %AppData%\FortSoft\CalClock\settings.xml
 ```
 
-Brugerdefinerede kalenderskrifttyper understøttes med Windows' klassiske udseende, eller når temaer er slået fra for widgeten.
+XML-import indlæser og gemmer straks indstillingerne i den valgte lagring uden at skifte type.
+Lydløs-tilstanden gemmes pr. widget med lyd. CalClock anvender ventende ændringer, før indstillingerne
+eksporteres til XML.
 
-XML-import indlæser og gemmer straks indstillingerne i den valgte lagring uden at skifte type. Lydløs-tilstanden gemmes pr. widget med lyd.
+## Programmets udseende
+
+På fanen Program skal du markere Alternativt meddelelsesikon og vælge et ikon. Ændringen træder i kraft, når
+du klikker på Anvend eller Gem. Når du slår funktionen fra, vises standardikonet igen. Dit valg gemmes.
+
+**Vinduers udseende**
+
+Systemstandard, Windows Basic-titellinjer, Windows Standard-titellinjer, Windows Standard, Windows
+Classic-titellinjer, Windows Classic. Begge komplette vinduesstile kræver deaktiverede temaer.
+
+## Søgning i hjælp og licens
+
+I hjælpen og licensen i Om åbner Ctrl+F søgning. F3 finder næste forekomst og Shift+F3 den forrige. Søgningen
+understøtter store og små bogstaver, hele ord, linjestart og linjeslutning, baglæns søgning og regulære
+udtryk. Historikken gemmer de sidste 30 søgninger i den aktuelle session.
+
+## Udskrivning af hjælp og licens
+
+I Hjælp eller licensteksten i Om udskriver Ctrl+P hele teksten. Windows 11 bruger den moderne udskriftsdialog;
+ældre Windows-versioner, kørsel med administratorrettigheder eller fejl ved åbning af den moderne dialog
+bruger den klassiske udskriftsdialog.
 
 ## Kompilering
 
@@ -246,9 +284,7 @@ Krav:
 - Windows SDK
 
 Under kompileringen genereres programikonet og det pakkede bibliotek fra `CalClock/Resources/Resources.dll` i
-mappen til mellemfiler. Begge ressourcer inkluderes ved kompilering via afsnittet `TEXTINCLUDE 3` i
-`CalClock.rc`, så Visual Studios ressourceeditor kan åbne dialogerne uden de genererede filer, også efter en
-oprydning af kompileringen.
+mappen til mellemfiler.
 
 Under kompileringen udpakkes også de seks klokkelyde fra `CalClock/Resources/Bell.zip` og indlejres i den
 eksekverbare fil.
@@ -270,26 +306,6 @@ licens.
 Standardværdier for signeringsparametre læses også fra Windows-brugerens miljøvariabler: `BUILD_SIGNER_NAME`,
 `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Udtrykkelige kommandolinjeargumenter
 har forrang.
-
-## Søgning i hjælp og licens
-
-I hjælpen og licensen i Om åbner Ctrl+F søgning. F3 finder næste forekomst og Shift+F3 den forrige. Søgningen
-understøtter store og små bogstaver, hele ord, linjestart og linjeslutning, baglæns søgning og regulære
-udtryk. Historikken gemmer de sidste 30 søgninger i den aktuelle session.
-
-## Udskrivning af hjælp og licens
-
-I Hjælp eller licensteksten i Om udskriver Ctrl+P hele teksten. Windows 11 bruger den moderne udskriftsdialog;
-ældre Windows-versioner, kørsel med administratorrettigheder eller fejl ved åbning af den moderne dialog
-bruger den klassiske udskriftsdialog.
-
-## Programmets udseende
-
-På fanen Program skal du markere Alternativt meddelelsesikon og vælge et ikon. Ændringen træder i kraft, når
-du klikker på Anvend eller Gem.
-
-Vinduers udseende: Systemstandard; Windows Basic-titellinjer; Windows Standard-titellinjer; Windows Classic-
-titellinjer; Windows Standard; Windows Classic. Begge komplette vinduesstile kræver deaktiverede temaer.
 
 ## Licens
 

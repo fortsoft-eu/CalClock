@@ -81,24 +81,18 @@ Kalender-Uhr-Panels können oberhalb des unteren Links die Datums- und Uhrzeithi
 
 ## Darstellung
 
-Bei eigenständigen Kalendern bestimmt **Heute-Zeile** im Widget-Menü oder auf Darstellung, ob die untere Heute-Zeile sichtbar ist. Ein einzelner Kalender unterstützt weder Wecker noch Zeitzeichen oder Stummschaltung. Die Wahl wird pro Widget gespeichert. **Zu heute wechseln** bleibt im Menü verfügbar und kehrt zur Monatsansicht zurück. Wenn sich das Datum nach der Zeit des Widgets ändert, wechselt eine Auswahl, die Heute entspricht, zum neuen Tag. Andere ausgewählte Daten bleiben fest; sie folgen Heute erst, wenn sie bei geöffnetem Kalender dem heutigen Datum entsprechen. Die Kalenderansicht bleibt erhalten, und die Heute-Markierung und die Heute-Zeile werden immer aktualisiert.
+Bei eigenständigen Kalendern bestimmt **Heute-Zeile** im Widget-Menü oder auf Darstellung, ob die untere
+Heute-Zeile sichtbar ist. Die Wahl wird pro Widget gespeichert. **Zu heute wechseln** bleibt im Menü verfügbar
+und kehrt zur Monatsansicht zurück. Wenn sich das Datum nach der Zeit des Widgets ändert, wechselt eine
+Auswahl, die Heute entspricht, zum neuen Tag. Andere ausgewählte Daten bleiben fest; sie folgen Heute erst,
+wenn sie bei geöffnetem Kalender dem heutigen Datum entsprechen. Die Kalenderansicht bleibt erhalten, und die
+Heute-Markierung und die Heute-Zeile werden immer aktualisiert.
 
 Darstellungsänderungen erscheinen sofort in der Vorschau des ausgewählten Widgets. `Standarddarstellung` stellt die Standardwerte dieses Widget-Typs wieder her. Beim Schließen der Einstellungen mit noch nicht übernommenen Änderungen wird gefragt, ob diese gespeichert werden sollen. Die Warnung ist standardmäßig aktiviert und lässt sich auf der Registerkarte Anwendung ausschalten.
 
 Digitaluhren, Kalender und kombinierte Panels teilen vier Rahmenstile. Der einfache Rahmen bietet eine einstellbare Farbe; die Rahmenbreite lässt sich dort ändern, wo das Widget dies unterstützt. Transparente Digitaluhren bieten dieselben Stile wie undurchsichtige. Für Anwendungs- und Kalenderschrift gibt es keine Größenwahl, für Digitaluhren und Paneltexte dagegen schon. Eigene Kalenderschriftarten werden beim klassischen Windows-Erscheinungsbild oder bei deaktivierten Designs für das Widget unterstützt.
 
 Anwendungssprache, Oberflächenschrift, Schriftglättung, Speicherung, Windows-Autostart und Einrasten an Arbeitsbereichsrändern sind global und werden auf Anwendung konfiguriert. Das Deaktivieren von Designs auf der Registerkarte Anwendung betrifft die Fenster Einstellungen, Hilfe, Info, Zeitrechner und Suchen. Jedes Widget verwendet seine eigene Design-Einstellung. Auch die Zeitquelle ist global. Widget-Sprache, Schriftglättung, visuelle Stile, Zeitzone, Versatz, Wecker und Zeitzeichen sind unabhängig einstellbar. Die Schriftglättung bietet **ClearType**, **GDI** und **Keine**.
-
-Der Regler **Audiolautstärke** auf Wecker steuert intern abgespielte Audiodateien für jedes Widget getrennt und zeigt den Pegel in dB. Der Standard **−18 dB** erhält den ursprünglichen Dateipegel (**100%**). Nach rechts wird verstärkt; das Maximum **0 dB** entspricht ungefähr **794%** der ursprünglichen Amplitude. Ganz links liegt **−∞ dB** (Stille). Änderungen wirken auch während des Audiotests. Die Verstärkung gilt für dekodiertes Audio einschließlich WAV, MP3, WMA, AAC, M4A und FLAC, sofern Windows diese unterstützt. Die ältere Wiedergabe nicht dekodierbarer Dateien, etwa MIDI, ist auf 100% begrenzt.
-
-**Internen Klingelton wiedergeben**: Auf der Registerkarte Wecker aktiviert diese Option sechs interne
-Klingeltöne. Elektromechanische Klingeln stehen vor elektronischen; voreingestellt ist Elektronische Klingel
-1. Das Klingeln beginnt sofort und wiederholt sich alle fünf Sekunden, bis der Wecker gestoppt wird. Test
-spielt einmal. Der eigene Lautstärkeregler unter der Auswahl verwendet dieselbe dB-Skala wie die
-Dateiwiedergabe und wirkt auch während des Tests. Aktivierung, Auswahl und Lautstärke werden je Widget
-gespeichert. Stummschalten gilt auch für die Klingel.
-
-Die Wochentagsauswahl des Weckers folgt dem Wochenanfang der gewählten Anwendungskultur. Gespeicherte Weckertage behalten beim Sprachwechsel ihre Bedeutung. Wird ein Wecker ohne ausgewählte Wochentage über das Widget-Menü aktiviert, öffnet sich dessen Registerkarte Wecker, statt einen nicht ausführbaren Wecker einzuschalten.
 
 **Führende Null** bietet **Ja** (Standard), **Nein, Platz freihalten** und **Nein, ohne Platz**. **Nein, Platz freihalten** verbirgt die Null, reserviert aber ihre tatsächliche Breite in der gewählten Schrift. So bleiben die übrigen Ziffern auch bei proportionalen Schriften an ihrem Platz. Monitoruhren verwenden standardmäßig weiße Schrift auf schwarzem Hintergrund.
 
@@ -113,7 +107,8 @@ enthalten diese Einträge. Beim Import bleiben vorhandene Einträge erhalten; ü
 mit demselben UTC-Zeitpunkt und exakt derselben vollständigen Beschreibung, unabhängig von der
 Anzeigezeitzone.
 
-Eine Auswahl, die Heute entspricht, folgt dem aktuellen Datum in der Startzeitzone, auch nach erneutem Öffnen des Rechners oder einem Neustart der Anwendung. Andere ausgewählte Daten bleiben fest; sie folgen Heute erst, wenn sie bei geöffnetem Kalender dem heutigen Datum entsprechen. Die Kalenderansicht bleibt erhalten, und die Heute-Markierung und die Heute-Zeile werden immer aktualisiert.
+Eine Auswahl, die Heute entspricht, folgt dem aktuellen Datum in der Startzeitzone, auch nach erneutem Öffnen
+des Rechners oder einem Neustart der Anwendung.
 
 Jede Eingabe hat eine eigene Zeitzone aus derselben Liste wie in den Einstellungen. Standard ist die aktuelle
 Windows-Zeitzone. Gespeichert werden ein eindeutiger UTC-Zeitpunkt und seine Anzeigezone. Ein Zonenwechsel
@@ -155,13 +150,20 @@ Der Versatz ist beispielsweise im Rundfunkstudio nützlich, um die Verzögerung 
 
 Der Widget-Versatz wird vor der Umrechnung in die Zeitzone auf UTC angewendet und verschiebt damit auch den Zeitpunkt einer Zeitumstellung. Eine um zehn Sekunden vorgestellte Uhr stellt sich zehn Sekunden früher um; eine um zehn Sekunden nachgestellte Uhr zehn Sekunden später. Zeiger, Digitalanzeige, Kalenderdatum, Wecker und Zeitzeichen verwenden die so berechnete Zeit.
 
-Auf der Registerkarte Zeit wird für die gesamte Anwendung und damit für alle Widgets die Windows-Systemzeit oder die Zeit der eingestellten NTP-Server gewählt. NTP korrigiert nur die in CalClock angezeigte Zeit; die Windows-Uhr wird nie geändert. Bis zur ersten gültigen Antwort wird die Systemzeit verwendet. NTP ist voreingestellt. Die automatische Gruppe wählt nach der Systemregion die tschechisch-slowakischen Server, PTB für Europa oder den globalen Pool. Mehrere Messungen werden nach Netzverzögerung und Ausreißern gefiltert. Jetzt synchronisieren startet sofort eine neue Messung.
+### Zeit
+
+Auf der Registerkarte Zeit wird für die gesamte Anwendung und damit für alle Widgets die Windows-Systemzeit
+oder die Zeit der eingestellten NTP-Server gewählt. NTP korrigiert nur die in CalClock angezeigte Zeit; die
+Windows-Uhr wird nie geändert. Bis zur ersten gültigen Antwort wird die Systemzeit verwendet. NTP ist
+voreingestellt. Die automatische Gruppe wählt nach der Systemregion die tschechisch-slowakischen Server, PTB
+für Europa oder den globalen Pool. Mehrere Messungen werden nach Netzverzögerung und Ausreißern gefiltert.
+„**Jetzt synchronisieren**“ speichert die Zeitquelle und die NTP-Server und startet sofort eine Messung.
 
 Nach der Synchronisierung läuft die CalClock-Uhr unabhängig von späteren Änderungen der Windows-Systemzeit weiter. Bei einem Verbindungsausfall oder Serverwechsel läuft sie ab der letzten gültigen Synchronisierung weiter, bis eine neue Antwort vorliegt; dieser Zustand bleibt bis zum Beenden der Anwendung erhalten.
 
 Nach einer erfolgreichen NTP-Synchronisierung erfolgen automatische Abfragen stündlich um HH:00:10.
 Fehlgeschlagene Versuche werden bis zur ersten erfolgreichen Synchronisierung im aktuellen Programmlauf nach 1
-Minute, danach nach 10 Minuten wiederholt. Die manuelle Synchronisierung startet sofort.
+Minute, danach nach 10 Minuten wiederholt.
 
 Die Registerkarte Zeit protokolliert NTP-Serverabfragen seit dem Programmstart. Jeder Eintrag enthält Datum und lokale Computerzeit, Server und Status. OK bezeichnet eine gültige Antwort; θ zeigt deren Abweichung von der Windows-Systemzeit. ERR nennt den Fehlergrund und gegebenenfalls einen Fehlercode. Der letzte Eintrag einer Abfragegruppe enthält auch die berechnete Abweichung Θ, sofern verwertbare Messungen vorliegen.
 
@@ -169,11 +171,17 @@ Abweichungen werden in Millisekunden mit vier Nachkommastellen angezeigt. Ein po
 
 Protokoll speichern exportiert die Einträge einschließlich Abweichungen und Fehlerdetails als CSV. Einträge werden nicht über Programmstarts hinweg aufbewahrt; speichern Sie sie vor dem Beenden, wenn Sie sie behalten möchten.
 
+### Wecker
+
 Uhr-Widgets unterstützen Wecker für einzeln wählbare Wochentage; standardmäßig sind alle sieben Tage aktiv. Ein Wecker macht sein ausgeblendetes Widget sichtbar und holt es vor andere Fenster, ohne „Immer im Vordergrund“ dauerhaft zu verändern. WAV, MP3, WMA, MIDI, AAC, M4A und FLAC werden für einmalige oder wiederholte interne Wiedergabe erkannt; die tatsächliche Dekodierung hängt von den installierten Windows-Multimediakomponenten ab. Andere Dateien und Befehle werden asynchron an Windows übergeben. Ein Wecker kann auch eine HTTP- oder HTTPS-Adresse aufrufen. Unabhängig davon kann er ein Zeitzeichen aus sechs Tönen verwenden, dessen erster kurzer Ton fünf Sekunden vor der Weckzeit erklingt.
+
+Die Wochentagsauswahl des Weckers folgt dem Wochenanfang der gewählten Anwendungskultur. Gespeicherte Weckertage behalten beim Sprachwechsel ihre Bedeutung. Wird ein Wecker ohne ausgewählte Wochentage über das Widget-Menü aktiviert, öffnet sich dessen Registerkarte Wecker, statt einen nicht ausführbaren Wecker einzuschalten.
 
 Die Weckertöne werden anhand des tatsächlich bevorstehenden Weckzeitpunkts nach Zeitzonenumrechnung und Widget-Versatz geplant. Sie beginnen fünf tatsächlich verstrichene Sekunden davor, auch wenn die angezeigte Uhr direkt zur Weckzeit springt. Eine im Frühjahr übersprungene Weckzeit löst weder Wecker noch Töne aus. In der im Herbst wiederholten Stunde ertönen Wecker und Töne für dasselbe Datum und dieselbe eingestellte Uhrzeit nur einmal.
 
 Wenn CalClock weiterläuft, löst jedes Widget nach Energiesparmodus, Ruhezustand oder einer Verarbeitungsverzögerung den zuletzt verpassten Wecker einmal aus, einschließlich der eingestellten Aktionen. Beim erneuten Start von CalClock werden alte Wecker nicht nachgeholt; verpasste Zeitzeichen und Vorab-Pieptöne werden nicht nachträglich abgespielt. „Computer für den Wecker reaktivieren“ ist standardmäßig ausgeschaltet und erfordert ein laufendes CalClock sowie Unterstützung durch Windows und die Hardware; eine langsame Reaktivierung kann rechtzeitige Vorab-Pieptöne verhindern.
+
+**Datei oder Befehl starten**
 
 Testen lässt Zifferblatt oder Panelrahmen blinken und prüft die eingestellte Datei, den Befehl, das Audio und
 die HTTP/HTTPS-Adresse eines Remote-Skripts. Die Vorab-Pieptöne des Weckers werden nicht abgespielt. Test
@@ -181,6 +189,16 @@ stoppen beendet die visuelle Vorschau und deren internes Audio; das Stoppen des 
 Audio. Wird Wecker aktiv ausgeschaltet, werden die übrigen Bedienelemente auf der Registerkarte Wecker
 deaktiviert; ihre Werte bleiben erhalten. Der Test erfordert einen aktiven Wecker, die Auswahl Datei oder
 Befehl starten und ein ausgefülltes Datei- oder Befehlsfeld.
+
+Der Regler **Audiolautstärke** auf Wecker steuert intern abgespielte Audiodateien für jedes Widget getrennt und zeigt den Pegel in dB. Der Standard **−18 dB** erhält den ursprünglichen Dateipegel (**100%**). Nach rechts wird verstärkt; das Maximum **0 dB** entspricht ungefähr **794%** der ursprünglichen Amplitude. Ganz links liegt **−∞ dB** (Stille). Änderungen wirken auch während des Audiotests. Die Verstärkung gilt für dekodiertes Audio einschließlich WAV, MP3, WMA, AAC, M4A und FLAC, sofern Windows diese unterstützt. Die ältere Wiedergabe nicht dekodierbarer Dateien, etwa MIDI, ist auf 100% begrenzt.
+
+Mit „**Internen Klingelton wiedergeben**“ wählen Sie einen von sechs Klingeltönen aus. Voreingestellt ist
+Elektronische Klingel 1. Das Klingeln beginnt sofort und wiederholt sich alle fünf Sekunden, bis der Wecker
+gestoppt wird. „Testen“ spielt den Klingelton einmal ab. Der eigene Lautstärkeregler unter der Auswahl
+verwendet dieselbe dB-Skala wie die Dateiwiedergabe und wirkt auch während des Tests. Aktivierung, Auswahl und
+Lautstärke werden je Widget gespeichert. Stummschalten gilt auch für die Klingel.
+
+### Zeitzeichen
 
 Auf der Registerkarte Zeitzeichen gibt es das Kontrollkästchen Zeitzeichen aktiv und Optionsfelder für Intervalle von 1, 5, 10, 15, 20, 30 oder 60 Minuten gemäß der angezeigten Widget-Zeit. Anfangs ist das Signal ausgeschaltet und das Stundenintervall ausgewählt. Aus- und Einschalten über Zeitzeichen im Widget-Menü behält das Intervall bei. Das Menü zeigt die Weckzeit und das Signalintervall in Klammern. Das 20-Minuten-Intervall ertönt zu :00, :20 und :40 dieser Zeit. Das Signal folgt dem **Greenwich Time Signal (GTS)**: Fünf kurze Töne markieren die letzten fünf Sekunden, ein längerer Ton den genauen Intervallbeginn. Zeitzonen, UTC-Modus, Versätze und aktuelle NTP-Korrektur werden berücksichtigt. Weckerzeitzeichen und Registerkarte Zeitzeichen bleiben getrennt konfigurierbar. Auch Sekundenbruchteile im Widget-Versatz werden berücksichtigt. Überlappende Widget-, Wecker- und Testtöne erklingen durchgehend bis zum Ende der letzten Überlappung auf demselben Audioausgang.
 
@@ -217,7 +235,16 @@ und Lautstärkevorschauen. Bei Systemsignalton ist diese Auswahl deaktiviert und
 Windows-Standardgerät; die gespeicherte Auswahl bleibt erhalten. Weckeraudio und Vorab-Pieptöne verwenden die
 Windows-Standardausgabe. Nur die Pieptöne werden dort mit den regelmäßigen Zeitzeichen zusammengeführt.
 
-Wecker und Zeitzeichen lassen sich auch im Kontextmenü jedes klangfähigen Widgets umschalten. Der Weckereintrag zeigt die Zeit und, sofern nicht alle Tage aktiv sind, die ausgewählten Wochentage. Der markierte Befehl Stummschalten betrifft sein Widget und entspricht Stummgeschaltet auf Allgemein. Ein einzelner Kalender unterstützt weder Wecker noch Zeitzeichen oder Stummschaltung. Im Infobereich heißt der Befehl Alles stummschalten; `M` auf einem Widget führt dieselbe globale Aktion aus. Das globale Aufheben der Stummschaltung stellt nur die durch die vorherige globale Aktion stummgeschalteten Widgets wieder her. Interne Audiowiedergabe läuft lautlos weiter und wird danach wieder hörbar. Ein bereits laufender Ton darf enden; weitere Töne werden bis zur erneuten Freigabe übersprungen. Andere Befehle und entfernte Skripte bleiben unbeeinflusst.
+Wecker und Zeitzeichen lassen sich auch im Kontextmenü jedes klangfähigen Widgets umschalten. Der
+Weckereintrag zeigt die Zeit und, sofern nicht alle Tage aktiv sind, die ausgewählten Wochentage. Der
+markierte Befehl Stummschalten betrifft sein Widget und entspricht Stummgeschaltet auf Allgemein. Ein
+einzelner Kalender unterstützt weder Wecker noch Zeitzeichen oder Stummschaltung. Im Infobereich heißt der
+Befehl Alles stummschalten; `M` auf einem Widget führt dieselbe globale Aktion aus. Das globale Aufheben der
+Stummschaltung stellt nur die durch die vorherige globale Aktion stummgeschalteten Widgets wieder her. Sind
+alle Widgets stumm und ist keine frühere Gruppe gespeichert, schaltet der Befehl den Ton für alle wieder ein.
+Interne Audiowiedergabe läuft lautlos weiter und wird danach wieder hörbar. Ein bereits laufender Ton darf
+enden; weitere Töne werden bis zur erneuten Freigabe übersprungen. Andere Befehle und entfernte Skripte
+bleiben unbeeinflusst.
 
 ## Einstellungen und Menüs
 
@@ -248,7 +275,32 @@ Die XML-Speicherung lässt sich in den Einstellungen aktivieren und verwendet:
 %AppData%\FortSoft\CalClock\settings.xml
 ```
 
-Ein XML-Import lädt die Einstellungen sofort und speichert sie im aktuell gewählten Speicher, ohne dessen Typ zu ändern. Der Stummzustand wird pro klangfähigem Widget gespeichert.
+Ein XML-Import lädt die Einstellungen sofort und speichert sie im aktuell gewählten Speicher, ohne dessen Typ
+zu ändern. Der Stummzustand wird pro klangfähigem Widget gespeichert. Vor dem XML-Export übernimmt CalClock
+ausstehende Änderungen.
+
+## Anwendungsdarstellung
+
+Aktivieren Sie auf der Registerkarte Anwendung die Option für das alternative Benachrichtigungssymbol und
+wählen Sie ein Symbol aus. Die Änderung wird mit Übernehmen oder Speichern wirksam. Beim Ausschalten erscheint
+wieder das Standardsymbol. Die Auswahl bleibt gespeichert.
+
+**Fensterdarstellung**
+
+Systemstandard, Windows-Basic-Titelleisten, Windows Standard-Titelleisten, Windows Standard, Windows
+Classic-Titelleisten, Windows Classic. Beide vollständigen Fensterstile setzen deaktivierte Designs voraus.
+
+## Hilfe und Lizenz durchsuchen
+
+In der Hilfe und im Lizenztext unter Info öffnet Ctrl+F die Suche. F3 sucht den nächsten Treffer, Shift+F3 den
+vorherigen. Unterstützt werden Groß-/Kleinschreibung, ganze Wörter, Zeilenanfang und -ende, Rückwärtssuche und
+reguläre Ausdrücke. Der Verlauf speichert die letzten 30 Suchvorgänge der laufenden Sitzung.
+
+## Hilfe und Lizenz drucken
+
+In der Hilfe oder im Lizenztext unter Info druckt Strg+P den gesamten Text. Windows 11 verwendet den modernen
+Druckdialog; ältere Windows-Versionen, der Start mit Administratorrechten oder ein Fehler beim Öffnen des
+modernen Dialogs verwenden den klassischen Druckdialog.
 
 ## Kompilieren
 
@@ -258,9 +310,7 @@ Voraussetzungen:
 - Windows SDK
 
 Beim Erstellen werden das Anwendungssymbol und die gepackte Bibliothek aus `CalClock/Resources/Resources.dll`
-im Zwischenverzeichnis erzeugt. Beide Ressourcen werden beim Kompilieren über den Abschnitt `TEXTINCLUDE 3` in
-`CalClock.rc` eingebunden. Dadurch kann der Ressourcen-Editor von Visual Studio die Dialoge ohne die erzeugten
-Dateien öffnen, auch nach dem Bereinigen der Projektmappe.
+im Zwischenverzeichnis erzeugt.
 
 Beim Erstellen werden außerdem die sechs Klingeltöne aus `CalClock/Resources/Bell.zip` entpackt und in die
 ausführbare Datei eingebettet.
@@ -282,27 +332,6 @@ seiner Lizenz.
 Standardwerte der Signaturparameter werden auch aus den Windows-Benutzerumgebungsvariablen gelesen:
 `BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Ausdrücklich
 übergebene Befehlszeilenargumente haben Vorrang.
-
-## Hilfe und Lizenz durchsuchen
-
-In der Hilfe und im Lizenztext unter Info öffnet Ctrl+F die Suche. F3 sucht den nächsten Treffer, Shift+F3 den
-vorherigen. Unterstützt werden Groß-/Kleinschreibung, ganze Wörter, Zeilenanfang und -ende, Rückwärtssuche und
-reguläre Ausdrücke. Der Verlauf speichert die letzten 30 Suchvorgänge der laufenden Sitzung.
-
-## Hilfe und Lizenz drucken
-
-In der Hilfe oder im Lizenztext unter Info druckt Strg+P den gesamten Text. Windows 11 verwendet den modernen
-Druckdialog; ältere Windows-Versionen, der Start mit Administratorrechten oder ein Fehler beim Öffnen des
-modernen Dialogs verwenden den klassischen Druckdialog.
-
-## Anwendungsdarstellung
-
-Aktivieren Sie auf der Registerkarte Anwendung die Option für das alternative Benachrichtigungssymbol und
-wählen Sie ein Symbol aus. Die Änderung wird mit Übernehmen oder Speichern wirksam.
-
-Fensterdarstellung: Systemstandard; Windows-Basic-Titelleisten; Windows Standard-Titelleisten; Windows
-Classic-Titelleisten; Windows Standard; Windows Classic. Beide vollständigen Fensterstile setzen deaktivierte
-Designs voraus.
 
 ## Lizenz
 

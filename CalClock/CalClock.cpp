@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.8.2.2
+ * Last modified for version 1.8.3.0
  */
 
 #define NOMINMAX
@@ -8776,6 +8776,14 @@ static void ArrangeVisibleWidgets(Widget* anchor) {
     SaveAllSettings();
 }
 
+/// Raises a nonempty group using the same foreground and topmost policy as a tray restore.
+static void BringWidgetsForward(const std::vector<Widget*>& group) {
+    SetForegroundWindowEx(group.front()->window);
+    for (Widget* widget : group) {
+        BringWidgetForward(widget);
+    }
+}
+
 /// Restores the remembered hidden widgets, or available hidden widgets when none of those remain, and brings
 /// them forward. Returns false when no widgets can be restored.
 static bool RestoreLastHiddenWidgets() {
@@ -8818,28 +8826,77 @@ static bool RestoreLastHiddenWidgets() {
     if (fullscreenVisibilityChanged) {
         RefreshFullscreenPresentation();
     }
-    SetForegroundWindowEx(restoredWidgets[0]->window);
-    for (size_t index = 0; index < restoredWidgets.size(); index++) {
-        BringWidgetForward(restoredWidgets[index]);
-    }
+    BringWidgetsForward(restoredWidgets);
     SaveAllSettings();
     return true;
 }
 
-/// Hides currently visible widgets or restores the last hidden group when all are hidden.
-static void ToggleAllFromTray() {
-    bool anyVisible = false;
-    for (const std::unique_ptr<Widget>& widget : widgets) {
-        if (widget->config.visible) {
-            anyVisible = true;
+/// Clips out higher windows in Z order until any part of a displayed widget is exposed.
+static bool AnyWidgetExposed(const std::vector<HWND>& windows) {
+    HRGN visible = CreateRectRgn(0, 0, 0, 0);
+    HRGN frame = CreateRectRgn(0, 0, 0, 0);
+    for (const DisplayMonitor& monitor : displayMonitors) {
+        const RECT& rect = monitor.rect;
+        SetRectRgn(frame, rect.left, rect.top, rect.right, rect.bottom);
+        CombineRgn(visible, visible, frame, RGN_OR);
+    }
+    bool exposed = false;
+    size_t pending = windows.size();
+    for (HWND window = GetTopWindow(nullptr); window != nullptr && pending > 0;
+            window = GetWindow(window, GW_HWNDNEXT)) {
+        bool widgetWindow = std::find(windows.begin(), windows.end(), window) != windows.end();
+        if (widgetWindow) {
+            pending--;
+        }
+        RECT bounds;
+        if (!IsWindowVisible(window)
+                || IsIconic(window)
+                || !GetWindowRect(window, &bounds)
+                || !RectInRegion(visible, &bounds)
+                || GetWindowLongPtrW(window, GWL_EXSTYLE) & WS_EX_TRANSPARENT) {
+            continue;
+        }
+        DWORD cloaked = 0;
+        DwmGetWindowAttribute(window, DWMWA_CLOAKED, &cloaked, sizeof(cloaked));
+        if (cloaked) {
+            continue;
+        }
+        if (widgetWindow) {
+            exposed = true;
+            break;
+        }
+        RECT rect;
+        if (FAILED(DwmGetWindowAttribute(window, DWMWA_EXTENDED_FRAME_BOUNDS, &rect, sizeof(rect)))) {
+            rect = bounds;
+        }
+        SetRectRgn(frame, rect.left, rect.top, rect.right, rect.bottom);
+        if (CombineRgn(visible, visible, frame, RGN_DIFF) == NULLREGION) {
             break;
         }
     }
-    if (anyVisible) {
-        SetAllVisible(false);
-        return;
+    DeleteObject(frame);
+    DeleteObject(visible);
+    return exposed;
+}
+
+/// Hides the displayed group, raises it if completely covered, or restores the last hidden group.
+static void ToggleAllFromTray() {
+    std::vector<Widget*> displayed;
+    std::vector<HWND> windows;
+    for (const std::unique_ptr<Widget>& widget : widgets) {
+        if (widget->config.visible) {
+            displayed.push_back(widget.get());
+            windows.push_back(widget->window);
+            windows.insert(windows.end(), widget->fullscreenWindows.begin(), widget->fullscreenWindows.end());
+        }
     }
-    RestoreLastHiddenWidgets();
+    if (displayed.empty()) {
+        RestoreLastHiddenWidgets();
+    } else if (AnyWidgetExposed(windows)) {
+        SetAllVisible(false);
+    } else {
+        BringWidgetsForward(displayed);
+    }
 }
 
 /// Returns the committed notification-area icon.

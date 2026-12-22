@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.7.3.0
+ * Last modified for version 1.8.3.0
  */
 
 #define NOMINMAX
@@ -190,6 +190,18 @@ static void TestMonthBoundaries() {
         "complete month is subtracted exactly once");
     Require(interval.parts[YEARS][MONTHS] == 1 && interval.parts[YEARS][DAYS] == 23,
         "month and year decompositions use the same residual interval");
+    Require(TimeCalculator::Calculate(Date(2025, 1, 15, 12, 30), Date(2026, 2, 15, 13, 44), &interval),
+        "thirteen months and 74 minutes calculated");
+    Require(interval.parts[MONTHS][MONTHS] == 13
+            && interval.parts[YEARS][YEARS] == 1
+            && interval.parts[YEARS][MONTHS] == 1,
+        "thirteen months decompose into one year and one month");
+    for (int row : { MONTHS, YEARS }) {
+        Require(interval.parts[row][DAYS] == 0
+                && interval.parts[row][HOURS] == 1
+                && interval.parts[row][MINUTES] == 14,
+            "74 minutes after the anniversary give one hour and 14 minutes");
+    }
     Require(TimeCalculator::Calculate(Date(2025, 1, 31), Date(2025, 3, 1), &interval),
         "31 January to 1 March does not construct 31 February");
     Require(interval.parts[MONTHS][MONTHS] == 1 && interval.parts[MONTHS][DAYS] == 1,
@@ -561,7 +573,7 @@ static void VerifyReferenceInterval(const SYSTEMTIME& first, const SYSTEMTIME& l
     for (int row : { MONTHS, YEARS }) {
         Require(result.parts[row][DAYS] == remaining / 1440
                 && result.parts[row][HOURS] == remaining % 1440 / 60
-                && result.parts[row][MINUTES] == remaining % 6
+                && result.parts[row][MINUTES] == remaining % 60
                 && result.parts[row][WEEKS] == 0,
             "calendar decomposition reconstructs its independent anniversary anchor");
     }

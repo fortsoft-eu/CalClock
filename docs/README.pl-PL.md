@@ -87,16 +87,6 @@ Zegary cyfrowe, kalendarze i panele mają cztery wspólne style ramki. Prosta ra
 
 Język aplikacji, czcionka interfejsu, wygładzanie, zapis, start z Windows i przyciąganie do krawędzi są globalne i konfigurowane na karcie Aplikacja. Wyłączenie motywów na karcie Aplikacja dotyczy okien Ustawienia, Pomoc, O programie, Kalkulator czasu i Znajdź. Każdy widżet korzysta z własnego ustawienia motywów. Źródło czasu także jest globalne. Język widżetu, wygładzanie, style, strefa, przesunięcie, alarm i sygnał ustawia się niezależnie. Wygładzanie oferuje **ClearType**, **GDI** i **Brak**.
 
-Suwak **Głośność dźwięku** na karcie Alarm reguluje wewnętrznie odtwarzane pliki osobno dla każdego widżetu i pokazuje poziom w dB. Domyślne **−18 dB** zachowuje poziom oryginalnego pliku (**100%**). Przesunięcie w prawo wzmacnia dźwięk; maksimum **0 dB** odpowiada około **794%** pierwotnej amplitudy. Skrajnie lewa pozycja to **−∞ dB** (cisza). Zmiany działają podczas testu. Wzmocnienie dotyczy dekodowanego audio, w tym WAV, MP3, WMA, AAC, M4A i FLAC, jeśli Windows je obsługuje. Starszy sposób odtwarzania plików, których nie można dekodować, np. MIDI, jest ograniczony do 100%.
-
-**Odtwarzaj wbudowany dzwonek**: Na karcie Alarm ta opcja włącza sześć wbudowanych dzwonków. Domyślny jest
-Dzwonek elektroniczny 1. Dzwonienie zaczyna się natychmiast i powtarza co pięć sekund do zatrzymania alarmu.
-Test odtwarza jeden dzwonek. Osobny suwak głośności pod listą używa tej samej skali dB co odtwarzanie pliku i
-działa podczas testu. Włączenie, wybór i głośność są zapisywane dla każdego widżetu. Wyciszenie obejmuje także
-dzwonek.
-
-Dni alarmu uwzględniają pierwszy dzień tygodnia wybranej kultury aplikacji. Zapisane dni zachowują znaczenie przy zmianie języka. Włączenie alarmu z menu bez wybranych dni otwiera kartę Alarm widżetu, zamiast włączać alarm, który nie może zabrzmieć.
-
 **Zero wiodące** oferuje **Tak** (domyślnie), **Nie, zachowaj miejsce** i **Nie, bez miejsca**. **Nie, zachowaj miejsce** ukrywa zero, rezerwując jego rzeczywistą szerokość w danej czcionce. Pozostałe cyfry zachowują pozycje również przy czcionce proporcjonalnej. Domyślnie zegary na monitorze mają biały tekst na czarnym tle.
 
 ## Kalkulator czasu
@@ -109,7 +99,8 @@ osobno w `%APPDATA%\FortSoft\CalClock\times.xml`. Eksport ustawień uwzględnia 
 istniejące wpisy i pomija tylko te z tą samą chwilą UTC i identycznym pełnym opisem, niezależnie od strefy
 wyświetlania.
 
-Wybór zgodny z Dzisiaj śledzi bieżącą datę w początkowej strefie czasowej, także po ponownym otwarciu kalkulatora lub uruchomieniu aplikacji. Inne wybrane daty pozostają stałe; zaczynają śledzić Dzisiaj tylko wtedy, gdy przy otwartym kalendarzu pokrywają się z dzisiejszą datą. Widok kalendarza zostaje zachowany, a znacznik i wiersz Dzisiaj są zawsze aktualizowane.
+Wybór zgodny z Dzisiaj śledzi bieżącą datę w początkowej strefie czasowej, także po ponownym otwarciu
+kalkulatora lub uruchomieniu aplikacji.
 
 Każde pole ma własną strefę czasową z tej samej listy co w Ustawieniach. Domyślna jest bieżąca strefa Windows.
 Zapisywane są jednoznaczna chwila w UTC i strefa wyświetlania. Zmiana strefy zachowuje chwilę. Dla powtórzonej
@@ -150,13 +141,20 @@ Przesunięcie przydaje się np. w studiu nadawczym do kompensacji opóźnienia t
 
 Przesunięcie widżetu jest stosowane do UTC przed przeliczeniem na jego strefę czasową, więc przesuwa również moment zmiany czasu. Zegar przyspieszony o dziesięć sekund zmienia czas dziesięć sekund wcześniej, a opóźniony o dziesięć sekund — dziesięć sekund później. Wskazówki, wyświetlacz cyfrowy, daty kalendarza, budziki i sygnały czasu korzystają z otrzymanego czasu.
 
-Karta Czas wybiera dla całej aplikacji, a więc dla wszystkich widżetów, czas systemowy Windows albo skonfigurowane serwery NTP. NTP koryguje wyłącznie czas wyświetlany przez CalClock; zegar Windows nigdy nie jest zmieniany. Do pierwszej prawidłowej odpowiedzi używany jest czas systemowy. NTP jest ustawieniem domyślnym. Zestaw automatyczny wybiera według regionu systemu serwery czeskie i słowackie, PTB dla Europy albo pulę globalną. Wiele pomiarów jest filtrowanych według opóźnienia sieci i wartości odstających. Synchronizuj teraz natychmiast rozpoczyna nowy pomiar.
+### Czas
+
+Karta Czas wybiera dla całej aplikacji, a więc dla wszystkich widżetów, czas systemowy Windows albo
+skonfigurowane serwery NTP. NTP koryguje wyłącznie czas wyświetlany przez CalClock; zegar Windows nigdy nie
+jest zmieniany. Do pierwszej prawidłowej odpowiedzi używany jest czas systemowy. NTP jest ustawieniem
+domyślnym. Zestaw automatyczny wybiera według regionu systemu serwery czeskie i słowackie, PTB dla Europy albo
+pulę globalną. Wiele pomiarów jest filtrowanych według opóźnienia sieci i wartości odstających. Przycisk
+„**Synchronizuj teraz**” zapisuje źródło czasu i serwery NTP, po czym natychmiast rozpoczyna pomiar.
 
 Po synchronizacji zegar CalClock odmierza czas niezależnie od późniejszych zmian czasu systemowego Windows. Po utracie połączenia lub zmianie serwerów kontynuuje odmierzanie od ostatniej prawidłowej synchronizacji do uzyskania nowej odpowiedzi; stan ten jest zachowywany do zamknięcia aplikacji.
 
 Po udanej synchronizacji NTP automatyczne sprawdzanie odbywa się co godzinę o HH:00:10. Nieudane próby są
 ponawiane po 1 minucie do pierwszej udanej synchronizacji w bieżącym uruchomieniu programu, a następnie po 10
-minutach. Ręczna synchronizacja rozpoczyna się natychmiast.
+minutach.
 
 Karta Czas rejestruje zapytania do serwerów NTP od uruchomienia aplikacji. Każdy wpis zawiera datę i lokalny czas komputera, serwer oraz stan. OK oznacza prawidłową odpowiedź, a θ jej odchylenie od czasu systemowego Windows. ERR podaje przyczynę niepowodzenia i ewentualny kod błędu. Ostatni wpis grupy zapytań zawiera również obliczone odchylenie Θ, jeśli dostępne są użyteczne pomiary.
 
@@ -164,15 +162,31 @@ Odchylenia są wyświetlane w milisekundach z czterema miejscami po przecinku. W
 
 Zapisz dziennik eksportuje wpisy do CSV wraz z odchyleniami i szczegółami błędów. Wpisy nie są zachowywane między uruchomieniami; zapisz je przed zamknięciem aplikacji, jeśli chcesz je zachować.
 
+### Alarm
+
 Widżety zegarów obsługują alarmy w wybrane dni; domyślnie aktywne są wszystkie siedem. Alarm pokazuje swój ukryty widżet i przenosi go przed inne okna, nie zmieniając trwale trybu zawsze na wierzchu. WAV, MP3, WMA, MIDI, AAC, M4A i FLAC są rozpoznawane do wewnętrznego odtwarzania raz lub w pętli; rzeczywiste dekodowanie zależy od zainstalowanych składników multimedialnych Windows. Inne pliki i polecenia przekazywane są do Windows asynchronicznie. Alarm może też wywołać adres HTTP lub HTTPS. Niezależnie może używać sześciotonowego sygnału czasu, którego pierwszy krótki ton rozlega się pięć sekund przed ustawioną godziną.
+
+Dni alarmu uwzględniają pierwszy dzień tygodnia wybranej kultury aplikacji. Zapisane dni zachowują znaczenie przy zmianie języka. Włączenie alarmu z menu bez wybranych dni otwiera kartę Alarm widżetu, zamiast włączać alarm, który nie może zabrzmieć.
 
 Sygnały dźwiękowe budzika są planowane według rzeczywistego momentu najbliższego budzika po przeliczeniu strefy i uwzględnieniu przesunięcia widżetu. Zaczynają się pięć rzeczywistych sekund przed tym momentem, także gdy wyświetlany zegar przeskakuje bezpośrednio do godziny budzika. Dla godziny pominiętej wiosną nie uruchamia się budzik ani jego sygnały. Podczas godziny powtarzanej jesienią budzik i jego sygnały uruchamiają się tylko raz dla tej samej daty i ustawionej godziny.
 
 Jeśli CalClock pozostaje uruchomiony, po uśpieniu, hibernacji lub opóźnieniu przetwarzania każdy widżet jednokrotnie uruchamia ostatni pominięty alarm wraz ze skonfigurowanymi działaniami. Ponowne uruchomienie CalClock nie odtwarza dawnych alarmów; pominięte sygnały czasu i sygnały poprzedzające alarm nie są odtwarzane z opóźnieniem. Opcja „Wybudź komputer na alarm” jest domyślnie wyłączona i wymaga uruchomionego CalClock oraz obsługi przez Windows i sprzęt; powolne wybudzanie może uniemożliwić sygnały poprzedzające alarm na czas.
 
+**Uruchom plik lub polecenie**
+
 Gdy alarm jest wyłączony, pozostałe pola na karcie Alarm są nieaktywne, ale zachowują ustawione wartości. Test jest dostępny po włączeniu alarmu i opcji Uruchom plik lub polecenie oraz wpisaniu pliku lub polecenia.
 
 Test pokazuje sygnalizację wizualną i asynchronicznie sprawdza plik, polecenie, audio oraz adres skryptu zdalnego. Test nie odtwarza sygnałów poprzedzających alarm. Zatrzymaj test kończy wewnętrzne audio i sygnalizację wizualną.
+
+Suwak **Głośność dźwięku** na karcie Alarm reguluje wewnętrznie odtwarzane pliki osobno dla każdego widżetu i pokazuje poziom w dB. Domyślne **−18 dB** zachowuje poziom oryginalnego pliku (**100%**). Przesunięcie w prawo wzmacnia dźwięk; maksimum **0 dB** odpowiada około **794%** pierwotnej amplitudy. Skrajnie lewa pozycja to **−∞ dB** (cisza). Zmiany działają podczas testu. Wzmocnienie dotyczy dekodowanego audio, w tym WAV, MP3, WMA, AAC, M4A i FLAC, jeśli Windows je obsługuje. Starszy sposób odtwarzania plików, których nie można dekodować, np. MIDI, jest ograniczony do 100%.
+
+Opcja „**Odtwarzaj wbudowany dzwonek**” pozwala wybrać jeden z sześciu dzwonków. Domyślny jest Dzwonek
+elektroniczny 1. Dzwonienie zaczyna się natychmiast i powtarza co pięć sekund do zatrzymania alarmu. Test
+odtwarza jeden dzwonek. Osobny suwak głośności pod listą używa tej samej skali dB co odtwarzanie pliku i
+działa podczas testu. Włączenie, wybór i głośność są zapisywane dla każdego widżetu. Wyciszenie obejmuje także
+dzwonek.
+
+### Sygnał
 
 Karta Sygnał zawiera pole Sygnał czasu aktywny oraz przyciski opcji dla odstępów 1, 5, 10, 15, 20, 30 lub 60 minut według czasu wyświetlanego przez widżet. Początkowo sygnał jest wyłączony i wybrany jest odstęp jednej godziny. Wyłączenie i włączenie opcji Sygnał w menu widżetu zachowuje odstęp. Menu pokazuje godzinę alarmu i odstęp sygnału w nawiasach. Interwał 20 minut oznacza :00, :20 i :40 tego czasu. Wzorem jest **Greenwich Time Signal (GTS)**: pięć krótkich tonów wyznacza ostatnie pięć sekund, a dłuższy dokładną granicę. Uwzględniane są strefy, UTC, przesunięcia i bieżąca korekta NTP. Sygnał alarmu i karta Sygnał pozostają niezależne. Uwzględniane są ułamkowe przesunięcia, a nakładające się tony widżetów, alarmów i testów brzmią nieprzerwanie do końca ostatniego nałożenia na tym samym wyjściu dźwięku.
 
@@ -197,7 +211,14 @@ systemowym ta lista jest nieaktywna i pokazuje domyślne urządzenie Windows; za
 Dźwięk alarmu i sygnały poprzedzające alarm używają domyślnego wyjścia Windows. Tylko sygnały poprzedzające
 alarm łączą się z regularnymi sygnałami na tym samym wyjściu.
 
-Alarm i sygnał można także przełączać w menu widżetu obsługującego dźwięk. Pozycja alarmu pokazuje godzinę oraz aktywne dni, jeśli nie wybrano wszystkich. Zaznaczone Wycisz dotyczy widżetu i odpowiada polu na karcie Ogólne. Samodzielny Kalendarz nie obsługuje alarmu, sygnału czasu ani wyciszenia. W obszarze powiadomień polecenie nazywa się Wycisz wszystko; `M` na dowolnym widżecie wykonuje tę samą globalną zmianę. Globalne przywrócenie dźwięku dotyczy tylko widżetów wyciszonych poprzednią akcją globalną. Wewnętrzne audio trwa bezgłośnie i staje się słyszalne po wyłączeniu wyciszenia. Rozpoczęty ton może się skończyć; następne są pomijane do włączenia dźwięku. Polecenia niedźwiękowe i zdalne skrypty pozostają bez zmian.
+Alarm i sygnał można także przełączać w menu widżetu obsługującego dźwięk. Pozycja alarmu pokazuje godzinę
+oraz aktywne dni, jeśli nie wybrano wszystkich. Zaznaczone Wycisz dotyczy widżetu i odpowiada polu na karcie
+Ogólne. Samodzielny Kalendarz nie obsługuje alarmu, sygnału czasu ani wyciszenia. W obszarze powiadomień
+polecenie nazywa się Wycisz wszystko; `M` na dowolnym widżecie wykonuje tę samą globalną zmianę. Globalne
+przywrócenie dźwięku dotyczy tylko widżetów wyciszonych poprzednią akcją globalną. Jeśli wszystkie widżety są
+wyciszone i program nie pamięta poprzedniej grupy, polecenie przywraca dźwięk wszystkim. Wewnętrzne audio trwa
+bezgłośnie i staje się słyszalne po wyłączeniu wyciszenia. Rozpoczęty ton może się skończyć; następne są
+pomijane do włączenia dźwięku. Polecenia niedźwiękowe i zdalne skrypty pozostają bez zmian.
 
 ## Ustawienia i menu
 
@@ -226,7 +247,31 @@ Zapis XML można włączyć w Ustawieniach. Używa on:
 %AppData%\FortSoft\CalClock\settings.xml
 ```
 
-Import XML natychmiast ładuje i zapisuje ustawienia w wybranym magazynie, nie zmieniając typu zapisu. Wyciszenie zapisuje się oddzielnie dla każdego widżetu z dźwiękiem.
+Import XML natychmiast ładuje i zapisuje ustawienia w wybranym magazynie, nie zmieniając typu zapisu.
+Wyciszenie zapisuje się oddzielnie dla każdego widżetu z dźwiękiem. Przed eksportem ustawień do pliku XML
+CalClock stosuje oczekujące zmiany.
+
+## Wygląd aplikacji
+
+Na karcie Aplikacja zaznacz opcję Alternatywna ikona powiadomień i wybierz ikonę. Zmiana zacznie obowiązywać
+po kliknięciu Zastosuj lub Zapisz. Wyłączenie tej opcji przywraca domyślną ikonę. Program zapamiętuje wybór.
+
+**Wygląd okien**
+
+Systemowy, Paski tytułu Windows Basic, Paski tytułu Windows Standard, Windows Standard, Paski tytułu Windows
+Classic, Windows Classic. Oba pełne style wymagają wyłączonych motywów.
+
+## Wyszukiwanie w pomocy i licencji
+
+W pomocy i tekście licencji w oknie O programie Ctrl+F otwiera wyszukiwanie. F3 znajduje następne dopasowanie,
+a Shift+F3 poprzednie. Dostępne są rozróżnianie wielkości liter, całe wyrazy, początki i końce wierszy,
+wyszukiwanie wstecz oraz wyrażenia regularne. Historia zachowuje 30 ostatnich wyszukiwań w bieżącej sesji.
+
+## Drukowanie pomocy i licencji
+
+W pomocy lub tekście licencji w oknie O programie Ctrl+P drukuje cały tekst. Windows 11 używa nowoczesnego
+okna drukowania; starsze wersje Windows, uruchomienie z uprawnieniami administratora lub nieudane otwarcie
+nowoczesnego okna używają klasycznego okna drukowania.
 
 ## Kompilacja
 
@@ -236,9 +281,7 @@ Wymagania:
 - Windows SDK
 
 Podczas kompilacji ikona aplikacji i spakowana biblioteka są generowane z `CalClock/Resources/Resources.dll` w
-katalogu pośrednim. Oba zasoby są dołączane podczas kompilacji przez sekcję `TEXTINCLUDE 3` pliku
-`CalClock.rc`, dzięki czemu edytor zasobów Visual Studio może otwierać okna dialogowe bez wygenerowanych
-plików, również po oczyszczeniu wyników kompilacji.
+katalogu pośrednim.
 
 Kompilacja wyodrębnia również sześć dźwięków dzwonka z `CalClock/Resources/Bell.zip` i osadza je w pliku
 wykonywalnym.
@@ -261,26 +304,6 @@ jego licencję.
 Domyślne wartości parametrów podpisywania są również odczytywane ze zmiennych środowiskowych użytkownika Windows:
 `BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Jawne argumenty
 wiersza poleceń mają pierwszeństwo.
-
-## Wyszukiwanie w pomocy i licencji
-
-W pomocy i tekście licencji w oknie O programie Ctrl+F otwiera wyszukiwanie. F3 znajduje następne dopasowanie,
-a Shift+F3 poprzednie. Dostępne są rozróżnianie wielkości liter, całe wyrazy, początki i końce wierszy,
-wyszukiwanie wstecz oraz wyrażenia regularne. Historia zachowuje 30 ostatnich wyszukiwań w bieżącej sesji.
-
-## Drukowanie pomocy i licencji
-
-W pomocy lub tekście licencji w oknie O programie Ctrl+P drukuje cały tekst. Windows 11 używa nowoczesnego
-okna drukowania; starsze wersje Windows, uruchomienie z uprawnieniami administratora lub nieudane otwarcie
-nowoczesnego okna używają klasycznego okna drukowania.
-
-## Wygląd aplikacji
-
-Na karcie Aplikacja zaznacz opcję Alternatywna ikona powiadomień i wybierz ikonę. Zmiana zacznie obowiązywać
-po kliknięciu Zastosuj lub Zapisz.
-
-Wygląd okien: Systemowy; Paski tytułu Windows Basic; Paski tytułu Windows Standard; Paski tytułu Windows
-Classic; Windows Standard; Windows Classic. Oba pełne style wymagają wyłączonych motywów.
 
 ## Licencja
 

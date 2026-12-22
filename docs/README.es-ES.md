@@ -88,16 +88,6 @@ Relojes digitales, calendarios y paneles comparten cuatro estilos de borde. El b
 
 El idioma de la aplicación, fuente de interfaz, suavizado, almacenamiento, inicio con Windows y ajuste a bordes son globales y se configuran en Aplicación. Desactivar los temas en Aplicación afecta a Configuración, Ayuda, Acerca de, Calculadora de tiempo y Buscar. Cada widget utiliza su propio ajuste de temas. La fuente de tiempo también es global. Idioma del widget, suavizado, estilos, zona, desfase, alarma y señal horaria se configuran por separado. El suavizado ofrece **ClearType**, **GDI** y **Ninguno**.
 
-El control **Volumen de audio** de Alarma regula los archivos reproducidos internamente por widget y muestra el nivel en dB. El valor predeterminado **−18 dB** conserva el nivel original (**100%**). Moverlo a la derecha amplifica el audio; el máximo **0 dB** equivale aproximadamente al **794%** de la amplitud original. El extremo izquierdo es **−∞ dB** (silencio). Los cambios actúan durante la prueba de audio. La amplificación se aplica al audio decodificado, incluidos WAV, MP3, WMA, AAC, M4A y FLAC cuando Windows los admite. La reproducción heredada de archivos no decodificables, como MIDI, está limitada al 100%.
-
-**Reproducir timbre integrado**: En la pestaña Alarma, esta opción activa seis timbres integrados. Timbre
-electrónico 1 es el predeterminado. El timbre comienza inmediatamente y se repite cada cinco segundos hasta
-detener la alarma. Probar reproduce un solo timbre. El control de volumen independiente bajo la lista usa la
-misma escala en dB que la reproducción de archivos y actúa durante la prueba. La activación, la selección y el
-volumen se guardan por widget. Silenciar también silencia el timbre.
-
-Los controles de días de alarma respetan el primer día de semana de la cultura elegida para la aplicación. Los días guardados conservan su significado al cambiar el idioma. Activar desde el menú una alarma sin días seleccionados abre la pestaña Alarma del widget en lugar de activar una alarma que no puede sonar.
-
 **Cero inicial** ofrece **Sí** (predeterminado), **No, reservar espacio** y **No, sin espacio**. **No, reservar espacio** oculta el cero y reserva su ancho real en la fuente elegida, manteniendo los demás dígitos en posición incluso con fuentes proporcionales. Los relojes de monitor usan por defecto texto blanco sobre fondo negro.
 
 ## Calculadora de tiempo
@@ -111,7 +101,8 @@ exportación de la configuración incluye estas entradas. La importación conser
 omite solo las que representan el mismo instante UTC y tienen exactamente la misma descripción completa,
 independientemente de la zona de visualización.
 
-Una selección que coincide con Hoy sigue la fecha actual de la zona horaria inicial, incluso al volver a abrir la calculadora o reiniciar la aplicación. Las demás fechas seleccionadas permanecen fijas; solo empiezan a seguir Hoy si coinciden con la fecha de hoy mientras el calendario está abierto. Se conserva la vista del calendario y siempre se actualizan el indicador y la fila Hoy.
+Una selección que coincide con Hoy sigue la fecha actual de la zona horaria inicial, incluso al volver a abrir
+la calculadora o reiniciar la aplicación.
 
 Cada entrada tiene su propia zona horaria de la misma lista que en Configuración. La predeterminada es la zona
 actual de Windows. Se guarda un instante UTC inequívoco y su zona de visualización. Cambiar la zona conserva
@@ -153,13 +144,20 @@ El desfase resulta útil, por ejemplo, en estudios de radiodifusión para compen
 
 El desfase del widget se aplica a UTC antes de convertir la hora a su zona, por lo que también desplaza el instante del cambio de horario. Un reloj adelantado diez segundos cambia diez segundos antes; uno atrasado diez segundos cambia diez segundos después. Las agujas, la indicación digital, las fechas del calendario, las alarmas y las señales horarias usan la hora resultante.
 
-La pestaña Hora selecciona la hora del sistema Windows o los servidores NTP configurados para toda la aplicación y, por tanto, para todos los widgets. NTP solo corrige la hora mostrada por CalClock; el reloj de Windows nunca se modifica. Se usa la hora del sistema hasta la primera respuesta válida. NTP es el valor predeterminado. El conjunto automático elige servidores checos y eslovacos, PTB para Europa o el grupo mundial según la región del sistema. Varias mediciones se filtran por retardo de red y respuestas atípicas. Sincronizar ahora inicia una medición nueva de inmediato.
+### Hora
+
+La pestaña Hora selecciona la hora del sistema Windows o los servidores NTP configurados para toda la
+aplicación y, por tanto, para todos los widgets. NTP solo corrige la hora mostrada por CalClock; el reloj de
+Windows nunca se modifica. Se usa la hora del sistema hasta la primera respuesta válida. NTP es el valor
+predeterminado. El conjunto automático elige servidores checos y eslovacos, PTB para Europa o el grupo mundial
+según la región del sistema. Varias mediciones se filtran por retardo de red y respuestas atípicas.
+«**Sincronizar ahora**» guarda la fuente de hora y los servidores NTP e inicia la medición de inmediato.
 
 Tras la sincronización, el reloj de CalClock sigue funcionando independientemente de los cambios posteriores en la hora del sistema Windows. Si falla la conexión o se cambian los servidores, continúa desde la última sincronización válida hasta recibir una nueva respuesta; este estado se conserva hasta que se cierra la aplicación.
 
 Tras una sincronización NTP correcta, las comprobaciones automáticas se realizan cada hora a HH:00:10. Los
 intentos fallidos se repiten al cabo de 1 minuto hasta el primer éxito de la sesión y después al cabo de 10
-minutos. La sincronización manual comienza de inmediato.
+minutos.
 
 La pestaña Hora registra las consultas a servidores NTP desde el inicio de la aplicación. Cada entrada contiene la fecha y hora local del equipo, el servidor y el estado. OK identifica una respuesta válida y θ su desfase respecto a la hora del sistema Windows. ERR indica el motivo del fallo y, si existe, su código. La última entrada de cada grupo de consultas también muestra el desfase calculado Θ cuando hay mediciones utilizables.
 
@@ -167,17 +165,33 @@ Los desfases se muestran en milisegundos con cuatro decimales. Un valor positivo
 
 Guardar registro exporta las entradas a CSV, incluidos los desfases y los detalles de los errores. Las entradas no se conservan entre sesiones; guárdelas antes de salir si desea conservarlas.
 
+### Alarma
+
 Los widgets de reloj admiten alarmas en días seleccionados individualmente; los siete días están activos por defecto. Una alarma hace visible su widget oculto y lo coloca delante de otras ventanas sin modificar permanentemente su opción de estar siempre encima. WAV, MP3, WMA, MIDI, AAC, M4A y FLAC se reconocen para reproducción interna única o repetida; la compatibilidad real depende de los componentes multimedia instalados en Windows. Los demás archivos y comandos se pasan a Windows de forma asíncrona. Una alarma también puede llamar a una URL HTTP o HTTPS. Independientemente de estas acciones, puede usar la señal de seis pitidos, cuyo primer pitido corto suena cinco segundos antes de la hora configurada.
+
+Los controles de días de alarma respetan el primer día de semana de la cultura elegida para la aplicación. Los días guardados conservan su significado al cambiar el idioma. Activar desde el menú una alarma sin días seleccionados abre la pestaña Alarma del widget en lugar de activar una alarma que no puede sonar.
 
 Los pitidos de la alarma se programan según el instante real de la próxima alarma, tras convertir la zona horaria y aplicar el desfase del widget. Comienzan cinco segundos reales antes, incluso si el reloj mostrado salta directamente a la hora de la alarma. Una hora de alarma omitida en primavera no produce ni alarma ni pitidos. Durante la hora repetida en otoño, la alarma y sus pitidos suenan una sola vez para la misma fecha y hora configurada.
 
 Si CalClock sigue ejecutándose, tras una suspensión, hibernación o demora de procesamiento, cada widget activa una vez su última alarma omitida, incluidas las acciones configuradas. Al iniciar CalClock de nuevo no se recuperan alarmas anteriores; las señales horarias y los pitidos previos omitidos no se reproducen después. «Activar el equipo para la alarma» está desactivado inicialmente y requiere que CalClock esté en ejecución y que Windows y el hardware lo admitan; una reactivación lenta puede impedir los pitidos a tiempo.
+
+**Ejecutar archivo o comando**
 
 Probar hace parpadear la esfera o el marco del panel y prueba el archivo, el comando, el audio y la URL
 HTTP/HTTPS del script remoto configurados. No reproduce los pitidos previos a la alarma. Detener prueba
 finaliza la indicación visual y su audio interno; detener la alarma finaliza su audio interno. Desactivar
 Alarma activa deshabilita los demás controles de la pestaña Alarma sin borrar sus valores. La prueba requiere
 una alarma activa, la opción Ejecutar archivo o comando marcada y el campo de archivo o comando rellenado.
+
+El control **Volumen de audio** de Alarma regula los archivos reproducidos internamente por widget y muestra el nivel en dB. El valor predeterminado **−18 dB** conserva el nivel original (**100%**). Moverlo a la derecha amplifica el audio; el máximo **0 dB** equivale aproximadamente al **794%** de la amplitud original. El extremo izquierdo es **−∞ dB** (silencio). Los cambios actúan durante la prueba de audio. La amplificación se aplica al audio decodificado, incluidos WAV, MP3, WMA, AAC, M4A y FLAC cuando Windows los admite. La reproducción heredada de archivos no decodificables, como MIDI, está limitada al 100%.
+
+La opción «**Reproducir timbre integrado**» permite elegir uno de los seis timbres. Timbre electrónico 1 es el
+predeterminado. El timbre comienza inmediatamente y se repite cada cinco segundos hasta detener la alarma.
+Probar reproduce un solo timbre. El control de volumen independiente bajo la lista usa la misma escala en dB
+que la reproducción de archivos y actúa durante la prueba. La activación, la selección y el volumen se guardan
+por widget. Silenciar también silencia el timbre.
+
+### Señal
 
 La pestaña Señal incluye la casilla Señal horaria activa y botones de opción para intervalos de 1, 5, 10, 15, 20, 30 o 60 minutos según la hora mostrada por el widget. La señal está inicialmente desactivada y el intervalo seleccionado es de una hora. Desactivar y activar Señal en el menú del widget conserva el intervalo. El menú muestra la hora de la alarma y el intervalo de la señal entre paréntesis. El intervalo de 20 minutos señala :00, :20 y :40 de esa hora. El patrón es el **Greenwich Time Signal (GTS)**: cinco pitidos cortos marcan los últimos cinco segundos y uno más largo el límite exacto. Se respetan zona, UTC, desfases y corrección NTP actual. La señal de alarma y la pestaña Señal se configuran por separado. Se respetan desfases fraccionarios, y los tonos superpuestos de widgets, alarmas y pruebas suenan continuamente hasta el fin del último solapamiento en la misma salida de audio.
 
@@ -215,7 +229,14 @@ deshabilitado y muestra el dispositivo predeterminado de Windows, pero conserva 
 de la alarma y sus pitidos previos usan la salida predeterminada de Windows. Solo los pitidos se combinan con
 las señales horarias periódicas de esa salida.
 
-La alarma y señal también se activan desde el menú contextual de cada widget con sonido. La entrada de alarma muestra su hora y, si no están seleccionados todos, sus días activos. Un Calendario independiente no admite alarma, señal horaria ni silencio. El comando del área de notificación es Silenciar todo; `M` sobre cualquier widget hace lo mismo. Desactivar la sordina global solo restaura los widgets silenciados por la acción global anterior. El audio interno continúa en silencio y vuelve a oírse al reactivarlo. Un pitido iniciado puede terminar; los siguientes se omiten hasta habilitar el sonido. Los comandos no sonoros y los scripts remotos no se ven afectados.
+La alarma y señal también se activan desde el menú contextual de cada widget con sonido. La entrada de alarma
+muestra su hora y, si no están seleccionados todos, sus días activos. Un Calendario independiente no admite
+alarma, señal horaria ni silencio. El comando del área de notificación es Silenciar todo; `M` sobre cualquier
+widget hace lo mismo. Desactivar la sordina global solo restaura los widgets silenciados por la acción global
+anterior. Si todos los widgets están silenciados y no hay un grupo anterior guardado, el comando reactiva el
+sonido de todos. El audio interno continúa en silencio y vuelve a oírse al reactivarlo. Un pitido iniciado
+puede terminar; los siguientes se omiten hasta habilitar el sonido. Los comandos no sonoros y los scripts
+remotos no se ven afectados.
 
 ## Configuración y menús
 
@@ -244,7 +265,32 @@ El almacenamiento XML se activa en Configuración y utiliza:
 %AppData%\FortSoft\CalClock\settings.xml
 ```
 
-Importar un XML carga y guarda inmediatamente sus ajustes en el almacenamiento elegido sin cambiar el tipo. El silencio se guarda por cada widget con sonido.
+Importar un XML carga y guarda inmediatamente sus ajustes en el almacenamiento elegido sin cambiar el tipo. El
+silencio se guarda por cada widget con sonido. CalClock aplica los cambios pendientes antes de exportar la
+configuración a XML.
+
+## Apariencia de la aplicación
+
+En la pestaña Aplicación, marca Icono de notificación alternativo y elige un icono. El cambio se aplica al
+pulsar Aplicar o Guardar. Al desactivar la opción se restaura el icono predeterminado y se conserva la
+selección.
+
+**Apariencia de las ventanas**
+
+Sistema, Títulos de Windows Basic, Títulos de Windows Standard, Windows Standard, Títulos de Windows Classic,
+Windows Classic. Ambos estilos completos requieren temas desactivados.
+
+## Buscar en la ayuda y la licencia
+
+En la ayuda y la licencia de Acerca de, Ctrl+F abre Buscar. F3 busca la siguiente coincidencia y Shift+F3 la
+anterior. Se admiten mayúsculas y minúsculas, palabras completas, inicios y finales de línea, búsqueda hacia
+atrás y expresiones regulares. El historial conserva las últimas 30 búsquedas de la sesión.
+
+## Imprimir la ayuda y la licencia
+
+En la ayuda o en el texto de la licencia de Acerca de, Ctrl+P imprime todo el texto. Windows 11 utiliza el
+diálogo de impresión moderno; las versiones anteriores de Windows, la ejecución con permisos de administrador
+o un fallo al abrir el diálogo moderno utilizan el diálogo clásico.
 
 ## Compilación
 
@@ -254,9 +300,7 @@ Requisitos:
 - Windows SDK
 
 Durante la compilación, el icono de la aplicación y la biblioteca empaquetada se generan a partir de
-`CalClock/Resources/Resources.dll` en el directorio intermedio. Ambos recursos se incluyen al compilar
-mediante la sección `TEXTINCLUDE 3` de `CalClock.rc`, por lo que el editor de recursos de Visual Studio puede
-abrir los diálogos sin los archivos generados, incluso después de limpiar la compilación.
+`CalClock/Resources/Resources.dll` en el directorio intermedio.
 
 La compilación también extrae los seis sonidos de timbre de `CalClock/Resources/Bell.zip` y los incorpora al
 ejecutable.
@@ -278,26 +322,6 @@ licencia.
 Los parámetros de firma también toman sus valores predeterminados de las variables de entorno de usuario de Windows:
 `BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Los argumentos
 explícitos de la línea de comandos tienen prioridad.
-
-## Buscar en la ayuda y la licencia
-
-En la ayuda y la licencia de Acerca de, Ctrl+F abre Buscar. F3 busca la siguiente coincidencia y Shift+F3 la
-anterior. Se admiten mayúsculas y minúsculas, palabras completas, inicios y finales de línea, búsqueda hacia
-atrás y expresiones regulares. El historial conserva las últimas 30 búsquedas de la sesión.
-
-## Imprimir la ayuda y la licencia
-
-En la ayuda o en el texto de la licencia de Acerca de, Ctrl+P imprime todo el texto. Windows 11 utiliza el
-diálogo de impresión moderno; las versiones anteriores de Windows, la ejecución con permisos de administrador
-o un fallo al abrir el diálogo moderno utilizan el diálogo clásico.
-
-## Apariencia de la aplicación
-
-En la pestaña Aplicación, marca Icono de notificación alternativo y elige un icono. El cambio se aplica al
-pulsar Aplicar o Guardar.
-
-Apariencia de las ventanas: Sistema; Títulos de Windows Basic; Títulos de Windows Standard; Títulos de Windows
-Classic; Windows Standard; Windows Classic. Ambos estilos completos requieren temas desactivados.
 
 ## Licencia
 

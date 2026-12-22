@@ -89,16 +89,6 @@ Orologi digitali, calendari e pannelli condividono quattro stili di bordo. Il bo
 
 Lingua dell’applicazione, carattere dell’interfaccia, smussatura, archiviazione, avvio Windows e aggancio ai bordi sono globali e si configurano in Applicazione. La disattivazione dei temi in Applicazione riguarda Impostazioni, Guida, Informazioni, Calcolatore di tempi e Trova. Ogni widget usa la propria impostazione dei temi. Anche la sorgente dell’ora è globale. Lingua del widget, smussatura, stili, fuso, scostamento, sveglia e segnale orario sono indipendenti. L’antialiasing offre **ClearType**, **GDI** e **Nessuno**.
 
-Il cursore **Volume audio** in Sveglia controlla i file riprodotti internamente per ciascun widget e mostra il livello in dB. Il valore predefinito **−18 dB** preserva il livello originale del file (**100%**). Verso destra amplifica il suono; il massimo **0 dB** equivale a circa **794%** dell’ampiezza originale. L’estremo sinistro è **−∞ dB** (silenzio). Le modifiche hanno effetto durante la prova. L’amplificazione riguarda l’audio decodificato, inclusi WAV, MP3, WMA, AAC, M4A e FLAC quando supportati da Windows. La riproduzione precedente per file non decodificabili, come MIDI, è limitata al 100%.
-
-**Riproduci suoneria integrata**: Nella scheda Sveglia, questa opzione attiva sei suonerie integrate. La
-predefinita è Suoneria elettronica 1. La suoneria inizia subito e si ripete ogni cinque secondi fino
-all’arresto della sveglia. Prova riproduce un solo squillo. Il cursore del volume separato sotto l’elenco usa
-la stessa scala in dB della riproduzione dei file e agisce durante la prova. Attivazione, scelta e volume sono
-salvati per ogni widget. La disattivazione dell’audio silenzia anche la suoneria.
-
-I giorni della sveglia seguono il primo giorno della settimana della cultura selezionata per l’applicazione. I giorni salvati mantengono il significato dopo un cambio di lingua. Attivare dal menu una sveglia senza giorni selezionati apre la relativa scheda Sveglia invece di abilitare una sveglia che non può suonare.
-
 **Zero iniziale** offre **Sì** (predefinito), **No, riserva spazio** e **No, senza spazio**. **No, riserva spazio** nasconde lo zero riservandone la larghezza reale nel carattere scelto; le altre cifre mantengono così la posizione anche con caratteri proporzionali. Gli orologi su monitor usano testo bianco su sfondo nero per impostazione predefinita.
 
 ## Calcolatore di tempi
@@ -111,7 +101,8 @@ separatamente in `%APPDATA%\FortSoft\CalClock\times.xml`. Le esportazioni delle 
 voci. L’importazione conserva le voci esistenti e ignora solo quelle con lo stesso istante UTC e la stessa
 descrizione completa, indipendentemente dal fuso di visualizzazione.
 
-Una selezione corrispondente a Oggi segue la data corrente nel fuso orario iniziale, anche dopo la riapertura del calcolatore o il riavvio dell’applicazione. Le altre date selezionate rimangono fisse; iniziano a seguire Oggi solo se coincidono con la data odierna mentre il calendario è aperto. La vista del calendario viene mantenuta e l’indicatore e la riga Oggi vengono sempre aggiornati.
+Una selezione corrispondente a Oggi segue la data corrente nel fuso orario iniziale, anche dopo la riapertura
+del calcolatore o il riavvio dell’applicazione.
 
 Ogni dato ha un proprio fuso orario, scelto dallo stesso elenco delle impostazioni. Il valore predefinito è il
 fuso attuale di Windows. Si salvano un istante UTC univoco e il relativo fuso di visualizzazione. Cambiare
@@ -153,13 +144,20 @@ Lo scostamento è utile, ad esempio, negli studi di trasmissione per compensare 
 
 Lo scostamento del widget viene applicato a UTC prima della conversione nel suo fuso orario, quindi sposta anche l’istante del cambio d’ora. Un orologio avanti di dieci secondi cambia dieci secondi prima; uno indietro di dieci secondi cambia dieci secondi dopo. Lancette, indicazione digitale, date del calendario, sveglie e segnali orari usano l’ora risultante.
 
-La scheda Ora seleziona l’ora di sistema Windows o i server NTP configurati per l’intera applicazione e quindi per tutti i widget. NTP corregge solo l’ora visualizzata da CalClock; l’orologio di Windows non viene mai modificato. L’ora di sistema viene usata fino alla prima risposta valida. NTP è l’impostazione predefinita. Il gruppo automatico sceglie i server cechi e slovacchi, PTB per l’Europa o il pool globale in base all’area di sistema. Più misurazioni vengono filtrate in base al ritardo di rete e alle risposte anomale. Sincronizza ora avvia subito una nuova misurazione.
+### Ora
+
+La scheda Ora seleziona l’ora di sistema Windows o i server NTP configurati per l’intera applicazione e quindi
+per tutti i widget. NTP corregge solo l’ora visualizzata da CalClock; l’orologio di Windows non viene mai
+modificato. L’ora di sistema viene usata fino alla prima risposta valida. NTP è l’impostazione predefinita. Il
+gruppo automatico sceglie i server cechi e slovacchi, PTB per l’Europa o il pool globale in base all’area di
+sistema. Più misurazioni vengono filtrate in base al ritardo di rete e alle risposte anomale.
+«**Sincronizza ora**» salva la sorgente dell’ora e i server NTP e avvia subito la misurazione.
 
 Dopo la sincronizzazione, l’orologio di CalClock continua a funzionare indipendentemente dalle successive modifiche all’ora di sistema Windows. Se la connessione si interrompe o si cambiano i server, continua dall’ultima sincronizzazione valida fino a una nuova risposta; questo stato viene mantenuto fino alla chiusura dell’applicazione.
 
 Dopo una sincronizzazione NTP riuscita, i controlli automatici vengono eseguiti ogni ora a HH:00:10. I
 tentativi non riusciti vengono ripetuti dopo 1 minuto fino alla prima sincronizzazione riuscita della sessione
-e dopo 10 minuti in seguito. La sincronizzazione manuale inizia subito.
+e dopo 10 minuti in seguito.
 
 La scheda Ora registra le richieste ai server NTP dall’avvio dell’applicazione. Ogni voce contiene data e ora locale del computer, server e stato. OK indica una risposta valida e θ il suo scostamento dall’ora di sistema Windows. ERR indica il motivo dell’errore e l’eventuale codice. L’ultima voce di un gruppo di richieste mostra anche lo scostamento calcolato Θ quando sono disponibili misurazioni utilizzabili.
 
@@ -167,11 +165,17 @@ Gli scostamenti sono espressi in millisecondi con quattro cifre decimali. Un val
 
 Salva registro esporta le voci in CSV, compresi scostamenti e dettagli degli errori. Le voci non vengono conservate tra le sessioni; salvarle prima di uscire se si desidera mantenerle.
 
+### Sveglia
+
 I widget orologio supportano sveglie per giorni scelti individualmente; tutti e sette sono attivi per impostazione predefinita. La sveglia rende visibile il proprio widget nascosto e lo porta davanti alle altre finestre senza modificare permanentemente lo stato sempre in primo piano. WAV, MP3, WMA, MIDI, AAC, M4A e FLAC sono riconosciuti per la riproduzione interna singola o ripetuta; il supporto effettivo dipende dai componenti multimediali di Windows installati. Altri file e comandi vengono passati a Windows in modo asincrono. Una sveglia può anche richiamare un URL HTTP o HTTPS. Indipendentemente, può usare il segnale a sei bip, il cui primo tono breve suona cinque secondi prima dell’ora impostata.
+
+I giorni della sveglia seguono il primo giorno della settimana della cultura selezionata per l’applicazione. I giorni salvati mantengono il significato dopo un cambio di lingua. Attivare dal menu una sveglia senza giorni selezionati apre la relativa scheda Sveglia invece di abilitare una sveglia che non può suonare.
 
 I toni della sveglia vengono programmati in base all’istante effettivo della prossima sveglia, dopo la conversione del fuso e l’applicazione dello scostamento del widget. Iniziano cinque secondi effettivi prima, anche quando l’orologio visualizzato salta direttamente all’ora della sveglia. Un’ora di sveglia saltata in primavera non attiva né sveglia né toni. Durante l’ora ripetuta in autunno, la sveglia e i suoi toni si attivano una sola volta per la stessa data e ora impostata.
 
 Se CalClock rimane in esecuzione, dopo sospensione, ibernazione o ritardi di elaborazione ogni widget attiva una volta l’ultima sveglia persa, comprese le azioni configurate. Il riavvio di CalClock non recupera le vecchie sveglie; i segnali orari e i segnali acustici preliminari persi non vengono riprodotti in ritardo. «Riattiva il computer per la sveglia» è disattivato per impostazione predefinita e richiede CalClock in esecuzione e il supporto di Windows e dell’hardware; una riattivazione lenta può impedire i segnali preliminari in tempo.
+
+**Esegui file o comando**
 
 Prova fa lampeggiare il quadrante o il bordo del pannello e verifica il file, il comando, l’audio e l’URL
 HTTP/HTTPS dello script remoto configurati. Non riproduce i bip che precedono la sveglia. Ferma prova termina
@@ -179,6 +183,16 @@ l’anteprima visiva e il relativo audio interno; l’arresto della sveglia term
 Disattivare Sveglia attiva disabilita gli altri controlli della scheda Sveglia senza cancellarne i valori. La
 prova richiede una sveglia attiva, l’opzione Esegui file o comando selezionata e il campo del file o comando
 compilato.
+
+Il cursore **Volume audio** in Sveglia controlla i file riprodotti internamente per ciascun widget e mostra il livello in dB. Il valore predefinito **−18 dB** preserva il livello originale del file (**100%**). Verso destra amplifica il suono; il massimo **0 dB** equivale a circa **794%** dell’ampiezza originale. L’estremo sinistro è **−∞ dB** (silenzio). Le modifiche hanno effetto durante la prova. L’amplificazione riguarda l’audio decodificato, inclusi WAV, MP3, WMA, AAC, M4A e FLAC quando supportati da Windows. La riproduzione precedente per file non decodificabili, come MIDI, è limitata al 100%.
+
+Con «**Riproduci suoneria integrata**» si può scegliere una delle sei suonerie. La predefinita è Suoneria
+elettronica 1. La suoneria inizia subito e si ripete ogni cinque secondi fino all’arresto della sveglia. Prova
+riproduce un solo squillo. Il cursore del volume separato sotto l’elenco usa la stessa scala in dB della
+riproduzione dei file e agisce durante la prova. Attivazione, scelta e volume sono salvati per ogni widget. La
+disattivazione dell’audio silenzia anche la suoneria.
+
+### Segnale
 
 La scheda Segnale contiene la casella Segnale orario attivo e pulsanti di opzione per intervalli di 1, 5, 10, 15, 20, 30 o 60 minuti secondo l’ora visualizzata dal widget. Inizialmente il segnale è disattivato e l’intervallo selezionato è di un’ora. Disattivare e riattivare Segnale nel menu del widget mantiene l’intervallo. Il menu mostra tra parentesi l’ora della sveglia e l’intervallo del segnale. L’intervallo di 20 minuti segnala :00, :20 e :40 di quell’ora. Segue il **Greenwich Time Signal (GTS)**: cinque bip brevi indicano gli ultimi cinque secondi e uno più lungo il limite esatto. Sono rispettati fuso, UTC, scostamenti e correzione NTP attuale. Segnale della sveglia e scheda Segnale restano indipendenti. Sono rispettati gli scostamenti frazionari; i toni sovrapposti di widget, sveglie e prove suonano senza interruzioni fino al termine dell’ultima sovrapposizione sulla stessa uscita audio.
 
@@ -216,7 +230,15 @@ disabilitato e mostra il dispositivo predefinito di Windows, conservando la scel
 sveglia e i bip che la precedono usano l’uscita predefinita di Windows. Solo i bip vengono uniti ai segnali
 orari periodici su questa uscita.
 
-Sveglia e segnale si possono attivare anche nel menu di ogni widget con supporto audio. La voce della sveglia mostra l’ora e, se non sono selezionati tutti i giorni, quelli attivi. Disattiva audio riguarda il widget e corrisponde alla casella Audio disattivato su Generali. Un Calendario autonomo non supporta sveglia, segnale orario o disattivazione audio. Nell’area di notifica il comando è Disattiva tutto l'audio; `M` su qualsiasi widget esegue la stessa commutazione globale. La riattivazione globale ripristina soltanto i widget silenziati dall’azione globale precedente. L’audio interno continua senza suono e torna udibile alla riattivazione. Un bip già iniziato può terminare; i successivi vengono saltati fino al ritorno dell’audio. Comandi non audio e script remoti non sono interessati.
+Sveglia e segnale si possono attivare anche nel menu di ogni widget con supporto audio. La voce della sveglia
+mostra l’ora e, se non sono selezionati tutti i giorni, quelli attivi. Disattiva audio riguarda il widget e
+corrisponde alla casella Audio disattivato su Generali. Un Calendario autonomo non supporta sveglia, segnale
+orario o disattivazione audio. Nell’area di notifica il comando è Disattiva tutto l'audio; `M` su qualsiasi
+widget esegue la stessa commutazione globale. La riattivazione globale ripristina soltanto i widget silenziati
+dall’azione globale precedente. Se tutti i widget sono silenziati e non è memorizzato alcun gruppo precedente,
+il comando riattiva l’audio per tutti. L’audio interno continua senza suono e torna udibile alla
+riattivazione. Un bip già iniziato può terminare; i successivi vengono saltati fino al ritorno dell’audio.
+Comandi non audio e script remoti non sono interessati.
 
 ## Impostazioni e menu
 
@@ -246,7 +268,32 @@ L’archiviazione XML si abilita in Impostazioni e usa:
 %AppData%\FortSoft\CalClock\settings.xml
 ```
 
-Importare un XML carica e salva subito le impostazioni nell’archivio attualmente scelto senza cambiarne il tipo. Lo stato silenzioso viene salvato per ogni widget audio.
+Importare un XML carica e salva subito le impostazioni nell’archivio attualmente scelto senza cambiarne il
+tipo. Lo stato silenzioso viene salvato per ogni widget audio. CalClock applica le modifiche in sospeso prima
+di esportare le impostazioni in XML.
+
+## Aspetto dell’applicazione
+
+Nella scheda Applicazione, seleziona Icona di notifica alternativa e scegli un’icona. La modifica ha effetto
+dopo Applica o Salva. Disattivando l’opzione si ripristina l’icona predefinita. La scelta resta memorizzata.
+
+**Aspetto delle finestre**
+
+Sistema, Titoli Windows Basic, Titoli Windows Standard, Windows Standard, Titoli Windows Classic, Windows
+Classic. Entrambi gli stili completi richiedono temi disattivati.
+
+## Ricerca nella guida e nella licenza
+
+Nella guida e nella licenza della finestra Informazioni, Ctrl+F apre Trova. F3 trova la corrispondenza
+successiva e Shift+F3 quella precedente. Sono supportate maiuscole e minuscole, parole intere, inizio e fine
+riga, ricerca all’indietro ed espressioni regolari. La cronologia conserva le ultime 30 ricerche della
+sessione.
+
+## Stampare la guida e la licenza
+
+Nella guida o nel testo della licenza in Informazioni, Ctrl+P stampa tutto il testo. Windows 11 utilizza la
+finestra di stampa moderna; le versioni precedenti di Windows, l’esecuzione con privilegi di amministratore o
+un errore nell’apertura della finestra moderna utilizzano la finestra classica.
 
 ## Compilazione
 
@@ -256,9 +303,7 @@ Requisiti:
 - Windows SDK
 
 Durante la compilazione, l’icona dell’applicazione e la libreria compressa vengono generate da
-`CalClock/Resources/Resources.dll` nella directory intermedia. Entrambe le risorse vengono incluse in fase di
-compilazione tramite la sezione `TEXTINCLUDE 3` di `CalClock.rc`, quindi l’editor delle risorse di Visual
-Studio può aprire le finestre di dialogo senza i file generati, anche dopo la pulizia della compilazione.
+`CalClock/Resources/Resources.dll` nella directory intermedia.
 
 La compilazione estrae anche le sei suonerie da `CalClock/Resources/Bell.zip` e le incorpora nell’eseguibile.
 
@@ -279,27 +324,6 @@ licenza.
 I parametri di firma leggono i valori predefiniti anche dalle variabili d’ambiente utente di Windows:
 `BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Gli argomenti
 forniti esplicitamente nella riga di comando hanno la precedenza.
-
-## Ricerca nella guida e nella licenza
-
-Nella guida e nella licenza della finestra Informazioni, Ctrl+F apre Trova. F3 trova la corrispondenza
-successiva e Shift+F3 quella precedente. Sono supportate maiuscole e minuscole, parole intere, inizio e fine
-riga, ricerca all’indietro ed espressioni regolari. La cronologia conserva le ultime 30 ricerche della
-sessione.
-
-## Stampare la guida e la licenza
-
-Nella guida o nel testo della licenza in Informazioni, Ctrl+P stampa tutto il testo. Windows 11 utilizza la
-finestra di stampa moderna; le versioni precedenti di Windows, l’esecuzione con privilegi di amministratore o
-un errore nell’apertura della finestra moderna utilizzano la finestra classica.
-
-## Aspetto dell’applicazione
-
-Nella scheda Applicazione, seleziona Icona di notifica alternativa e scegli un’icona. La modifica ha effetto
-dopo Applica o Salva.
-
-Aspetto delle finestre: Sistema; Titoli Windows Basic; Titoli Windows Standard; Titoli Windows Classic;
-Windows Standard; Windows Classic. Entrambi gli stili completi richiedono temi disattivati.
 
 ## Licenza
 

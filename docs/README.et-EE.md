@@ -45,11 +45,10 @@ Kui Äratus lubatud pole märgitud, on vahekaardi Äratus muud juhtelemendid hal
 
 Vahekaardi Äratus liugur Helitugevus määrab selle vidina sisemise heliesituse tugevuse. Vaikimisi −18 dB säilitab faili algtaseme (100%). Paremale liikumine võimendab heli; maksimaalne 0 dB vastab ligikaudu 794%-le. −∞ dB tähendab vaikust. Muutus kostab ka testi ajal. MIDI ja failid, mida ei saa dekodeerida ning esitatakse varumängijaga, on piiratud 100%-ga.
 
-**Esita sisseehitatud kellahelin**: Vahekaardil Äratus lubab see valik kuus sisseehitatud kellahelinat.
-Vaikimisi on Elektrooniline kell 1. Helin algab kohe ja kordub iga viie sekundi järel kuni äratuse
-peatamiseni. Testi esitab ühe helina. Loendi all olev eraldi helitugevuse liugur kasutab sama dB-skaalat nagu
-failiesitus ja toimib testi ajal. Lubamine, valik ja helitugevus salvestatakse iga vidina jaoks. Vaigistamine
-vaigistab ka helina.
+Valik „**Esita sisseehitatud kellahelin**“ võimaldab valida ühe kuuest helinast. Vaikimisi on Elektrooniline
+kell 1. Helin algab kohe ja kordub iga viie sekundi järel kuni äratuse peatamiseni. Testi esitab ühe helina.
+Loendi all olev eraldi helitugevuse liugur kasutab sama dB-skaalat nagu failiesitus ja toimib testi ajal.
+Lubamine, valik ja helitugevus salvestatakse iga vidina jaoks. Vaigistamine vaigistab ka helina.
 
 ## Valimine, klahvid ja kuupäeva kopeerimine
 
@@ -81,7 +80,10 @@ ja rida Täna värskendatakse alati.
 
 Ilme muutused on kohe valitud vidina eelvaates näha. `Vaikeilme` taastab selle vidinatüübi vaikesätted. Kui sulgete sätted rakendamata muudatustega, küsitakse, kas soovite need salvestada. Hoiatus on vaikimisi sisse lülitatud ja selle saab vahekaardil Rakendus välja lülitada. Digitaalkell toetab fonti, silumist, värve, läbipaistmatust, siseveerist, äärise laiust ja läbipaistvat tausta. Kellad, kalendrid ja paneelid jagavad nelja ääriselaadi; ühekordse äärise värvi saab valida. Paneelil on eraldi fondid ülemisele reale, kellaajale ja alumisele reale, algusnull ning valitavad sihverplaadisuurused. Kujundused ja silumine määratakse rakendusele ja igale vidinale eraldi. Kohandatud kalendrifonte saab kasutada Windowsi klassikalise ilmega või siis, kui vidina kujundused on välja lülitatud.
 
-Sätteid saab eksportida XML-i. Import laadib ja salvestab sätted kohe praegusesse salvestuskohta selle tüüpi muutmata. Automaatne XML asub failis %AppData%\FortSoft\CalClock\settings.xml. XML-i kirjutamine eemaldab võtme HKCU\SOFTWARE\FortSoft\CalClock; registrisse salvestamine eemaldab automaatse XML-i.
+Sätteid saab eksportida XML-i. Import laadib ja salvestab sätted kohe praegusesse salvestuskohta selle tüüpi
+muutmata. Automaatne XML asub failis %AppData%\FortSoft\CalClock\settings.xml. XML-i kirjutamine eemaldab
+võtme HKCU\SOFTWARE\FortSoft\CalClock; registrisse salvestamine eemaldab automaatse XML-i. Enne sätete
+eksportimist XML-faili rakendab CalClock ootel muudatused.
 
 Fondi silumine pakub ClearType, GDI ja Puudub. Algusnull pakub „Jah“ (vaikimisi), „Ei, säilita ruum“ ja „Ei, ilma ruumita“. „Ei, säilita ruum“ peidab nulli, kuid reserveerib selle laiuse valitud fondis; ülejäänud numbrid säilitavad asukoha ka proportsionaalse fondiga. Ekraanikella keskjoondus arvestab reserveeritud ruumi. UTC-real on oma keskjoondus.
 
@@ -95,7 +97,8 @@ Kuupäevad ja kellaajad salvestatakse eraldi faili `%APPDATA%\FortSoft\CalClock\
 sisaldab neid kirjeid. Import säilitab olemasolevad kirjed ja jätab vahele ainult kirjed, mille UTC-ajahetk ja
 kogu kirjeldus on täpselt samad, olenemata kuvamiseks valitud ajavööndist.
 
-Valik, mis vastab kuupäevale Täna, järgib alguse ajavööndi praegust kuupäeva ka pärast kalkulaatori uuesti avamist või rakenduse taaskäivitamist. Muud valitud kuupäevad jäävad samaks; need hakkavad tänast päeva järgima ainult siis, kui langevad avatud kalendris kokku tänase kuupäevaga. Kalendrivaade säilib ning tähist ja rida Täna värskendatakse alati.
+Valik, mis vastab kuupäevale Täna, järgib alguse ajavööndi praegust kuupäeva ka pärast kalkulaatori uuesti
+avamist või rakenduse taaskäivitamist.
 
 Igal sisendil on oma ajavöönd samast loendist nagu seadetes. Vaikimisi kasutatakse Windowsi praegust
 ajavööndit. Salvestatakse üheselt määratud UTC-ajahetk ja kuvamisvöönd. Vööndi muutmine säilitab ajahetke.
@@ -132,8 +135,9 @@ või taastamine toob vidina ette suvandit Alati pealmine muutmata. Korduskäivit
 viimati peidetud vidinad. Sihverplaadisuurused ja sekundiosuti tugi sõltuvad Windowsist. Äratus ja Signaal on
 lülitatavad ka menüüs, kus kuvatakse aeg, intervall ning osalise nädala korral aktiivsed päevad. Vaigista
 vastab vahekaardi Üldine valikule Vaigistatud. Vaigista kõik ja klahv M vaigistavad kõik vidinad ning
-järgmisel korral taastavad heli ainult neil, mille nad ise vaigistasid. Päevadeta äratuse lubamine avab
-vahekaardi Äratus.
+järgmisel korral taastavad heli ainult neil, mille nad ise vaigistasid. Kui kõik vidinad on vaigistatud ja
+varasemat rühma pole salvestatud, taastab käsk kõigi vidinate heli. Päevadeta äratuse lubamine avab vahekaardi
+Äratus.
 
 ## Kuuldav ajasignaal
 
@@ -177,13 +181,16 @@ Vidina nihe rakendatakse UTC-ajale enne selle teisendamist ajavööndisse, seega
 
 ## Aja allikas ja NTP-logi
 
-Vahekaart Aeg valib Windowsi süsteemiaja või NTP-serverid kogu rakendusele. NTP muudab ainult CalClocki aega; Windowsi kella ei muudeta. Esimese sobiva vastuseni kasutatakse süsteemiaega. NTP on vaikevalik. Automaatrühm valib süsteemi piirkonna järgi Tšehhi ja Slovakkia serverid, Euroopa jaoks PTB või ülemaailmse rühma. Mõõtmisi filtreeritakse võrgulatentsuse ja teistest vastustest kõrvalekallete järgi. Sünkrooni kohe alustab uut mõõtmist.
+Vahekaart Aeg valib Windowsi süsteemiaja või NTP-serverid kogu rakendusele. NTP muudab ainult CalClocki aega;
+Windowsi kella ei muudeta. Esimese sobiva vastuseni kasutatakse süsteemiaega. NTP on vaikevalik. Automaatrühm
+valib süsteemi piirkonna järgi Tšehhi ja Slovakkia serverid, Euroopa jaoks PTB või ülemaailmse rühma. Mõõtmisi
+filtreeritakse võrgulatentsuse ja teistest vastustest kõrvalekallete järgi. „**Sünkrooni kohe**“ salvestab
+ajaallika ja NTP-serverid ning alustab kohe mõõtmist.
 
 Pärast sünkroonimist käib CalClocki kell sõltumata Windowsi süsteemiaja hilisematest muutustest. Ühenduse kadumisel või serverite vahetamisel jätkab kell viimasest sobivast sünkroonimisest uue vastuseni; olek säilib rakenduse sulgemiseni.
 
 Pärast edukat NTP-sünkroonimist toimuvad automaatsed kontrollid iga tunni ajal HH:00:10. Ebaõnnestunud katseid
-korratakse 1 minuti järel kuni jooksva seansi esimese õnnestumiseni ja seejärel 10 minuti järel. Käsitsi
-sünkroonimine algab kohe.
+korratakse 1 minuti järel kuni jooksva seansi esimese õnnestumiseni ja seejärel 10 minuti järel.
 
 Vahekaart Aeg logib NTP-päringud käivitamisest alates. Kirje sisaldab kuupäeva, arvuti kohalikku aega, serverit ja olekut. OK näitab sobivat vastust ja θ selle nihet Windowsi süsteemiajast. ERR annab põhjuse ja võimaliku veakoodi. Päringurühma viimane kirje näitab ka ühendatud nihet Θ, kui on kasutatavaid mõõtmisi. Nihked on millisekundites nelja kümnendkohaga: positiivse väärtuse korral on serveri kell Windowsi omast ees, negatiivse korral taga. Θ põhineb vastu võetud mõõtmistel ja ilmub ka sünkroonimisolekus. Salvesta logi ekspordib CSV koos nihete ja veateabega. Logi ei säili käivituste vahel; vajaduse korral salvestage see enne väljumist.
 
@@ -193,26 +200,15 @@ Digitaalkell võib täita ühe või mitu kuvarit ja tumendada ülejäänud. Fond
 
 Hiirekursor peitub ekraanikella või tumendatud kuvarite kohal pärast lühikest tegevusetust ning ilmub hiire liigutamisel. Väikese eelvaate kohal jääb see nähtavaks.
 
-## Koostamine ja pakkimine
+## Rakenduse ilme
 
-Vaja on Microsoft Visual Studiot MSVC v145 tööriistakomplektiga ja Windows SDK-d. Avage `CalClock.slnx`, valige `Release | x86` ja koostage lahendus. Käivitatav fail tekib asukohta `Release\CalClock.exe`. Toetatakse ainult Win32/x86 konfiguratsiooni, sest Windowsi kellajuhtelemendi kasutamine nõuab x86-ühilduvust.
+Märgi vahekaardil Rakendus ruut Alternatiivne teavitusikoon ja vali ikoon. Muudatus jõustub pärast nupu
+Rakenda või Salvesta vajutamist. Kui lülitad valiku välja, ilmub taas vaikeikoon. Valitud ikoon jääb meelde.
 
-Koostamisel luuakse rakenduse ikoon ja pakitud teek failist `CalClock/Resources/Resources.dll` vahefailide
-kausta. Mõlemad ressursid kaasatakse kompileerimisel faili `CalClock.rc` jaotise `TEXTINCLUDE 3` kaudu, nii et
-Visual Studio ressursiredaktor saab dialooge avada ilma loodud failideta, ka pärast koostamisfailide
-puhastamist.
+**Akende kujundus**
 
-Koostamisel pakitakse failist `CalClock/Resources/Bell.zip` lahti ka kuus kellaheli ja lisatakse need
-käivitatavasse faili.
-
-Käivitamisel pakitakse manustatud teek lahti otse faili `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`.
-Olemasolevat identset teeki kasutatakse uuesti.
-
-Pärast koostamist loob `.\PackageRelease.ps1` arhiivi `CalClock-<version>-win32.zip`; versioon loetakse failist `Release\CalClock.exe`. Arhiivi juures on `CalClock.exe` ja `license.txt`. Soovi korral antakse allkirjastamisparameetrid `-SignerName`, `-SignToolPath` ja `-TimestampServer` käivitamisel. Olemasolevat sobivat Authenticode-allkirja kontrollitakse ja seda ei asendata. Varasemad CalClocki ZIP-arhiivid eemaldatakse iga käivituse alguses; allkirjastamis- või kontrollitõrge peatab pakkimise.
-
-Allkirjastamisparameetrite vaikeväärtused loetakse ka Windowsi kasutaja keskkonnamuutujatest: `BUILD_SIGNER_NAME`,
-`BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Selgesõnalised käsureaargumendid on
-ülimuslikud.
+Süsteemne, Windows Basicu tiitliribad, Windows Standard tiitliribad, Windows Standard, Windows Classic
+tiitliribad, Windows Classic. Mõlemad tervikliku akna stiilid nõuavad keelatud kujundusi.
 
 ## Otsimine spikrist ja litsentsist
 
@@ -226,13 +222,24 @@ Spikris või akna Teave litsentsitekstis prindib Ctrl+P kogu teksti. Windows 11 
 printimisdialoogi; vanemad Windowsi versioonid, administraatorina käivitamine või moodsa dialoogi avamise
 tõrge kasutavad klassikalist printimisdialoogi.
 
-## Rakenduse ilme
+## Koostamine ja pakkimine
 
-Märgi vahekaardil Rakendus ruut Alternatiivne teavitusikoon ja vali ikoon. Muudatus jõustub pärast nupu
-Rakenda või Salvesta vajutamist.
+Vaja on Microsoft Visual Studiot MSVC v145 tööriistakomplektiga ja Windows SDK-d. Avage `CalClock.slnx`, valige `Release | x86` ja koostage lahendus. Käivitatav fail tekib asukohta `Release\CalClock.exe`. Toetatakse ainult Win32/x86 konfiguratsiooni, sest Windowsi kellajuhtelemendi kasutamine nõuab x86-ühilduvust.
 
-Akende kujundus: Süsteemne; Windows Basicu tiitliribad; Windows Standard tiitliribad; Windows Classic
-tiitliribad; Windows Standard; Windows Classic. Mõlemad tervikliku akna stiilid nõuavad keelatud kujundusi.
+Koostamisel luuakse rakenduse ikoon ja pakitud teek failist `CalClock/Resources/Resources.dll` vahefailide
+kausta.
+
+Koostamisel pakitakse failist `CalClock/Resources/Bell.zip` lahti ka kuus kellaheli ja lisatakse need
+käivitatavasse faili.
+
+Käivitamisel pakitakse manustatud teek lahti otse faili `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`.
+Olemasolevat identset teeki kasutatakse uuesti.
+
+Pärast koostamist loob `.\PackageRelease.ps1` arhiivi `CalClock-<version>-win32.zip`; versioon loetakse failist `Release\CalClock.exe`. Arhiivi juures on `CalClock.exe` ja `license.txt`. Soovi korral antakse allkirjastamisparameetrid `-SignerName`, `-SignToolPath` ja `-TimestampServer` käivitamisel. Olemasolevat sobivat Authenticode-allkirja kontrollitakse ja seda ei asendata. Varasemad CalClocki ZIP-arhiivid eemaldatakse iga käivituse alguses; allkirjastamis- või kontrollitõrge peatab pakkimise.
+
+Allkirjastamisparameetrite vaikeväärtused loetakse ka Windowsi kasutaja keskkonnamuutujatest: `BUILD_SIGNER_NAME`,
+`BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Selgesõnalised käsureaargumendid on
+ülimuslikud.
 
 ## Litsents
 

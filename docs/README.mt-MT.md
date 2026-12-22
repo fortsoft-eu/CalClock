@@ -46,11 +46,11 @@ Meta Allarm attivat ma jkunx magħżul, il-kontrolli l-oħra fit-tab Allarm ikun
 
 Is-slajder Volum tal-awdjo fit-tab Allarm jikkontrolla d-daqq intern ta’ dak il-widget. Id-default −18 dB iżomm il-livell oriġinali tal-fajl (100%). Lejn il-lemin il-ħoss jiġi amplifikat; il-massimu 0 dB huwa madwar 794%. −∞ dB huwa skiet. Il-bidliet jinstemgħu waqt it-test ukoll. MIDI u fajls li ma jistgħux jiġu dekodifikati u jindaqqu b’metodu ta’ riżerva huma limitati għal 100%.
 
-**Daqq qanpiena integrata**: Fit-tab Allarm, din l-għażla tattiva sitt qniepen integrati. Il-default huwa
-Qanpiena elettronika 1. Id-daqq jibda minnufih u jirrepeti kull ħames sekondi sakemm jitwaqqaf l-allarm.
-Ittestja jdoqq qanpiena darba. Is-slajder separat tal-volum taħt il-lista juża l-istess skala dB bħad-daqq
-tal-fajls u jaħdem waqt it-test. L-attivazzjoni, l-għażla u l-volum jinħażnu għal kull widget. Is-sikket
-japplika wkoll għall-qanpiena.
+Bl-għażla “**Daqq qanpiena integrata**” tista’ tagħżel waħda minn sitt qniepen. Il-default huwa Qanpiena
+elettronika 1. Id-daqq jibda minnufih u jirrepeti kull ħames sekondi sakemm jitwaqqaf l-allarm. Ittestja jdoqq
+qanpiena darba. Is-slajder separat tal-volum taħt il-lista juża l-istess skala dB bħad-daqq tal-fajls u jaħdem
+waqt it-test. L-attivazzjoni, l-għażla u l-volum jinħażnu għal kull widget. Is-sikket japplika wkoll
+għall-qanpiena.
 
 ## Għażla, tastiera u kkupjar tad-data
 
@@ -82,7 +82,10 @@ tinżamm, u l-marka u r-ringiela Illum dejjem jiġu aġġornati.
 
 Il-bidliet fid-dehra jidhru minnufih fil-previżjoni tal-widget magħżul. `Dehra default` terġa’ ġġib il-valuri default ta’ dak it-tip ta’ widget. Meta tagħlaq is-settings b’bidliet mhux applikati, tintalab tikkonferma jekk tridx issalvahom. Din it-twissija tkun attivata b’mod awtomatiku u tista’ titfiha fit-tab Applikazzjoni. L-arloġġi diġitali joffru font, anti-aliasing, kuluri, opaċità, spazju intern, wisa’ tal-bordura u sfond trasparenti. L-arloġġi, il-kalendarji u l-panewijiet għandhom erba’ stili tal-bordura komuni; il-bordura b’linja waħda għandha kulur magħżul. Il-panew għandu fonts separati għar-ringiela ta’ fuq, il-ħin u r-ringiela t’isfel, żero fil-bidu u daqsijiet tal-uċuħ. It-temi u l-anti-aliasing jiġu ssettjati għall-programm u għal kull widget. Il-fonts personalizzati tal-kalendarju huma appoġġjati bid-dehra klassika ta’ Windows jew meta t-temi jkunu mitfija għall-widget.
 
-Is-settings jistgħu jiġu esportati f’XML. L-importazzjoni tgħabbi u tissejvja s-settings minnufih fil-ħażna magħżula mingħajr ma tbiddel it-tip tagħha. L-XML awtomatiku huwa %AppData%\FortSoft\CalClock\settings.xml. Il-kitba tal-XML tneħħi ċ-ċavetta HKCU\SOFTWARE\FortSoft\CalClock; il-ħażna fir-reġistru tneħħi l-XML awtomatiku.
+Is-settings jistgħu jiġu esportati f’XML. L-importazzjoni tgħabbi u tissejvja s-settings minnufih fil-ħażna
+magħżula mingħajr ma tbiddel it-tip tagħha. L-XML awtomatiku huwa %AppData%\FortSoft\CalClock\settings.xml.
+Il-kitba tal-XML tneħħi ċ-ċavetta HKCU\SOFTWARE\FortSoft\CalClock; il-ħażna fir-reġistru tneħħi l-XML
+awtomatiku. CalClock japplika l-bidliet pendenti qabel jesporta s-settings lejn fajl XML.
 
 Anti-aliasing tal-font joffri ClearType, GDI u Xejn. Żero fil-bidu joffri “Iva” (default), “Le, żomm l-ispazju” u “Le, bla spazju”. “Le, żomm l-ispazju” jaħbi ż-żero iżda jirriżerva l-wisa’ tiegħu fil-font magħżul; iċ-ċifri l-oħra jibqgħu f’posthom anki b’fonts proporzjonali. L-arloġġi tal-iskrin jibqgħu ċċentrati inkluż l-ispazju riżervat. Ir-ringiela UTC tiġi ċċentrata separatament.
 
@@ -96,7 +99,8 @@ l-ħinijiet jiġu ssejvjati separatament f’`%APPDATA%\FortSoft\CalClock\times.
 tinkludi dawn l-entrati. L-importazzjoni żżomm l-entrati eżistenti u taqbeż biss dawk bl-istess mument UTC u
 bl-istess deskrizzjoni sħiħa, irrispettivament miż-żona tal-ħin tal-wiri.
 
-Għażla li taqbel ma’ Illum issegwi d-data attwali fiż-żona tal-ħin tal-bidu, anki wara li terġa’ tiftaħ il-kalkulatur jew terġa’ tibda l-applikazzjoni. Dati oħra magħżula jibqgħu fissi; jibdew isegwu Illum biss jekk jaqblu mad-data tal-lum waqt li l-kalendarju jkun miftuħ. Il-veduta tal-kalendarju tinżamm, u l-marka u r-ringiela Illum dejjem jiġu aġġornati.
+Għażla li taqbel ma’ Illum issegwi d-data attwali fiż-żona tal-ħin tal-bidu, anki wara li terġa’ tiftaħ
+il-kalkulatur jew terġa’ tibda l-applikazzjoni.
 
 Kull input għandu ż-żona tal-ħin tiegħu mill-istess lista bħal fis-Settings. Il-valur prestabbilit huwa ż-żona
 attwali tal-Windows. Jiġu ssejvjati mument UTC ċar u ż-żona tal-wiri tiegħu. Bidla fiż-żona żżomm l-istess
@@ -134,7 +138,8 @@ tirrestawra l-aħħar widgets moħbija jekk meħtieġ. Id-daqsijiet u l-appoġġ
 Windows. Allarm u Sinjal jistgħu jinqalbu fil-menu, li juri l-ħin, l-intervall u l-jiem magħżula jekk mhijiex
 magħżula l-ġimgħa kollha. Iddiżattiva l-ħoss jikkorrispondi għal Ħoss diżattivat fit-tab Ġenerali. Iddiżattiva
 l-ħoss kollu u M isikktu l-widgets kollha; ir-ripetizzjoni tirrestawra biss dawk imsikkta minn dak il-kmand.
-L-attivazzjoni ta’ allarm mingħajr jum magħżul tiftaħ it-tab Allarm.
+Jekk il-widgets kollha huma siekta u ma jkun ġie ssejvjat l-ebda grupp preċedenti, il-kmand jerġa’ jixgħel
+il-ħoss għalihom kollha. L-attivazzjoni ta’ allarm mingħajr jum magħżul tiftaħ it-tab Allarm.
 
 ## Sinjal tal-ħin li jinstema’
 
@@ -180,13 +185,17 @@ Il-kumpens tal-widget jiġi applikat lill-ħin UTC qabel il-konverżjoni għaż-
 
 ## Sors tal-ħin u reġistru NTP
 
-It-tab Ħin jagħżel il-ħin tas-sistema Windows jew servers NTP għall-programm kollu. NTP jibdel biss il-ħin ta’ CalClock; l-arloġġ tal-Windows ma jinbidilx. Jintuża l-ħin tas-sistema sal-ewwel tweġiba valida. NTP huwa d-default. Il-grupp awtomatiku jagħżel servers Ċeki u Slovakki, PTB għall-Ewropa jew grupp dinji skont ir-reġjun tas-sistema. Il-kejl jiġi ffiltrat skont id-dewmien tan-network u d-differenza minn tweġibiet oħra. Issinkronizza issa jibda kejl ġdid minnufih.
+It-tab Ħin jagħżel il-ħin tas-sistema Windows jew servers NTP għall-programm kollu. NTP jibdel biss il-ħin ta’
+CalClock; l-arloġġ tal-Windows ma jinbidilx. Jintuża l-ħin tas-sistema sal-ewwel tweġiba valida. NTP huwa
+d-default. Il-grupp awtomatiku jagħżel servers Ċeki u Slovakki, PTB għall-Ewropa jew grupp dinji skont
+ir-reġjun tas-sistema. Il-kejl jiġi ffiltrat skont id-dewmien tan-network u d-differenza minn tweġibiet oħra.
+“**Issinkronizza issa**” jissejvja s-sors tal-ħin u s-servers NTP u jibda l-kejl minnufih.
 
 Wara s-sinkronizzazzjoni, l-arloġġ ta’ CalClock ikompli jaħdem indipendentement minn bidliet sussegwenti fil-ħin tas-sistema Windows. Jekk tintilef il-konnessjoni jew jinbidlu s-servers, ikompli mill-aħħar sinkronizzazzjoni valida sa tweġiba ġdida; l-istat jibqa’ sal-għeluq tal-programm.
 
 Wara sinkronizzazzjoni NTP b’suċċess, il-kontrolli awtomatiċi jsiru kull siegħa f’HH:00:10. Tentattivi li
 jfallu jerġgħu jsiru wara 1 minuta sal-ewwel suċċess fis-sessjoni attwali, u wara 10 minuti minn hemm ’il
-quddiem. Is-sinkronizzazzjoni manwali tibda minnufih.
+quddiem.
 
 Ħin jirreġistra mistoqsijiet NTP mit-tnedija. Ir-rekord fih id-data, il-ħin lokali tal-kompjuter, is-server u l-istatus. OK ifisser tweġiba valida; θ il-kumpens tagħha mill-ħin tal-Windows. ERR jagħti r-raġuni u kwalunkwe kodiċi tal-iżball. L-aħħar rekord ta’ grupp juri wkoll il-kumpens magħqud Θ jekk ikun hemm kejl li jista’ jintuża. Il-kumpensi huma f’millisekondi b’erba’ postijiet deċimali: pożittiv ifisser li s-server huwa ’l quddiem, negattiv li qiegħed lura. Θ huwa bbażat fuq il-kejl aċċettat u jidher ukoll fl-istatus tas-sinkronizzazzjoni. Issejvja r-reġistru jesporta CSV bil-kumpensi u d-dettalji tal-iżbalji. Ir-rekords ma jinżammux bejn tnedijiet; issejvjahom qabel toħroġ jekk meħtieġ.
 
@@ -196,26 +205,16 @@ Arloġġ diġitali jista’ jimla moniter wieħed jew aktar u jdallam l-oħrajn.
 
 Il-pointer tal-maws jinħeba wara ftit inattività fuq l-arloġġ jew il-moniters mudlama u jerġa’ jidher meta jiċċaqlaq il-maws. Fuq il-previżjoni żgħira jibqa’ viżibbli.
 
-## Bini u ppakkjar
+## Dehra tal-applikazzjoni
 
-Huma meħtieġa Microsoft Visual Studio bl-għodod MSVC v145 u Windows SDK. Iftaħ `CalClock.slnx`, agħżel `Release | x86` u ibni s-soluzzjoni. Il-fajl eżegwibbli jinħoloq f’`Release\CalClock.exe`. Win32/x86 biss huwa appoġġjat għax l-integrazzjoni mal-kontroll tal-arloġġ tal-Windows teħtieġ kompatibbiltà x86.
+Fit-tab Applikazzjoni, immarka l-għażla Ikona alternattiva ta’ notifika u agħżel ikona. Il-bidla tidħol fis-
+seħħ meta tikklikkja Applika jew Issejvja. Meta titfi din l-għażla, terġa’ tidher l-ikona predefinita.
+L-għażla tiegħek tinżamm.
 
-Matul il-bini, l-ikona tal-applikazzjoni u l-librerija ppakkjata jiġu ġġenerati minn
-`CalClock/Resources/Resources.dll` fid-direttorju intermedju. Iż-żewġ riżorsi jiġu inklużi waqt
-il-kompilazzjoni permezz tat-taqsima `TEXTINCLUDE 3` ta’ `CalClock.rc`, sabiex l-editur tar-riżorsi ta’ Visual
-Studio jkun jista’ jiftaħ id-djalogi mingħajr il-fajls iġġenerati, anki wara t-tindif tal-fajls tal-bini.
+**Dehra tat-twieqi**
 
-Il-bini wkoll joħroġ is-sitt ħsejjes tal-qanpiena minn `CalClock/Resources/Bell.zip` u jinkorporahom fil-fajl
-eżegwibbli.
-
-Meta jibda l-programm, il-librerija inkorporata tiġi estratta direttament lejn
-`%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Jekk diġà teżisti librerija identika, terġa’ tintuża.
-
-Wara l-bini, `.\PackageRelease.ps1` joħloq `CalClock-<version>-win32.zip`; il-verżjoni tinqara minn `Release\CalClock.exe`. Fl-għerq tal-arkivju hemm `CalClock.exe` u `license.txt`. Il-parametri fakultattivi tal-iffirmar `-SignerName`, `-SignToolPath` u `-TimestampServer` jingħataw meta jitħaddem. Firma Authenticode valida eżistenti tiġi vverifikata u ma tinbidilx. Il-pakketti ZIP preċedenti ta’ CalClock jitneħħew fil-bidu ta’ kull tħaddim; żball fl-iffirmar jew fil-verifika jwaqqaf l-ippakkjar.
-
-Il-valuri predefiniti tal-parametri tal-iffirmar jinqraw ukoll mill-varjabbli tal-ambjent tal-utent ta’ Windows:
-`BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. L-argumenti
-espliċiti tal-linja tal-kmand jieħdu preċedenza.
+Tas-sistema, Titli Windows Basic, Titli Windows Standard, Windows Standard, Titli Windows Classic, Windows
+Classic. Iż-żewġ stili sħaħ jeħtieġu temi diżattivati.
 
 ## Tfittxija fl-għajnuna u fil-liċenzja
 
@@ -229,13 +228,24 @@ Fl-għajnuna jew fit-test tal-liċenzja f’Dwar, Ctrl+P jistampa t-test kollu. 
 tal-istampar; verżjonijiet eqdem ta’ Windows, tħaddim bi drittijiet ta’ amministratur jew nuqqas li jinfetaħ
 id-djalogu modern jużaw id-djalogu klassiku.
 
-## Dehra tal-applikazzjoni
+## Bini u ppakkjar
 
-Fit-tab Applikazzjoni, immarka l-għażla Ikona alternattiva ta’ notifika u agħżel ikona. Il-bidla tidħol fis-
-seħħ meta tikklikkja Applika jew Issejvja.
+Huma meħtieġa Microsoft Visual Studio bl-għodod MSVC v145 u Windows SDK. Iftaħ `CalClock.slnx`, agħżel `Release | x86` u ibni s-soluzzjoni. Il-fajl eżegwibbli jinħoloq f’`Release\CalClock.exe`. Win32/x86 biss huwa appoġġjat għax l-integrazzjoni mal-kontroll tal-arloġġ tal-Windows teħtieġ kompatibbiltà x86.
 
-Dehra tat-twieqi: Tas-sistema; Titli Windows Basic; Titli Windows Standard; Titli Windows Classic; Windows
-Standard; Windows Classic. Iż-żewġ stili sħaħ jeħtieġu temi diżattivati.
+Matul il-bini, l-ikona tal-applikazzjoni u l-librerija ppakkjata jiġu ġġenerati minn
+`CalClock/Resources/Resources.dll` fid-direttorju intermedju.
+
+Il-bini wkoll joħroġ is-sitt ħsejjes tal-qanpiena minn `CalClock/Resources/Bell.zip` u jinkorporahom fil-fajl
+eżegwibbli.
+
+Meta jibda l-programm, il-librerija inkorporata tiġi estratta direttament lejn
+`%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Jekk diġà teżisti librerija identika, terġa’ tintuża.
+
+Wara l-bini, `.\PackageRelease.ps1` joħloq `CalClock-<version>-win32.zip`; il-verżjoni tinqara minn `Release\CalClock.exe`. Fl-għerq tal-arkivju hemm `CalClock.exe` u `license.txt`. Il-parametri fakultattivi tal-iffirmar `-SignerName`, `-SignToolPath` u `-TimestampServer` jingħataw meta jitħaddem. Firma Authenticode valida eżistenti tiġi vverifikata u ma tinbidilx. Il-pakketti ZIP preċedenti ta’ CalClock jitneħħew fil-bidu ta’ kull tħaddim; żball fl-iffirmar jew fil-verifika jwaqqaf l-ippakkjar.
+
+Il-valuri predefiniti tal-parametri tal-iffirmar jinqraw ukoll mill-varjabbli tal-ambjent tal-utent ta’ Windows:
+`BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. L-argumenti
+espliċiti tal-linja tal-kmand jieħdu preċedenza.
 
 ## Liċenzja
 

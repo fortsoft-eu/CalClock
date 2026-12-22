@@ -53,11 +53,11 @@ Als CalClock blijft draaien, activeert elke widget na slaapstand, sluimerstand o
 
 Geluidsvolume op het tabblad Alarm regelt de interne weergave voor die widget. De standaard −18 dB behoudt het oorspronkelijke bestandsniveau (100%). Naar rechts versterkt het geluid; het maximum van 0 dB is ongeveer 794%. −∞ dB betekent stilte. Wijzigingen zijn ook tijdens een test hoorbaar. MIDI en bestanden die niet gedecodeerd kunnen worden en via een alternatieve speler worden afgespeeld, zijn beperkt tot 100%.
 
-**Ingebouwde bel afspelen**: Op het tabblad Alarm schakelt deze optie zes ingebouwde bellen in. Elektronische
-bel 1 is standaard. Het bellen begint direct en herhaalt zich elke vijf seconden totdat het alarm wordt
-gestopt. Testen speelt één belsignaal. De aparte volumeschuifregelaar onder de lijst gebruikt dezelfde
-dB-schaal als bestandsweergave en werkt tijdens de test. Inschakeling, keuze en volume worden per widget
-opgeslagen. Dempen geldt ook voor de bel.
+Met ‘**Ingebouwde bel afspelen**’ kiest u een van de zes bellen. Elektronische bel 1 is standaard. Het bellen
+begint direct en herhaalt zich elke vijf seconden totdat het alarm wordt gestopt. Testen speelt één
+belsignaal. De aparte volumeschuifregelaar onder de lijst gebruikt dezelfde dB-schaal als bestandsweergave en
+werkt tijdens de test. Inschakeling, keuze en volume worden per widget opgeslagen. Dempen geldt ook voor de
+bel.
 
 ## Selecteren, toetsen en datums kopiëren
 
@@ -90,7 +90,11 @@ kalenderweergave blijft behouden en de markering en rij Vandaag worden altijd bi
 
 Wijzigingen in de vormgeving verschijnen direct in het voorbeeld van de geselecteerde widget. `Standaardvormgeving` herstelt de standaardwaarden voor dat widgettype. Bij het sluiten van Instellingen met niet-toegepaste wijzigingen wordt gevraagd of u deze wilt opslaan. Deze waarschuwing is standaard ingeschakeld en kan op het tabblad Toepassing worden uitgeschakeld. Digitale klokken bieden lettertypen, vereffening, kleuren, dekking, binnenmarge, randbreedte en een transparante achtergrond. Klokken, kalenders en panelen delen vier randstijlen; een enkele rand heeft een instelbare kleur. Een paneel heeft aparte lettertypen voor de bovenste rij, tijd en onderste rij, een voorloopnul en wijzerplaatgroottes. Thema’s en lettertypevereffening worden voor de toepassing en elke widget ingesteld. Aangepaste kalenderlettertypen worden ondersteund bij de klassieke Windows-weergave of als thema’s voor de widget zijn uitgeschakeld.
 
-Instellingen kunnen naar XML worden geëxporteerd. Importeren laadt en bewaart de instellingen direct in de gekozen opslag zonder het opslagtype te veranderen. Automatische XML staat in %AppData%\FortSoft\CalClock\settings.xml. Na XML-opslag wordt HKCU\SOFTWARE\FortSoft\CalClock verwijderd; opslag in het register verwijdert de automatische XML.
+Instellingen kunnen naar XML worden geëxporteerd. Importeren laadt en bewaart de instellingen direct in de
+gekozen opslag zonder het opslagtype te veranderen. Automatische XML staat in
+%AppData%\FortSoft\CalClock\settings.xml. Na XML-opslag wordt HKCU\SOFTWARE\FortSoft\CalClock verwijderd;
+opslag in het register verwijdert de automatische XML. CalClock past openstaande wijzigingen toe voordat de
+instellingen naar XML worden geëxporteerd.
 
 Lettertypevereffening biedt ClearType, GDI en Geen. Voorloopnul biedt “Ja” (standaard), “Nee, ruimte behouden” en “Nee, zonder ruimte”. “Nee, ruimte behouden” verbergt de nul maar reserveert de breedte in het gekozen lettertype; andere cijfers behouden hun positie, ook bij proportionele lettertypen. Schermklokken blijven gecentreerd inclusief die ruimte. De UTC-rij heeft een eigen centrering.
 
@@ -104,7 +108,8 @@ opgeslagen in `%APPDATA%\FortSoft\CalClock\times.xml`. Een instellingenexport be
 behoudt bestaande vermeldingen en slaat alleen vermeldingen met hetzelfde UTC-tijdstip en een identieke
 volledige beschrijving over, ongeacht de weergavetijdzone.
 
-Een selectie die overeenkomt met Vandaag volgt de huidige datum in de begintijdzone, ook na het opnieuw openen van de rekenmachine of opnieuw starten van de toepassing. Andere geselecteerde datums blijven vast; ze gaan Vandaag pas volgen als ze overeenkomen met de datum van vandaag terwijl de kalender open is. De kalenderweergave blijft behouden en de markering en rij Vandaag worden altijd bijgewerkt.
+Een selectie die overeenkomt met Vandaag volgt de huidige datum in de begintijdzone, ook na het opnieuw openen
+van de rekenmachine of opnieuw starten van de toepassing.
 
 Elke invoer heeft een eigen tijdzone uit dezelfde lijst als in Instellingen. De huidige Windows-tijdzone is de
 standaard. Een eenduidig UTC-tijdstip en de weergavezone worden opgeslagen. Een zonewijziging behoudt het
@@ -141,8 +146,9 @@ afzonderlijke rasteropdracht. Tonen of herstellen brengt een widget naar voren z
 wijzigen. Opnieuw starten herstelt zo nodig de laatst verborgen widgets. Wijzerplaatgroottes en de
 secondewijzer hangen van Windows af. Alarm en Signaal zijn ook in het menu te schakelen; daar staan de tijd,
 het interval en bij een gedeeltelijke week de actieve dagen. Dempen komt overeen met Gedempt op Algemeen.
-Alles dempen en M dempen elke widget; opnieuw schakelen herstelt alleen wat deze opdracht zelf dempte. Een
-alarm inschakelen zonder gekozen dag opent het tabblad Alarm.
+Alles dempen en M dempen elke widget; opnieuw schakelen herstelt alleen wat deze opdracht zelf dempte. Als
+alle widgets gedempt zijn en er geen eerdere groep is opgeslagen, schakelt de opdracht het geluid voor alle
+widgets weer in. Een alarm inschakelen zonder gekozen dag opent het tabblad Alarm.
 
 ## Hoorbaar tijdsignaal
 
@@ -195,13 +201,17 @@ De verschuiving van de widget wordt op UTC toegepast vóór de omzetting naar de
 
 ## Tijdbron en NTP-logboek
 
-Tijd kiest Windows-systeemtijd of NTP-servers voor de hele toepassing. NTP verandert alleen de CalClock-tijd; de Windows-klok wordt nooit aangepast. Tot het eerste geldige antwoord wordt de systeemtijd gebruikt. NTP is de standaard. De automatische groep kiest volgens de systeemregio Tsjechische en Slowaakse servers, PTB voor Europa of een wereldwijde groep. Metingen worden gefilterd op netwerkvertraging en afwijkingen van andere antwoorden. Nu synchroniseren start direct een nieuwe meting.
+Tijd kiest Windows-systeemtijd of NTP-servers voor de hele toepassing. NTP verandert alleen de CalClock-tijd;
+de Windows-klok wordt nooit aangepast. Tot het eerste geldige antwoord wordt de systeemtijd gebruikt. NTP is
+de standaard. De automatische groep kiest volgens de systeemregio Tsjechische en Slowaakse servers, PTB voor
+Europa of een wereldwijde groep. Metingen worden gefilterd op netwerkvertraging en afwijkingen van andere
+antwoorden. ‘**Nu synchroniseren**’ slaat de tijdbron en de NTP-servers op en start meteen een meting.
 
 Na synchronisatie loopt de CalClock-klok door, onafhankelijk van latere wijzigingen van de Windows-systeemtijd. Bij verbindingsverlies of andere servers loopt deze door vanaf de laatste geldige synchronisatie tot een nieuw antwoord; de toestand blijft behouden tot de toepassing sluit.
 
 Na een geslaagde NTP-synchronisatie vinden automatische controles elk uur om HH:00:10 plaats. Mislukte
 pogingen worden na 1 minuut herhaald tot de eerste geslaagde synchronisatie in de huidige sessie, en daarna na
-10 minuten. Handmatige synchronisatie begint direct.
+10 minuten.
 
 Tijd registreert NTP-aanvragen sinds de start. Een record bevat de datum, lokale computertijd, server en status. OK is een geldig antwoord, θ de afwijking van Windows-systeemtijd. ERR geeft de oorzaak en eventuele foutcode. Het laatste record van een groep toont de gecombineerde afwijking Θ als bruikbare metingen bestaan. Afwijkingen zijn in milliseconden met vier decimalen: positief betekent dat de server voorloopt, negatief dat deze achterloopt. Θ is gebaseerd op geaccepteerde metingen en staat ook in de synchronisatiestatus. Logboek opslaan exporteert CSV met afwijkingen en foutdetails. Records worden niet tussen sessies bewaard; sla ze zo nodig vóór afsluiten op.
 
@@ -211,26 +221,16 @@ Een digitale klok kan een of meer beeldschermen vullen en de andere verduisteren
 
 De muisaanwijzer verdwijnt na korte inactiviteit boven de schermklok en verduisterde schermen en verschijnt bij bewegen. Boven het kleine voorbeeld blijft deze zichtbaar.
 
-## Bouwen en verpakken
+## Vormgeving van de toepassing
 
-Microsoft Visual Studio met de MSVC v145-toolset en Windows SDK zijn vereist. Open `CalClock.slnx`, kies `Release | x86` en bouw de oplossing. Het uitvoerbare bestand staat in `Release\CalClock.exe`. Alleen Win32/x86 wordt ondersteund omdat de integratie met de Windows-klokbesturing x86-compatibiliteit vereist.
+Vink op het tabblad Toepassing Alternatief meldingspictogram aan en kies een pictogram. De wijziging gaat in
+zodra u op Toepassen of Opslaan klikt. Als u de optie uitschakelt, verschijnt het standaardpictogram weer. Uw
+keuze blijft bewaard.
 
-Tijdens het bouwen worden het toepassingspictogram en de verpakte bibliotheek uit
-`CalClock/Resources/Resources.dll` gegenereerd in de map voor tussenbestanden. Beide bronnen worden tijdens
-het compileren opgenomen via de sectie `TEXTINCLUDE 3` in `CalClock.rc`, zodat de resource-editor van Visual
-Studio de dialoogvensters zonder gegenereerde bestanden kan openen, ook na het opschonen van de bouwbestanden.
+**Vensterweergave**
 
-Tijdens het bouwen worden ook de zes belgeluiden uit `CalClock/Resources/Bell.zip` uitgepakt en in het
-uitvoerbare bestand opgenomen.
-
-Bij het starten wordt de ingesloten bibliotheek rechtstreeks uitgepakt naar
-`%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Een identieke bestaande bibliotheek wordt hergebruikt.
-
-Na het bouwen maakt `.\PackageRelease.ps1` `CalClock-<version>-win32.zip`; de versie wordt uit `Release\CalClock.exe` gelezen. Het archief bevat `CalClock.exe` en `license.txt` direct in de hoofdmap. Optionele ondertekeningsparameters `-SignerName`, `-SignToolPath` en `-TimestampServer` worden bij uitvoering opgegeven. Een bestaande geldige Authenticode-handtekening wordt gecontroleerd en niet vervangen. Eerdere CalClock-ZIP-pakketten worden aan het begin van elke uitvoering verwijderd; fouten bij ondertekenen of controleren stoppen het verpakken.
-
-Standaardwaarden voor ondertekeningsparameters worden ook uit de Windows-gebruikersomgevingsvariabelen gelezen:
-`BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Expliciete
-opdrachtregelargumenten hebben voorrang.
+Systeemstandaard, Windows Basic-titelbalken, Windows Standard-titelbalken, Windows Standard, Windows
+Classic-titelbalken, Windows Classic. Beide volledige vensterstijlen vereisen uitgeschakelde thema’s.
 
 ## Zoeken in Help en de licentie
 
@@ -244,14 +244,24 @@ In Help of de licentietekst in Info drukt Ctrl+P de volledige tekst af. Windows 
 afdrukvenster; oudere Windows-versies, uitvoering met beheerdersrechten of een fout bij het openen van het
 moderne venster gebruiken het klassieke afdrukvenster.
 
-## Vormgeving van de toepassing
+## Bouwen en verpakken
 
-Vink op het tabblad Toepassing Alternatief meldingspictogram aan en kies een pictogram. De wijziging gaat in
-zodra u op Toepassen of Opslaan klikt.
+Microsoft Visual Studio met de MSVC v145-toolset en Windows SDK zijn vereist. Open `CalClock.slnx`, kies `Release | x86` en bouw de oplossing. Het uitvoerbare bestand staat in `Release\CalClock.exe`. Alleen Win32/x86 wordt ondersteund omdat de integratie met de Windows-klokbesturing x86-compatibiliteit vereist.
 
-Vensterweergave: Systeemstandaard; Windows Basic-titelbalken; Windows Standard-titelbalken; Windows Classic-
-titelbalken; Windows Standard; Windows Classic. Beide volledige vensterstijlen vereisen uitgeschakelde
-thema’s.
+Tijdens het bouwen worden het toepassingspictogram en de verpakte bibliotheek uit
+`CalClock/Resources/Resources.dll` gegenereerd in de map voor tussenbestanden.
+
+Tijdens het bouwen worden ook de zes belgeluiden uit `CalClock/Resources/Bell.zip` uitgepakt en in het
+uitvoerbare bestand opgenomen.
+
+Bij het starten wordt de ingesloten bibliotheek rechtstreeks uitgepakt naar
+`%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Een identieke bestaande bibliotheek wordt hergebruikt.
+
+Na het bouwen maakt `.\PackageRelease.ps1` `CalClock-<version>-win32.zip`; de versie wordt uit `Release\CalClock.exe` gelezen. Het archief bevat `CalClock.exe` en `license.txt` direct in de hoofdmap. Optionele ondertekeningsparameters `-SignerName`, `-SignToolPath` en `-TimestampServer` worden bij uitvoering opgegeven. Een bestaande geldige Authenticode-handtekening wordt gecontroleerd en niet vervangen. Eerdere CalClock-ZIP-pakketten worden aan het begin van elke uitvoering verwijderd; fouten bij ondertekenen of controleren stoppen het verpakken.
+
+Standaardwaarden voor ondertekeningsparameters worden ook uit de Windows-gebruikersomgevingsvariabelen gelezen:
+`BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Expliciete
+opdrachtregelargumenten hebben voorrang.
 
 ## Licentie
 

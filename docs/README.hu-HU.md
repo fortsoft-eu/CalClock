@@ -46,11 +46,11 @@ Ha az Ébresztés engedélyezve nincs bejelölve, az Ébresztés fül többi vez
 
 Az Ébresztés fül Hangerő csúszkája az adott minialkalmazás belső lejátszását szabályozza. Az alapértelmezett −18 dB megőrzi a fájl eredeti szintjét (100%). Jobbra erősíti a hangot; a legnagyobb 0 dB körülbelül 794%. A −∞ dB csendet jelent. A változtatás teszt közben is hallható. A MIDI és a nem dekódolható, tartalék lejátszóval kezelt fájlok legfeljebb 100%-osak.
 
-**Beépített csengő lejátszása**: Az Ébresztés lapon ez a beállítás hat beépített csengőt engedélyez. Az
-alapértelmezett az Elektronikus csengő 1. A csengés azonnal elindul, és öt másodpercenként ismétlődik az
-ébresztés leállításáig. A Tesztelés egyetlen csengetést játszik le. A lista alatti külön hangerőcsúszka a
-fájllejátszással azonos dB-skálát használ, és tesztelés közben is működik. Az engedélyezés, a választás és a
-hangerő minialkalmazásonként mentődik. A némítás a csengőre is érvényes.
+A „**Beépített csengő lejátszása**” beállítással hat csengőhang közül választhat. Az alapértelmezett az
+Elektronikus csengő 1. A csengés azonnal elindul, és öt másodpercenként ismétlődik az ébresztés leállításáig.
+A Tesztelés egyetlen csengetést játszik le. A lista alatti külön hangerőcsúszka a fájllejátszással azonos
+dB-skálát használ, és tesztelés közben is működik. Az engedélyezés, a választás és a hangerő
+minialkalmazásonként mentődik. A némítás a csengőre is érvényes.
 
 ## Kijelölés, billentyűk és dátummásolás
 
@@ -82,7 +82,10 @@ jelölése és sora pedig mindig frissül.
 
 A megjelenés változásai azonnal láthatók a kiválasztott minialkalmazás előnézetében. Az `Alapértelmezett megjelenés` visszaállítja az adott típus alapértékeit. Ha az alkalmazatlan változtatásokat tartalmazó Beállítások ablakot bezárja, a program rákérdez a mentésükre. A figyelmeztetés alapértelmezés szerint be van kapcsolva, és az Alkalmazás lapon kapcsolható ki. A digitális órához betűtípus, élsimítás, színek, átlátszatlanság, belső margó, szegélyvastagság és átlátszó háttér választható. Az órák, naptárak és panelek négy közös szegélystílust használnak; az egysoros szegély színezhető. A panel felső sorának, idejének és alsó sorának külön betűtípusa van, vezető nullával és számlapméretekkel. A témák és élsimítás a programhoz és minden minialkalmazáshoz külön adhatók meg. Egyéni naptárbetűtípusok a Windows klasszikus megjelenésével, illetve a minialkalmazás témáinak kikapcsolásával használhatók.
 
-A beállítások XML-be exportálhatók. Az importálás azonnal betölti és a kijelölt tárolóba menti őket, a tárolótípus megváltoztatása nélkül. Az automatikus XML helye %AppData%\FortSoft\CalClock\settings.xml. Az XML írása törli a HKCU\SOFTWARE\FortSoft\CalClock kulcsot; a beállításjegyzékbe mentés törli az automatikus XML-t.
+A beállítások XML-be exportálhatók. Az importálás azonnal betölti és a kijelölt tárolóba menti őket, a
+tárolótípus megváltoztatása nélkül. Az automatikus XML helye %AppData%\FortSoft\CalClock\settings.xml. Az XML
+írása törli a HKCU\SOFTWARE\FortSoft\CalClock kulcsot; a beállításjegyzékbe mentés törli az automatikus XML-t.
+A CalClock az XML-exportálás előtt alkalmazza a függőben lévő módosításokat.
 
 A Betűtípus élsimítása lehet ClearType, GDI vagy Nincs. A Vezető nulla választásai: „Igen” (alapértelmezett), „Nem, hely megtartása” és „Nem, hely nélkül”. A „Nem, hely megtartása” elrejti a nullát, de fenntartja a szélességét; a többi számjegy arányos betűtípusnál sem mozdul el. A képernyőórák középre igazítása ezt a helyet is figyelembe veszi. Az UTC-sor külön igazodik középre.
 
@@ -97,7 +100,8 @@ beállítások exportálása ezeket a bejegyzéseket is tartalmazza. Az importá
 és csak az azonos UTC-időpontú és megegyező teljes leírású bejegyzéseket hagyja ki, a megjelenítési időzónától
 függetlenül.
 
-A Mai nappal egyező kijelölés a kezdő időzónában követi az aktuális dátumot a számológép újbóli megnyitása vagy az alkalmazás újraindítása után is. A többi kijelölt dátum rögzített marad; csak akkor kezdik követni a mai napot, ha nyitott naptár mellett megegyeznek az aznapi dátummal. A naptárnézet megmarad, a Mai nap jelölése és sora pedig mindig frissül.
+A Mai nappal egyező kijelölés a kezdő időzónában követi az aktuális dátumot a számológép újbóli megnyitása
+vagy az alkalmazás újraindítása után is.
 
 Minden bemenet saját időzónát kap a Beállításokkal azonos listából. Az alapérték a Windows aktuális időzónája.
 Egyértelmű UTC-időpont és megjelenítési időzóna kerül mentésre. A zóna módosítása megőrzi az időpontot.
@@ -134,7 +138,8 @@ némítása parancsot, majd külön rácsparancsot ad. A megjelenítés vagy vis
 módosítása nélkül. Az újabb indítás szükség esetén visszahozza a legutóbb elrejtetteket. A számlapméret és
 másodpercmutató a Windowstól függ. Az Ébresztés és Időjelzés a menüből is kapcsolható; az idő, intervallum és
 részleges hétnél a kijelölt napok is látszanak. A Némítás a Némítva állapotnak felel meg az Általános fülön.
-Az Összes némítása és az M mindent némít, ismételve csak az általa némított hangokat állítja vissza. Nap
+Az Összes némítása és az M mindent némít, ismételve csak az általa némított hangokat állítja vissza. Ha minden
+minialkalmazás néma, és nincs mentett korábbi csoport, a parancs mindegyik hangját visszakapcsolja. Nap
 nélküli ébresztés engedélyezése megnyitja az Ébresztés fület.
 
 ## Hallható időjelzés
@@ -181,13 +186,17 @@ A minialkalmazás eltolása az UTC-időre vonatkozik, még az időzónára való
 
 ## Időforrás és NTP-napló
 
-Az Idő fül a Windows rendszeridejét vagy NTP-kiszolgálókat választ az egész programhoz. Az NTP csak a CalClock idejét módosítja, a Windows óráját soha. Az első érvényes válaszig a rendszeridő használatos. Az NTP az alapértelmezett. Az automatikus csoport a rendszer régiója szerint cseh és szlovák kiszolgálókat, Európához PTB-t vagy világméretű csoportot választ. A méréseket a hálózati késés és a többi választól való eltérés szerint szűri. A Szinkronizálás most azonnal új mérést indít.
+Az Idő fül a Windows rendszeridejét vagy NTP-kiszolgálókat választ az egész programhoz. Az NTP csak a CalClock
+idejét módosítja, a Windows óráját soha. Az első érvényes válaszig a rendszeridő használatos. Az NTP az
+alapértelmezett. Az automatikus csoport a rendszer régiója szerint cseh és szlovák kiszolgálókat, Európához
+PTB-t vagy világméretű csoportot választ. A méréseket a hálózati késés és a többi választól való eltérés
+szerint szűri. A „**Szinkronizálás most**” gomb menti az időforrást és az NTP-kiszolgálókat, majd azonnal
+elindítja a mérést.
 
 Szinkronizálás után a CalClock órája a Windows rendszeridejének későbbi változásaitól függetlenül jár. Kapcsolatvesztés vagy kiszolgálóváltás esetén az utolsó érvényes szinkronizálástól folytatja az új válaszig; az állapot a program bezárásáig marad meg.
 
 Sikeres NTP-szinkronizálás után az automatikus ellenőrzés óránként HH:00:10-kor történik. A sikertelen
-próbálkozások az aktuális futás első sikeres szinkronizálásáig 1 perc, utána 10 perc múlva ismétlődnek. A kézi
-szinkronizálás azonnal elindul.
+próbálkozások az aktuális futás első sikeres szinkronizálásáig 1 perc, utána 10 perc múlva ismétlődnek.
 
 Az Idő fül indítás óta naplózza az NTP-lekérdezéseket. A bejegyzés dátumot, helyi gépidőt, kiszolgálót és állapotot tartalmaz. Az OK érvényes válasz, θ az eltérés a Windows idejétől. Az ERR az okot és az esetleges hibakódot adja. A csoport utolsó bejegyzése az összevont Θ eltolást is mutatja, ha vannak használható mérések. Az eltolás milliszekundumban, négy tizedesjeggyel jelenik meg: pozitívnál a kiszolgáló előrébb jár, negatívnál késik. A Θ az elfogadott mérésekre épül, és a szinkronizálási állapotban is látható. A Napló mentése CSV-be exportálja a bejegyzéseket eltolásokkal és hibarészletekkel. A napló nem marad meg két indítás között; kilépés előtt mentse, ha szükséges.
 
@@ -197,26 +206,16 @@ A digitális óra egy vagy több monitort kitölthet, a többit elsötétítheti
 
 Az egérmutató rövid tétlenség után eltűnik a képernyőóra és az elsötétített monitorok fölött, és egérmozgáskor visszatér. A kis előnézet fölött látható marad.
 
-## Fordítás és csomagolás
+## Az alkalmazás megjelenése
 
-Microsoft Visual Studio, MSVC v145 eszközkészlet és Windows SDK szükséges. Nyissa meg a `CalClock.slnx` fájlt, válassza a `Release | x86` konfigurációt, és fordítsa le a megoldást. A program a `Release\CalClock.exe` helyen készül el. Csak Win32/x86 támogatott, mert a Windows óravezérlőjének használata x86-kompatibilitást igényel.
+Az Alkalmazás lapon jelölje be a Másik értesítési ikon lehetőséget, majd válasszon ikont. A módosítás az
+Alkalmaz vagy a Mentés gombra kattintva lép életbe. A beállítás kikapcsolásakor ismét az alapértelmezett ikon
+jelenik meg. A program megjegyzi a választást.
 
-A fordítás során az alkalmazás ikonja és a csomagolt könyvtár a `CalClock/Resources/Resources.dll` fájlból jön
-létre a köztes könyvtárban. Mindkét erőforrás fordításkor kerül be a `CalClock.rc` fájl `TEXTINCLUDE 3`
-szakaszán keresztül, így a Visual Studio erőforrás-szerkesztője a létrehozott fájlok nélkül is meg tudja
-nyitni a párbeszédablakokat, a fordítási kimenet törlése után is.
+**Ablakok megjelenése**
 
-A fordítás a `CalClock/Resources/Bell.zip` fájlból a hat csengőhangot is kibontja, és beágyazza a futtatható
-fájlba.
-
-Induláskor a beágyazott könyvtár közvetlenül a `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll` fájlba kerül
-kicsomagolásra. Ha már létezik azonos könyvtár, a program azt használja újra.
-
-Fordítás után a `.\PackageRelease.ps1` létrehozza a `CalClock-<version>-win32.zip` archívumot; a verziót a `Release\CalClock.exe` fájlból olvassa. A gyökérben `CalClock.exe` és `license.txt` található. Az opcionális `-SignerName`, `-SignToolPath` és `-TimestampServer` aláírási paraméterek futtatáskor adhatók meg. A meglévő érvényes Authenticode-aláírást ellenőrzi és nem cseréli le. A régi CalClock ZIP-csomagokat minden futtatás elején eltávolítja; aláírási vagy ellenőrzési hiba leállítja a csomagolást.
-
-Az aláírási paraméterek alapértékei a Windows felhasználói környezeti változóiból is beolvashatók:
-`BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. A kifejezetten
-megadott parancssori argumentumok elsőbbséget élveznek.
+Rendszer szerinti, Windows Basic-címsorok, Windows Standard-címsorok, Windows Standard, Windows
+Classic-címsorok, Windows Classic. Mindkét teljes ablakstílushoz letiltott témák szükségesek.
 
 ## Keresés a súgóban és a licencben
 
@@ -231,13 +230,24 @@ A súgóban vagy a Névjegy licencszövegében a Ctrl+P a teljes szöveget nyomt
 nyomtatási párbeszédablakot használja; a régebbi Windows-verziók, a rendszergazdai futtatás vagy a modern
 ablak megnyitási hibája a klasszikus ablakot használják.
 
-## Az alkalmazás megjelenése
+## Fordítás és csomagolás
 
-Az Alkalmazás lapon jelölje be a Másik értesítési ikon lehetőséget, majd válasszon ikont. A módosítás az
-Alkalmaz vagy a Mentés gombra kattintva lép életbe.
+Microsoft Visual Studio, MSVC v145 eszközkészlet és Windows SDK szükséges. Nyissa meg a `CalClock.slnx` fájlt, válassza a `Release | x86` konfigurációt, és fordítsa le a megoldást. A program a `Release\CalClock.exe` helyen készül el. Csak Win32/x86 támogatott, mert a Windows óravezérlőjének használata x86-kompatibilitást igényel.
 
-Ablakok megjelenése: Rendszer szerinti; Windows Basic-címsorok; Windows Standard-címsorok; Windows Classic-
-címsorok; Windows Standard; Windows Classic. Mindkét teljes ablakstílushoz letiltott témák szükségesek.
+A fordítás során az alkalmazás ikonja és a csomagolt könyvtár a `CalClock/Resources/Resources.dll` fájlból jön
+létre a köztes könyvtárban.
+
+A fordítás a `CalClock/Resources/Bell.zip` fájlból a hat csengőhangot is kibontja, és beágyazza a futtatható
+fájlba.
+
+Induláskor a beágyazott könyvtár közvetlenül a `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll` fájlba kerül
+kicsomagolásra. Ha már létezik azonos könyvtár, a program azt használja újra.
+
+Fordítás után a `.\PackageRelease.ps1` létrehozza a `CalClock-<version>-win32.zip` archívumot; a verziót a `Release\CalClock.exe` fájlból olvassa. A gyökérben `CalClock.exe` és `license.txt` található. Az opcionális `-SignerName`, `-SignToolPath` és `-TimestampServer` aláírási paraméterek futtatáskor adhatók meg. A meglévő érvényes Authenticode-aláírást ellenőrzi és nem cseréli le. A régi CalClock ZIP-csomagokat minden futtatás elején eltávolítja; aláírási vagy ellenőrzési hiba leállítja a csomagolást.
+
+Az aláírási paraméterek alapértékei a Windows felhasználói környezeti változóiból is beolvashatók:
+`BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. A kifejezetten
+megadott parancssori argumentumok elsőbbséget élveznek.
 
 ## Licenc
 

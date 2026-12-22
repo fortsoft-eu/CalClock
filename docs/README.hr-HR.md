@@ -45,11 +45,11 @@ Kada je alarm isključen, ostale kontrole na kartici Alarm nisu dostupne, ali po
 
 Klizač Glasnoća zvuka na kartici Alarm podešava glasnoću zvučnih datoteka koje program reproducira za taj widget. Zadanih −18 dB čuva izvornu razinu datoteke (100%). Pomicanje udesno pojačava zvuk; najvećih 0 dB odgovara približno 794%. Položaj −∞ dB znači tišinu. Promjene se čuju i tijekom testa. MIDI i datoteke koje se ne mogu dekodirati pa se reproduciraju zamjenskim načinom ograničene su na 100%.
 
-**Reproduciraj ugrađeno zvono**: Na kartici Alarm ova mogućnost uključuje šest ugrađenih zvona. Zadano je
-Elektroničko zvono 1. Zvonjenje počinje odmah i ponavlja se svakih pet sekundi dok se alarm ne zaustavi. Test
-reproducira jedno zvono. Poseban klizač glasnoće ispod popisa koristi istu dB ljestvicu kao reprodukcija
-datoteka i djeluje tijekom testa. Uključivanje, odabir i glasnoća spremaju se za svaki widget. Isključivanje
-zvuka vrijedi i za zvono.
+Mogućnost „**Reproduciraj ugrađeno zvono**” omogućuje odabir jednog od šest zvona. Zadano je Elektroničko
+zvono 1. Zvonjenje počinje odmah i ponavlja se svakih pet sekundi dok se alarm ne zaustavi. Test reproducira
+jedno zvono. Poseban klizač glasnoće ispod popisa koristi istu dB ljestvicu kao reprodukcija datoteka i
+djeluje tijekom testa. Uključivanje, odabir i glasnoća spremaju se za svaki widget. Isključivanje zvuka
+vrijedi i za zvono.
 
 ## Odabir, tipke i kopiranje datuma
 
@@ -83,7 +83,17 @@ i redak Danas uvijek se ažuriraju.
 
 ## Izgled i spremanje postavki
 
-Promjene izgleda odmah se prikazuju u pretpregledu odabranog widgeta. `Zadani izgled` vraća zadane vrijednosti za tu vrstu widgeta. Pri zatvaranju postavki s neprimijenjenim promjenama pojavljuje se upit o njihovu spremanju. Upozorenje je uključeno prema zadanim postavkama i može se isključiti na kartici Program. Digitalni satovi nude font, izglađivanje, boje, neprozirnost, unutarnji razmak, širinu obruba i prozirnu pozadinu. Digitalni satovi, kalendari i ploče dijele četiri stila obruba; boja jednostrukog obruba može se odabrati. Ploča ima odvojene fontove gornjeg retka, vremena i donjeg retka, početnu nulu i odabir veličine brojčanika. Prilagođeni fontovi kalendara podržani su uz klasični izgled Windowsa ili kada su teme isključene za widget. Postavke se mogu izvesti u XML. Uvoz XML-a odmah učitava i sprema postavke u odabrano spremište bez promjene njegove vrste. Automatska XML datoteka je %AppData%\FortSoft\CalClock\settings.xml. Nakon zapisivanja XML-a uklanja se ključ HKCU\SOFTWARE\FortSoft\CalClock; spremanje u registar uklanja automatsku XML datoteku.
+Promjene izgleda odmah se prikazuju u pretpregledu odabranog widgeta. `Zadani izgled` vraća zadane vrijednosti
+za tu vrstu widgeta. Pri zatvaranju postavki s neprimijenjenim promjenama pojavljuje se upit o njihovu
+spremanju. Upozorenje je uključeno prema zadanim postavkama i može se isključiti na kartici Program. Digitalni
+satovi nude font, izglađivanje, boje, neprozirnost, unutarnji razmak, širinu obruba i prozirnu pozadinu.
+Digitalni satovi, kalendari i ploče dijele četiri stila obruba; boja jednostrukog obruba može se odabrati.
+Ploča ima odvojene fontove gornjeg retka, vremena i donjeg retka, početnu nulu i odabir veličine brojčanika.
+Prilagođeni fontovi kalendara podržani su uz klasični izgled Windowsa ili kada su teme isključene za widget.
+Postavke se mogu izvesti u XML. Uvoz XML-a odmah učitava i sprema postavke u odabrano spremište bez promjene
+njegove vrste. Automatska XML datoteka je %AppData%\FortSoft\CalClock\settings.xml. Nakon zapisivanja XML-a
+uklanja se ključ HKCU\SOFTWARE\FortSoft\CalClock; spremanje u registar uklanja automatsku XML datoteku. Prije
+izvoza postavki u XML CalClock primjenjuje promjene na čekanju.
 
 Izglađivanje fonta nudi ClearType, GDI i Nema. Početna nula nudi „Da” (zadano), „Ne, zadrži razmak” i „Ne, bez razmaka”. „Ne, zadrži razmak” skriva nulu, ali rezervira njezinu širinu u odabranom fontu, pa ostale znamenke zadržavaju položaj i kod proporcionalnih fontova. Satovi na zaslonu ostaju centrirani, uključujući rezervirani razmak. Redak UTC ima vlastito centriranje.
 
@@ -97,7 +107,8 @@ spremaju se zasebno u `%APPDATA%\FortSoft\CalClock\times.xml`. Izvoz postavki uk
 zadržava postojeće stavke i preskače samo stavke s istim trenutkom u UTC-u i identičnim cijelim opisom, bez
 obzira na vremensku zonu prikaza.
 
-Odabir koji odgovara datumu Danas prati trenutačni datum u početnoj vremenskoj zoni i nakon ponovnog otvaranja kalkulatora ili pokretanja aplikacije. Ostali odabrani datumi ostaju nepromijenjeni; počinju pratiti Danas samo ako se poklope s današnjim datumom dok je kalendar otvoren. Prikaz kalendara zadržava se, a oznaka i redak Danas uvijek se ažuriraju.
+Odabir koji odgovara datumu Danas prati trenutačni datum u početnoj vremenskoj zoni i nakon ponovnog otvaranja
+kalkulatora ili pokretanja aplikacije.
 
 Svaki unos ima vlastitu vremensku zonu s istog popisa kao u Postavkama. Zadana je trenutačna zona Windowsa.
 Spremaju se jednoznačan UTC trenutak i zona prikaza. Promjena zone zadržava trenutak. Za ponovljeni sat
@@ -135,8 +146,8 @@ posljednje skrivene widgete. Dostupne veličine brojčanika i podrška sekundnoj
 Windowsa. Alarm i Signal mogu se uključiti u izborniku widgeta; Alarm pokazuje vrijeme i, ako nisu odabrani
 svi dani, aktivne dane u tjednu. Označeni Isključi zvuk odgovara opciji Zvuk isključen na kartici Općenito.
 Isključi sav zvuk isključuje zvuk svih widgeta, a ponovnim izvođenjem vraća zvuk samo onima koje je prethodno
-utišao. M na bilo kojem widgetu radi isto. Uključivanje alarma bez odabranih dana otvara njegovu karticu
-Alarm.
+utišao. Ako su svi widgeti utišani i nema spremljene prethodne grupe, naredba vraća zvuk svima. M na bilo
+kojem widgetu radi isto. Uključivanje alarma bez odabranih dana otvara njegovu karticu Alarm.
 
 ## Zvučni vremenski signal
 
@@ -183,13 +194,18 @@ Vremenski pomak widgeta primjenjuje se na UTC prije pretvorbe u njegovu vremensk
 
 ## Izvor vremena
 
-Kartica Vrijeme bira sustavsko vrijeme Windowsa ili zadane NTP poslužitelje za cijeli program i sve widgete. NTP mijenja samo vrijeme prikazano u CalClocku; sat Windowsa nikad se ne mijenja. Do prvog valjanog odgovora koristi se sustavsko vrijeme. NTP je zadani izbor. Automatski skup prema regiji sustava bira češke i slovačke poslužitelje, PTB za Europu ili globalni skup. Mjerenja se filtriraju prema mrežnom kašnjenju i odstupanjima od ostalih odgovora. Sinkroniziraj sada odmah pokreće novo mjerenje.
+Kartica Vrijeme bira sustavsko vrijeme Windowsa ili zadane NTP poslužitelje za cijeli program i sve widgete.
+NTP mijenja samo vrijeme prikazano u CalClocku; sat Windowsa nikad se ne mijenja. Do prvog valjanog odgovora
+koristi se sustavsko vrijeme. NTP je zadani izbor. Automatski skup prema regiji sustava bira češke i slovačke
+poslužitelje, PTB za Europu ili globalni skup. Mjerenja se filtriraju prema mrežnom kašnjenju i odstupanjima
+od ostalih odgovora. Gumb „**Sinkroniziraj sada**” sprema izvor vremena i NTP poslužitelje te odmah pokreće
+mjerenje.
 
 Nakon sinkronizacije sat CalClocka nastavlja raditi neovisno o naknadnim promjenama sustavskog vremena Windowsa. Pri prekidu veze ili promjeni poslužitelja nastavlja od posljednje valjane sinkronizacije do novog odgovora; stanje se čuva do zatvaranja programa.
 
 Nakon uspješne NTP sinkronizacije automatske se provjere obavljaju svakog sata u HH:00:10. Neuspjeli se
 pokušaji ponavljaju nakon 1 minute do prve uspješne sinkronizacije u trenutačnoj sesiji, a zatim nakon 10
-minuta. Ručna sinkronizacija započinje odmah.
+minuta.
 
 ## Zapisnik NTP sinkronizacije
 
@@ -205,26 +221,16 @@ Digitalni sat može ispuniti jedan ili više zaslona i po potrebi zatamniti osta
 
 Pokazivač miša skriva se nakon kratke neaktivnosti iznad sata na zaslonu i zatamnjenih zaslona te se ponovno prikazuje nakon pomicanja miša. Iznad malog pretpregleda u Postavkama ostaje vidljiv.
 
-## Izgradnja i pakiranje
+## Izgled aplikacije
 
-Potrebni su Microsoft Visual Studio s alatima MSVC v145 i Windows SDK. Otvorite `CalClock.slnx`, odaberite `Release | x86` i izgradite rješenje. Izvršna datoteka nastaje u `Release\CalClock.exe`. Podržana je samo konfiguracija Win32/x86 jer integracija s kontrolom sata Windowsa zahtijeva kompatibilnost s x86.
+Na kartici Program označite opciju Alternativna ikona obavijesti i odaberite ikonu. Promjena stupa na snagu
+nakon što kliknete Primijeni ili Spremi. Isključivanjem te mogućnosti vraća se zadana ikona. Odabir ostaje
+spremljen.
 
-Tijekom izgradnje ikona aplikacije i zapakirana biblioteka generiraju se iz `CalClock/Resources/Resources.dll`
-u međudirektoriju. Oba resursa uključuju se pri kompilaciji kroz odjeljak `TEXTINCLUDE 3` datoteke
-`CalClock.rc`, pa uređivač resursa Visual Studija može otvoriti dijaloge bez generiranih datoteka, čak i nakon
-čišćenja izgradnje.
+**Izgled prozora**
 
-Pri izgradnji se također raspakira šest zvukova zvona iz `CalClock/Resources/Bell.zip` i ugradi u izvršnu
-datoteku.
-
-Pri pokretanju ugrađena biblioteka raspakira se izravno u `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`.
-Ako već postoji identična biblioteka, ponovno se koristi.
-
-Nakon izgradnje pokrenite `.\PackageRelease.ps1` za stvaranje arhive `CalClock-<version>-win32.zip`. Verzija se čita iz `Release\CalClock.exe`. Arhiva sadrži `CalClock.exe` i `license.txt` izravno u korijenu. Neobavezni parametri potpisivanja su `-SignerName`, `-SignToolPath` i `-TimestampServer`; zadaju se pri pokretanju. Postojeći valjani potpis Authenticode provjerava se i ne zamjenjuje. Prethodne ZIP arhive CalClocka uklanjaju se na početku svakog pokretanja. Pogreška potpisivanja ili provjere zaustavlja pakiranje.
-
-Zadane vrijednosti parametara potpisivanja čitaju se i iz korisničkih varijabli okruženja sustava Windows:
-`BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Izričito
-navedeni argumenti naredbenog retka imaju prednost.
+Sistemski, Zaglavlja Windows Basic, Zaglavlja Windows Standard, Windows Standard, Zaglavlja Windows Classic,
+Windows Classic. Oba potpuna stila zahtijevaju isključene teme.
 
 ## Pretraživanje pomoći i licence
 
@@ -238,13 +244,24 @@ U pomoći ili tekstu licence u prozoru O programu, Ctrl+P ispisuje cijeli tekst.
 dijaloški okvir za ispis; starije verzije Windowsa, pokretanje s administratorskim pravima ili neuspjelo
 otvaranje modernog okvira koriste klasični okvir.
 
-## Izgled aplikacije
+## Izgradnja i pakiranje
 
-Na kartici Program označite opciju Alternativna ikona obavijesti i odaberite ikonu. Promjena stupa na snagu
-nakon što kliknete Primijeni ili Spremi.
+Potrebni su Microsoft Visual Studio s alatima MSVC v145 i Windows SDK. Otvorite `CalClock.slnx`, odaberite `Release | x86` i izgradite rješenje. Izvršna datoteka nastaje u `Release\CalClock.exe`. Podržana je samo konfiguracija Win32/x86 jer integracija s kontrolom sata Windowsa zahtijeva kompatibilnost s x86.
 
-Izgled prozora: Sistemski; Zaglavlja Windows Basic; Zaglavlja Windows Standard; Zaglavlja Windows Classic;
-Windows Standard; Windows Classic. Oba potpuna stila zahtijevaju isključene teme.
+Tijekom izgradnje ikona aplikacije i zapakirana biblioteka generiraju se iz `CalClock/Resources/Resources.dll`
+u međudirektoriju.
+
+Pri izgradnji se također raspakira šest zvukova zvona iz `CalClock/Resources/Bell.zip` i ugradi u izvršnu
+datoteku.
+
+Pri pokretanju ugrađena biblioteka raspakira se izravno u `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`.
+Ako već postoji identična biblioteka, ponovno se koristi.
+
+Nakon izgradnje pokrenite `.\PackageRelease.ps1` za stvaranje arhive `CalClock-<version>-win32.zip`. Verzija se čita iz `Release\CalClock.exe`. Arhiva sadrži `CalClock.exe` i `license.txt` izravno u korijenu. Neobavezni parametri potpisivanja su `-SignerName`, `-SignToolPath` i `-TimestampServer`; zadaju se pri pokretanju. Postojeći valjani potpis Authenticode provjerava se i ne zamjenjuje. Prethodne ZIP arhive CalClocka uklanjaju se na početku svakog pokretanja. Pogreška potpisivanja ili provjere zaustavlja pakiranje.
+
+Zadane vrijednosti parametara potpisivanja čitaju se i iz korisničkih varijabli okruženja sustava Windows:
+`BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Izričito
+navedeni argumenti naredbenog retka imaju prednost.
 
 ## Licencija
 

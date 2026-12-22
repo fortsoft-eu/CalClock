@@ -44,11 +44,11 @@ Ja Modinātājs ieslēgts nav atzīmēts, pārējie cilnes Modinātājs vadības
 
 Slīdnis Skaļums cilnē Modinātājs regulē šī logrīka iekšējo atskaņošanu. Noklusējuma −18 dB saglabā faila sākotnējo līmeni (100%). Pa labi skaņa tiek pastiprināta; lielākie 0 dB atbilst apmēram 794%. −∞ dB ir klusums. Izmaiņas dzirdamas arī pārbaudē. MIDI un faili, kurus nevar dekodēt un atskaņo rezerves atskaņotājs, ir ierobežoti līdz 100%.
 
-**Atskaņot iebūvēto zvanu**: Cilnē Modinātājs šī izvēle ieslēdz sešus iebūvētus zvanus. Noklusējums ir
-Elektronisks zvans 1. Zvanīšana sākas uzreiz un atkārtojas ik pēc piecām sekundēm, līdz modinātāju aptur.
-Pārbaudīt atskaņo vienu zvanu. Atsevišķais skaļuma slīdnis zem saraksta izmanto to pašu dB skalu kā failu
-atskaņošana un darbojas pārbaudes laikā. Ieslēgšana, izvēle un skaļums tiek saglabāti katram logrīkam. Skaņas
-izslēgšana apklusina arī zvanu.
+Opcija “**Atskaņot iebūvēto zvanu**” ļauj izvēlēties vienu no sešiem zvaniem. Noklusējums ir Elektronisks
+zvans 1. Zvanīšana sākas uzreiz un atkārtojas ik pēc piecām sekundēm, līdz modinātāju aptur. Pārbaudīt atskaņo
+vienu zvanu. Atsevišķais skaļuma slīdnis zem saraksta izmanto to pašu dB skalu kā failu atskaņošana un
+darbojas pārbaudes laikā. Ieslēgšana, izvēle un skaļums tiek saglabāti katram logrīkam. Skaņas izslēgšana
+apklusina arī zvanu.
 
 ## Atlase, taustiņi un datuma kopēšana
 
@@ -80,7 +80,10 @@ vienmēr tiek atjauninātas.
 
 Izskata izmaiņas uzreiz redzamas izvēlētā logrīka priekšskatījumā. `Noklusējuma izskats` atjauno šī logrīka tipa noklusējuma vērtības. Aizverot iestatījumus ar nelietotām izmaiņām, tiek jautāts, vai tās saglabāt. Šis brīdinājums pēc noklusējuma ir ieslēgts, un to var izslēgt cilnē Programma. Digitālie pulksteņi piedāvā fontu, nogludināšanu, krāsas, necaurspīdīgumu, iekšējo atkāpi, apmales platumu un caurspīdīgu fonu. Pulksteņiem, kalendāriem un paneļiem ir četri kopīgi apmales stili; vienas līnijas apmalei var izvēlēties krāsu. Panelim ir atsevišķi augšējās rindas, laika un apakšējās rindas fonti, sākuma nulle un ciparnīcu lielumi. Dizainus un nogludināšanu iestata programmai un katram logrīkam. Pielāgotus kalendāra fontus var izmantot ar Windows klasisko izskatu vai tad, ja logrīkam ir izslēgti dizaini.
 
-Iestatījumus var eksportēt XML. Imports tos uzreiz ielādē un saglabā izvēlētajā krātuvē, nemainot tās tipu. Automātiskais XML ir %AppData%\FortSoft\CalClock\settings.xml. XML ierakstīšana noņem HKCU\SOFTWARE\FortSoft\CalClock atslēgu; saglabāšana reģistrā noņem automātisko XML.
+Iestatījumus var eksportēt XML. Imports tos uzreiz ielādē un saglabā izvēlētajā krātuvē, nemainot tās tipu.
+Automātiskais XML ir %AppData%\FortSoft\CalClock\settings.xml. XML ierakstīšana noņem
+HKCU\SOFTWARE\FortSoft\CalClock atslēgu; saglabāšana reģistrā noņem automātisko XML. Pirms iestatījumu
+eksportēšanas uz XML failu CalClock lieto gaidošās izmaiņas.
 
 Fonta nogludināšana piedāvā ClearType, GDI un Nav. Sākuma nulle piedāvā “Jā” (noklusējums), “Nē, saglabāt vietu” un “Nē, bez vietas”. “Nē, saglabāt vietu” slēpj nulli, rezervējot tās platumu izvēlētajā fontā; pārējie cipari paliek vietā arī proporcionālā fontā. Ekrāna pulksteņi tiek centrēti, ieskaitot rezervēto vietu. UTC rindai ir atsevišķa centrēšana.
 
@@ -94,7 +97,8 @@ failā `%APPDATA%\FortSoft\CalClock\times.xml`. Iestatījumu eksports iekļauj �
 esošos ierakstus un izlaiž tikai tos, kuriem ir tas pats UTC laika moments un pilnīgi vienāds pilns apraksts
 neatkarīgi no attēlošanas laika joslas.
 
-Izvēle, kas sakrīt ar Šodien, seko pašreizējam datumam sākuma laika joslā arī pēc kalkulatora atkārtotas atvēršanas vai lietotnes pārstartēšanas. Citi izvēlētie datumi paliek nemainīgi; tie sāk sekot šodienai tikai tad, ja atvērtā kalendārā sakrīt ar šodienas datumu. Kalendāra skats tiek saglabāts, un Šodien atzīme un rinda vienmēr tiek atjauninātas.
+Izvēle, kas sakrīt ar Šodien, seko pašreizējam datumam sākuma laika joslā arī pēc kalkulatora atkārtotas
+atvēršanas vai lietotnes pārstartēšanas.
 
 Katrai ievadei ir sava laika josla no tā paša saraksta kā iestatījumos. Noklusējums ir pašreizējā Windows
 laika josla. Tiek saglabāts nepārprotams UTC brīdis un attēlošanas josla. Mainot joslu, brīdis nemainās.
@@ -130,8 +134,9 @@ Parādīšana vai atjaunošana izvirza logrīku priekšplānā bez Vienmēr virs
 vajadzības gadījumā atjauno pēdējos paslēptos logrīkus. Ciparnīcas un sekunžu rādītāja atbalsts atkarīgs no
 Windows. Modinātāju un Signālu var pārslēgt izvēlnē, kur redzams laiks, intervāls un atlasītās dienas, ja nav
 atlasīta visa nedēļa. Izslēgt skaņu atbilst Skaņa izslēgta cilnē Vispārīgi. Izslēgt visu skaņu un M izslēdz
-visu logrīku skaņu; atkārtoti ieslēdz tikai to, ko šī komanda izslēgusi. Modinātāja ieslēgšana bez atlasītas
-dienas atver tā cilni.
+visu logrīku skaņu; atkārtoti ieslēdz tikai to, ko šī komanda izslēgusi. Ja visiem logrīkiem ir izslēgta skaņa
+un iepriekšējā grupa nav saglabāta, komanda ieslēdz skaņu visiem. Modinātāja ieslēgšana bez atlasītas dienas
+atver tā cilni.
 
 ## Skaņas laika signāls
 
@@ -176,13 +181,17 @@ Logrīka nobīde tiek piemērota UTC laikam pirms pārrēķina tā laika joslā,
 
 ## Laika avots un NTP žurnāls
 
-Cilne Laiks izvēlas Windows sistēmas laiku vai NTP serverus visai programmai. NTP maina tikai CalClock laiku; Windows pulkstenis netiek mainīts. Līdz pirmajai derīgajai atbildei izmanto sistēmas laiku. NTP ir noklusējums. Automātiskā kopa pēc sistēmas reģiona izvēlas Čehijas un Slovākijas serverus, PTB Eiropai vai pasaules kopu. Mērījumus filtrē pēc tīkla aizkaves un novirzēm no citām atbildēm. Sinhronizēt tūlīt nekavējoties sāk jaunu mērījumu.
+Cilne Laiks izvēlas Windows sistēmas laiku vai NTP serverus visai programmai. NTP maina tikai CalClock laiku;
+Windows pulkstenis netiek mainīts. Līdz pirmajai derīgajai atbildei izmanto sistēmas laiku. NTP ir
+noklusējums. Automātiskā kopa pēc sistēmas reģiona izvēlas Čehijas un Slovākijas serverus, PTB Eiropai vai
+pasaules kopu. Mērījumus filtrē pēc tīkla aizkaves un novirzēm no citām atbildēm. “**Sinhronizēt tūlīt**”
+saglabā laika avotu un NTP serverus un nekavējoties sāk mērījumu.
 
 Pēc sinhronizācijas CalClock pulkstenis darbojas neatkarīgi no turpmākām Windows sistēmas laika izmaiņām. Zūdot savienojumam vai mainot serverus, tas turpina no pēdējās derīgās sinhronizācijas līdz jaunai atbildei; stāvoklis paliek līdz programmas aizvēršanai.
 
 Pēc veiksmīgas NTP sinhronizācijas automātiskās pārbaudes notiek katru stundu plkst. HH:00:10. Neveiksmīgi
 mēģinājumi tiek atkārtoti pēc 1 minūtes līdz pirmajai veiksmīgajai sinhronizācijai pašreizējā sesijā un pēc
-tam pēc 10 minūtēm. Manuālā sinhronizācija sākas uzreiz.
+tam pēc 10 minūtēm.
 
 Laiks reģistrē NTP vaicājumus kopš palaišanas. Ierakstā ir datums, datora vietējais laiks, serveris un statuss. OK nozīmē derīgu atbildi, θ – tās nobīdi no Windows laika. ERR sniedz iemeslu un iespējamo kļūdas kodu. Grupas pēdējais ieraksts rāda arī apvienoto nobīdi Θ, ja ir derīgi mērījumi. Nobīdes ir milisekundēs ar četrām zīmēm aiz komata: pozitīva vērtība nozīmē, ka serveris ir priekšā, negatīva – atpaliek. Θ balstās uz pieņemtajiem mērījumiem un redzama arī sinhronizācijas statusā. Saglabāt žurnālu eksportē CSV ar nobīdēm un kļūdu informāciju. Ieraksti starp palaišanām nepaliek; saglabājiet pirms iziešanas, ja vajadzīgs.
 
@@ -192,26 +201,16 @@ Digitālais pulkstenis var aizpildīt vienu vai vairākus monitorus un aptumšot
 
 Peles rādītājs virs ekrāna pulksteņa un aptumšotajiem monitoriem pēc īsas neaktivitātes pazūd un atgriežas, pakustinot peli. Virs mazā priekšskatījuma tas paliek redzams.
 
-## Būvēšana un pakošana
+## Lietotnes izskats
 
-Nepieciešams Microsoft Visual Studio ar MSVC v145 rīkkopu un Windows SDK. Atveriet `CalClock.slnx`, atlasiet `Release | x86` un būvējiet risinājumu. Izpildāmais fails tiek izveidots `Release\CalClock.exe`. Atbalstīta tikai Win32/x86 konfigurācija, jo integrācijai ar Windows pulksteņa vadīklu nepieciešama x86 saderība.
+Cilnē Programma atzīmējiet opciju Alternatīva paziņojumu ikona un izvēlieties ikonu. Izmaiņa stājas spēkā pēc
+noklikšķināšanas uz Lietot vai Saglabāt. Izslēdzot šo opciju, atkal tiek parādīta noklusējuma ikona. Izvēle
+tiek saglabāta.
 
-Būvēšanas laikā lietotnes ikona un pakotā bibliotēka tiek ģenerētas no `CalClock/Resources/Resources.dll`
-starpfailu direktorijā. Abi resursi tiek iekļauti kompilēšanas laikā, izmantojot `CalClock.rc` sadaļu
-`TEXTINCLUDE 3`, tāpēc Visual Studio resursu redaktors var atvērt dialogus bez ģenerētajiem failiem arī pēc
-būvēšanas rezultātu tīrīšanas.
+**Logu izskats**
 
-Būvēšanas laikā no `CalClock/Resources/Bell.zip` tiek izpakotas arī sešas zvana skaņas un iekļautas
-izpildāmajā failā.
-
-Palaižot iegultā bibliotēka tiek izpakota tieši failā `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Ja
-identiska bibliotēka jau pastāv, tā tiek izmantota atkārtoti.
-
-Pēc būvēšanas `.\PackageRelease.ps1` izveido `CalClock-<version>-win32.zip`; versiju nolasa no `Release\CalClock.exe`. Arhīva saknē ir `CalClock.exe` un `license.txt`. Neobligātie parakstīšanas parametri `-SignerName`, `-SignToolPath` un `-TimestampServer` tiek norādīti palaižot. Esošs derīgs Authenticode paraksts tiek pārbaudīts un netiek aizstāts. Iepriekšējie CalClock ZIP arhīvi tiek noņemti katras palaišanas sākumā; parakstīšanas vai pārbaudes kļūda aptur pakošanu.
-
-Parakstīšanas parametru noklusējuma vērtības tiek lasītas arī no Windows lietotāja vides mainīgajiem:
-`BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Skaidri
-norādītiem komandrindas argumentiem ir priekšroka.
+Sistēmas, Windows Basic virsraksti, Windows Standard virsraksti, Windows Standard, Windows Classic virsraksti,
+Windows Classic. Abiem pilna loga stiliem vajadzīgi atspējoti dizaini.
 
 ## Meklēšana palīdzībā un licencē
 
@@ -225,13 +224,24 @@ Palīdzībā vai loga Par licences tekstā Ctrl+P drukā visu tekstu. Windows 11
 vecākas Windows versijas, palaišana ar administratora tiesībām vai kļūme, atverot moderno dialogu, izmanto
 klasisko dialogu.
 
-## Lietotnes izskats
+## Būvēšana un pakošana
 
-Cilnē Programma atzīmējiet opciju Alternatīva paziņojumu ikona un izvēlieties ikonu. Izmaiņa stājas spēkā pēc
-noklikšķināšanas uz Lietot vai Saglabāt.
+Nepieciešams Microsoft Visual Studio ar MSVC v145 rīkkopu un Windows SDK. Atveriet `CalClock.slnx`, atlasiet `Release | x86` un būvējiet risinājumu. Izpildāmais fails tiek izveidots `Release\CalClock.exe`. Atbalstīta tikai Win32/x86 konfigurācija, jo integrācijai ar Windows pulksteņa vadīklu nepieciešama x86 saderība.
 
-Logu izskats: Sistēmas; Windows Basic virsraksti; Windows Standard virsraksti; Windows Classic virsraksti;
-Windows Standard; Windows Classic. Abiem pilna loga stiliem vajadzīgi atspējoti dizaini.
+Būvēšanas laikā lietotnes ikona un pakotā bibliotēka tiek ģenerētas no `CalClock/Resources/Resources.dll`
+starpfailu direktorijā.
+
+Būvēšanas laikā no `CalClock/Resources/Bell.zip` tiek izpakotas arī sešas zvana skaņas un iekļautas
+izpildāmajā failā.
+
+Palaižot iegultā bibliotēka tiek izpakota tieši failā `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Ja
+identiska bibliotēka jau pastāv, tā tiek izmantota atkārtoti.
+
+Pēc būvēšanas `.\PackageRelease.ps1` izveido `CalClock-<version>-win32.zip`; versiju nolasa no `Release\CalClock.exe`. Arhīva saknē ir `CalClock.exe` un `license.txt`. Neobligātie parakstīšanas parametri `-SignerName`, `-SignToolPath` un `-TimestampServer` tiek norādīti palaižot. Esošs derīgs Authenticode paraksts tiek pārbaudīts un netiek aizstāts. Iepriekšējie CalClock ZIP arhīvi tiek noņemti katras palaišanas sākumā; parakstīšanas vai pārbaudes kļūda aptur pakošanu.
+
+Parakstīšanas parametru noklusējuma vērtības tiek lasītas arī no Windows lietotāja vides mainīgajiem:
+`BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Skaidri
+norādītiem komandrindas argumentiem ir priekšroka.
 
 ## Licence
 

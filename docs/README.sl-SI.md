@@ -49,11 +49,10 @@ Ko je budilka izklopljena, so druge kontrole na zavihku Budilka onemogočene, na
 
 Drsnik Glasnost zvoka na zavihku Budilka uravnava notranje predvajanje za posamezni gradnik. Privzetih −18 dB ohrani izvirno raven datoteke (100%). Pomik v desno ojača zvok; največjih 0 dB pomeni približno 794%. −∞ dB pomeni tišino. Spremembe se slišijo tudi med preizkusom. MIDI in datoteke, ki jih ni mogoče dekodirati in se predvajajo z nadomestnim načinom, so omejene na 100%.
 
-**Predvajaj vgrajeni zvonec**: Na zavihku Budilka ta možnost omogoči šest vgrajenih zvoncev. Privzet je
-Elektronski zvonec 1. Zvonjenje se začne takoj in ponavlja vsakih pet sekund do ustavitve budilke. Preizkus
-predvaja en zvonec. Ločen drsnik glasnosti pod seznamom uporablja isto lestvico dB kot predvajanje datotek in
-deluje med preizkusom. Vklop, izbira in glasnost se shranijo za vsak gradnik. Izklop zvoka velja tudi za
-zvonec.
+Možnost »**Predvajaj vgrajeni zvonec**« omogoča izbiro enega od šestih zvoncev. Privzet je Elektronski zvonec
+1. Zvonjenje se začne takoj in ponavlja vsakih pet sekund do ustavitve budilke. Preizkus predvaja en zvonec.
+Ločen drsnik glasnosti pod seznamom uporablja isto lestvico dB kot predvajanje datotek in deluje med
+preizkusom. Vklop, izbira in glasnost se shranijo za vsak gradnik. Izklop zvoka velja tudi za zvonec.
 
 ## Izbiranje, tipke in kopiranje datuma
 
@@ -87,7 +86,18 @@ oznaka in vrstica Danes pa se vedno posodobita.
 
 ## Videz in shranjevanje
 
-Spremembe videza so takoj vidne v predogledu izbranega gradnika. `Privzeti videz` obnovi privzete vrednosti te vrste gradnika. Ob zapiranju nastavitev z neuporabljenimi spremembami se prikaže vprašanje o shranjevanju. Opozorilo je privzeto vklopljeno in ga lahko izklopite na zavihku Program. Digitalne ure ponujajo pisavo, glajenje, barve, neprosojnost, notranji odmik, širino obrobe in prosojno ozadje. Digitalne ure, koledarji in plošče imajo štiri skupne sloge obrob; enojni obrobi lahko določite barvo. Plošča ima ločene pisave zgornje vrstice, časa in spodnje vrstice, vodilno ničlo in izbiro velikosti številčnic. Teme in glajenje se določijo za program in vsak gradnik. Pisavo koledarja po meri lahko uporabljate pri klasičnem videzu sistema Windows ali ko so teme izključene za gradnik. Nastavitve je mogoče izvoziti v XML. Uvoz XML takoj naloži in shrani nastavitve v izbrano shrambo, ne da bi spremenil njeno vrsto. Samodejni XML je %AppData%\FortSoft\CalClock\settings.xml. Zapis XML odstrani ključ HKCU\SOFTWARE\FortSoft\CalClock; shranjevanje v register odstrani samodejni XML.
+Spremembe videza so takoj vidne v predogledu izbranega gradnika. `Privzeti videz` obnovi privzete vrednosti te
+vrste gradnika. Ob zapiranju nastavitev z neuporabljenimi spremembami se prikaže vprašanje o shranjevanju.
+Opozorilo je privzeto vklopljeno in ga lahko izklopite na zavihku Program. Digitalne ure ponujajo pisavo,
+glajenje, barve, neprosojnost, notranji odmik, širino obrobe in prosojno ozadje. Digitalne ure, koledarji in
+plošče imajo štiri skupne sloge obrob; enojni obrobi lahko določite barvo. Plošča ima ločene pisave zgornje
+vrstice, časa in spodnje vrstice, vodilno ničlo in izbiro velikosti številčnic. Teme in glajenje se določijo
+za program in vsak gradnik. Pisavo koledarja po meri lahko uporabljate pri klasičnem videzu sistema Windows
+ali ko so teme izključene za gradnik. Nastavitve je mogoče izvoziti v XML. Uvoz XML takoj naloži in shrani
+nastavitve v izbrano shrambo, ne da bi spremenil njeno vrsto. Samodejni XML je
+%AppData%\FortSoft\CalClock\settings.xml. Zapis XML odstrani ključ HKCU\SOFTWARE\FortSoft\CalClock;
+shranjevanje v register odstrani samodejni XML. Pred izvozom nastavitev v XML CalClock uveljavi čakajoče
+spremembe.
 
 Glajenje pisave ponuja ClearType, GDI in Brez. Vodilna ničla ponuja »Da« (privzeto), »Ne, ohrani prostor« in »Ne, brez prostora«. »Ne, ohrani prostor« skrije ničlo in rezervira njeno širino v izbrani pisavi; druge števke ostanejo na mestu tudi pri proporcionalnih pisavah. Ure na zaslonu ostanejo sredinsko poravnane z upoštevanjem rezerviranega prostora. Vrstica UTC ima lastno sredinsko poravnavo.
 
@@ -100,7 +110,8 @@ dodajanje, urejanje, razvrščanje in brisanje datumov in časov z opisom. Datum
 `%APPDATA%\FortSoft\CalClock\times.xml`. Izvoz nastavitev vključuje te vnose. Uvoz ohrani obstoječe vnose in
 preskoči samo vnose z istim trenutkom UTC in povsem enakim celotnim opisom, ne glede na časovni pas prikaza.
 
-Izbira, ki ustreza datumu Danes, sledi trenutnemu datumu v začetnem časovnem pasu tudi po ponovnem odprtju kalkulatorja ali zagonu aplikacije. Drugi izbrani datumi ostanejo nespremenjeni; datumu Danes začnejo slediti le, če se ujemajo z današnjim datumom, ko je koledar odprt. Pogled koledarja se ohrani, oznaka in vrstica Danes pa se vedno posodobita.
+Izbira, ki ustreza datumu Danes, sledi trenutnemu datumu v začetnem časovnem pasu tudi po ponovnem odprtju
+kalkulatorja ali zagonu aplikacije.
 
 Vsak vnos ima svoj časovni pas z istega seznama kot v Nastavitvah. Privzet je trenutni časovni pas Windows.
 Shranita se enoličen trenutek UTC in pas prikaza. Sprememba pasu ohrani trenutek. Pri ponovljeni uri izberite
@@ -135,8 +146,9 @@ postavi gradnik v ospredje brez spremembe Vedno na vrhu. Ponovni zagon aktivira 
 potrebi obnovi nazadnje skrite gradnike. Velikosti številčnic in podpora sekundnemu kazalcu so odvisne od
 Windows. Budilko in Signal lahko preklopite v meniju; budilka kaže čas in pri delnem tednu izbrane dneve.
 Označeni Izklopi zvok ustreza možnosti Zvok izklopljen na zavihku Splošno. Izklopi ves zvok utiša vse
-gradnike, ob ponovitvi pa obnovi zvok samo tistim, ki jih je sam utišal. Tipka M na katerem koli gradniku
-naredi isto. Vklop budilke brez izbranega dneva odpre njen zavihek Budilka.
+gradnike, ob ponovitvi pa obnovi zvok samo tistim, ki jih je sam utišal. Če so utišani vsi gradniki in
+prejšnja skupina ni shranjena, ukaz vsem povrne zvok. Tipka M na katerem koli gradniku naredi isto. Vklop
+budilke brez izbranega dneva odpre njen zavihek Budilka.
 
 ## Zvočni časovni signal
 
@@ -181,13 +193,16 @@ Odmik gradnika se prišteje času UTC pred pretvorbo v njegov časovni pas, zato
 
 ## Vir časa
 
-Zavihek Čas izbere sistemski čas Windows ali strežnike NTP za celoten program. NTP spremeni le čas CalClocka, ure Windows nikoli. Do prvega veljavnega odgovora se uporablja sistemski čas. NTP je privzet. Samodejni nabor glede na regijo izbere češke in slovaške strežnike, PTB za Evropo ali svetovni nabor. Meritve se filtrirajo po omrežni zakasnitvi in odstopanjih. Sinhroniziraj zdaj takoj sproži novo meritev.
+Zavihek Čas izbere sistemski čas Windows ali strežnike NTP za celoten program. NTP spremeni le čas CalClocka,
+ure Windows nikoli. Do prvega veljavnega odgovora se uporablja sistemski čas. NTP je privzet. Samodejni nabor
+glede na regijo izbere češke in slovaške strežnike, PTB za Evropo ali svetovni nabor. Meritve se filtrirajo po
+omrežni zakasnitvi in odstopanjih. Gumb »**Sinhroniziraj zdaj**« shrani vir časa in strežnike NTP ter takoj
+začne meritev.
 
 Po sinhronizaciji ura CalClock teče neodvisno od poznejših sprememb sistemske ure Windows. Ob izgubi povezave ali menjavi strežnikov teče od zadnje veljavne sinhronizacije do novega odgovora; stanje se ohrani do zaprtja programa.
 
 Po uspešni sinhronizaciji NTP se samodejna preverjanja izvajajo vsako uro ob HH:00:10. Neuspešni poskusi se
-ponovijo po 1 minuti do prve uspešne sinhronizacije v trenutni seji, nato pa po 10 minutah. Ročna
-sinhronizacija se začne takoj.
+ponovijo po 1 minuti do prve uspešne sinhronizacije v trenutni seji, nato pa po 10 minutah.
 
 ## Dnevnik sinhronizacije NTP
 
@@ -201,26 +216,15 @@ Digitalna ura lahko zapolni enega ali več zaslonov in po potrebi zatemni druge.
 
 Kazalec se po kratki nedejavnosti nad uro na zaslonu ali zatemnjenimi zasloni skrije in ob premiku miške spet pokaže. Nad majhnim predogledom ostane viden.
 
-## Gradnja in pakiranje
+## Videz aplikacije
 
-Potrebujete Microsoft Visual Studio z orodji MSVC v145 in Windows SDK. Odprite `CalClock.slnx`, izberite `Release | x86` in zgradite rešitev. Izvedljiva datoteka nastane v `Release\CalClock.exe`. Podprta je samo konfiguracija Win32/x86, ker povezava s kontrolnikom ure Windows zahteva združljivost z x86.
+Na zavihku Program označite možnost Druga ikona za obvestila in izberite ikono. Sprememba začne veljati, ko
+kliknete Uporabi ali Shrani. Ko možnost izklopite, se znova prikaže privzeta ikona. Izbira ostane shranjena.
 
-Med gradnjo se ikona aplikacije in zapakirana knjižnica ustvarita iz `CalClock/Resources/Resources.dll` v
-vmesnem imeniku. Oba vira se vključita pri prevajanju prek razdelka `TEXTINCLUDE 3` datoteke `CalClock.rc`,
-zato lahko urejevalnik virov v Visual Studiu odpre pogovorna okna brez ustvarjenih datotek, tudi po čiščenju
-rezultatov gradnje.
+**Videz oken**
 
-Pri gradnji se iz `CalClock/Resources/Bell.zip` razširi tudi šest zvokov zvonca in vključi v izvršljivo
-datoteko.
-
-Ob zagonu se vdelana knjižnica razpakira neposredno v `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Če
-enaka knjižnica že obstaja, se uporabi znova.
-
-Po gradnji zaženite `.\PackageRelease.ps1`, da ustvarite arhiv `CalClock-<version>-win32.zip`. Različica se prebere iz `Release\CalClock.exe`. Arhiv vsebuje `CalClock.exe` in `license.txt` neposredno v korenu. Izbirne parametre za podpisovanje `-SignerName`, `-SignToolPath` in `-TimestampServer` podate ob zagonu. Obstoječi veljavni podpis Authenticode se preveri in se ne nadomesti. Prejšnji arhivi ZIP programa CalClock se odstranijo na začetku vsakega zagona. Napaka pri podpisovanju ali preverjanju ustavi pakiranje.
-
-Privzete vrednosti parametrov podpisovanja se berejo tudi iz uporabniških okoljskih spremenljivk sistema Windows:
-`BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Izrecno podani
-argumenti ukazne vrstice imajo prednost.
+Sistemski, Glave Windows Basic, Glave Windows Standard, Windows Standard, Glave Windows Classic, Windows
+Classic. Oba celotna sloga zahtevata izključene teme.
 
 ## Iskanje v pomoči in licenci
 
@@ -234,13 +238,24 @@ V pomoči ali besedilu licence v oknu O programu Ctrl+P natisne celotno besedilo
 pogovorno okno za tiskanje; starejše različice Windows, zagon s skrbniškimi pravicami ali neuspešno odpiranje
 sodobnega okna uporabljajo klasično okno.
 
-## Videz aplikacije
+## Gradnja in pakiranje
 
-Na zavihku Program označite možnost Druga ikona za obvestila in izberite ikono. Sprememba začne veljati, ko
-kliknete Uporabi ali Shrani.
+Potrebujete Microsoft Visual Studio z orodji MSVC v145 in Windows SDK. Odprite `CalClock.slnx`, izberite `Release | x86` in zgradite rešitev. Izvedljiva datoteka nastane v `Release\CalClock.exe`. Podprta je samo konfiguracija Win32/x86, ker povezava s kontrolnikom ure Windows zahteva združljivost z x86.
 
-Videz oken: Sistemski; Glave Windows Basic; Glave Windows Standard; Glave Windows Classic; Windows Standard;
-Windows Classic. Oba celotna sloga zahtevata izključene teme.
+Med gradnjo se ikona aplikacije in zapakirana knjižnica ustvarita iz `CalClock/Resources/Resources.dll` v
+vmesnem imeniku.
+
+Pri gradnji se iz `CalClock/Resources/Bell.zip` razširi tudi šest zvokov zvonca in vključi v izvršljivo
+datoteko.
+
+Ob zagonu se vdelana knjižnica razpakira neposredno v `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Če
+enaka knjižnica že obstaja, se uporabi znova.
+
+Po gradnji zaženite `.\PackageRelease.ps1`, da ustvarite arhiv `CalClock-<version>-win32.zip`. Različica se prebere iz `Release\CalClock.exe`. Arhiv vsebuje `CalClock.exe` in `license.txt` neposredno v korenu. Izbirne parametre za podpisovanje `-SignerName`, `-SignToolPath` in `-TimestampServer` podate ob zagonu. Obstoječi veljavni podpis Authenticode se preveri in se ne nadomesti. Prejšnji arhivi ZIP programa CalClock se odstranijo na začetku vsakega zagona. Napaka pri podpisovanju ali preverjanju ustavi pakiranje.
+
+Privzete vrednosti parametrov podpisovanja se berejo tudi iz uporabniških okoljskih spremenljivk sistema Windows:
+`BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Izrecno podani
+argumenti ukazne vrstice imajo prednost.
 
 ## Licenca
 

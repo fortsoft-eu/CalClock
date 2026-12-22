@@ -88,16 +88,6 @@ Digitaaliset kellot, kalenterit ja yhdistelmäpaneelit jakavat neljä reunustyyl
 
 Sovelluksen kieli, käyttöliittymäfontti, pehmennys, tallennus, Windows-käynnistys ja reunoihin tarttuminen ovat yleisiä asetuksia Sovellus-välilehdellä. Teemojen poistaminen käytöstä Sovellus-välilehdellä vaikuttaa Asetukset-, Ohje-, Tietoja-, Aikalaskin- ja Etsi-ikkunoihin. Kukin pienoisohjelma käyttää omaa teema-asetustaan. Myös ajan lähde on yleinen. Pienoisohjelman kieli, pehmennys, tyylit, vyöhyke, siirtymä, herätys ja aikamerkki asetetaan erikseen. Pehmennyksessä on **ClearType**, **GDI** ja **Ei mitään**.
 
-Herätyksen **Äänenvoimakkuus**-liukusäädin säätää sisäisesti toistettavia tiedostoja pienoisohjelmakohtaisesti ja näyttää tason dB-yksiköissä. Oletus **−18 dB** säilyttää tiedoston alkuperäisen tason (**100%**). Oikealle siirtäminen vahvistaa ääntä; enimmäistaso **0 dB** vastaa noin **794%** alkuperäisestä amplitudista. Vasemmassa ääriasennossa **−∞ dB** tarkoittaa hiljaisuutta. Muutokset vaikuttavat äänitestin aikana. Vahvistus koskee purettua ääntä, kuten WAV-, MP3-, WMA-, AAC-, M4A- ja FLAC-tiedostoja Windowsin tukemissa muodoissa. Vanhempi toistotapa tiedostoille, joita ei voida purkaa, kuten MIDI, rajoittuu 100%:iin.
-
-**Toista sisäinen soittoääni**: Herätys-välilehdellä tämä valinta ottaa käyttöön kuusi sisäistä soittoääntä.
-Oletus on Elektroninen kello 1. Soitto alkaa heti ja toistuu viiden sekunnin välein, kunnes herätys
-pysäytetään. Testaa toistaa yhden soiton. Erillinen äänenvoimakkuusliukusäädin luettelon alla käyttää samaa
-dB-asteikkoa kuin tiedostotoisto ja vaikuttaa testin aikana. Käyttöönotto, valinta ja voimakkuus tallennetaan
-pienoisohjelmakohtaisesti. Mykistys koskee myös soittoääntä.
-
-Herätyksen viikonpäivät seuraavat sovelluksen valitun kulttuurin ensimmäistä viikonpäivää. Tallennetut päivät säilyttävät merkityksensä kieltä vaihdettaessa. Jos herätys otetaan käyttöön valikosta ilman valittuja päiviä, avataan kyseisen pienoisohjelman Herätys-välilehti sen sijaan, että käyttöön tulisi herätys, joka ei voi soida.
-
 **Etunolla** tarjoaa **Kyllä** (oletus), **Ei, varaa tila** ja **Ei, ilman tilaa**. **Ei, varaa tila** piilottaa nollan mutta varaa sen todellisen leveyden valitussa fontissa, joten muut numerot pysyvät paikoillaan myös suhteellisella fontilla. Näyttökellon oletuksena on valkoinen teksti mustalla taustalla.
 
 ## Aikalaskin
@@ -110,7 +100,8 @@ kuvauksineen. Päivämäärät ja ajat tallennetaan erikseen tiedostoon `%APPDAT
 Asetusten vienti sisältää nämä merkinnät. Tuonti säilyttää nykyiset merkinnät ja ohittaa vain merkinnät,
 joiden UTC-ajanhetki ja koko kuvaus ovat täsmälleen samat näyttöaikavyöhykkeestä riippumatta.
 
-Tänään-päivää vastaava valinta seuraa nykyistä päivämäärää aloitusaikavyöhykkeellä myös laskimen avaamisen tai sovelluksen käynnistämisen jälkeen. Muut valitut päivämäärät pysyvät samoina; ne alkavat seurata tätä päivää vain, jos ne vastaavat nykyistä päivämäärää kalenterin ollessa avoinna. Kalenterinäkymä säilytetään, ja Tänään-merkintä ja -rivi päivitetään aina.
+Tänään-päivää vastaava valinta seuraa nykyistä päivämäärää aloitusaikavyöhykkeellä myös laskimen avaamisen tai
+sovelluksen käynnistämisen jälkeen.
 
 Jokaisella syötteellä on oma aikavyöhyke samasta luettelosta kuin asetuksissa. Oletuksena on Windowsin
 nykyinen aikavyöhyke. Tallennetaan yksiselitteinen UTC-ajanhetki ja näyttövyöhyke. Vyöhykkeen vaihtaminen
@@ -152,13 +143,18 @@ Aikasiirtymä on hyödyllinen esimerkiksi lähetysstudiossa siirtotien viiveen k
 
 Pienoisohjelman siirtymä lisätään UTC-aikaan ennen muuntamista aikavyöhykkeelle, joten se siirtää myös kesäaikaan siirtymisen tai siitä palaamisen hetkeä. Kymmenen sekuntia edellä käyvä kello vaihtaa aikaa kymmenen sekuntia aiemmin, ja kymmenen sekuntia jäljessä käyvä kymmenen sekuntia myöhemmin. Viisarit, digitaalinäyttö, kalenteripäivät, herätykset ja aikamerkit käyttävät näin saatua aikaa.
 
-Aika-välilehdellä valitaan koko sovellukselle Windowsin aika tai NTP-palvelimet. NTP korjaa vain CalClockia eikä muuta Windowsia. NTP on oletus; automaattinen joukko valitsee palvelimet alueen mukaan ja suodattaa mittaukset viiveen ja poikkeamien perusteella.
+### Aika
+
+Aika-välilehdellä valitaan koko sovellukselle Windowsin aika tai NTP-palvelimet. NTP korjaa vain CalClockia
+eikä muuta Windowsia. NTP on oletus; automaattinen joukko valitsee palvelimet alueen mukaan ja suodattaa
+mittaukset viiveen ja poikkeamien perusteella. ”**Synkronoi nyt**” tallentaa aikalähteen ja NTP-palvelimet ja
+käynnistää mittauksen heti.
 
 Synkronoinnin jälkeen CalClockin kello käy riippumatta myöhemmistä Windowsin järjestelmäajan muutoksista. Jos yhteys katkeaa tai palvelimia vaihdetaan, kello jatkaa viimeisestä kelvollisesta synkronoinnista uuteen vastaukseen asti; tämä tila säilyy sovelluksen sulkemiseen saakka.
 
 Onnistuneen NTP-synkronoinnin jälkeen automaattiset tarkistukset tehdään tunneittain kello HH:00:10.
 Epäonnistuneita yrityksiä toistetaan 1 minuutin välein istunnon ensimmäiseen onnistumiseen asti ja sen jälkeen
-10 minuutin välein. Manuaalinen synkronointi alkaa heti.
+10 minuutin välein.
 
 Aika-välilehti tallentaa NTP-palvelinkyselyt sovelluksen käynnistämisestä alkaen. Jokainen merkintä sisältää päivämäärän ja tietokoneen paikallisen ajan, palvelimen sekä tilan. OK tarkoittaa kelvollista vastausta, ja θ ilmaisee sen aikaeron Windowsin järjestelmäaikaan. ERR kertoo epäonnistumisen syyn ja mahdollisen virhekoodin. Kyselyryhmän viimeinen merkintä näyttää myös lasketun aikaeron Θ, jos käytettävissä on käyttökelpoisia mittauksia.
 
@@ -166,15 +162,31 @@ Aikaerot näytetään millisekunteina neljällä desimaalilla. Positiivinen arvo
 
 Tallenna loki vie merkinnät CSV-tiedostoon, mukaan lukien aikaerot ja virhetiedot. Merkintöjä ei säilytetä käynnistyskertojen välillä; tallenna ne ennen sulkemista, jos haluat säilyttää ne.
 
+### Herätys
+
 Kellopienoisohjelmat tukevat herätyksiä erikseen valittuina viikonpäivinä; kaikki seitsemän ovat oletuksena käytössä. Herätys näyttää piilotetun pienoisohjelmansa ja nostaa sen muiden ikkunoiden eteen muuttamatta aina päällimmäisenä -asetusta pysyvästi. WAV, MP3, WMA, MIDI, AAC, M4A ja FLAC tunnistetaan sisäiseen kerta- tai toistuvaan soittoon; todellinen purkutuki riippuu Windowsiin asennetuista multimediakomponenteista. Muut tiedostot ja komennot välitetään Windowsille asynkronisesti. Herätys voi myös kutsua HTTP- tai HTTPS-osoitetta. Näistä riippumatta se voi käyttää kuuden piippauksen aikamerkkiä, jonka ensimmäinen lyhyt piippaus alkaa viisi sekuntia ennen asetettua herätysaikaa.
+
+Herätyksen viikonpäivät seuraavat sovelluksen valitun kulttuurin ensimmäistä viikonpäivää. Tallennetut päivät säilyttävät merkityksensä kieltä vaihdettaessa. Jos herätys otetaan käyttöön valikosta ilman valittuja päiviä, avataan kyseisen pienoisohjelman Herätys-välilehti sen sijaan, että käyttöön tulisi herätys, joka ei voi soida.
 
 Herätyksen äänimerkit ajoitetaan seuraavan herätyksen todellisen ajankohdan mukaan aikavyöhykemuunnoksen ja pienoisohjelman siirtymän jälkeen. Ne alkavat viisi todellista sekuntia ennen ajankohtaa myös silloin, kun näytetty kello hyppää suoraan herätysaikaan. Keväällä ohitettu herätysaika ei käynnistä herätystä eikä sen äänimerkkejä. Syksyllä toistuvan tunnin aikana herätys ja sen äänimerkit käynnistyvät vain kerran samalle päivämäärälle ja asetetulle kellonajalle.
 
 Jos CalClock pysyy käynnissä, kukin pienoisohjelma käynnistää lepotilan, horrostilan tai käsittelyviiveen jälkeen viimeisimmän ohitetun herätyksensä kerran määritettyine toimintoineen. CalClockin uudelleenkäynnistys ei toista vanhoja herätyksiä; ohitettuja aikamerkkejä tai herätystä edeltäviä äänimerkkejä ei toisteta jälkikäteen. ”Herätä tietokone herätystä varten” on oletuksena pois käytöstä ja edellyttää käynnissä olevaa CalClockia sekä Windowsin ja laitteiston tukea; hidas herääminen voi estää oikea-aikaiset ennakkoäänimerkit.
 
+**Suorita tiedosto tai komento**
+
 Kun Herätys käytössä ei ole valittuna, Herätys-välilehden muut säätimet ovat poissa käytöstä ja niiden arvot säilyvät. Herätyksen poistaminen käytöstä pysäyttää käynnissä olevan testin.
 
 Testaa näyttää visuaalisen ilmoituksen ja kokeilee tiedostoa, komentoa, ääntä ja etäkomentosarjan osoitetta asynkronisesti. Testaa on käytettävissä, kun Herätys käytössä ja Suorita tiedosto tai komento on valittu ja tiedoston tai komennon kenttä ei ole tyhjä. Testi ei toista herätyksen aikamerkkiä. Pysäytä testi lopettaa sisäisen äänen ja visuaalisen esikatselun.
+
+Herätyksen **Äänenvoimakkuus**-liukusäädin säätää sisäisesti toistettavia tiedostoja pienoisohjelmakohtaisesti ja näyttää tason dB-yksiköissä. Oletus **−18 dB** säilyttää tiedoston alkuperäisen tason (**100%**). Oikealle siirtäminen vahvistaa ääntä; enimmäistaso **0 dB** vastaa noin **794%** alkuperäisestä amplitudista. Vasemmassa ääriasennossa **−∞ dB** tarkoittaa hiljaisuutta. Muutokset vaikuttavat äänitestin aikana. Vahvistus koskee purettua ääntä, kuten WAV-, MP3-, WMA-, AAC-, M4A- ja FLAC-tiedostoja Windowsin tukemissa muodoissa. Vanhempi toistotapa tiedostoille, joita ei voida purkaa, kuten MIDI, rajoittuu 100%:iin.
+
+Valinnalla ”**Toista sisäinen soittoääni**” voit valita yhden kuudesta soittoäänestä. Oletus on Elektroninen
+kello 1. Soitto alkaa heti ja toistuu viiden sekunnin välein, kunnes herätys pysäytetään. Testaa toistaa yhden
+soiton. Erillinen äänenvoimakkuusliukusäädin luettelon alla käyttää samaa dB-asteikkoa kuin tiedostotoisto ja
+vaikuttaa testin aikana. Käyttöönotto, valinta ja voimakkuus tallennetaan pienoisohjelmakohtaisesti. Mykistys
+koskee myös soittoääntä.
+
+### Aikamerkki
 
 Aikamerkki-välilehdellä on Aikamerkki käytössä -valintaruutu ja valintanapit 1, 5, 10, 15, 20, 30 tai 60 minuutin väleille pienoisohjelman näyttämän ajan mukaan. Äänimerkki on aluksi pois käytöstä, ja valittuna on tunnin väli. Aikamerkin poistaminen käytöstä ja ottaminen uudelleen käyttöön pienoisohjelman valikosta säilyttää aikavälin. Valikko näyttää herätysajan ja aikamerkin välin sulkeissa. 20 minuutin väli tarkoittaa :00, :20 ja :40 kyseistä aikaa. Malli on **Greenwich Time Signal (GTS)**: viisi lyhyttä piippausta merkitsee viisi viimeistä sekuntia ja pidempi piippaus täsmällisen rajan. Vyöhykkeet, UTC, siirtymät ja nykyinen NTP-korjaus huomioidaan. Herätyksen aikamerkki ja Aikamerkki-välilehti ovat riippumattomia; aikataulujen osuessa yhteen CalClock toistaa yhden yhteisen sarjan. Sekunnin osien siirtymät huomioidaan. Päällekkäiset pienoisohjelmien, herätysten ja testien äänet soivat keskeytyksettä viimeisen päällekkäisyyden loppuun asti samassa äänilähdössä.
 
@@ -202,7 +214,14 @@ Herätyksen ääni ja sitä edeltävät aikamerkit käyttävät Windowsin oletus
 yhdistetään samassa lähdössä soiviin säännöllisiin aikamerkkeihin; herätyksen äänitiedostot toistetaan
 erikseen.
 
-Herätyksen ja aikamerkin voi vaihtaa myös ääntä tukevan pienoisohjelman pikavalikossa. Herätyskohta näyttää ajan ja aktiiviset päivät, jos kaikkia päiviä ei ole valittu. Mykistä koskee kyseistä pienoisohjelmaa ja vastaa Yleiset-välilehden valintaa. Erillinen Kalenteri ei tue herätystä, aikamerkkiä eikä mykistystä. Ilmoitusalueen komento on Mykistä kaikki; `M` missä tahansa pienoisohjelmassa tekee saman yleisen vaihdon. Yleinen mykistyksen poisto palauttaa vain edellisen yleisen toiminnon mykistämät pienoisohjelmat. Sisäinen ääni jatkuu hiljaisena ja kuuluu taas mykistyksen poistuttua. Jo alkanut piippaus voi päättyä; seuraavat jätetään pois, kunnes ääni otetaan käyttöön. Muut komennot ja etäkomentosarjat eivät muutu.
+Herätyksen ja aikamerkin voi vaihtaa myös ääntä tukevan pienoisohjelman pikavalikossa. Herätyskohta näyttää
+ajan ja aktiiviset päivät, jos kaikkia päiviä ei ole valittu. Mykistä koskee kyseistä pienoisohjelmaa ja
+vastaa Yleiset-välilehden valintaa. Erillinen Kalenteri ei tue herätystä, aikamerkkiä eikä mykistystä.
+Ilmoitusalueen komento on Mykistä kaikki; `M` missä tahansa pienoisohjelmassa tekee saman yleisen vaihdon.
+Yleinen mykistyksen poisto palauttaa vain edellisen yleisen toiminnon mykistämät pienoisohjelmat. Jos kaikki
+pienoisohjelmat on mykistetty eikä aiempaa ryhmää ole tallennettu, komento palauttaa kaikkien äänet. Sisäinen
+ääni jatkuu hiljaisena ja kuuluu taas mykistyksen poistuttua. Jo alkanut piippaus voi päättyä; seuraavat
+jätetään pois, kunnes ääni otetaan käyttöön. Muut komennot ja etäkomentosarjat eivät muutu.
 
 ## Asetukset ja valikot
 
@@ -233,7 +252,32 @@ XML-tallennus otetaan käyttöön Asetuksissa. Sen tiedosto on:
 %AppData%\FortSoft\CalClock\settings.xml
 ```
 
-XML-tuonti lukee ja tallentaa asetukset heti valittuun tallennuspaikkaan muuttamatta tallennustapaa. Mykistys tallennetaan kullekin ääntä tukevalle pienoisohjelmalle erikseen.
+XML-tuonti lukee ja tallentaa asetukset heti valittuun tallennuspaikkaan muuttamatta tallennustapaa. Mykistys
+tallennetaan kullekin ääntä tukevalle pienoisohjelmalle erikseen. CalClock ottaa odottavat muutokset käyttöön
+ennen asetusten vientiä XML-tiedostoon.
+
+## Sovelluksen ulkoasu
+
+Valitse Sovellus-välilehdellä Vaihtoehtoinen ilmoituskuvake ja valitse kuvake. Muutos tulee voimaan, kun
+painat Käytä tai Tallenna. Kun poistat valinnan, oletuskuvake palaa käyttöön. Valitsemasi kuvake säilyy
+muistissa.
+
+**Ikkunoiden ulkoasu**
+
+Järjestelmä, Windows Basic -otsikot, Windows Standard -otsikot, Windows Standard, Windows Classic -otsikot,
+Windows Classic. Molemmat koko ikkunan tyylit edellyttävät poistettuja teemoja.
+
+## Haku ohjeesta ja lisenssistä
+
+Ohjeessa ja Tietoja-ikkunan lisenssissä Ctrl+F avaa haun. F3 etsii seuraavan osuman ja Shift+F3 edellisen.
+Haku tukee kirjainkoon huomioimista, kokonaisia sanoja, rivin alkuja ja loppuja, hakua taaksepäin ja
+säännöllisiä lausekkeita. Historia säilyttää istunnon 30 viimeisintä hakua.
+
+## Ohjeen ja lisenssin tulostaminen
+
+Ohjeessa tai Tietoja-ikkunan lisenssitekstissä Ctrl+P tulostaa koko tekstin. Windows 11 käyttää modernia
+tulostusikkunaa; vanhemmat Windows-versiot, suoritus järjestelmänvalvojana tai modernin ikkunan avaamisvirhe
+käyttävät perinteistä tulostusikkunaa.
 
 ## Kääntäminen
 
@@ -243,10 +287,7 @@ Vaatimukset:
 - Windows SDK
 
 Käännöksen aikana sovelluksen kuvake ja pakattu kirjasto luodaan tiedostosta
-`CalClock/Resources/Resources.dll` väliaikaisten käännöstiedostojen hakemistoon. Molemmat resurssit
-sisällytetään käännösvaiheessa `CalClock.rc`-tiedoston `TEXTINCLUDE 3` -osion kautta, joten Visual Studion
-resurssieditori voi avata valintaikkunat ilman luotuja tiedostoja myös käännöstiedostojen puhdistamisen
-jälkeen.
+`CalClock/Resources/Resources.dll` väliaikaisten käännöstiedostojen hakemistoon.
 
 Koonti purkaa myös kuusi soittoääntä tiedostosta `CalClock/Resources/Bell.zip` ja sisällyttää ne
 suoritettavaan tiedostoon.
@@ -268,26 +309,6 @@ Suorita kääntämisen jälkeen `.\PackageRelease.ps1`, joka luo ohjelman ja lis
 Allekirjoitusparametrien oletusarvot luetaan myös Windowsin käyttäjäkohtaisista ympäristömuuttujista:
 `BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Erikseen annetut
 komentoriviargumentit ovat etusijalla.
-
-## Haku ohjeesta ja lisenssistä
-
-Ohjeessa ja Tietoja-ikkunan lisenssissä Ctrl+F avaa haun. F3 etsii seuraavan osuman ja Shift+F3 edellisen.
-Haku tukee kirjainkoon huomioimista, kokonaisia sanoja, rivin alkuja ja loppuja, hakua taaksepäin ja
-säännöllisiä lausekkeita. Historia säilyttää istunnon 30 viimeisintä hakua.
-
-## Ohjeen ja lisenssin tulostaminen
-
-Ohjeessa tai Tietoja-ikkunan lisenssitekstissä Ctrl+P tulostaa koko tekstin. Windows 11 käyttää modernia
-tulostusikkunaa; vanhemmat Windows-versiot, suoritus järjestelmänvalvojana tai modernin ikkunan avaamisvirhe
-käyttävät perinteistä tulostusikkunaa.
-
-## Sovelluksen ulkoasu
-
-Valitse Sovellus-välilehdellä Vaihtoehtoinen ilmoituskuvake ja valitse kuvake. Muutos tulee voimaan, kun
-painat Käytä tai Tallenna.
-
-Ikkunoiden ulkoasu: Järjestelmä; Windows Basic -otsikot; Windows Standard -otsikot; Windows Classic -otsikot;
-Windows Standard; Windows Classic. Molemmat koko ikkunan tyylit edellyttävät poistettuja teemoja.
 
 ## Lisenssi
 

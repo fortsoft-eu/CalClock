@@ -46,7 +46,7 @@ Când Alarmă activată nu este bifată, celelalte controale din fila Alarmă su
 
 Glisorul Volum audio din fila Alarmă controlează redarea internă a widgetului. Valoarea implicită −18 dB păstrează nivelul inițial al fișierului (100%). Spre dreapta se amplifică sunetul; maximul de 0 dB corespunde la aproximativ 794%. −∞ dB înseamnă liniște. Modificările se aud și în timpul testului. MIDI și fișierele care nu pot fi decodificate și sunt redate prin metoda de rezervă sunt limitate la 100%.
 
-**Redare sonerie integrată**: În fila Alarmă, această opțiune activează șase sonerii integrate. Implicit este
+Opțiunea „**Redare sonerie integrată**” vă permite să alegeți una dintre cele șase sonerii. Implicit este
 Sonerie electronică 1. Soneria începe imediat și se repetă la fiecare cinci secunde până la oprirea alarmei.
 Testare redă un singur sunet. Glisorul separat de volum de sub listă folosește aceeași scară dB ca redarea
 fișierelor și funcționează în timpul testului. Activarea, alegerea și volumul se salvează pentru fiecare
@@ -82,7 +82,10 @@ se păstrează, iar marcajul și rândul Astăzi se actualizează întotdeauna.
 
 Modificările de aspect sunt afișate imediat în previzualizarea widgetului selectat. `Aspect implicit` restabilește valorile implicite ale acelui tip de widget. La închiderea setărilor cu modificări neaplicate, vi se cere să confirmați dacă doriți să le salvați. Avertismentul este activat implicit și poate fi dezactivat din fila Aplicație. Ceasurile digitale oferă font, netezire, culori, opacitate, spațiere interioară, grosime a bordurii și fundal transparent. Ceasurile, calendarele și panourile au patru stiluri comune de bordură; bordura simplă are culoare configurabilă. Panoul are fonturi separate pentru rândul superior, oră și rândul inferior, zero inițial și dimensiuni ale cadranelor. Temele și netezirea sunt configurate pentru aplicație și fiecare widget. Fonturile personalizate ale calendarului sunt acceptate cu aspectul clasic Windows sau când temele sunt dezactivate pentru widget.
 
-Setările pot fi exportate în XML. Importul încarcă și salvează imediat setările în stocarea aleasă fără a-i schimba tipul. XML-ul automat este %AppData%\FortSoft\CalClock\settings.xml. Scrierea XML elimină cheia HKCU\SOFTWARE\FortSoft\CalClock; stocarea în registry elimină XML-ul automat.
+Setările pot fi exportate în XML. Importul încarcă și salvează imediat setările în stocarea aleasă fără a-i
+schimba tipul. XML-ul automat este %AppData%\FortSoft\CalClock\settings.xml. Scrierea XML elimină cheia
+HKCU\SOFTWARE\FortSoft\CalClock; stocarea în registry elimină XML-ul automat. CalClock aplică modificările în
+așteptare înainte de a exporta setările în XML.
 
 Netezire font oferă ClearType, GDI și Fără. Zero inițial oferă „Da” (implicit), „Nu, păstrează spațiul” și „Nu, fără spațiu”. „Nu, păstrează spațiul” ascunde zero, rezervând lățimea lui în fontul ales; celelalte cifre rămân pe poziție și cu fonturi proporționale. Ceasurile pe ecran rămân centrate incluzând spațiul rezervat. Rândul UTC are centrare separată.
 
@@ -96,7 +99,8 @@ separat în `%APPDATA%\FortSoft\CalClock\times.xml`. Exportul setărilor include
 păstrează înregistrările existente și omite numai înregistrările cu același moment UTC și aceeași descriere
 completă, indiferent de fusul de afișare.
 
-O selecție care corespunde cu Astăzi urmărește data curentă în fusul orar inițial, inclusiv după redeschiderea calculatorului sau repornirea aplicației. Celelalte date selectate rămân fixe; încep să urmărească Astăzi numai dacă se potrivesc cu data de astăzi în timp ce calendarul este deschis. Vizualizarea calendarului se păstrează, iar marcajul și rândul Astăzi se actualizează întotdeauna.
+O selecție care corespunde cu Astăzi urmărește data curentă în fusul orar inițial, inclusiv după redeschiderea
+calculatorului sau repornirea aplicației.
 
 Fiecare intrare are propriul fus orar din aceeași listă ca în Setări. Implicit se folosește fusul orar curent
 Windows. Se salvează un moment UTC neechivoc și fusul de afișare. Schimbarea fusului păstrează momentul.
@@ -134,7 +138,8 @@ deasupra. O nouă pornire restabilește la nevoie ultimele widgeturi ascunse. Di
 de Windows. Alarmă și Semnal se pot comuta din meniu, care arată ora, intervalul și zilele active când nu este
 selectată întreaga săptămână. Dezactivare sunet corespunde cu Sunet dezactivat din General. Dezactivare totală
 sunet și M dezactivează sunetul tuturor widgeturilor; repetarea îl restabilește numai celor afectate de acea
-comandă. Activarea unei alarme fără zi selectată deschide fila Alarmă.
+comandă. Dacă toate widgeturile sunt fără sunet și nu există un grup anterior salvat, comanda reactivează
+sunetul pentru toate. Activarea unei alarme fără zi selectată deschide fila Alarmă.
 
 ## Semnal orar sonor
 
@@ -180,13 +185,16 @@ Decalajul widgetului se aplică orei UTC înaintea conversiei în fusul său ora
 
 ## Sursa de timp și jurnalul NTP
 
-Oră alege ora sistemului Windows sau servere NTP pentru întreaga aplicație. NTP modifică numai ora CalClock; ceasul Windows nu se schimbă. Până la primul răspuns valid se folosește ora sistemului. NTP este implicit. Grupul automat alege după regiunea sistemului servere cehe și slovace, PTB pentru Europa sau un grup mondial. Măsurătorile sunt filtrate după întârzierea rețelei și abaterile față de alte răspunsuri. Sincronizare acum începe imediat o măsurătoare nouă.
+Oră alege ora sistemului Windows sau servere NTP pentru întreaga aplicație. NTP modifică numai ora CalClock;
+ceasul Windows nu se schimbă. Până la primul răspuns valid se folosește ora sistemului. NTP este implicit.
+Grupul automat alege după regiunea sistemului servere cehe și slovace, PTB pentru Europa sau un grup mondial.
+Măsurătorile sunt filtrate după întârzierea rețelei și abaterile față de alte răspunsuri.
+„**Sincronizare acum**” salvează sursa de timp și serverele NTP și începe imediat măsurarea.
 
 După sincronizare, ceasul CalClock funcționează independent de modificările ulterioare ale orei sistemului Windows. La pierderea conexiunii sau schimbarea serverelor continuă de la ultima sincronizare validă până la un nou răspuns; starea se păstrează până la închiderea aplicației.
 
 După o sincronizare NTP reușită, verificările automate au loc în fiecare oră la HH:00:10. Încercările eșuate
-se repetă după 1 minut până la prima reușită din sesiunea curentă și apoi după 10 minute. Sincronizarea
-manuală începe imediat.
+se repetă după 1 minut până la prima reușită din sesiunea curentă și apoi după 10 minute.
 
 Oră înregistrează cererile NTP de la pornire. Intrarea conține data, ora locală a calculatorului, serverul și starea. OK indică un răspuns valid; θ abaterea față de ora Windows. ERR oferă cauza și eventualul cod de eroare. Ultima intrare a grupului arată și abaterea combinată Θ dacă există măsurători utilizabile. Abaterile sunt în milisecunde cu patru zecimale: pozitiv înseamnă că serverul este înainte, negativ că rămâne în urmă. Θ se bazează pe măsurătorile acceptate și apare în starea sincronizării. Salvare jurnal exportă CSV cu abateri și detalii de eroare. Înregistrările nu rămân între sesiuni; salvați înainte de ieșire dacă sunt necesare.
 
@@ -196,26 +204,16 @@ Un ceas digital poate umple unul sau mai multe monitoare și le poate întuneca 
 
 Indicatorul mouse-ului se ascunde după o scurtă inactivitate deasupra ceasului și monitoarelor întunecate și reapare la mișcare. Deasupra previzualizării mici rămâne vizibil.
 
-## Compilare și împachetare
+## Aspectul aplicației
 
-Sunt necesare Microsoft Visual Studio cu setul de instrumente MSVC v145 și Windows SDK. Deschideți `CalClock.slnx`, alegeți `Release | x86` și compilați soluția. Fișierul executabil este creat în `Release\CalClock.exe`. Este acceptată numai configurația Win32/x86 deoarece integrarea cu controlul de ceas Windows necesită compatibilitate x86.
+În fila Aplicație, bifați Pictogramă de notificare alternativă și alegeți o pictogramă. Modificarea intră în
+vigoare după ce apăsați Aplicare sau Salvare. Dacă dezactivați opțiunea, reapare pictograma implicită.
+Selecția se păstrează.
 
-La compilare, pictograma aplicației și biblioteca împachetată sunt generate din
-`CalClock/Resources/Resources.dll` în directorul intermediar. Ambele resurse sunt incluse la compilare prin
-secțiunea `TEXTINCLUDE 3` din `CalClock.rc`, astfel încât editorul de resurse Visual Studio poate deschide
-dialogurile fără fișierele generate, inclusiv după curățarea compilării.
+**Aspectul ferestrelor**
 
-Compilarea extrage și cele șase sunete de sonerie din `CalClock/Resources/Bell.zip` și le încorporează în
-executabil.
-
-La pornire, biblioteca încorporată este extrasă direct în `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`.
-Dacă există deja o bibliotecă identică, aceasta este reutilizată.
-
-După compilare, `.\PackageRelease.ps1` creează `CalClock-<version>-win32.zip`; versiunea se citește din `Release\CalClock.exe`. Arhiva conține `CalClock.exe` și `license.txt` direct în rădăcină. Parametrii opționali de semnare `-SignerName`, `-SignToolPath` și `-TimestampServer` se dau la rulare. O semnătură Authenticode validă existentă este verificată și nu se înlocuiește. Pachetele ZIP CalClock anterioare se elimină la începutul fiecărei rulări; erorile de semnare sau verificare opresc împachetarea.
-
-Valorile implicite ale parametrilor de semnare sunt citite și din variabilele de mediu ale utilizatorului Windows:
-`BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Argumentele
-explicite din linia de comandă au prioritate.
+Sistem, Titluri Windows Basic, Titluri Windows Standard, Windows Standard, Titluri Windows Classic, Windows
+Classic. Ambele stiluri complete necesită teme dezactivate.
 
 ## Căutarea în ajutor și în licență
 
@@ -230,13 +228,24 @@ sesiunea curentă.
 modern de tipărire; versiunile Windows mai vechi, executarea cu drepturi de administrator sau eșecul
 deschiderii dialogului modern folosesc dialogul clasic.
 
-## Aspectul aplicației
+## Compilare și împachetare
 
-În fila Aplicație, bifați Pictogramă de notificare alternativă și alegeți o pictogramă. Modificarea intră în
-vigoare după ce apăsați Aplicare sau Salvare.
+Sunt necesare Microsoft Visual Studio cu setul de instrumente MSVC v145 și Windows SDK. Deschideți `CalClock.slnx`, alegeți `Release | x86` și compilați soluția. Fișierul executabil este creat în `Release\CalClock.exe`. Este acceptată numai configurația Win32/x86 deoarece integrarea cu controlul de ceas Windows necesită compatibilitate x86.
 
-Aspectul ferestrelor: Sistem; Titluri Windows Basic; Titluri Windows Standard; Titluri Windows Classic;
-Windows Standard; Windows Classic. Ambele stiluri complete necesită teme dezactivate.
+La compilare, pictograma aplicației și biblioteca împachetată sunt generate din
+`CalClock/Resources/Resources.dll` în directorul intermediar.
+
+Compilarea extrage și cele șase sunete de sonerie din `CalClock/Resources/Bell.zip` și le încorporează în
+executabil.
+
+La pornire, biblioteca încorporată este extrasă direct în `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`.
+Dacă există deja o bibliotecă identică, aceasta este reutilizată.
+
+După compilare, `.\PackageRelease.ps1` creează `CalClock-<version>-win32.zip`; versiunea se citește din `Release\CalClock.exe`. Arhiva conține `CalClock.exe` și `license.txt` direct în rădăcină. Parametrii opționali de semnare `-SignerName`, `-SignToolPath` și `-TimestampServer` se dau la rulare. O semnătură Authenticode validă existentă este verificată și nu se înlocuiește. Pachetele ZIP CalClock anterioare se elimină la începutul fiecărei rulări; erorile de semnare sau verificare opresc împachetarea.
+
+Valorile implicite ale parametrilor de semnare sunt citite și din variabilele de mediu ale utilizatorului Windows:
+`BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Argumentele
+explicite din linia de comandă au prioritate.
 
 ## Licență
 

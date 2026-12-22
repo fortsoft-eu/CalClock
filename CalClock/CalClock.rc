@@ -273,7 +273,7 @@ BEGIN
     RTEXT           "",IDC_TIME_SIGNAL_VOLUME_VALUE,157,75,144,9,SS_CENTERIMAGE | WS_CLIPSIBLINGS | NOT WS_GROUP
     CONTROL         "",ID_VISUAL_STYLES,"Button",BS_AUTOCHECKBOX | WS_CLIPSIBLINGS | WS_TABSTOP,5,97,170,10
     CONTROL         "",ID_ALTERNATIVE_TRAY_ICON,"Button",BS_AUTOCHECKBOX | WS_CLIPSIBLINGS | WS_TABSTOP,5,110,228,10
-    CONTROL         "",ID_TRAY_ICON_CHOICE,"ComboBoxEx32",CBS_DROPDOWNLIST | WS_DISABLED | WS_VSCROLL | WS_TABSTOP,5,122,127,88
+    CONTROL         "",ID_TRAY_ICON_CHOICE,"ComboBoxEx32",CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP,5,122,127,88
     CONTROL         "",ID_USE_XML_SETTINGS,"Button",BS_AUTOCHECKBOX | WS_CLIPSIBLINGS | WS_TABSTOP,5,140,228,10
     CONTROL         "",ID_SNAP_TO_WORK_AREA,"Button",BS_AUTOCHECKBOX | WS_CLIPSIBLINGS | WS_TABSTOP,5,153,228,10
     CONTROL         "",ID_START_WITH_WINDOWS,"Button",BS_AUTOCHECKBOX | WS_CLIPSIBLINGS | WS_TABSTOP,5,166,228,10
@@ -488,8 +488,8 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,8,2,2
- PRODUCTVERSION 1,8,2,2
+ FILEVERSION 1,8,3,0
+ PRODUCTVERSION 1,8,3,0
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -506,12 +506,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "FortSoft"
             VALUE "FileDescription", "Native Win32 application for up to 32 independently configured floating clocks and calendars."
-            VALUE "FileVersion", "1.8.2.2"
+            VALUE "FileVersion", "1.8.3.0"
             VALUE "InternalName", "CalClock.exe"
             VALUE "LegalCopyright", "Copyright © Petr Červinka — FortSoft 2026"
             VALUE "OriginalFilename", "CalClock.exe"
             VALUE "ProductName", "CalClock"
-            VALUE "ProductVersion", "1.8.2.2"
+            VALUE "ProductVersion", "1.8.3.0"
         END
     END
     BLOCK "VarFileInfo"

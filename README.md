@@ -2,293 +2,347 @@
 
 [Čeština](docs/README.cs-CZ.md) · **English (US)** · [English (UK)](docs/README.en-GB.md) · [English (Australia)](docs/README.en-AU.md) · [Deutsch](docs/README.de-DE.md) · [Français](docs/README.fr-FR.md) · [Español](docs/README.es-ES.md) · [Italiano](docs/README.it-IT.md) · [Português](docs/README.pt-PT.md) · [Polski](docs/README.pl-PL.md) · [Slovenčina](docs/README.sk-SK.md) · [Dansk](docs/README.da-DK.md) · [Suomi](docs/README.fi-FI.md) · [Íslenska](docs/README.is-IS.md) · [Norsk (bokmål)](docs/README.nb-NO.md) · [Svenska](docs/README.sv-SE.md) · [Türkçe](docs/README.tr-TR.md) · [Eesti](docs/README.et-EE.md) · [Gaeilge](docs/README.ga-IE.md) · [Lietuvių](docs/README.lt-LT.md) · [Latviešu](docs/README.lv-LV.md) · [Magyar](docs/README.hu-HU.md) · [Malti](docs/README.mt-MT.md) · [Nederlands](docs/README.nl-NL.md) · [Română](docs/README.ro-RO.md) · [Ελληνικά](docs/README.el-GR.md) · [Bosanski](docs/README.bs-Latn-BA.md) · [Hrvatski](docs/README.hr-HR.md) · [Slovenščina](docs/README.sl-SI.md) · [Crnogorski](docs/README.cnr-Latn-ME.md) · [Беларуская](docs/README.be-BY.md) · [Български](docs/README.bg-BG.md) · [Македонски](docs/README.mk-MK.md) · [Српски](docs/README.sr-Cyrl-RS.md) · [Українська](docs/README.uk-UA.md) · [Русский](docs/README.ru-RU.md)
 
-CalClock is a native Win32/x86 application for Windows Vista and later that displays independently configured floating clocks and calendars on the Windows desktop. It runs in the notification area and does not require a permanent control window.
+CalClock is a native Win32 application for Windows Vista and later. It runs in the notification area and
+displays up to 32 independent clocks and calendars. It also includes alarms, time signals, NTP
+synchronization, and a time calculator.
 
 ## Getting started
 
-Extract `CalClock.exe` and `license.txt` from the ZIP package into a folder, then run `CalClock.exe`.
-Installation and administrator rights are not required. To quit, choose Exit from the notification-area icon
-menu.
+Extract `CalClock.exe` and `license.txt` from the ZIP file into the same folder and run `CalClock.exe`. No
+installation or administrator privileges are required.
 
-## Features
-
-- Up to 32 independently configured widgets
-- Per-widget language, time zone, time offset, visibility, and always-on-top state
-- Analog clocks based on the Windows control, with platform-detected sizes and second-hand support
-- Configurable digital clocks with fonts, colors, opacity, padding, borders, an optional leading zero, and an optional transparent background
-- Native Windows calendars with selectable dates, four border styles, configurable border color, week numbers, first-day settings, and 33 clipboard formats
-- Calendar-and-clock panels with up to two additional named clocks in independent time zones, separate clock-face sizes, four border styles, configurable border color, UTC text, a leading-zero option, and separate fonts for each text row
-- Alarms with selectable weekdays, visual indication, internal audio playback, looping, local commands, and HTTP/HTTPS script calls
-- Per-clock audible time signals at 1, 5, 10, 15, 20, 30, or 60-minute intervals, with coincident signals merged into one sequence on the same audio output
-- Per-clock Mute commands and a checked Mute all command in the notification-area menu
-- Optional automatic startup with Windows
-- Optional five-pixel snapping to work-area edges while dragging widgets, enabled by default, with edge attachment preserved when a widget changes size
-- NTP synchronization without changing the Windows system clock
-- Multiple NTP presets for Czechia and Slovakia, PTB, Ubuntu/NTP Pool, or custom servers
-- Registry or XML settings storage, including XML import and export
-- Notification-area controls with restoration of the most recently hidden widgets
-- Widget identification and stable alignment to a non-overlapping grid
-- Live appearance previews with cancellation and per-widget default appearance
-- Application and widget fonts, visual-style controls, and ClearType, GDI, or no font antialiasing
-- Interfaces in 36 language variants, with independent language selection for the application and each widget
+On first launch, CalClock displays one analog clock. It selects one of 36 language variants based on the
+Windows display language and falls back to US English if the language is unsupported.
 
 ## Widget types
 
-| Widget | Description |
+| Widget | Display |
 | --- | --- |
-| Analog clock | A floating Windows clock face with the sizes and optional second hand supplied by the current Windows version |
-| Digital clock | A configurable floating digital display with optional UTC text, leading zero, borders, and transparent background |
-| Calendar | A movable native month calendar with date selection, configurable borders, and clipboard formats |
-| Calendar with clock | A combined panel with a native calendar, an analog clock, configurable text rows, UTC display, and configurable borders |
-| Monitor clock | A digital clock filling one or more selected monitors, with optional blackout and UTC on a separate line |
-
-On first launch, CalClock selects the application language from the Windows user-interface language and falls back to US English when it is unsupported. It creates one visible analog clock by default. Every widget retains its own position and settings between runs. While Settings is open, a monitor clock is always represented by a movable preview with the aspect ratio of its selected monitor. `Esc` dismisses a monitor clock and removes its blackout even when Settings is active. The pointer hides after a short period of inactivity over monitor clocks and blacked-out monitors and reappears when the mouse moves. It stays visible over the small Settings preview.
+| Analog clock | A Windows clock face with an optional second hand |
+| Digital clock | The time with an optional UTC label, border, and transparent background |
+| Calendar | A monthly calendar with date selection and copying |
+| Calendar with clock | A calendar, main clock, and up to two additional clocks in different time zones |
+| Monitor clock | A full-screen digital clock on one or more monitors |
 
 ## Controls
 
-- Drag a clock or panel with the left mouse button.
-- Drag a standalone calendar by its free area.
-- Right-click a widget or the notification-area icon to open its context menu.
-- Left-click the notification-area icon to hide the visible widgets. When all widgets are hidden, another click restores only the widgets hidden most recently.
-- Double-click a clock face to toggle the seconds display. In a calendar-and-clock panel, only a double-click directly on the main analog clock face toggles the second hand. Additional clocks have no second hand.
-- Press `F1` for Help, `B` for Settings, `M` to toggle Mute all, or `Esc` to hide a widget or stop an active alarm.
-- Press `Alt+0`, `Alt+1`, `Alt+2`, or `Alt+3` on an Analog clock or Calendar with clock widget to select the main clock face size, from smallest to largest.
-- Double-click a widget in Settings to make it visible if necessary, select `Visible`, and identify it briefly on the desktop.
-- Open Settings from a widget's context menu to select that widget immediately.
-- Remove or Del removes all selected items when the changes are applied. `Insert` toggles the current item and moves the list cursor down one row.
-- `Ctrl+A` selects all widgets in the Settings list. Use `Ctrl+C` to copy selected widgets and `Ctrl+V` to
-  append copies in list order. Copies include all widget settings and receive a name suffix in the application
-  language. The Duplicate button performs the same duplication directly. Up to 32 widgets are allowed. If
-  there is not enough room for all copies, those that fit are added in list order and a notification appears
-  for the remaining copies.
+Right-click a widget or the notification-area icon to open its menu. Click the icon with the left mouse button
+to hide all visible widgets. When none are visible, click again to restore the most recently hidden group.
+From the icon menu, select a widget by number to toggle its visibility. You can also choose **Show all**,
+**Hide all**, or **Exit**.
 
-In Settings and Time Calculator, Ctrl+Tab switches to the next tab and Ctrl+Shift+Tab to the previous tab.
+Drag a clock or panel with the left mouse button. To move a standalone calendar, drag an empty area.
+Double-click a clock face or digital display to toggle seconds. On a panel, double-click the main clock face.
+Some sizes of the Windows clock do not support a second hand.
 
-Opening Settings from the notification-area icon returns to the last selected widget.
+- With a widget active, press `F1` for Help, `B` for Settings, or `M` to toggle **Mute all**.
+- `Esc` stops an alarm on the active widget. Otherwise it hides all visible monitor clocks and removes their
+  blackouts, even in Settings. If no monitor clock is visible, it hides the active widget.
+- `Alt+0`, `Alt+1`, `Alt+2`, and `Alt+3` select the main analog clock size, from smallest to largest.
+- In Settings and Time Calculator, `Ctrl+Tab` moves to the next tab and `Ctrl+Shift+Tab` moves back.
 
-Settings remembers the last open tab and the last widget type added.
+## Widgets and settings
 
-Calendar dates can be copied using 33 formats covering local, sortable, day-first, month-first, textual, and weekday forms. Every mask is available in every interface language. The default local short format follows the widget language, and textual month and weekday names also use that language. Format entries show the mask and a live example.
+To add a widget, open **Settings**, choose a type, and click **Add**. Opening Settings from a widget selects
+it in the list. Opening Settings from the notification area returns to the last selected widget. CalClock
+remembers the last tab and the last widget type you added. Double-click an item to show the widget on the
+desktop. It flashes light blue so you can find it. An alarm flashes red.
 
-A calendar-and-clock panel can show up to two additional clocks. Enable each clock on the General tab and choose its name and time zone. Named zones follow their own daylight saving rules; fixed UTC offsets remain fixed. When additional clocks are enabled, each clock shows its local day of the week below its time. The three size lists on the Appearance tab control the main clock, Clock 1, and Clock 2 in that order. Right-click an additional clock face to choose its size. Additional clocks always omit seconds and share the widget's language, time format, fonts, and time offset. Adding, removing, or resizing clocks keeps the widget attached to the same work-area edges.
+- `Insert` toggles selection of the current item and advances one row. `Ctrl+A` selects all widgets.
+- Use **Duplicate** or `Ctrl+C` and `Ctrl+V` to append copies in list order. Copies keep the original settings
+  and get a name suffix in the application language. If the total would exceed 32 widgets, CalClock adds as
+  many as fit and reports the rest.
+- **Remove** or `Del` marks the selected widgets for removal. Apply the changes to remove them from the
+  desktop.
 
-In a calendar-and-clock panel, the upper date is a link that returns the calendar to today, while the lower time-zone text opens the classic Windows Date and Time settings.
+**Apply** saves changes and keeps Settings open. **Save** also closes the window. By default, CalClock asks
+whether to save pending changes when you close Settings. You can turn off this prompt on the **Application**
+tab.
 
-Calendar-and-clock panels can show Windows date and time notices above the lower link. **Date and time notices** on the **General** tab is enabled by default and saved separately for each panel. When several notices apply, they appear one below another as in Windows. If the option is off or there is no applicable notice, the panel keeps its original size and layout with no empty space reserved.
+## Widget layout
 
-The `Arrange in a grid` command snaps visible desktop widgets to a stable, non-overlapping grid while preserving their approximate manual layout. The widget whose menu invoked the command remains in place; the notification-area command arranges each monitor independently. Monitor clocks are excluded.
+By default, dragging a widget within five pixels of a work area edge snaps it to that edge. Resizing keeps it
+attached to the same edge or corner. You can turn off **Snap to work area edges** on the **Application** tab.
+CalClock saves widget positions and edge attachments between sessions.
+
+**Arrange in a grid** keeps the selected widget in place and arranges the other visible widgets on its monitor
+without overlap. From the notification area, the command arranges each monitor separately. Monitor clocks are
+excluded.
+
+Showing a widget brings it forward without changing **Always on top**. On startup, CalClock makes at least one
+widget visible. Starting it again activates the running instance and restores the last hidden group if all
+widgets are hidden.
 
 ## Appearance
 
-For standalone calendars, **Today row** in the widget menu or on the Appearance tab in Settings controls whether the bottom Today row is visible. It is checked by default; clear it to hide the row and shrink the calendar to fit. The choice is saved separately for each widget. **Go to Today** remains available in the menu and returns to the month view. When the date changes according to the widget’s time, a selection matching Today advances to the new day. Other selected dates stay fixed; they start following Today only if they match Today while the calendar is open. The calendar view is preserved, and the Today marker and row always update.
+Select a single widget to edit its settings and preview changes on the desktop. **Default appearance**
+restores the defaults for its type. For a digital clock you can set the font, colors, opacity, padding, border
+width, and background transparency. Digital clocks, calendars, and panels offer four border styles. The border
+color is available for the second position of the style slider. To use a custom calendar font, disable themes
+for that widget or use the classic Windows appearance.
 
-Appearance changes are previewed immediately on the selected widget. `Default appearance` restores the defaults for that widget type. Closing Settings with unapplied changes asks whether to save them. This warning is enabled by default and can be turned off on the Application tab.
+**Leading zero** is set to **Yes** by default. **No, keep space** reserves the width of the hidden zero in the
+selected font so the other digits stay in place. **No, without space** removes the zero and its space. Monitor
+clocks center the time including any reserved space.
 
-Digital clocks, calendars, and combined panels share four border styles. The single-line style also has a configurable border color; the border-width control is available where the selected widget supports it. Transparent digital clocks retain the same style choices as opaque ones. Custom calendar fonts are supported with the Windows classic appearance or with visual styles turned off for the widget.
+### Calendars and additional clocks
 
-Application language, UI font, font smoothing, settings storage, Windows startup, and work-area edge snapping are global and are configured on the Application tab. Disabling themes on the Application tab affects Settings, Help, About, Time Calculator, and Find. Each widget uses its own theme setting. The time source is also global. Widget language, font smoothing, visual styles, time zone, offset, alarm, and audible time signal are configured independently. Font antialiasing offers **ClearType**, **GDI**, and **None**.
+Click a day to select it and copy its date to the clipboard. Each calendar offers 33 formats in Settings and
+its context menu. Each format includes a sample date. The short date, month names, and weekday names follow
+the widget language. You can also show week numbers and start the week on Sunday.
 
-The **Audio volume** slider on the Alarm tab controls internally played audio files separately for each widget and shows the level in dB. The default is **−18 dB**, which preserves the file’s original level (**100%**). Moving the slider to the right amplifies the audio; the **0 dB** maximum is approximately **794%** of the original amplitude. The leftmost position is **−∞ dB** (silence). Changes take effect during the audio test. Amplification applies to decoded audio, including WAV, MP3, WMA, AAC, M4A, and FLAC when supported by Windows. Legacy playback for files that cannot be decoded, such as MIDI, is limited to 100%.
+On a standalone calendar, **Today row** on the **Appearance** tab or in the widget menu shows or hides the
+bottom row. **Go to Today** returns to the current date in month view even when that row is hidden. At
+midnight in the widget’s time zone, the selection advances if it was on today’s date. Other dates stay
+selected until they coincide with today.
 
-**Play built-in bell**: On the Alarm tab, this option enables six built-in bells. Electronic bell 1 is the
-default. Ringing starts immediately and repeats every five seconds until the alarm is stopped. Test plays one
-chime. The separate volume slider below the selector uses the same dB scale as file playback and changes the
-volume during the test. Enablement, the selected bell and its volume are saved per widget. Muting also
-silences the bell.
+In **Calendar with clock**, click the date above the calendar to return to today. The lower link opens Windows
+Date and Time settings. **Date and time notices** on the **General** tab shows applicable Windows notices
+above this link. It is on by default.
 
-The alarm weekday controls follow the first day of the week used by the selected application culture. Stored alarm days retain their meaning when the application language changes. Enabling an alarm from a widget menu when no weekday is selected opens that widget's Alarm tab instead of enabling an alarm that cannot run.
+On **General**, enable up to two additional clocks and give each a name and a time zone. The panel then shows
+the local weekday for each clock. Additional clocks share the widget’s language, time format, fonts, and
+offset. They omit seconds. Choose each clock face size on **Appearance** or right-click the face. You can set
+separate fonts for the date, time, and lower text.
 
-**Leading zero** offers **Yes** (the default), **No, keep space**, and **No, without space**. **No, keep space** hides the zero while reserving its actual width in the selected font, so the other digits keep their positions even with proportional fonts. Monitor clocks default to white text on a black background.
+### Monitor clock
+
+Select one or more monitors to fill with a digital clock. You can black out the others. Monitor clocks stay on
+top and default to white text on black. Font size is a percentage of monitor height. The pointer hides after a
+short pause and returns when you move the mouse.
+
+While Settings is open, a draggable preview replaces the full-screen display. It keeps the monitor’s aspect
+ratio and remembers its position. The pointer stays visible over the preview.
+
+## Time format and time zones
+
+On **General**, each new widget starts with **Current Windows time zone**. This follows changes to the Windows
+time zone and automatic daylight saving setting. Named zones follow local daylight saving rules. Fixed offsets
+from `UTC−12:00` to `UTC+14:00` in 15-minute steps never change. Select **UTC time** to display UTC directly.
+
+Digital clocks, panels, and monitor clocks initially use **Language default** for **Time format**. You can
+choose **12 hours** or **24 hours** independently of language. Clearing **AM/PM** hides the marker without
+changing the hour cycle. UTC always uses 24-hour time. Monitor clocks display AM/PM or the optional UTC label
+on a separate line.
+
+**Offset** shifts the widget’s time, including its calendar, alarms, and time signals. Enter `[-]HH:mm:ss.ff`,
+where `ff` means hundredths of a second. With three groups, enter hours, minutes, and seconds. Without
+separators, the last two digits are seconds and the preceding two are minutes. For example, `2` means two
+seconds, `230` means two minutes and 30 seconds, and `12345` means 1 hour, 23 minutes, and 45 seconds. With
+two groups, `2:30` means two minutes and 30 seconds.
+
+CalClock applies the offset to UTC before converting to the widget’s time zone. A clock set ten seconds ahead
+also switches to daylight saving time ten seconds early. A positive offset can compensate for a broadcast
+delay so listeners hear a time signal on time.
+
+## Time source
+
+The **Time** tab sets one source for all widgets. Choose Windows system time or NTP, the default. NTP adjusts
+time in CalClock only. Until the first valid reply, CalClock uses Windows time. After that, it keeps time
+independently of changes to the Windows clock. If a server is unavailable or you change servers, CalClock
+keeps the last valid correction for the rest of the session or until a new measurement succeeds.
+
+**Automatic by region** uses the Windows region to select CESNET/NIC.CZ for Czechia and Slovakia, PTB for
+other supported European regions, or Ubuntu and NTP Pool elsewhere. Separate custom server names with
+semicolons. **Synchronize now** saves the selected time source and NTP server settings and starts a
+measurement immediately. Pending changes on other tabs stay unapplied.
+
+After a successful measurement, the next automatic check runs ten seconds past the next hour (`HH:00:10`).
+Failed requests are retried after one minute before the first success of the session and after ten minutes
+thereafter. Automatic requests due in the last five seconds of an hour or the first ten seconds of the next
+are deferred until `HH:00:10`.
+
+The log on **Time** lists each query with the computer’s local date and time, server, and result. **OK**
+indicates a valid reply. **ERR** gives the reason for failure. The offset θ is positive when the server is
+ahead of Windows and negative when it is behind. CalClock filters measurements by delay and rejects outliers.
+The final row of a successful group shows the combined offset Θ. Offsets are in milliseconds to four decimal
+places. Use **Save log** to export a CSV file before exiting.
+
+## Alarms
+
+On **Alarm**, select **Alarm enabled**, enter the time and choose the weekdays. All seven days are selected
+initially. Changing the application language can change their order but preserves your selection. If no day is
+selected, turning on the alarm from the widget menu opens its Alarm tab. The widget menu shows the alarm time
+and, if you selected fewer than seven days, the active weekdays. Turning the alarm off disables the other
+controls on the tab and preserves their values.
+
+Enter the alarm time as `HH:mm`. One or two digits specify the hour. Three or four digits include the minutes.
+For example, `7` means `07:00`. The entries `730`, `0730`, `7:30` and `7.30` all become `07:30` when you leave
+the field.
+
+When the alarm goes off, CalClock shows the widget and brings it forward without changing **Always on top**.
+Click the clock, choose **Stop alarm**, or press `Esc` to stop the flashing and internal audio.
+
+### Alarm actions and tests
+
+**Play built-in bell** lets you choose one of six bells. The default is **Electronic bell 1**. The bell rings
+when the alarm goes off and repeats every five seconds until stopped. **Test** next to the bell plays one
+chime at the selected volume. A muted widget stays silent. You can try the bell without entering a file or
+command.
+
+**Run a file or command** can play WAV, MP3, WMA, MIDI, AAC, M4A, and FLAC files once or in a loop, depending
+on Windows playback support. CalClock passes other files and commands to Windows. You can also configure a
+remote script with an HTTP or HTTPS address.
+
+To use **Test** next to the command, enable the alarm and **Run a file or command**, then fill in the field.
+This test flashes the widget, runs the file or command, and calls the remote script if enabled. It skips the
+pre-alarm pips. **Stop test** stops the flashing and internal playback. It cannot undo an external command or
+a request already sent.
+
+The bell and audio file have separate volume sliders for each widget. Changes are audible during a test. The
+default `−18 dB` preserves the original level. At `0 dB`, decoded audio reaches about 794% of the original
+amplitude. MIDI and other files played through the fallback player are limited to 100%. The leftmost setting,
+`−∞ dB`, is silent.
+
+### Time changes and missed alarms
+
+**Sound the time signal** starts the six-pip sequence five seconds before the alarm, independently of the
+**Signal** tab. CalClock counts back from the actual alarm instant, even if the clock jumps forward to that
+time. A skipped local time triggers neither the alarm nor the pips. When the same local time occurs twice, the
+alarm and its pips run only once that day.
+
+If CalClock stays running through sleep, hibernation, or a delay, each widget runs its most recent missed
+alarm once, including its actions. Restarting CalClock does not replay missed alarms. Missed time signals and
+pre-alarm pips are never replayed. **Wake computer for alarm** is off by default. It requires CalClock to keep
+running and depends on Windows and hardware support. A slow wake-up can delay the alarm or cause missed pips.
+
+## Time signals
+
+On **Signal**, select **Time signal active** and choose 1, 5, 10, 15, 20, 30, or 60 minutes. Signals are off
+by default with the hourly interval selected. The **Signal** command in the widget menu switches them on or
+off without changing the interval.
+
+The signal follows the widget’s displayed time, including its time zone, offset and any NTP correction. At a
+20-minute interval, for example, it marks minutes 00, 20 and 40 of each hour. The sequence follows the
+Greenwich Time Signal (GTS) pattern. Five short pips mark the last five seconds, then a long pip marks the
+exact boundary.
+
+### Sound and volume
+
+**Time signal sound** on **Application** applies to all regular and pre-alarm signals. Choose
+**Built-in generator** (the default) or **System beep**. Windows Vista always uses the generator. The
+generator’s volume is global. It defaults to `−18 dB` and ranges from silence (`−∞ dB`) to the maximum level
+(`0 dB`).
+
+Click **Test** next to **Time signal sound** to hear a tone every second, starting on the next whole second.
+Every fifth second (`:00`, `:05`, `:10` and so on) has a long tone. Click **Stop test** to end the preview.
+Holding the generator volume slider also starts a preview that ends when you release it, unless the button
+test is running.
+
+### Audio output
+
+For the built-in generator, **Audio output** on **Signal** sets the device for that widget’s regular signals.
+**Test audio output** on **Application** sets the device for generator tests and volume previews. Alarm sounds
+and pre-alarm pips use the Windows default output.
+
+**Windows default device** follows the current default output. If a device you selected by name is
+disconnected, it appears as **Unavailable device** and its signals stay silent. Reconnect it or choose another
+output. The list refreshes when opened. With **System beep**, both lists show the Windows default device and
+are disabled. They restore your selections when you switch back to the generator.
+
+Overlapping pips from widgets, alarms, and previews merge into one continuous tone on each output. This also
+applies when the default device and a named device refer to the same output. Different outputs play
+independently.
+
+### Muting
+
+**Mute** in the widget menu corresponds to **Muted** on **General**. **Mute all** in the notification area
+remembers which widgets it muted and restores their sound when toggled again. If all widgets are muted and
+there is no previous group to restore, it unmutes all of them. A standalone calendar has no alarm, time
+signal, or mute setting.
+
+Internal playback continues silently while muted. A pip already in progress may finish. Later pips are skipped
+until you unmute. Muting does not prevent commands or remote scripts from running.
 
 ## Time Calculator
 
-Open Time Calculator from any widget menu or the notification-area icon menu. The Time interval tab calculates
-the difference between two dates and times. The Round values tab highlights round values, repeated digits, and
-monthly and yearly anniversaries in the calendar from the selected start. The Preset dates and times tab lets
-you add, edit, sort, and delete saved dates and times with descriptions. Saved dates and times are stored
-separately in `%APPDATA%\FortSoft\CalClock\times.xml`. Settings exports include these entries. Imports
-preserve existing entries and skip only entries with the same UTC instant and an identical complete
-description, regardless of the display time zone.
+Open **Time Calculator** from a widget menu or the notification-area menu. Each input has its own time zone,
+initially the current Windows time zone. Changing the zone preserves the instant and adjusts the displayed
+date and time.
 
-A selection matching Today follows the current date in the starting time zone, including after reopening the calculator or restarting the application. Other selected dates stay fixed; they start following Today only if they match Today while the calendar is open. The calendar view is preserved, and the Today marker and row always update.
+**Time interval** calculates the difference between two instants. The end cannot precede the start. Hours
+measure elapsed time. Calendar totals for days, weeks, months, and years use dates in the starting time zone.
+**Now** follows the Windows system clock in the selected zone, without CalClock’s NTP correction or a widget
+offset.
 
-Each input has its own time zone from the same list as Settings, defaulting to the current Windows time zone.
-An unambiguous UTC instant and its display zone are saved. Changing the zone preserves the instant. Choose the
-UTC offset for a repeated hour; nonexistent local times cannot be saved. Hours measure elapsed time; calendar
-counts use the starting zone. Now uses the Windows system time without a widget offset, displayed in the
-selected zone.
+When the clocks go back, select the UTC offset to distinguish the two occurrences of the same local time. For
+example, `02:30 UTC+02:00` and `02:30 UTC+01:00` on the same day are one hour apart. A local time skipped when
+clocks go forward cannot be used.
 
-Import also accepts a standalone XML file of saved dates and times; it merges those records without changing
-application settings.
+**Round values** highlights dates measured from the selected start. Select a day to see its values. When today
+is selected, the calendar follows the current date in the starting zone, even after you reopen the calculator
+or restart CalClock.
 
-On the Highlights tab, choose which rules the calendar uses to highlight dates. By default, the starting day
-(zero values), round values ending in zeros, the first nine whole weeks, and monthly and yearly anniversaries
-are highlighted. Repeated digits 1–9 (for example, 11, 111 or 66, 666) can be enabled individually and are off
-by default.
+On **Highlights**, choose the rules for the calendar. The starting day, round values ending in zeros, the
+first nine complete weeks, and monthly and yearly anniversaries are on by default. You can enable repeated
+digits individually from 1 through 9, for example 11 and 111 or 66 and 666.
 
-Click a column header to sort presets by the actual instant or by description text. Click again to reverse the
-order; an arrow shows the direction.
+**Preset dates and times** lets you add, edit, and delete dates with descriptions. Click a column header to
+sort by instant or description. Click it again to reverse the order. The presets are stored separately in
+`%APPDATA%\FortSoft\CalClock\times.xml`. Your calculation inputs, selected tab, window position, and highlight
+rules are saved with the application settings.
 
-The window position, active tab, calculation inputs, and highlight choices are saved with application settings
-in the registry or XML, according to the selected storage option.
+On this tab, **Export…** writes only presets to XML. **Import…** reads only presets, even from a full settings
+export. It keeps existing entries and skips duplicates with the same UTC instant and exactly the same
+description, regardless of the display zone.
 
-Export on the Preset dates and times tab saves only these entries to a standalone XML file. Import on this tab
-extracts only dates and times, even from a settings export, and merges them with existing entries.
+## Application settings
 
-## Time and alarms
+Use the **Application** tab to change the interface language, font, font smoothing, or **Start with Windows**.
+You can choose ClearType, GDI, or no smoothing. If ClearType is unavailable, including in either full-window
+classic style, CalClock uses GDI for that setting. Each widget has its own language, smoothing, and theme
+settings.
 
-Digital clocks, calendar-and-clock panels, and monitor clocks offer **Language default**, **12 hours**, and **24 hours** under **Time format** on the General tab. **Language default** is the default and follows the widget language: for example, US and Australian English use 12-hour time, while British English uses 24-hour time. A manual cycle selection is retained when the widget language changes. Time separators and AM/PM markers follow the selected culture; cultures without their own markers use **AM/PM** in 12-hour mode.
+**Window appearance** applies to Settings, Help, About, Find, and Time Calculator when Windows visual styles
+are active. Keep **System default** or change just the title bars to Windows Basic, Windows Standard, or
+Windows Classic. To use Windows Standard or Windows Classic for entire windows, first select
+**Disable themes**.
 
-The **AM/PM** checkbox is checked by default. Turning it off hides the marker without changing the 12-hour cycle. Monitor clocks display the marker on a separate line below the time, just like the UTC label. UTC always uses 24-hour time. The leading-zero setting still controls whether the initial zero is shown, hidden with its space reserved, or omitted.
+Select **Alternative notification icon** to choose one of eight icons. Clear the checkbox to restore the
+standard icon. CalClock remembers your choice for the next time you enable the option. Click **Apply** or
+**Save** to update the notification area.
 
-Named time zones show the civil time of the selected location and automatically follow that location's daylight saving rules. The offset next to each name reflects the current date and is refreshed when the list opens. Standalone **UTC** entries provide fixed offsets from **UTC−12:00** through **UTC+14:00**, in 15-minute steps, without daylight saving changes. Choose your local zone, any other named zone, or a fixed UTC offset independently for each widget.
+### Saving and transferring settings
 
-New widgets default to **Current Windows time zone**, which follows the current Windows time zone and its automatic daylight saving setting. Existing widgets retain their selected zones. This choice affects the time zone; the shared Windows or NTP time source remains independent of it.
+By default, CalClock stores settings in the registry under `HKEY_CURRENT_USER\Software\FortSoft\CalClock`.
+Select **Save settings to XML** on **Application** to use `%APPDATA%\FortSoft\CalClock\settings.xml`. After
+saving successfully to the new location, CalClock removes the old registry settings or automatic XML file.
 
-Each widget can use an arbitrary Windows time zone and a signed offset in the form `[-]HH:mm:ss.ff`. Compact offset input is interpreted from the right, starting with seconds.
+**Export XML…** in Settings first applies pending changes, then saves the application settings, widgets, and
+calculator presets to a file of your choice.
 
-The offset is useful in broadcast studios, for example, to compensate for transmission path delay. Advancing the studio clock by the measured delay allows its time signal to reach listeners at the intended time.
+**Import XML…** immediately replaces and saves the application and widget settings in the currently selected
+location. It merges calculator presets with your existing entries. If you import a file containing only
+presets, the settings stay unchanged.
 
-The widget offset is applied to UTC before conversion to its time zone, so it also shifts the instant of a daylight saving transition. A clock advanced by ten seconds changes ten seconds early; a clock delayed by ten seconds changes ten seconds late. Clock hands, digital text, calendar dates, alarms, and time signals use the resulting time.
+## Searching and printing
 
-The Time tab selects Windows system time or the configured NTP servers for the whole application and therefore for all widgets. NTP corrects only the time displayed by CalClock; the Windows clock is never changed. System time is used until the first valid reply. NTP is the default. The automatic set chooses Czech and Slovak servers, PTB for Europe, or the global pool according to the system region. Multiple measurements are filtered by network delay and outlying replies. Synchronize now starts a fresh measurement immediately.
+In Help or the license text in About, press `Ctrl+F` to open Find. Use `F3` for the next match or `Shift+F3`
+for the previous one. You can search backward, match case, limit matches to whole words or the beginning or
+end of a line, and use regular expressions. CalClock remembers the last 30 searches until you exit.
 
-After synchronization, CalClock keeps time independently of later changes to Windows system time. If the connection fails or servers change, it continues from the last valid synchronization until a new reply arrives; this state is retained until the application closes.
-
-After a successful NTP synchronization, automatic checks run hourly at HH:00:10. Failed attempts retry after 1
-minute until the first successful synchronization in the current session, and after 10 minutes thereafter.
-Manual synchronization starts immediately.
-
-The Time tab records NTP server queries since the application started. Each entry contains the date and local computer time, server, and status. OK identifies a valid reply, with θ showing its offset from Windows system time. ERR gives the failure reason and any error code. The final entry in a query group also shows the combined offset Θ when usable measurements are available.
-
-Offsets are displayed in milliseconds with four decimal places. A positive value means the server clock is ahead of Windows; a negative value means it is behind. The combined offset Θ reflects the accepted measurements and is also shown in the synchronization status.
-
-Save log exports the records to CSV, including offsets and failure details. Records are not retained between application sessions; save them before exiting if you want to keep them.
-
-Clock widgets support alarms on individually selected weekdays; all seven days are enabled by default. An alarm makes its hidden widget visible and brings it in front of other windows without permanently changing its always-on-top setting. WAV, MP3, WMA, MIDI, AAC, M4A, and FLAC files are recognized for internal playback once or continuously; actual decoding support is provided by the multimedia components installed in Windows. Other files and commands are passed to Windows asynchronously. An alarm can also call an HTTP or HTTPS URL. Independently of these actions, an alarm may use the six-pip time signal whose first short pip sounds five seconds before the configured alarm time.
-
-Alarm pips are scheduled from the actual upcoming alarm time after time-zone conversion and the widget offset. They start five elapsed seconds before that instant, including when the displayed clock jumps directly to the alarm time. A skipped spring alarm time produces neither an alarm nor its pips. During a repeated autumn hour, an alarm and its pips occur only once for the same date and configured time.
-
-If CalClock remains running, after sleep, hibernation or a processing delay each widget triggers its latest missed alarm once, including its configured actions. Starting CalClock again does not replay old alarms; missed time signals and alarm pips are not replayed. Wake computer for alarm is off by default and requires CalClock to be running and support from Windows and the hardware; a slow wake-up may prevent timely alarm pips.
-
-Test flashes the clock face or panel frame and tests the configured file, command, audio and HTTP/HTTPS
-remote-script URL. It does not play the pre-alarm pips. Stop test ends the visual preview and its internal
-audio; stopping the alarm ends its internal audio. Turning off Alarm enabled disables the other controls on
-the Alarm tab without erasing their values. The test requires an enabled alarm, Run a file or command
-selected, and a nonempty file or command field.
-
-The Signal tab has a Time signal active checkbox and radio buttons for intervals of 1, 5, 10, 15, 20, 30, or 60 minutes according to the widget's displayed time. Signals are initially off, with an hourly interval selected. Turning Signal off and on in the widget menu retains the interval. The menu shows the alarm time and signal interval in parentheses. The 20-minute interval signals at :00, :20, and :40 according to that displayed time. The signal follows the **Greenwich Time Signal (GTS)** pattern: five short pips mark the final five seconds and a longer pip marks the exact boundary. Time zones, UTC mode, offsets, and the current NTP correction are respected. Alarm signals and the Signal tab remain independently configured. Fractional widget offsets are respected. On each audio output, overlapping widget, alarm, and test tones play continuously until the last overlap ends.
-
-**Time signal sound** on the Application tab lets you choose between **Built-in generator** (the default) and
-**System beep**. The choice applies to time signals from all widgets, including alarm time signals, and is
-saved with the global settings. For **Built-in generator**, the **Time signal volume** slider shows the level
-in dB for the entire application. The rightmost position is **0 dB**, the maximum undistorted sine-wave
-amplitude; silence is **−∞ dB**. The default volume is **−18 dB**. An already sounding pip may finish after
-the test is stopped. Click **Test** next to **Time signal sound** to start a continuous preview, or **Stop
-test** to end it. Both **System beep** and **Built-in generator** can be tested; the test is not saved.
-Holding the volume slider also plays a preview until the mouse is released, unless the button test is running.
-Playback starts on the next whole second, with short tones every second and a long tone at :00, :05, :10, and
-so on. The sound choice is available only when the system supports both options.
-
-**Audio output**
-
-**Audio output** on the **Signal** tab selects a device for each sound-capable widget's regular time signals.
-This does not change the widget's time zone, offset, or interval. The generator choice and signal volume
-remain global on the **Application** tab. With System beep, the selector is disabled and shows the Windows
-default device. The selected device is retained and restored when Built-in generator is selected again.
-Turning off Time signal active disables both the output label and selector without erasing the choice. Windows
-Vista uses the generator automatically.
-
-**Windows default device** follows the current Windows default output. A specifically selected device remains selected
-if disconnected and appears as **Unavailable device**; its signals stay silent until it becomes available or another
-output is selected. The device list refreshes when opened. The selection is saved separately for each widget in
-registry or XML settings.
-
-Signals merge automatically for each output. An explicit device choice and Windows default device pointing to
-that same device share one output. Different devices operate independently. Test audio output on the
-Application tab saves the device for generator tests and volume previews. With System beep, this selector is
-disabled and shows the Windows default device while retaining the saved choice. Alarm audio and pre-alarm pips
-use the Windows default output. Only the pips merge with regular time signals on that output.
-
-Alarm and time-signal enablement can also be toggled in each sound-capable widget's context menu. The alarm item shows its time and, unless all days are selected, its active weekdays. The checked Mute command affects its widget and is reflected by Muted on the General tab. A standalone Calendar supports neither alarms, time signals nor muting. The notification-area command is named Mute all; pressing `M` on any widget performs the same global toggle. Global unmute restores only the widgets muted by the preceding global action. Internal audio continues silently and resumes when unmuted. A pip already in progress may finish, while subsequent pips are skipped until sound is enabled again. Non-audio commands and remote scripts are unaffected.
-
-## Settings and menus
-
-Each widget menu contains the commands applicable to that type—visibility, always-on-top state, seconds,
-analog size, or date-copy format—followed by `Arrange in a grid`, Time Calculator, Settings, Help, About, and
-Exit. The notification-area menu lists every widget with its ordinal number, then provides Show all, Hide all,
-and Mute all. The separately grouped `Arrange in a grid` command follows before the application commands.
-
-Showing or restoring widgets brings them in front of other windows without changing their always-on-top
-setting. CalClock ensures that at least one widget is visible after startup. A second launch activates the
-existing CalClock instance and restores the widgets hidden most recently when none are visible. The
-notification icon is registered again automatically if Windows Explorer restarts. If the system control does
-not support a second hand at the selected size, the Seconds command is disabled while the stored preference is
-retained for another supported size.
-
-## Settings storage
-
-By default, settings are stored under:
-
-```text
-HKEY_CURRENT_USER\Software\FortSoft\CalClock
-```
-
-XML storage can be enabled in Settings. It uses:
-
-```text
-%AppData%\FortSoft\CalClock\settings.xml
-```
-
-Importing an XML file immediately loads and saves its settings to the currently selected storage backend without changing the storage type. The mute state is stored independently for each sound-capable widget.
+Press `Ctrl+P` to print the full text. Windows 11 uses the modern print dialog when available. The classic
+dialog opens on earlier versions of Windows, when running as administrator, or if the modern dialog cannot
+open.
 
 ## Building and packaging
 
-Requirements:
+Open `CalClock.slnx` in Visual Studio with MSVC v145 and the Windows SDK installed. Build `Release | x86` to
+create `Release\CalClock.exe`. The Windows clock control requires the x86 build.
 
-- Microsoft Visual Studio with the MSVC v145 toolset
-- Windows SDK
+The build generates the icon and packs the library from `CalClock/Resources/Resources.dll` and six bell sounds
+from `CalClock/Resources/Bell.zip`. At startup, CalClock extracts the library to
+`%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll` unless an identical copy already exists.
 
-The build generates the application icon and packed library from `CalClock/Resources/Resources.dll`, and six
-packed bell sounds from `CalClock/Resources/Bell.zip`, into the intermediate directory. These compile-time
-resources are listed in `CalClock.rc`'s `TEXTINCLUDE 3` section, so the Visual Studio resource editor can open
-the dialogs without generated files, including after a clean.
+Run `.\PackageRelease.ps1` from the repository root after building. The script removes previous CalClock ZIP
+packages and reads the version from the executable. It creates `CalClock-<version>-win32.zip` with
+`CalClock.exe` and `license.txt` at the archive root.
 
-At startup, the embedded library is extracted directly to
-`%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. An identical existing library is reused.
-
-Open `CalClock.slnx`, select `Release | x86`, and build the solution. The executable is created as:
-
-```text
-Release\CalClock.exe
-```
-
-Only the Win32/x86 configuration is supported. The project intentionally does not provide an x64 configuration because its integration with the Windows clock control requires x86 compatibility.
-
-Run `.\PackageRelease.ps1` after building to create `CalClock-<version>-win32.zip`. The version is read from `Release\CalClock.exe`. The archive contains `CalClock.exe` and `license.txt` directly in its root. Optional signing parameters are supplied only at run time, for example: `.\PackageRelease.ps1 -SignerName "Certificate name" -SignToolPath "C:\Path\To\signtool.exe" -TimestampServer "https://timestamp.example"`. An existing valid Authenticode signature is verified and never replaced. Previous CalClock ZIP packages are removed at the beginning of every run; signing or verification failures stop packaging.
-
-Signing parameters also take their defaults from Windows user environment variables: `BUILD_SIGNER_NAME`,
-`BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Explicit command-line arguments take
-precedence.
-
-## Searching Help and the license
-
-In Help and the license in About, Ctrl+F opens Find. F3 finds the next match; Shift+F3 finds the previous
-match. Search supports case sensitivity, whole words, line starts and ends, backward searching, and regular
-expressions. The history retains the last 30 searches for the current application session.
-
-## Printing Help and the license
-
-In Help or the license text in About, Ctrl+P prints the full text. Windows 11 uses the modern print dialog;
-older Windows versions, elevated runs, or failure to open the modern dialog use the classic print dialog.
-
-## Application appearance
-
-On the Application tab, select Alternative notification icon to choose an icon. The change takes effect after
-Apply or Save.
-
-Window appearance: System default; Windows Basic title bars; Windows Standard title bars; Windows Classic
-title bars; Windows Standard; Windows Classic. Both complete-window styles require disabled themes.
+The script keeps a valid Authenticode signature. For optional signing, use `-SignerName`,
+`-CertificateThumbprint`, `-SignToolPath`, and `-TimestampServer`. These override the user environment
+variables `BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, and
+`BUILD_TIMESTAMP_SERVER`, respectively. If the certificate or signing tool is unavailable, the package may
+contain an unsigned executable. Check the script output.
 
 ## License
 

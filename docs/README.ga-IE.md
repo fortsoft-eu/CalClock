@@ -47,11 +47,11 @@ Nuair nach bhfuil Aláram cumasaithe roghnaithe, bíonn na rialtáin eile ar an 
 
 Socraíonn Airde na fuaime ar an gcluaisín Aláram leibhéal na gcomhad a sheinntear go hinmheánach don ghiuirléid sin. Coinníonn an réamhshocrú −18 dB leibhéal bunaidh an chomhaid (100%). Méadaíonn bogadh ar dheis an fhuaim; is ionann an t-uasmhéid 0 dB agus thart ar 794%. Is tost é −∞ dB. Cloistear athruithe le linn tástála freisin. Tá MIDI agus comhaid a sheinntear le seinnteoir cúltaca toisc nach féidir iad a dhíchódú teoranta do 100%.
 
-**Seinn cloigín ionsuite**: Ar an gcluaisín Aláram, cumasaíonn an rogha seo sé chloigín ionsuite. Is é Cloigín
-leictreonach 1 an réamhshocrú. Tosaíonn an fáinneáil láithreach agus athdhéantar í gach cúig shoicind go dtí
-go stoptar an t-aláram. Seinneann Tástáil cling amháin. Úsáideann an sleamhnán fuaime ar leith faoin liosta an
-scála dB céanna le hathsheinm comhaid agus oibríonn sé le linn na tástála. Sábháiltear cumasú, rogha agus
-airde fuaime do gach giuirléid. Balbhaíonn balbhú an cloigín freisin.
+Le «**Seinn cloigín ionsuite**» is féidir ceann amháin de shé chloigín a roghnú. Is é Cloigín leictreonach 1
+an réamhshocrú. Tosaíonn an fáinneáil láithreach agus athdhéantar í gach cúig shoicind go dtí go stoptar an
+t-aláram. Seinneann Tástáil cling amháin. Úsáideann an sleamhnán fuaime ar leith faoin liosta an scála dB
+céanna le hathsheinm comhaid agus oibríonn sé le linn na tástála. Sábháiltear cumasú, rogha agus airde fuaime
+do gach giuirléid. Balbhaíonn balbhú an cloigín freisin.
 
 ## Roghnú, eochracha agus cóipeáil dátaí
 
@@ -86,7 +86,11 @@ Inniu i gcónaí.
 
 Feictear athruithe cuma láithreach i réamhamharc na giuirléide roghnaithe. Athchóiríonn `Cuma réamhshocraithe` réamhshocruithe an chineáil giuirléide sin. Nuair a dhúntar Socruithe agus athruithe gan chur i bhfeidhm ann, fiafraítear ar mhaith leat iad a shábháil. Tá an rabhadh seo cumasaithe de réir réamhshocraithe agus is féidir é a dhíchumasú ar an gcluaisín Feidhmchlár. Tá cló, frithailiasáil, dathanna, teimhneacht, spásáil inmheánach, leithead imlíne agus cúlra trédhearcach ar fáil do chloig dhigiteacha. Tá ceithre stíl imlíne ag cloig, féilirí agus painéil; is féidir dath na himlíne aonlíne a roghnú. Tá clónna ar leith ag an bpainéal don tsraith uachtarach, don am agus don tsraith íochtarach, chomh maith le nialas tosaigh agus méideanna aghaidhe. Socraítear téamaí agus frithailiasáil don fheidhmchlár agus do gach giuirléid. Tacaítear le clónna saincheaptha féilire le cuma chlasaiceach Windows nó nuair atá téamaí múchta don ghiuirléid.
 
-Is féidir socruithe a easpórtáil mar XML. Lódálann agus sábhálann iompórtáil XML na socruithe láithreach sa stóras roghnaithe gan a chineál a athrú. Is é %AppData%\FortSoft\CalClock\settings.xml an XML uathoibríoch. Tar éis XML a scríobh, baintear HKCU\SOFTWARE\FortSoft\CalClock; baineann stóráil sa chlárlann an XML uathoibríoch.
+Is féidir socruithe a easpórtáil mar XML. Lódálann agus sábhálann iompórtáil XML na socruithe láithreach sa
+stóras roghnaithe gan a chineál a athrú. Is é %AppData%\FortSoft\CalClock\settings.xml an XML uathoibríoch.
+Tar éis XML a scríobh, baintear HKCU\SOFTWARE\FortSoft\CalClock; baineann stóráil sa chlárlann an XML
+uathoibríoch. Cuireann CalClock na hathruithe atá ar feitheamh i bhfeidhm sula n-easpórtálann sé na socruithe
+go XML.
 
 Tugann Frithailiasáil cló ClearType, GDI agus Gan frithailiasáil. Tugann Nialas tosaigh “Tá” (réamhshocrú), “Níl, coinnigh an spás” agus “Níl, gan spás”. Folaíonn “Níl, coinnigh an spás” an nialas ach coimeádann sé a leithead sa chló roghnaithe; fanann digití eile ina n-áit le clónna comhréireacha freisin. Fanann cloig scáileáin lárnaithe agus an spás sin san áireamh. Tá lárnú ar leith ag sraith UTC.
 
@@ -101,7 +105,8 @@ Cuirtear na hiontrálacha seo san áireamh in easpórtáil socruithe. Coinníonn
 agus ní scipeálann sí ach iontrálacha a bhfuil an meandar UTC céanna agus an cur síos iomlán céanna acu, beag
 beann ar an gcrios ama taispeána.
 
-Leanann roghnú a mheaitseálann Inniu an dáta reatha i gcrios ama an tosaithe, fiú tar éis an t-áireamhán a athoscailt nó an feidhmchlár a atosú. Fanann dátaí roghnaithe eile seasta; ní thosaíonn siad ag leanúint Inniu ach má mheaitseálann siad dáta an lae inniu agus an féilire ar oscailt. Coinnítear amharc an fhéilire, agus nuashonraítear an marcóir agus an ró Inniu i gcónaí.
+Leanann roghnú a mheaitseálann Inniu an dáta reatha i gcrios ama an tosaithe, fiú tar éis an t-áireamhán a
+athoscailt nó an feidhmchlár a atosú.
 
 Tá crios ama dá chuid féin ag gach ionchur, ón liosta céanna agus atá sna Socruithe. Is é crios ama reatha
 Windows an réamhshocrú. Sábháiltear meandar soiléir UTC agus a chrios taispeána. Caomhnaítear an meandar nuair
@@ -140,7 +145,9 @@ athchóirítear na giuirléidí is déanaí a folaíodh más gá. Braitheann mé
 soicindí ar Windows. Is féidir Aláram agus Comhartha a athrú sa roghchlár, a thaispeánann am, eatramh agus na
 laethanta gníomhacha nuair nach bhfuil an tseachtain iomlán roghnaithe. Freagraíonn Balbhaigh do Balbhaithe ar
 Ginearálta. Balbhaíonn Balbhaigh uile agus M gach giuirléid; arís, ní athchóiríonn siad ach an fhuaim a
-bhalbhaigh siad féin. Osclaítear Aláram má chumasaítear aláram gan lá roghnaithe.
+bhalbhaigh siad féin. Má tá gach giuirléid balbhaithe agus mura bhfuil aon ghrúpa roimhe seo sábháilte,
+cuireann an t-ordú an fhuaim ar siúl arís do gach giuirléid. Osclaítear Aláram má chumasaítear aláram gan lá
+roghnaithe.
 
 ## Comhartha ama inchloiste
 
@@ -186,13 +193,18 @@ Cuirtear fritháireamh na giuirléide le UTC sula dtiontaítear an t-am chuig a 
 
 ## Foinse ama agus logchomhad NTP
 
-Ar an gcluaisín Am, roghnaítear am córais Windows nó freastalaithe NTP don fheidhmchlár iomlán. Ní athraíonn NTP ach am CalClock; ní athraítear clog Windows. Úsáidtear am an chórais go dtí an chéad fhreagra bailí. Is é NTP an réamhshocrú. Roghnaíonn an tacar uathoibríoch freastalaithe Seiceacha agus Slóvacacha, PTB don Eoraip nó tacar domhanda de réir réigiún an chórais. Scagtar tomhais de réir moille líonra agus diall ó fhreagraí eile. Tosaíonn Sioncronaigh anois tomhas nua láithreach.
+Ar an gcluaisín Am, roghnaítear am córais Windows nó freastalaithe NTP don fheidhmchlár iomlán. Ní athraíonn
+NTP ach am CalClock; ní athraítear clog Windows. Úsáidtear am an chórais go dtí an chéad fhreagra bailí. Is é
+NTP an réamhshocrú. Roghnaíonn an tacar uathoibríoch freastalaithe Seiceacha agus Slóvacacha, PTB don Eoraip
+nó tacar domhanda de réir réigiún an chórais. Scagtar tomhais de réir moille líonra agus diall ó fhreagraí
+eile. Sábhálann «**Sioncronaigh anois**» an fhoinse ama agus na freastalaithe NTP agus tosaíonn sé tomhas
+láithreach.
 
 Tar éis sioncronaithe, coinníonn CalClock an t-am go neamhspleách ar athruithe níos déanaí ar am córais Windows. Má chailltear an nasc nó má athraítear freastalaithe, leanann sé ón sioncronú bailí deireanach go dtí freagra nua; coinnítear an staid go dtí go ndúntar an feidhmchlár.
 
 Tar éis sioncronú NTP rathúil, déantar seiceálacha uathoibríocha gach uair ag HH:00:10. Déantar iarrachtaí
 teipthe arís tar éis 1 nóiméad go dtí an chéad rath sa seisiún reatha, agus tar éis 10 nóiméad ina dhiaidh
-sin. Tosaíonn sioncronú de láimh láithreach.
+sin.
 
 Logálann Am iarratais NTP ó thús an fheidhmchláir. Tá dáta, am áitiúil an ríomhaire, freastalaí agus stádas sa taifead. Ciallaíonn OK freagra bailí agus θ a fhritháireamh ó am Windows; tugann ERR an chúis agus aon chód earráide. Taispeánann taifead deiridh grúpa an fritháireamh comhcheangailte Θ nuair atá tomhais inúsáidte ann. Tá na fritháirimh i milleasoicindí le ceithre ionad dheachúlacha: dearfach má tá an freastalaí chun tosaigh, diúltach má tá sé ar gcúl. Bunaítear Θ ar na tomhais ghlactha agus taispeántar sa stádas sioncronaithe é. Easpórtálann Sábháil an logchomhad CSV le fritháirimh agus sonraí earráide. Ní choinnítear taifid idir seisiúin; sábháil roimh imeacht más gá.
 
@@ -202,26 +214,16 @@ Is féidir le clog digiteach monatóir amháin nó níos mó a líonadh agus na 
 
 Folaítear an pointeoir tar éis tréimhse ghairid gan ghníomhaíocht os cionn an chloig nó monatóirí dorchaithe agus tagann sé ar ais le gluaiseacht luiche. Fanann sé infheicthe os cionn an réamhamhairc bhig.
 
-## Tiomsú agus pacáistiú
+## Cuma an fheidhmchláir
 
-Teastaíonn Microsoft Visual Studio leis an tacar uirlisí MSVC v145 agus Windows SDK. Oscail `CalClock.slnx`, roghnaigh `Release | x86` agus tiomsaigh an réiteach. Cruthaítear `Release\CalClock.exe`. Ní thacaítear ach le Win32/x86 mar éilíonn comhtháthú le rialtán cloig Windows comhoiriúnacht x86.
+Ar an gcluaisín Feidhmchlár, cuir tic leis an rogha Deilbhín fógra malartach agus roghnaigh deilbhín. Tagann
+an t-athrú i bhfeidhm nuair a chliceálann tú Cuir i bhfeidhm nó Sábháil. Nuair a dhíghníomhachtaíonn tú an
+rogha, feictear an deilbhín réamhshocraithe arís. Coinnítear do rogha.
 
-Le linn an tiomsaithe, gintear deilbhín an fheidhmchláir agus an leabharlann phacáilte ó
-`CalClock/Resources/Resources.dll` san eolaire idirmheánach. Cuirtear an dá acmhainn san áireamh ag am
-tiomsaithe trí rannán `TEXTINCLUDE 3` de `CalClock.rc`, ionas gur féidir le heagarthóir acmhainní Visual
-Studio na dialóga a oscailt gan na comhaid ghinte, fiú tar éis an tiomsú a ghlanadh.
+**Cuma na bhfuinneog**
 
-Baintear na sé fhuaim chloig as `CalClock/Resources/Bell.zip` le linn na tógála freisin agus leabaítear sa
-chomhad inrite iad.
-
-Ag am tosaithe, díphacáiltear an leabharlann leabaithe go díreach chuig
-`%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Athúsáidtear leabharlann chomhionann atá ann cheana.
-
-Tar éis tiomsaithe, cruthaíonn `.\PackageRelease.ps1` `CalClock-<version>-win32.zip`, agus léitear an leagan ó `Release\CalClock.exe`. Tá `CalClock.exe` agus `license.txt` i bhfréamh na cartlainne. Tugtar na paraiméadair roghnacha sínithe `-SignerName`, `-SignToolPath` agus `-TimestampServer` ag am rite. Fíoraítear síniú bailí Authenticode atá ann agus ní athsholáthraítear é. Baintear seanphacáistí ZIP CalClock ag tús gach rite; stopann teip sínithe nó fíoraithe an pacáistiú.
-
-Léitear luachanna réamhshocraithe na bparaiméadar sínithe freisin ó athróga timpeallachta úsáideora Windows:
-`BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Tugtar tús áite
-d’argóintí sainráite na líne ordaithe.
+Réamhshocrú córais, Teidil Windows Basic, Teidil Windows Standard, Windows Standard, Teidil Windows Classic,
+Windows Classic. Éilíonn an dá stíl iomlán go mbeidh téamaí díchumasaithe.
 
 ## Cuardach sa chabhair agus sa cheadúnas
 
@@ -235,13 +237,24 @@ I gCabhair nó i dtéacs an cheadúnais in Eolas, priontálann Ctrl+P an téacs 
 dialóg priontála nua-aimseartha; úsáideann leaganacha níos sine de Windows, rith le cearta riarthóra nó teip
 ar oscailt na dialóige nua-aimseartha an dialóg chlasaiceach.
 
-## Cuma an fheidhmchláir
+## Tiomsú agus pacáistiú
 
-Ar an gcluaisín Feidhmchlár, cuir tic leis an rogha Deilbhín fógra malartach agus roghnaigh deilbhín. Tagann
-an t-athrú i bhfeidhm nuair a chliceálann tú Cuir i bhfeidhm nó Sábháil.
+Teastaíonn Microsoft Visual Studio leis an tacar uirlisí MSVC v145 agus Windows SDK. Oscail `CalClock.slnx`, roghnaigh `Release | x86` agus tiomsaigh an réiteach. Cruthaítear `Release\CalClock.exe`. Ní thacaítear ach le Win32/x86 mar éilíonn comhtháthú le rialtán cloig Windows comhoiriúnacht x86.
 
-Cuma na bhfuinneog: Réamhshocrú córais; Teidil Windows Basic; Teidil Windows Standard; Teidil Windows Classic;
-Windows Standard; Windows Classic. Éilíonn an dá stíl iomlán go mbeidh téamaí díchumasaithe.
+Le linn an tiomsaithe, gintear deilbhín an fheidhmchláir agus an leabharlann phacáilte ó
+`CalClock/Resources/Resources.dll` san eolaire idirmheánach.
+
+Baintear na sé fhuaim chloig as `CalClock/Resources/Bell.zip` le linn na tógála freisin agus leabaítear sa
+chomhad inrite iad.
+
+Ag am tosaithe, díphacáiltear an leabharlann leabaithe go díreach chuig
+`%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Athúsáidtear leabharlann chomhionann atá ann cheana.
+
+Tar éis tiomsaithe, cruthaíonn `.\PackageRelease.ps1` `CalClock-<version>-win32.zip`, agus léitear an leagan ó `Release\CalClock.exe`. Tá `CalClock.exe` agus `license.txt` i bhfréamh na cartlainne. Tugtar na paraiméadair roghnacha sínithe `-SignerName`, `-SignToolPath` agus `-TimestampServer` ag am rite. Fíoraítear síniú bailí Authenticode atá ann agus ní athsholáthraítear é. Baintear seanphacáistí ZIP CalClock ag tús gach rite; stopann teip sínithe nó fíoraithe an pacáistiú.
+
+Léitear luachanna réamhshocraithe na bparaiméadar sínithe freisin ó athróga timpeallachta úsáideora Windows:
+`BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Tugtar tús áite
+d’argóintí sainráite na líne ordaithe.
 
 ## Ceadúnas
 

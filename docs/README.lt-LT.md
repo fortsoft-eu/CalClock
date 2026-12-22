@@ -45,8 +45,8 @@ Kai Žadintuvas įjungtas nepažymėta, kiti skirtuko Žadintuvas valdikliai pap
 
 Slankiklis Garsumas skirtuke Žadintuvas valdo šio valdiklio vidinį atkūrimą. Numatytieji −18 dB išlaiko pradinį failo lygį (100%). Slenkant dešinėn garsas stiprinamas; didžiausi 0 dB atitinka maždaug 794%. −∞ dB reiškia tylą. Pakeitimai girdimi ir tikrinant. MIDI ir failams, kurių negalima dekoduoti ir kurie atkuriami atsarginiu būdu, taikoma 100% riba.
 
-**Leisti įtaisytą skambutį**: Skirtuke Žadintuvas ši parinktis įjungia šešis įtaisytus skambučius. Numatytasis
-yra Elektroninis skambutis 1. Skambėjimas prasideda iškart ir kartojamas kas penkias sekundes, kol žadintuvas
+Parinktis „**Leisti įtaisytą skambutį**“ leidžia pasirinkti vieną iš šešių skambučių. Numatytasis yra
+Elektroninis skambutis 1. Skambėjimas prasideda iškart ir kartojamas kas penkias sekundes, kol žadintuvas
 sustabdomas. Tikrinti paleidžia vieną skambutį. Atskiras garsumo slankiklis po sąrašu naudoja tą pačią dB
 skalę kaip failų atkūrimas ir veikia tikrinant. Įjungimas, pasirinkimas ir garsumas išsaugomi kiekvienam
 valdikliui. Nutildymas nutildo ir skambutį.
@@ -81,7 +81,10 @@ rodinys išsaugomas, o Šiandien žymeklis ir eilutė visada atnaujinami.
 
 Išvaizdos pakeitimai iškart matomi pasirinkto valdiklio peržiūroje. `Numatytoji išvaizda` atkuria to tipo valdiklio numatytąsias reikšmes. Uždarant nuostatas su nepritaikytais pakeitimais, klausiama, ar juos išsaugoti. Šis įspėjimas įjungtas pagal numatytąsias nuostatas ir gali būti išjungtas skirtuke Programa. Skaitmeniniai laikrodžiai siūlo šriftą, glodinimą, spalvas, nepermatomumą, vidinę paraštę, kraštinės plotį ir permatomą foną. Laikrodžiai, kalendoriai ir skydeliai turi keturis bendrus kraštinių stilius; viengubai kraštinei galima pasirinkti spalvą. Skydelis turi atskirus viršutinės eilutės, laiko ir apatinės eilutės šriftus, pradinį nulį ir ciferblatų dydžius. Temos ir glodinimas nustatomi programai ir kiekvienam valdikliui. Pasirinktinius kalendoriaus šriftus galima naudoti su klasikine „Windows“ išvaizda arba išjungus valdiklio temas.
 
-Parametrus galima eksportuoti į XML. Importas iškart įkelia ir įrašo parametrus į pasirinktą saugyklą nekeisdamas jos tipo. Automatinis XML yra %AppData%\FortSoft\CalClock\settings.xml. Įrašius XML pašalinamas HKCU\SOFTWARE\FortSoft\CalClock raktas; įrašymas į registrą pašalina automatinį XML.
+Parametrus galima eksportuoti į XML. Importas iškart įkelia ir įrašo parametrus į pasirinktą saugyklą
+nekeisdamas jos tipo. Automatinis XML yra %AppData%\FortSoft\CalClock\settings.xml. Įrašius XML pašalinamas
+HKCU\SOFTWARE\FortSoft\CalClock raktas; įrašymas į registrą pašalina automatinį XML. Prieš eksportuodama
+nuostatas į XML failą programa „CalClock“ pritaiko laukiančius pakeitimus.
 
 Šrifto glodinimas siūlo ClearType, GDI ir Nėra. Pradinis nulis siūlo „Taip“ (numatyta), „Ne, palikti vietą“ ir „Ne, be vietos“. „Ne, palikti vietą“ slepia nulį, bet rezervuoja jo plotį pasirinktame šrifte; kiti skaitmenys nepajuda ir naudojant proporcinį šriftą. Ekrano laikrodžių centravimas įskaito rezervuotą vietą. UTC eilutė centruojama atskirai.
 
@@ -95,7 +98,8 @@ saugomi atskirai faile `%APPDATA%\FortSoft\CalClock\times.xml`. Parametrų ekspo
 Importas išsaugo esamus įrašus ir praleidžia tik įrašus, kurių UTC laiko momentas ir visas aprašas yra
 visiškai vienodi, nepriklausomai nuo rodymo laiko juostos.
 
-Pasirinkimas, sutampantis su Šiandien, seka dabartinę datą pradžios laiko juostoje ir iš naujo atidarius skaičiuoklę ar paleidus programą. Kitos pasirinktos datos lieka fiksuotos; jos pradeda sekti šiandieną tik tada, kai atidarytame kalendoriuje sutampa su šiandienos data. Kalendoriaus rodinys išsaugomas, o Šiandien žymeklis ir eilutė visada atnaujinami.
+Pasirinkimas, sutampantis su Šiandien, seka dabartinę datą pradžios laiko juostoje ir iš naujo atidarius
+skaičiuoklę ar paleidus programą.
 
 Kiekvienas įvesties laikas turi savo laiko juostą iš to paties sąrašo kaip nuostatose. Numatytoji yra
 dabartinė Windows laiko juosta. Įrašomas vienareikšmis UTC momentas ir rodymo juosta. Pakeitus juostą momentas
@@ -131,8 +135,9 @@ tinklelio komandą. Rodant ar atkuriant valdiklis iškeliamas į priekį nekeič
 paleidimas prireikus atkuria paskutinį kartą paslėptus valdiklius. Ciferblatų dydžiai ir sekundžių rodyklė
 priklauso nuo „Windows“. Žadintuvas ir Signalas perjungiami ir meniu, kuris rodo laiką, intervalą bei
 pasirinktas dienas, jei pažymėta ne visa savaitė. Nutildyti atitinka Nutildyta skirtuke Bendra. Nutildyti
-visus ir M nutildo visus valdiklius; pakartojus grąžinamas garsas tik tiems, kuriuos ši komanda nutildė.
-Įjungus žadintuvą be pasirinktos dienos atidaromas skirtukas Žadintuvas.
+visus ir M nutildo visus valdiklius; pakartojus grąžinamas garsas tik tiems, kuriuos ši komanda nutildė. Jei
+nutildyti visi valdikliai ir ankstesnė grupė neįrašyta, komanda vėl įjungia visų valdiklių garsą. Įjungus
+žadintuvą be pasirinktos dienos atidaromas skirtukas Žadintuvas.
 
 ## Garsinis laiko signalas
 
@@ -178,13 +183,16 @@ Valdiklio poslinkis pritaikomas UTC laikui prieš konvertuojant į jo laiko juos
 
 ## Laiko šaltinis ir NTP žurnalas
 
-Skirtukas Laikas parenka „Windows“ sistemos laiką arba NTP serverius visai programai. NTP keičia tik „CalClock“ laiką; „Windows“ laikrodis nekeičiamas. Iki pirmo tinkamo atsakymo naudojamas sistemos laikas. NTP yra numatytasis pasirinkimas. Automatinis rinkinys pagal sistemos regioną parenka Čekijos ir Slovakijos serverius, PTB Europai arba pasaulinį rinkinį. Matavimai filtruojami pagal tinklo delsą ir nuokrypį nuo kitų atsakymų. Sinchronizuoti dabar iškart pradeda naują matavimą.
+Skirtukas Laikas parenka „Windows“ sistemos laiką arba NTP serverius visai programai. NTP keičia tik
+„CalClock“ laiką; „Windows“ laikrodis nekeičiamas. Iki pirmo tinkamo atsakymo naudojamas sistemos laikas. NTP
+yra numatytasis pasirinkimas. Automatinis rinkinys pagal sistemos regioną parenka Čekijos ir Slovakijos
+serverius, PTB Europai arba pasaulinį rinkinį. Matavimai filtruojami pagal tinklo delsą ir nuokrypį nuo kitų
+atsakymų. „**Sinchronizuoti dabar**“ įrašo laiko šaltinį bei NTP serverius ir iškart pradeda matavimą.
 
 Po sinchronizavimo „CalClock“ laikrodis veikia nepriklausomai nuo vėlesnių „Windows“ sistemos laiko pakeitimų. Praradus ryšį ar pakeitus serverius tęsiama nuo paskutinio tinkamo sinchronizavimo iki naujo atsakymo; būsena išlaikoma iki programos uždarymo.
 
 Po sėkmingo NTP sinchronizavimo automatinės patikros vyksta kas valandą HH:00:10. Nepavykę bandymai kartojami
-po 1 minutės iki pirmo sėkmingo sinchronizavimo dabartiniame seanse, o vėliau po 10 minučių. Rankinis
-sinchronizavimas pradedamas iš karto.
+po 1 minutės iki pirmo sėkmingo sinchronizavimo dabartiniame seanse, o vėliau po 10 minučių.
 
 Laikas registruoja NTP užklausas nuo programos paleidimo. Įraše yra data, kompiuterio vietinis laikas, serveris ir būsena. OK žymi tinkamą atsakymą, θ – jo poslinkį nuo „Windows“ sistemos laiko. ERR pateikia priežastį ir galimą klaidos kodą. Paskutinis užklausų grupės įrašas rodo bendrą poslinkį Θ, jei yra tinkamų matavimų. Poslinkiai pateikiami milisekundėmis su keturiais skaitmenimis po kablelio: teigiamas reiškia, kad serveris skuba, neigiamas – atsilieka. Θ pagrįstas priimtais matavimais ir rodomas sinchronizavimo būsenoje. Įrašyti žurnalą eksportuoja CSV su poslinkiais ir klaidų informacija. Įrašai tarp paleidimų neišlieka; prireikus įrašykite prieš išeidami.
 
@@ -194,26 +202,16 @@ Skaitmeninis laikrodis gali užpildyti vieną ar kelis monitorius ir užtemdyti 
 
 Pelės žymeklis virš ekrano laikrodžio ir užtemdytų monitorių pasislepia po trumpos neveiklos ir vėl pasirodo pajudinus pelę. Virš mažos peržiūros jis lieka matomas.
 
-## Kompiliavimas ir pakavimas
+## Programos išvaizda
 
-Reikalingi „Microsoft Visual Studio“ su MSVC v145 įrankių rinkiniu ir „Windows SDK“. Atidarykite `CalClock.slnx`, pasirinkite `Release | x86` ir sukompiliuokite sprendimą. Vykdomasis failas sukuriamas `Release\CalClock.exe`. Palaikoma tik Win32/x86 konfigūracija, nes integracija su „Windows“ laikrodžio valdikliu reikalauja x86 suderinamumo.
+Kortelėje Programa pažymėkite Alternatyvi pranešimų srities piktograma ir pasirinkite piktogramą. Pakeitimas
+įsigalioja paspaudus Taikyti arba Įrašyti. Išjungus šią parinktį vėl rodoma numatytoji piktograma.
+Pasirinkimas išsaugomas.
 
-Kompiliuojant programos piktograma ir supakuota biblioteka sukuriamos iš `CalClock/Resources/Resources.dll`
-tarpiniame kataloge. Abu ištekliai įtraukiami kompiliavimo metu per `CalClock.rc` failo skyrių
-`TEXTINCLUDE 3`, todėl „Visual Studio“ išteklių rengyklė gali atidaryti dialogo langus be sugeneruotų failų,
-net ir išvalius kompiliavimo rezultatus.
+**Langų išvaizda**
 
-Kuriant programą taip pat išpakuojami šeši skambučio garsai iš `CalClock/Resources/Bell.zip` ir įterpiami į
-vykdomąjį failą.
-
-Paleidžiant įterptoji biblioteka išpakuojama tiesiai į `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Jei
-identiška biblioteka jau yra, ji naudojama pakartotinai.
-
-Po kompiliavimo `.\PackageRelease.ps1` sukuria `CalClock-<version>-win32.zip`; versija nuskaitoma iš `Release\CalClock.exe`. Archyvo šaknyje yra `CalClock.exe` ir `license.txt`. Neprivalomi pasirašymo parametrai `-SignerName`, `-SignToolPath` ir `-TimestampServer` nurodomi paleidžiant. Esamas galiojantis Authenticode parašas tikrinamas ir nekeičiamas. Ankstesni „CalClock“ ZIP paketai pašalinami kiekvieno paleidimo pradžioje; pasirašymo arba tikrinimo klaida sustabdo pakavimą.
-
-Numatytosios pasirašymo parametrų reikšmės taip pat skaitomos iš Windows vartotojo aplinkos kintamųjų:
-`BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Aiškiai pateikti
-komandinės eilutės argumentai turi pirmenybę.
+Sistemos, Windows Basic antraštės, Windows Standard antraštės, Windows Standard, Windows Classic antraštės,
+Windows Classic. Abiem visiems langams taikomiems stiliams būtina išjungti temas.
 
 ## Paieška žinyne ir licencijoje
 
@@ -227,13 +225,24 @@ reiškiniai. Istorijoje išsaugoma 30 paskutinių dabartinio seanso paieškų.
 dialogą; senesnės Windows versijos, paleidimas administratoriaus teisėmis arba nepavykęs modernaus dialogo
 atidarymas naudoja klasikinį dialogą.
 
-## Programos išvaizda
+## Kompiliavimas ir pakavimas
 
-Kortelėje Programa pažymėkite Alternatyvi pranešimų srities piktograma ir pasirinkite piktogramą. Pakeitimas
-įsigalioja paspaudus Taikyti arba Įrašyti.
+Reikalingi „Microsoft Visual Studio“ su MSVC v145 įrankių rinkiniu ir „Windows SDK“. Atidarykite `CalClock.slnx`, pasirinkite `Release | x86` ir sukompiliuokite sprendimą. Vykdomasis failas sukuriamas `Release\CalClock.exe`. Palaikoma tik Win32/x86 konfigūracija, nes integracija su „Windows“ laikrodžio valdikliu reikalauja x86 suderinamumo.
 
-Langų išvaizda: Sistemos; Windows Basic antraštės; Windows Standard antraštės; Windows Classic antraštės;
-Windows Standard; Windows Classic. Abiem visiems langams taikomiems stiliams būtina išjungti temas.
+Kompiliuojant programos piktograma ir supakuota biblioteka sukuriamos iš `CalClock/Resources/Resources.dll`
+tarpiniame kataloge.
+
+Kuriant programą taip pat išpakuojami šeši skambučio garsai iš `CalClock/Resources/Bell.zip` ir įterpiami į
+vykdomąjį failą.
+
+Paleidžiant įterptoji biblioteka išpakuojama tiesiai į `%LOCALAPPDATA%\FortSoft\CalClock\Resources.dll`. Jei
+identiška biblioteka jau yra, ji naudojama pakartotinai.
+
+Po kompiliavimo `.\PackageRelease.ps1` sukuria `CalClock-<version>-win32.zip`; versija nuskaitoma iš `Release\CalClock.exe`. Archyvo šaknyje yra `CalClock.exe` ir `license.txt`. Neprivalomi pasirašymo parametrai `-SignerName`, `-SignToolPath` ir `-TimestampServer` nurodomi paleidžiant. Esamas galiojantis Authenticode parašas tikrinamas ir nekeičiamas. Ankstesni „CalClock“ ZIP paketai pašalinami kiekvieno paleidimo pradžioje; pasirašymo arba tikrinimo klaida sustabdo pakavimą.
+
+Numatytosios pasirašymo parametrų reikšmės taip pat skaitomos iš Windows vartotojo aplinkos kintamųjų:
+`BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Aiškiai pateikti
+komandinės eilutės argumentai turi pirmenybę.
 
 ## Licencija
 

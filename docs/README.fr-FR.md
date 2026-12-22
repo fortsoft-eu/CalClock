@@ -89,16 +89,6 @@ Horloges numériques, calendriers et panneaux combinés partagent quatre styles 
 
 La langue de l’application, la police d’interface, le lissage, le stockage, le démarrage Windows et l’accrochage aux bords sont globaux et se règlent dans Application. La désactivation des thèmes dans l’onglet Application concerne les fenêtres Paramètres, Aide, À propos, Calculateur de temps et Rechercher. Chaque widget utilise son propre réglage de thèmes. La source horaire est également globale. Langue du widget, lissage, styles, fuseau, décalage, alarme et signal horaire se règlent indépendamment. Le lissage propose **ClearType**, **GDI** et **Aucun**.
 
-Le curseur **Volume audio** de l’onglet Alarme règle les fichiers lus en interne séparément pour chaque widget et indique le niveau en dB. La valeur par défaut **−18 dB** conserve le niveau d’origine du fichier (**100%**). Vers la droite, le son est amplifié ; le maximum **0 dB** correspond à environ **794%** de l’amplitude initiale. Tout à gauche, **−∞ dB** signifie silence. Les modifications s’appliquent pendant le test audio. L’amplification concerne l’audio décodé, dont WAV, MP3, WMA, AAC, M4A et FLAC si Windows les prend en charge. L’ancienne lecture de fichiers non décodables, comme MIDI, est limitée à 100%.
-
-**Jouer une sonnerie intégrée**: Dans l’onglet Alarme, cette option active six sonneries intégrées. Sonnerie
-électronique 1 est la valeur par défaut. La sonnerie commence immédiatement et se répète toutes les cinq
-secondes jusqu’à l’arrêt de l’alarme. Tester joue une seule sonnerie. Le curseur de volume séparé sous la
-liste utilise la même échelle en dB que la lecture de fichiers et agit pendant le test. L’activation, le choix
-et le volume sont enregistrés par widget. La coupure du son s’applique aussi à la sonnerie.
-
-Les jours d’alarme suivent le premier jour de semaine de la culture sélectionnée pour l’application. Les jours enregistrés gardent leur signification après un changement de langue. Activer une alarme par le menu sans aucun jour sélectionné ouvre l’onglet Alarme correspondant au lieu d’activer une alarme incapable de se déclencher.
-
 **Zéro initial** propose **Oui** (par défaut), **Non, garder l’espace** et **Non, sans espace**. **Non, garder l’espace** masque le zéro en conservant sa largeur réelle dans la police choisie ; les autres chiffres gardent ainsi leur position même en police proportionnelle. Les horloges sur moniteur affichent par défaut du texte blanc sur fond noir.
 
 ## Calculateur de temps
@@ -112,7 +102,8 @@ supprimer des dates et heures avec une description. Les dates et heures sont enr
 conserve les entrées existantes et ignore uniquement celles dont l’instant UTC et la description complète sont
 identiques, quel que soit le fuseau d’affichage.
 
-Une sélection correspondant à Aujourd’hui suit la date actuelle dans le fuseau de départ, y compris après la réouverture du calculateur ou le redémarrage de l’application. Les autres dates sélectionnées restent fixes ; elles commencent à suivre Aujourd’hui uniquement si elles correspondent à la date du jour pendant que le calendrier est ouvert. La vue du calendrier est conservée, et le repère ainsi que la ligne Aujourd’hui sont toujours actualisés.
+Une sélection correspondant à Aujourd’hui suit la date actuelle dans le fuseau de départ, y compris après la
+réouverture du calculateur ou le redémarrage de l’application.
 
 Chaque saisie possède son fuseau horaire, choisi dans la même liste que les paramètres. Le fuseau Windows
 actuel est utilisé par défaut. Un instant UTC non ambigu et son fuseau d’affichage sont enregistrés. Changer
@@ -155,13 +146,21 @@ Le décalage est utile notamment dans un studio de diffusion pour compenser le r
 
 Le décalage du widget est appliqué à UTC avant la conversion vers son fuseau horaire : il décale donc aussi l’instant du changement d’heure. Une horloge avancée de dix secondes change dix secondes plus tôt ; une horloge retardée de dix secondes change dix secondes plus tard. Les aiguilles, l’affichage numérique, les dates du calendrier, les alarmes et les signaux horaires utilisent l’heure ainsi obtenue.
 
-L’onglet Heure sélectionne l’heure système Windows ou les serveurs NTP configurés pour toute l’application, donc pour tous les widgets. NTP corrige uniquement l’heure affichée par CalClock ; l’horloge Windows n’est jamais modifiée. L’heure système est utilisée jusqu’à la première réponse valide. NTP est la valeur par défaut. Le jeu automatique choisit les serveurs tchèques et slovaques, PTB pour l’Europe ou le pool mondial selon la région système. Plusieurs mesures sont filtrées selon le délai réseau et les réponses aberrantes. Synchroniser maintenant lance immédiatement une nouvelle mesure.
+### Heure
+
+L’onglet Heure sélectionne l’heure système Windows ou les serveurs NTP configurés pour toute l’application,
+donc pour tous les widgets. NTP corrige uniquement l’heure affichée par CalClock ; l’horloge Windows n’est
+jamais modifiée. L’heure système est utilisée jusqu’à la première réponse valide. NTP est la valeur par
+défaut. Le jeu automatique choisit les serveurs tchèques et slovaques, PTB pour l’Europe ou le pool mondial
+selon la région système. Plusieurs mesures sont filtrées selon le délai réseau et les réponses aberrantes. «
+**Synchroniser maintenant** » enregistre la source de temps et les serveurs NTP, puis lance immédiatement une
+mesure.
 
 Après la synchronisation, l’horloge de CalClock continue de fonctionner indépendamment des modifications ultérieures de l’heure système Windows. Si la connexion est perdue ou si les serveurs changent, elle continue à partir de la dernière synchronisation valide jusqu’à une nouvelle réponse ; cet état est conservé jusqu’à la fermeture de l’application.
 
 Après une synchronisation NTP réussie, les vérifications automatiques ont lieu toutes les heures à HH:00:10.
 Les tentatives échouées sont répétées après 1 minute jusqu’au premier succès de la session, puis après 10
-minutes. La synchronisation manuelle démarre immédiatement.
+minutes.
 
 L’onglet Heure conserve les requêtes aux serveurs NTP depuis le lancement de l’application. Chaque entrée indique la date et l’heure locale de l’ordinateur, le serveur et l’état. OK signale une réponse valide et θ son décalage par rapport à l’heure système Windows. ERR indique la cause de l’échec et, le cas échéant, un code d’erreur. La dernière entrée d’un groupe de requêtes indique aussi le décalage calculé Θ lorsque des mesures exploitables sont disponibles.
 
@@ -169,17 +168,33 @@ Les décalages sont exprimés en millisecondes avec quatre décimales. Une valeu
 
 Enregistrer le journal exporte les entrées en CSV, avec les décalages et les détails des erreurs. Les entrées ne sont pas conservées entre les sessions ; enregistrez-les avant de quitter pour les garder.
 
+### Alarme
+
 Les widgets d’horloge prennent en charge les alarmes par jour de semaine ; les sept jours sont activés par défaut. Une alarme rend son widget masqué visible et le place devant les autres fenêtres sans modifier durablement son maintien au premier plan. WAV, MP3, WMA, MIDI, AAC, M4A et FLAC sont reconnus pour la lecture interne unique ou en boucle ; le décodage réel dépend des composants multimédias installés dans Windows. Les autres fichiers et commandes sont transmis à Windows de manière asynchrone. Une alarme peut aussi appeler une URL HTTP ou HTTPS. Indépendamment de ces actions, elle peut utiliser le signal à six bips dont le premier bip court sonne cinq secondes avant l’heure programmée.
+
+Les jours d’alarme suivent le premier jour de semaine de la culture sélectionnée pour l’application. Les jours enregistrés gardent leur signification après un changement de langue. Activer une alarme par le menu sans aucun jour sélectionné ouvre l’onglet Alarme correspondant au lieu d’activer une alarme incapable de se déclencher.
 
 Les tops sonores de l’alarme sont planifiés d’après l’instant réel de la prochaine alarme, après conversion de fuseau et application du décalage du widget. Ils commencent cinq secondes réelles avant cet instant, même si l’horloge affichée saute directement à l’heure de l’alarme. Une heure d’alarme sautée au printemps ne déclenche ni alarme ni tops. Pendant l’heure répétée en automne, l’alarme et ses tops ne se produisent qu’une fois pour une même date et une même heure configurée.
 
 Si CalClock reste ouvert, après une veille, une veille prolongée ou un retard de traitement, chaque widget déclenche une fois sa dernière alarme manquée, avec les actions configurées. Un nouveau démarrage de CalClock ne rattrape pas les anciennes alarmes ; les signaux horaires et les bips d’alarme manqués ne sont pas rejoués. « Réveiller l’ordinateur pour l’alarme » est désactivé par défaut et nécessite que CalClock fonctionne ainsi que la prise en charge par Windows et le matériel ; une sortie de veille lente peut empêcher les bips de retentir à temps.
+
+**Lancer un fichier ou une commande**
 
 Tester fait clignoter le cadran ou le cadre du panneau et teste le fichier, la commande, l’audio et l’URL
 HTTP/HTTPS du script distant configurés. Les bips précédant l’alarme ne sont pas joués. Arrêter le test
 termine l’aperçu visuel et son audio interne ; arrêter l’alarme termine son audio interne. Désactiver Alarme
 active désactive les autres commandes de l’onglet Alarme sans effacer leurs valeurs. Le test nécessite une
 alarme active, l’option Lancer un fichier ou une commande cochée et un champ de fichier ou de commande rempli.
+
+Le curseur **Volume audio** de l’onglet Alarme règle les fichiers lus en interne séparément pour chaque widget et indique le niveau en dB. La valeur par défaut **−18 dB** conserve le niveau d’origine du fichier (**100%**). Vers la droite, le son est amplifié ; le maximum **0 dB** correspond à environ **794%** de l’amplitude initiale. Tout à gauche, **−∞ dB** signifie silence. Les modifications s’appliquent pendant le test audio. L’amplification concerne l’audio décodé, dont WAV, MP3, WMA, AAC, M4A et FLAC si Windows les prend en charge. L’ancienne lecture de fichiers non décodables, comme MIDI, est limitée à 100%.
+
+L’option « **Jouer une sonnerie intégrée** » permet de choisir l’une des six sonneries. Sonnerie électronique
+1 est la valeur par défaut. La sonnerie commence immédiatement et se répète toutes les cinq secondes jusqu’à
+l’arrêt de l’alarme. Tester joue une seule sonnerie. Le curseur de volume séparé sous la liste utilise la même
+échelle en dB que la lecture de fichiers et agit pendant le test. L’activation, le choix et le volume sont
+enregistrés par widget. La coupure du son s’applique aussi à la sonnerie.
+
+### Signal
 
 L’onglet Signal propose la case Signal horaire actif et des boutons radio pour les intervalles de 1, 5, 10, 15, 20, 30 ou 60 minutes selon l’heure affichée par le widget. Le signal est initialement désactivé, avec un intervalle d’une heure sélectionné. Désactiver puis réactiver Signal dans le menu du widget conserve l’intervalle. Le menu affiche l’heure de l’alarme et l’intervalle du signal entre parenthèses. L’intervalle de 20 minutes sonne à :00, :20 et :40 de cette heure. Le motif est celui du **Greenwich Time Signal (GTS)** : cinq bips courts marquent les cinq dernières secondes et un bip plus long la limite exacte. Fuseaux, UTC, décalages et correction NTP sont respectés. Le signal d’alarme et l’onglet Signal restent indépendants. Les fractions de seconde des décalages sont prises en compte. Les tons de widgets, alarmes et tests qui se chevauchent sont continus jusqu’à la fin du dernier chevauchement sur la même sortie audio.
 
@@ -216,7 +231,15 @@ affiche le périphérique Windows par défaut tout en conservant le choix enregi
 bips qui la précèdent utilisent la sortie Windows par défaut. Seuls ces bips sont fusionnés avec les signaux
 horaires réguliers sur cette sortie.
 
-L’alarme et le signal horaire peuvent aussi être activés dans le menu contextuel de tout widget sonore. L’entrée d’alarme montre son heure et, sauf si tous sont sélectionnés, ses jours actifs. Couper le son agit sur son widget et correspond à la case Son coupé de Général. Un Calendrier autonome ne propose ni alarme, ni signal horaire, ni coupure du son. La commande de notification Couper tous les sons est également accessible avec `M` sur un widget. La réactivation globale ne restaure que les widgets mis en sourdine par l’action globale précédente. L’audio interne continue silencieusement et redevient audible ensuite. Un bip déjà commencé peut se terminer ; les suivants sont ignorés jusqu’à réactivation du son. Les commandes non audio et scripts distants ne sont pas affectés.
+L’alarme et le signal horaire peuvent aussi être activés dans le menu contextuel de tout widget sonore.
+L’entrée d’alarme montre son heure et, sauf si tous sont sélectionnés, ses jours actifs. Couper le son agit
+sur son widget et correspond à la case Son coupé de Général. Un Calendrier autonome ne propose ni alarme, ni
+signal horaire, ni coupure du son. La commande de notification Couper tous les sons est également accessible
+avec `M` sur un widget. La réactivation globale ne restaure que les widgets mis en sourdine par l’action
+globale précédente. Si tous les widgets sont muets et qu’aucun groupe précédent n’est enregistré, la commande
+rétablit le son pour tous. L’audio interne continue silencieusement et redevient audible ensuite. Un bip déjà
+commencé peut se terminer ; les suivants sont ignorés jusqu’à réactivation du son. Les commandes non audio et
+scripts distants ne sont pas affectés.
 
 ## Paramètres et menus
 
@@ -247,7 +270,33 @@ Le stockage XML s’active dans les Paramètres et utilise :
 %AppData%\FortSoft\CalClock\settings.xml
 ```
 
-Importer un XML charge et enregistre immédiatement ses paramètres dans le stockage actuellement choisi sans en changer le type. L’état muet est enregistré par widget sonore.
+Importer un XML charge et enregistre immédiatement ses paramètres dans le stockage actuellement choisi sans en
+changer le type. L’état muet est enregistré par widget sonore. CalClock applique les modifications en attente
+avant l’exportation XML.
+
+## Apparence de l’application
+
+Dans l’onglet Application, cochez Autre icône de notification, puis choisissez une icône. La modification
+prend effet après Appliquer ou Enregistrer. Si vous décochez cette option, l’icône par défaut réapparaît.
+Votre choix est conservé.
+
+**Apparence des fenêtres**
+
+Système, Barres de titre Windows Basic, Barres de titre Windows Standard, Windows Standard, Barres de titre
+Windows Classic, Windows Classic. Les deux styles de fenêtre complets nécessitent des thèmes désactivés.
+
+## Rechercher dans l’aide et la licence
+
+Dans l’aide et la licence de la fenêtre À propos, Ctrl+F ouvre la recherche. F3 trouve l’occurrence suivante
+et Shift+F3 la précédente. La recherche prend en charge la casse, les mots entiers, les débuts et fins de
+ligne, le sens inverse et les expressions régulières. L’historique conserve les 30 dernières recherches de la
+session.
+
+## Impression de l’aide et de la licence
+
+Dans l’aide ou le texte de la licence de la fenêtre À propos, Ctrl+P imprime tout le texte. Windows 11 utilise
+la boîte de dialogue d’impression moderne ; les anciennes versions de Windows, l’exécution avec des droits
+d’administrateur ou l’échec de son ouverture utilisent la boîte de dialogue classique.
 
 ## Compilation
 
@@ -257,9 +306,7 @@ Prérequis :
 - Windows SDK
 
 Lors de la compilation, l’icône de l’application et la bibliothèque compressée sont générées à partir de
-`CalClock/Resources/Resources.dll` dans le répertoire intermédiaire. Ces deux ressources sont incluses à la
-compilation via la section `TEXTINCLUDE 3` de `CalClock.rc`. L’éditeur de ressources de Visual Studio peut
-donc ouvrir les boîtes de dialogue sans les fichiers générés, même après un nettoyage de la compilation.
+`CalClock/Resources/Resources.dll` dans le répertoire intermédiaire.
 
 La compilation extrait également les six sons de sonnerie de `CalClock/Resources/Bell.zip` et les intègre à
 l’exécutable.
@@ -282,28 +329,6 @@ programme et sa licence.
 Les valeurs par défaut des paramètres de signature sont aussi lues dans les variables d’environnement utilisateur
 Windows : `BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Les
 arguments fournis explicitement sur la ligne de commande sont prioritaires.
-
-## Rechercher dans l’aide et la licence
-
-Dans l’aide et la licence de la fenêtre À propos, Ctrl+F ouvre la recherche. F3 trouve l’occurrence suivante
-et Shift+F3 la précédente. La recherche prend en charge la casse, les mots entiers, les débuts et fins de
-ligne, le sens inverse et les expressions régulières. L’historique conserve les 30 dernières recherches de la
-session.
-
-## Impression de l’aide et de la licence
-
-Dans l’aide ou le texte de la licence de la fenêtre À propos, Ctrl+P imprime tout le texte. Windows 11 utilise
-la boîte de dialogue d’impression moderne ; les anciennes versions de Windows, l’exécution avec des droits
-d’administrateur ou l’échec de son ouverture utilisent la boîte de dialogue classique.
-
-## Apparence de l’application
-
-Dans l’onglet Application, cochez Autre icône de notification, puis choisissez une icône. La modification
-prend effet après Appliquer ou Enregistrer.
-
-Apparence des fenêtres: Système; Barres de titre Windows Basic; Barres de titre Windows Standard; Barres de
-titre Windows Classic; Windows Standard; Windows Classic. Les deux styles de fenêtre complets nécessitent des
-thèmes désactivés.
 
 ## Licence
 

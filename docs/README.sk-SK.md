@@ -86,16 +86,6 @@ Digitálne hodiny, kalendáre a panely zdieľajú štyri štýly rámčeka. Jedn
 
 Jazyk aplikácie, písmo rozhrania, vyhladzovanie, ukladanie, spúšťanie s Windows a prichytávanie k okrajom sú globálne a nastavujú sa na karte Aplikácia. Zákaz motívov na karte Aplikácia platí pre Nastavenia, Pomoc, O programe, Časový kalkulátor a Hľadať. Každý widget používa vlastné nastavenie motívov. Globálny je aj zdroj času. Jazyk widgetu, vyhladzovanie, motívy, pásmo, posun, budík a znamenie sa nastavujú samostatne. Vyhladzovanie ponúka **ClearType**, **GDI** a **Žiadne**.
 
-Jazdec **Hlasitosť zvuku** na karte Budík ovláda interne prehrávané súbory samostatne pre každý widget a zobrazuje úroveň v dB. Predvolených **−18 dB** zachováva pôvodnú úroveň súboru (**100%**). Posun doprava zosilňuje; maximum **0 dB** predstavuje približne **794%** pôvodnej amplitúdy. Ľavá krajná poloha je **−∞ dB** (ticho). Zmeny sa prejavujú aj počas testu. Zosilnenie sa týka dekódovaného zvuku vrátane WAV, MP3, WMA, AAC, M4A a FLAC, ak ich Windows podporuje. Starší spôsob prehrávania nedekódovateľných súborov, napríklad MIDI, je obmedzený na 100%.
-
-**Prehrávať interný zvonček**: Na karte Budík táto voľba zapne šesť interných zvončekov. Predvolený je
-Elektronický zvonček 1. Zvonenie začne ihneď a opakuje sa každých päť sekúnd až do zastavenia budíka.
-Otestovať prehrá zvonček raz. Samostatný jazdec pod výberom používa rovnakú stupnicu v dB ako prehrávanie
-súboru a mení hlasitosť aj počas testu. Zapnutie, vybraný zvonček a hlasitosť sa ukladajú pre každý widget.
-Stlmenie platí aj pre zvonček.
-
-Dni budíka rešpektujú prvý deň týždňa zvolenej kultúry aplikácie. Uložené dni si pri zmene jazyka zachovávajú význam. Zapnutie budíka z ponuky bez vybraného dňa otvorí príslušnú kartu Budík namiesto zapnutia budíka, ktorý nemôže zaznieť.
-
 **Úvodná nula** ponúka **Áno** (predvolené), **Nie, ponechať miesto** a **Nie, bez miesta**. **Nie, ponechať miesto** skryje nulu a rezervuje jej skutočnú šírku v zvolenom písme, takže ostatné číslice držia pozície aj pri proporcionálnom písme. Predvolene majú hodiny na monitore biely text na čiernom pozadí.
 
 ## Časový kalkulátor
@@ -107,7 +97,8 @@ pridávať, upravovať, triediť a odstraňovať údaje s popisom. Časové úda
 `%APPDATA%\FortSoft\CalClock\times.xml`. Export nastavení tieto údaje zahŕňa. Import zachová existujúce údaje
 a vynechá iba položky so zhodným okamihom v UTC aj celým popisom, bez ohľadu na pásmo zobrazenia.
 
-Výber zhodný s Dnes sleduje aktuálny dátum v pásme začiatku aj po opätovnom otvorení kalkulátora alebo reštarte aplikácie. Iný vybraný dátum zostáva pevný; sledovanie dneška sa začne iba vtedy, keď sa pri otvorenom kalendári zhoduje s Dnes. Zobrazenie kalendára sa zachová a značka aj riadok Dnes sa aktualizujú vždy.
+Výber zhodný s Dnes sleduje aktuálny dátum v pásme začiatku aj po opätovnom otvorení kalkulátora alebo
+reštarte aplikácie.
 
 Každý vstup má vlastné časové pásmo z rovnakého zoznamu ako v Nastaveniach. Predvolené je aktuálne pásmo
 Windows. Ukladá sa jednoznačný okamih v UTC a pásmo na zobrazenie. Zmena pásma zachová okamih. Pri opakovanej
@@ -148,13 +139,19 @@ Posun je vhodný napríklad vo vysielacom štúdiu na kompenzáciu oneskorenia p
 
 Posun widgetu sa pripočíta k UTC pred prevodom do časového pásma, takže posúva aj okamih prechodu na letný alebo pásmový čas. Hodiny posunuté o desať sekúnd dopredu prejdú o desať sekúnd skôr; hodiny oneskorené o desať sekúnd prejdú o desať sekúnd neskôr. Výsledný čas používajú ručičky, digitálny údaj, dátum kalendára, budík aj časové znamenie.
 
-Na karte Čas možno pre celú aplikáciu, teda spoločne pre všetky widgety, vybrať systémový čas Windows alebo čas zo zadaných serverov NTP. NTP koriguje iba čas zobrazený v CalClock; systémové hodiny Windows sa nikdy nemenia. Do prvej platnej odpovede sa používa systémový čas. NTP je predvolené. Automatická sada vyberie podľa systémovej oblasti české a slovenské servery, PTB pre Európu alebo celosvetovú skupinu serverov. Viaceré merania sa filtrujú podľa sieťového oneskorenia a odľahlých odpovedí. Synchronizovať teraz spustí nové meranie ihneď.
+### Čas
+
+Na karte Čas možno pre celú aplikáciu, teda spoločne pre všetky widgety, vybrať systémový čas Windows alebo
+čas zo zadaných serverov NTP. NTP koriguje iba čas zobrazený v CalClock; systémové hodiny Windows sa nikdy
+nemenia. Do prvej platnej odpovede sa používa systémový čas. NTP je predvolené. Automatická sada vyberie podľa
+systémovej oblasti české a slovenské servery, PTB pre Európu alebo celosvetovú skupinu serverov. Viaceré
+merania sa filtrujú podľa sieťového oneskorenia a odľahlých odpovedí. Tlačidlo „**Synchronizovať teraz**“
+uloží zdroj času a servery NTP a ihneď spustí meranie.
 
 Po synchronizácii hodiny CalClock pokračujú nezávisle od neskorších zmien systémového času Windows. Pri výpadku spojenia alebo zmene serverov pokračujú od poslednej platnej synchronizácie až do získania novej odpovede; stav sa uchováva do ukončenia aplikácie.
 
 Po úspešnej synchronizácii NTP sa automatické kontroly vykonávajú každú hodinu o HH:00:10. Neúspešné pokusy sa
 opakujú po 1 minúte do prvej úspešnej synchronizácie v aktuálnom spustení aplikácie a potom po 10 minútach.
-Ručná synchronizácia sa spustí ihneď.
 
 Na karte Čas je záznam dotazov na servery NTP od spustenia aplikácie. Každý záznam obsahuje dátum a miestny čas počítača, server a stav. OK označuje platnú odpoveď a θ jej odchýlku voči systémovému času Windows. ERR uvádza dôvod neúspechu a prípadný chybový kód. Posledný záznam skupiny obsahuje aj výslednú odchýlku Θ, ak sa podarilo získať použiteľné merania.
 
@@ -162,15 +159,31 @@ Odchýlky sa zobrazujú v milisekundách so štyrmi desatinnými miestami. Kladn
 
 Uložiť log uloží záznamy do CSV vrátane odchýlok a dôvodov chýb. Záznamy sa medzi spusteniami neuchovávajú; ak ich chcete zachovať, uložte ich pred ukončením aplikácie.
 
+### Budík
+
 Hodinové widgety podporujú budíky pre jednotlivo vybrané dni; predvolene je aktívnych všetkých sedem. Budík zobrazí svoj skrytý widget a prenesie ho pred ostatné okná bez trvalej zmeny nastavenia vždy navrchu. WAV, MP3, WMA, MIDI, AAC, M4A a FLAC sa rozpoznávajú na interné jednorazové alebo opakované prehrávanie; skutočné dekódovanie závisí od multimediálnych súčastí Windows. Ostatné súbory a príkazy sa odovzdávajú Windows asynchrónne. Budík môže tiež zavolať adresu HTTP alebo HTTPS. Nezávisle od toho môže používať šesťpípové znamenie, ktorého prvé krátke pípnutie zaznie päť sekúnd pred časom budíka.
+
+Dni budíka rešpektujú prvý deň týždňa zvolenej kultúry aplikácie. Uložené dni si pri zmene jazyka zachovávajú význam. Zapnutie budíka z ponuky bez vybraného dňa otvorí príslušnú kartu Budík namiesto zapnutia budíka, ktorý nemôže zaznieť.
 
 Pípanie budíka sa plánuje podľa skutočného nadchádzajúceho času budíka po prevode do pásma a započítaní posunu widgetu. Začína päť skutočných sekúnd pred týmto okamihom, aj keď hodiny skočia priamo na nastavený čas budíka. Pre preskočený jarný čas sa nespustí budík ani jeho pípanie. Pri jesennom opakovaní hodiny sa budík aj jeho pípanie spustia iba raz pre rovnaký dátum a nastavený čas.
 
 Ak CalClock zostane spustený, po spánku, hibernácii alebo oneskorení obsluhy každý widget raz spustí posledný zmeškaný budík vrátane nastavených akcií. Nové spustenie CalClocku staré budíky nedoháňa; zmeškané časové znamenia ani predpípanie sa spätne neprehrávajú. Voľba „Prebudiť počítač kvôli budíku“ je predvolene vypnutá a vyžaduje spustený CalClock a podporu Windows aj hardvéru; pomalé prebúdzanie môže znemožniť včasné predpípanie.
 
+**Spustiť súbor alebo príkaz**
+
 Keď je budík vypnutý, ostatné ovládacie prvky na karte Budík sú neaktívne, ale nastavené hodnoty sa zachovajú. Test je dostupný pri zapnutom budíku a voľbe Spustiť súbor alebo príkaz s vyplneným súborom alebo príkazom.
 
 Test zobrazí vizuálnu signalizáciu a asynchrónne otestuje súbor, príkaz, zvuk a adresu vzdialeného skriptu. Test neprehráva predpípanie budíka. Zastaviť test ukončí interný zvuk aj vizuálnu signalizáciu.
+
+Jazdec **Hlasitosť zvuku** na karte Budík ovláda interne prehrávané súbory samostatne pre každý widget a zobrazuje úroveň v dB. Predvolených **−18 dB** zachováva pôvodnú úroveň súboru (**100%**). Posun doprava zosilňuje; maximum **0 dB** predstavuje približne **794%** pôvodnej amplitúdy. Ľavá krajná poloha je **−∞ dB** (ticho). Zmeny sa prejavujú aj počas testu. Zosilnenie sa týka dekódovaného zvuku vrátane WAV, MP3, WMA, AAC, M4A a FLAC, ak ich Windows podporuje. Starší spôsob prehrávania nedekódovateľných súborov, napríklad MIDI, je obmedzený na 100%.
+
+Voľba „**Prehrávať interný zvonček**“ umožňuje vybrať jeden zo šiestich zvončekov. Predvolený je Elektronický
+zvonček 1. Zvonenie začne ihneď a opakuje sa každých päť sekúnd až do zastavenia budíka. Otestovať prehrá
+zvonček raz. Samostatný jazdec pod výberom používa rovnakú stupnicu v dB ako prehrávanie súboru a mení
+hlasitosť aj počas testu. Zapnutie, vybraný zvonček a hlasitosť sa ukladajú pre každý widget. Stlmenie platí
+aj pre zvonček.
+
+### Znamenie
 
 Na karte Znamenie je začiarkavacie políčko Časové znamenie aktívne a prepínače intervalov 1, 5, 10, 15, 20, 30 alebo 60 minút podľa času zobrazovaného widgetom. Znamenie je spočiatku vypnuté a je zvolený hodinový interval. Vypnutie a zapnutie príkazom Signál v menu widgetu zachováva interval. Menu zobrazuje čas budíka a interval znamenia v zátvorkách. Interval 20 minút znamená :00, :20 a :40 daného času. Vzorom je **Greenwich Time Signal (GTS)**: päť krátkych pípnutí označuje posledných päť sekúnd a dlhšie presnú hranicu. Zohľadňujú sa pásma, UTC, posuny a aktuálna korekcia NTP. Znamenie budíka a karta Znamenie zostávajú nezávislé. Zohľadňujú sa zlomkové posuny a prekrývajúce sa tóny widgetov, budíkov a testov znejú súvisle do konca posledného prekryvu na rovnakom zvukovom výstupe.
 
@@ -195,7 +208,14 @@ pri zmene hlasitosti. Pri systémovom pípaní je tento zoznam neaktívny a zobr
 Windows; uložená voľba sa zachová. Zvuk budíka aj jeho predpípanie používajú predvolený výstup Windows. S
 pravidelnými znameniami na rovnakom výstupe sa zlučuje iba predpípanie.
 
-Budík a znamenie možno zapínať aj v ponuke každého widgetu so zvukom. Položka budíka zobrazuje čas a, ak nie sú zvolené všetky dni, aktívne dni. Zaškrtnutý príkaz Stlmiť ovplyvňuje widget a zodpovedá voľbe Stlmené na karte Všeobecné. Samostatný Kalendár nepodporuje budík, časové znamenie ani stlmenie. V oblasti oznámení sa príkaz nazýva Stlmiť všetko; `M` na ľubovoľnom widgete vykoná rovnaké globálne prepnutie. Globálne zrušenie stlmenia obnoví iba widgety stlmené predchádzajúcou globálnou akciou. Interný zvuk pokračuje potichu a po obnovení je znovu počuteľný. Rozbehnuté pípnutie môže doznieť; ďalšie sa vynechávajú do povolenia zvuku. Nezvukové príkazy a vzdialené skripty nie sú ovplyvnené.
+Budík a znamenie možno zapínať aj v ponuke každého widgetu so zvukom. Položka budíka zobrazuje čas a, ak nie
+sú zvolené všetky dni, aktívne dni. Zaškrtnutý príkaz Stlmiť ovplyvňuje widget a zodpovedá voľbe Stlmené na
+karte Všeobecné. Samostatný Kalendár nepodporuje budík, časové znamenie ani stlmenie. V oblasti oznámení sa
+príkaz nazýva Stlmiť všetko; `M` na ľubovoľnom widgete vykoná rovnaké globálne prepnutie. Globálne zrušenie
+stlmenia obnoví iba widgety stlmené predchádzajúcou globálnou akciou. Ak sú stlmené všetky widgety a nie je
+uložená predchádzajúca skupina, príkaz obnoví zvuk všetkým. Interný zvuk pokračuje potichu a po obnovení je
+znovu počuteľný. Rozbehnuté pípnutie môže doznieť; ďalšie sa vynechávajú do povolenia zvuku. Nezvukové príkazy
+a vzdialené skripty nie sú ovplyvnené.
 
 ## Nastavenia a ponuky
 
@@ -224,7 +244,31 @@ Ukladanie XML možno zapnúť v Nastaveniach. Používa:
 %AppData%\FortSoft\CalClock\settings.xml
 ```
 
-Import XML okamžite načíta a uloží nastavenia do aktuálne zvoleného úložiska bez zmeny typu. Stlmenie sa ukladá samostatne pre každý zvukový widget.
+Import XML okamžite načíta a uloží nastavenia do aktuálne zvoleného úložiska bez zmeny typu. Stlmenie sa
+ukladá samostatne pre každý zvukový widget. Pred exportom nastavení do XML CalClock použije aj rozpracované
+zmeny.
+
+## Vzhľad aplikácie
+
+Na karte Aplikácia začiarknite voľbu Alternatívna ikona v oblasti oznámení a vyberte ikonu. Zmena sa prejaví
+po stlačení Použiť alebo Uložiť. Vypnutím voľby obnovíte predvolenú ikonu. Výber zostane uložený.
+
+**Vzhľad okien**
+
+Systémový, Záhlavia Windows Basic, Záhlavia Windows Standard, Windows Standard, Záhlavia Windows Classic,
+Windows Classic. Oba štýly celých okien vyžadujú vypnuté motívy.
+
+## Hľadanie v pomocníkovi a licencii
+
+V pomocníkovi a licencii v okne O programe otvorí Ctrl+F hľadanie. F3 nájde ďalšiu zhodu, Shift+F3
+predchádzajúcu. Možno rozlišovať veľkosť písmen, hľadať celé slová, začiatky a konce riadkov, zmeniť smer
+alebo použiť regulárny výraz. História uchováva posledných 30 hľadaní počas behu aplikácie.
+
+## Tlač pomocníka a licencie
+
+V pomocníkovi alebo v texte licencie v okne O programe vytlačí Ctrl+P celý text. Windows 11 používa moderné
+tlačové okno; staršie Windows, spustenie s oprávneniami správcu alebo neúspešné otvorenie moderného okna
+používajú klasický tlačový dialóg.
 
 ## Zostavenie
 
@@ -234,9 +278,7 @@ Požiadavky:
 - Windows SDK
 
 Pri zostavení sa z `CalClock/Resources/Resources.dll` generuje ikona aplikácie a zabalená knižnica do adresára
-medzivýsledkov. Oba prostriedky sa zahŕňajú pri kompilácii prostredníctvom sekcie `TEXTINCLUDE 3` súboru
-`CalClock.rc`, takže editor prostriedkov Visual Studia môže otvoriť dialógy bez vygenerovaných súborov, a to
-aj po vyčistení zostavenia.
+medzivýsledkov.
 
 Kompilácia tiež rozbalí šesť zvukov zvončeka z `CalClock/Resources/Bell.zip` a vloží ich do spustiteľného
 súboru.
@@ -257,26 +299,6 @@ Po zostavení spustite `.\PackageRelease.ps1`; vytvorí balíček `CalClock-<ver
 Predvolené hodnoty parametrov podpisovania sa načítavajú aj z používateľských premenných prostredia Windows:
 `BUILD_SIGNER_NAME`, `BUILD_CERTIFICATE_THUMBPRINT`, `BUILD_SIGNTOOL_PATH`, `BUILD_TIMESTAMP_SERVER`. Výslovne zadané
 parametre príkazu majú prednosť.
-
-## Hľadanie v pomocníkovi a licencii
-
-V pomocníkovi a licencii v okne O programe otvorí Ctrl+F hľadanie. F3 nájde ďalšiu zhodu, Shift+F3
-predchádzajúcu. Možno rozlišovať veľkosť písmen, hľadať celé slová, začiatky a konce riadkov, zmeniť smer
-alebo použiť regulárny výraz. História uchováva posledných 30 hľadaní počas behu aplikácie.
-
-## Tlač pomocníka a licencie
-
-V pomocníkovi alebo v texte licencie v okne O programe vytlačí Ctrl+P celý text. Windows 11 používa moderné
-tlačové okno; staršie Windows, spustenie s oprávneniami správcu alebo neúspešné otvorenie moderného okna
-používajú klasický tlačový dialóg.
-
-## Vzhľad aplikácie
-
-Na karte Aplikácia začiarknite voľbu Alternatívna ikona v oblasti oznámení a vyberte ikonu. Zmena sa prejaví
-po stlačení Použiť alebo Uložiť.
-
-Vzhľad okien: Systémový; Záhlavia Windows Basic; Záhlavia Windows Standard; Záhlavia Windows Classic; Windows
-Standard; Windows Classic. Oba štýly celých okien vyžadujú vypnuté motívy.
 
 ## Licencia
 
